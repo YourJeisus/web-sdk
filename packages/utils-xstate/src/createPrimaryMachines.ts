@@ -6,13 +6,22 @@ import { requestBet, requestEndRound } from 'rgs-requests';
 
 import type { BaseBet } from './types';
 
+const normalizeBetModeForApi = (mode: string) => {
+	const upper = (mode ?? '').toString().toUpperCase();
+	if (upper === 'BASE') return 'base';
+	if (upper === 'BONUS') return 'bonus';
+	if (upper === 'ANTE') return 'ante';
+	if (upper === 'SUPER') return 'super';
+	return mode;
+};
+
 const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 	try {
 		const data = await requestBet({
 			rgsUrl: stateUrlDerived.rgsUrl(),
 			sessionID: stateUrlDerived.sessionID(),
 			currency: stateBet.currency,
-			mode: stateBet.activeBetModeKey,
+			mode: normalizeBetModeForApi(stateBet.activeBetModeKey),
 			amount: stateBet.betAmount,
 		});
 
