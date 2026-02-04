@@ -1,0 +1,59 @@
+<script lang="ts">
+	import { Container, Graphics, Text } from 'pixi-svelte';
+	import { stateBet } from 'state-shared';
+	import { getContext } from '../game/context';
+
+	const context = getContext();
+	const modes = ['easy', 'medium', 'hard', 'expert'] as const;
+	const layout = $derived(context.stateLayoutDerived.mainLayout());
+	const layoutType = $derived(context.stateLayoutDerived.layoutType());
+	const boardLayout = $derived(context.stateGameDerived.boardLayout());
+
+	const safeTop = $derived(boardLayout.y - boardLayout.height / 2);
+	const safeBottom = $derived(boardLayout.y + boardLayout.height / 2);
+	const stackHeight = 36 + (modes.length - 1) * 44;
+	const baseX = $derived.by(() => {
+		if (layoutType === 'portrait') return boardLayout.x + boardLayout.width / 2 - 90;
+		if (layoutType === 'landscape') return boardLayout.x + boardLayout.width / 2 - 90;
+		return layout.width - 120;
+	});
+	const baseY = $derived.by(() => {
+		const desiredTop = safeTop + (layoutType === 'portrait' ? 64 : 24);
+		const minTop = safeTop + 20;
+		const maxTop = safeBottom - stackHeight - 20;
+		return Math.min(Math.max(desiredTop, minTop), maxTop);
+	});
+
+	const selectMode = (mode: string) => {
+		if (!context.stateXstateDerived.isIdle()) return;
+		stateBet.activeBetModeKey = mode;
+	};
+</script>
+
+<Container x={baseX} y={baseY}>
+	{#each modes as mode, index}
+		<Container x={0} y={index * 44}>
+			<Graphics
+				eventMode="static"
+				cursor={context.stateXstateDerived.isIdle() ? 'pointer' : 'default'}
+				onclick={() => selectMode(mode)}
+				draw={(g) => {
+					g.clear();
+					g.roundRect(-60, -18, 120, 36, 12);
+					const active = stateBet.activeBetModeKey.toLowerCase() === mode;
+					g.fill({ color: active ? 0xffd166 : 0x2a3558 });
+				}}
+			/>
+			<Text
+				text={mode.toUpperCase()}
+				anchor={{ x: 0.5, y: 0.5 }}
+				style={{
+					fontFamily: 'proxima-nova',
+					fontSize: 14,
+					fontWeight: '700',
+					fill: stateBet.activeBetModeKey.toLowerCase() === mode ? 0x1a1a1a : 0xffffff,
+				}}
+			/>
+		</Container>
+	{/each}
+</Container>

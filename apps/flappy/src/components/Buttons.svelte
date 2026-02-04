@@ -1,0 +1,89 @@
+<script lang="ts">
+	import { Container, Graphics, Text } from 'pixi-svelte';
+	import { stateBetDerived, stateBet, stateConfig } from 'state-shared';
+	import { getContext } from '../game/context';
+
+	const context = getContext();
+	const layout = $derived(context.stateLayoutDerived.mainLayout());
+	const layoutType = $derived(context.stateLayoutDerived.layoutType());
+	const boardLayout = $derived(context.stateGameDerived.boardLayout());
+	const safeTop = $derived(boardLayout.y - boardLayout.height / 2);
+	const safeBottom = $derived(boardLayout.y + boardLayout.height / 2);
+	const safeHeight = $derived(safeBottom - safeTop);
+	const buttonX = $derived.by(() => {
+		if (layoutType === 'landscape') return boardLayout.x - boardLayout.width / 2 + 170;
+		if (layoutType === 'portrait') return boardLayout.x + boardLayout.width / 2 - 90;
+		return layout.width - 140;
+	});
+	const FLAP_HEIGHT = 70;
+	const SPEED_HEIGHT = 56;
+	const BUTTON_GAP = 14;
+	const stackHeight = FLAP_HEIGHT + BUTTON_GAP + SPEED_HEIGHT;
+	const stackTop = $derived.by(() => {
+		const desiredTop = safeTop + safeHeight * 0.55 - stackHeight / 2;
+		const minTop = safeTop + 40;
+		const maxTop = safeBottom - stackHeight - 20;
+		return Math.min(Math.max(desiredTop, minTop), maxTop);
+	});
+	const flapY = $derived(stackTop + FLAP_HEIGHT / 2);
+	const speedY = $derived(flapY + FLAP_HEIGHT / 2 + BUTTON_GAP + SPEED_HEIGHT / 2);
+
+	const flap = () => {
+		if (!context.stateGame.isRoundActive) return;
+		context.eventEmitter.broadcast({ type: 'birdFlap' });
+	};
+
+	const toggleSpeed = () => {
+		if (stateConfig.jurisdiction.disabledTurbo) return;
+		stateBetDerived.updateIsTurbo(!stateBet.isTurbo, { persistent: true });
+	};
+
+	const speedLabel = $derived(stateBet.isTurbo ? 'FAST' : 'SPEED');
+	const speedDisabled = $derived(stateConfig.jurisdiction.disabledTurbo);
+</script>
+
+<Container x={buttonX} y={flapY}>
+	<Graphics
+		eventMode="static"
+		cursor={context.stateGame.isRoundActive ? 'pointer' : 'default'}
+		onclick={flap}
+		draw={(g) => {
+			g.clear();
+			g.roundRect(-70, -35, 140, 70, 16);
+			g.fill({ color: context.stateGame.isRoundActive ? 0xffd166 : 0x666666 });
+		}}
+	/>
+	<Text
+		text="FLAP"
+		anchor={{ x: 0.5, y: 0.5 }}
+		style={{
+			fontFamily: 'proxima-nova',
+			fontSize: 22,
+			fontWeight: '800',
+			fill: 0x0b1633,
+		}}
+	/>
+</Container>
+
+<Container x={buttonX} y={speedY}>
+	<Graphics
+		eventMode="static"
+		cursor={speedDisabled ? 'default' : 'pointer'}
+		onclick={toggleSpeed}
+		draw={(g) => {
+			g.clear();
+			g.roundRect(-70, -28, 140, 56, 14);
+			g.fill({ color: speedDisabled ? 0x4a4a4a : 0x3a86ff });
+		}}
+	/>
+	<Text
+		text={speedLabel}
+		anchor={{ x: 0.5, y: 0.5 }}
+		style={{
+			fontFamily: 'proxima-nova',
+			fontSize: 16,
+			fontWeight: '700',
+			fill: 0xffffff,
+		}}
+	/>
+</Container>
