@@ -12,6 +12,7 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Added viewport-aware Playwright runs (landscape + mobile + portrait) and iterated layout.
 - Adjusted portrait/top spacing and demo control scaling for small screens.
 - Added safe right margin for gates vs. right UI on landscape/mobile.
+- Fixed bird reset on new rounds (bird color + flap animation recovery).
 
 ## TODO
 - Re-run Playwright capture after latest layout changes; inspect screenshot and state JSON.

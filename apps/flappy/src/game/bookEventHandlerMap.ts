@@ -42,6 +42,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.minRoundDurationMs = stateConfig.jurisdiction.minimumRoundDuration || 0;
 		stateBet.winBookEventAmount = 0;
 
+		eventEmitter.broadcast({ type: 'birdReset' });
+
 		eventEmitter.broadcast({
 			type: 'roundStart',
 			mode: bookEvent.mode,
