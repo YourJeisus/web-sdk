@@ -1,4 +1,4 @@
-import { stateBet, stateConfig } from 'state-shared';
+import { stateBet, stateBetDerived, stateConfig } from 'state-shared';
 import type { BookEvent, BookEventContext, BookEventOfType } from './typesBookEvent';
 import type { BookEventHandlerMap } from 'utils-book';
 import { eventEmitter } from './eventEmitter';
@@ -12,7 +12,6 @@ import {
 	PIPE_SPACING,
 	WIN_LEVEL_THRESHOLDS,
 } from './constants';
-import { buildFieldFruits } from './fruitLayout';
 import { buildFieldPipes } from './pipeLayout';
 
 const ensureMinimumRoundDuration = async () => {
@@ -36,6 +35,11 @@ const applyFactor = (current: number, factor: number) => {
 	return Math.max(0, next);
 };
 
+const waitScaled = (ms: number) => {
+	const scale = stateBetDerived.timeScale();
+	return delay(scale > 0 ? ms / scale : ms);
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
 		stateGame.mode = bookEvent.mode;
@@ -51,7 +55,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		stateGame.activePipeX = BIRD_X + PIPE_SPACING;
 		stateGame.pipes = bookEvents ? buildFieldPipes(bookEvents) : [];
-		stateGame.fruits = bookEvents ? buildFieldFruits(bookEvents) : [];
 		stateGame.bonus = {
 			active: false,
 			bonusId: 0,
@@ -67,8 +70,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.birdBaseY = BIRD_BASE_Y;
 		stateGame.birdTargetY = BIRD_BASE_Y;
 		stateGame.birdOffsetY = 0;
-		stateGame.birdY = BIRD_BASE_Y;
+		stateGame.birdY = stateGame.birdBaseY;
 
+		eventEmitter.broadcast({ type: 'resultPanelHide' });
 		eventEmitter.broadcast({ type: 'birdReset' });
 
 		eventEmitter.broadcast({
@@ -88,7 +92,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			cumulative: 0,
 		});
 
-		await delay(interval);
+		await waitScaled(interval);
 	},
 	pipe: async (bookEvent: BookEventOfType<'pipe'>) => {
 		const pipeIndex = stateGame.pipesPassed;
@@ -115,7 +119,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			cumulative: stateGame.currentMultiplier,
 		});
 
-		await delay(stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS);
+		await waitScaled(
+			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS,
+		);
 	},
 	fruitCollected: async (bookEvent: BookEventOfType<'fruitCollected'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
@@ -134,7 +140,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			fruitMissed: stateGame.fruitMissed,
 			cumulative: stateGame.currentMultiplier,
 		});
-		await delay(stateGame.speedProfile === 'fast' ? 40 : 60);
+		await waitScaled(stateGame.speedProfile === 'fast' ? 40 : 60);
 	},
 	fruitMissed: async (bookEvent: BookEventOfType<'fruitMissed'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
@@ -153,11 +159,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			fruitMissed: stateGame.fruitMissed,
 			cumulative: stateGame.currentMultiplier,
 		});
-		await delay(stateGame.speedProfile === 'fast' ? 40 : 60);
+		await waitScaled(stateGame.speedProfile === 'fast' ? 40 : 60);
 	},
 	fruitDecor: async (bookEvent: BookEventOfType<'fruitDecor'>) => {
 		stateGame.fruitDecor += 1;
-		await delay(stateGame.speedProfile === 'fast' ? 30 : 40);
+		eventEmitter.broadcast({
+			type: 'fruitDecor',
+			fruit: bookEvent.fruit,
+		});
+		await waitScaled(stateGame.speedProfile === 'fast' ? 30 : 40);
 	},
 	bonusStart: async (bookEvent: BookEventOfType<'bonusStart'>) => {
 		stateGame.bonus = {
@@ -212,8 +222,22 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (winLevel >= 3) {
 			eventEmitter.broadcast({ type: 'soundOnce', name: 'big_win' });
 		}
+		if (bookEvent.amount > 0) {
+			eventEmitter.broadcast({ type: 'resultPanelShow' });
+			eventEmitter.broadcast({
+				type: 'resultPanelUpdate',
+				amount: multiplier,
+				winLevel: winLevel as 0 | 1 | 2 | 3 | 4,
+			});
+		}
 	},
 	finalWin: async (bookEvent: BookEventOfType<'finalWin'>) => {
 		stateBet.winBookEventAmount = bookEvent.amount;
+		if (bookEvent.amount > 0) {
+			eventEmitter.broadcast({
+				type: 'resultPanelFinal',
+				amount: bookEvent.amount / 100,
+			});
+		}
 	},
 };

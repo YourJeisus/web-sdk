@@ -50,6 +50,8 @@ export type EmitterEventSound =
 	| { type: 'soundOnce'; name: string; forcePlay?: boolean }
 	| { type: 'soundStopAll' };
 
+export type WinLevel = 0 | 1 | 2 | 3 | 4;
+
 export type EmitterEventGame =
 	| EmitterEventRound
 	| EmitterEventPipe

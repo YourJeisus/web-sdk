@@ -4,6 +4,7 @@ import type { EmitterEventUi } from 'components-ui-pixi';
 import type { EmitterEventModal } from 'components-ui-html';
 
 import type { EmitterEventGame } from './typesEmitterEvent';
+import type { EmitterEventResult } from '../components/ResultPanel.svelte';
 
 /**
  * Union of all emitter event types used in Flappy Multiplier
@@ -12,7 +13,8 @@ export type EmitterEvent =
 	| EmitterEventHotKey
 	| EmitterEventUi
 	| EmitterEventModal
-	| EmitterEventGame;
+	| EmitterEventGame
+	| EmitterEventResult;
 
 /**
  * Create the typed event emitter instance

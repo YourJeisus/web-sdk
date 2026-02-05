@@ -1,7 +1,7 @@
 import type { BookEvent } from './typesBookEvent';
 import type { FruitState } from './stateGame.svelte';
 import { stateGameDerived } from './stateGame.svelte';
-import { PIPE_GAP } from './constants';
+import { GAME_HEIGHT, PIPE_GAP, PIPE_SPACING } from './constants';
 import { seededFloat } from './helpers';
 
 export const inferPipeCount = (bookEvents: BookEvent[]) => {
@@ -39,6 +39,8 @@ export const buildFieldFruits = (bookEvents: BookEvent[], pipeCountOverride?: nu
 		const gapY = stateGameDerived.pipeGapForIndex(pipeIndex);
 		const jitterY = (seededFloat(event.index * 17 + 11) - 0.5) * (PIPE_GAP * 0.55);
 		const slotOffset = (slotIndex - 0.5) * 16;
+		const decorXJitter = (seededFloat(event.index * 31 + 19) - 0.5) * PIPE_SPACING * 0.5;
+		const decorY = (seededFloat(event.index * 23 + 7) - 0.5) * GAME_HEIGHT * 0.7;
 
 		fruits.push({
 			id,
@@ -48,8 +50,11 @@ export const buildFieldFruits = (bookEvents: BookEvent[], pipeCountOverride?: nu
 			fruit: event.fruit,
 			value: event.type === 'fruitDecor' ? 0 : event.value,
 			kind: event.type === 'fruitMissed' ? 'missed' : event.type === 'fruitDecor' ? 'decor' : 'collected',
-			x: jitterX + slotOffset,
-			y: gapY + jitterY,
+			x:
+				event.type === 'fruitDecor'
+					? PIPE_SPACING * 0.5 + decorXJitter
+					: jitterX + slotOffset,
+			y: event.type === 'fruitDecor' ? decorY : gapY + jitterY,
 		});
 
 		id += 1;

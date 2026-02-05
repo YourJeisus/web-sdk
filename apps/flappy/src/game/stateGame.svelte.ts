@@ -1,4 +1,4 @@
-import type { FruitType, GameMode, SpeedProfile } from './typesBookEvent';
+import type { GameMode, SpeedProfile } from './typesBookEvent';
 import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH } from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { seededFloat } from './helpers';
@@ -7,18 +7,6 @@ export type PipeState = {
 	index: number;
 	baseMult: number;
 	gapY: number;
-};
-
-export type FruitState = {
-	id: number;
-	eventIndex: number;
-	pipeIndex: number;
-	slotIndex: number;
-	fruit: FruitType;
-	value: number;
-	x: number;
-	y: number;
-	kind: 'collected' | 'missed' | 'decor';
 };
 
 export type BonusState = {
@@ -41,7 +29,6 @@ export const stateGame = $state({
 	fruitDecor: 0,
 	activePipeX: 0,
 	pipes: [] as PipeState[],
-	fruits: [] as FruitState[],
 	bonus: {
 		active: false,
 		bonusId: 0,
@@ -65,10 +52,6 @@ export const stateGameDerived = {
 		const minY = -GAME_HEIGHT * 0.25;
 		const maxY = GAME_HEIGHT * 0.25;
 		return minY + (maxY - minY) * seed;
-	},
-	fruitOffsetForIndex: (index: number) => {
-		const seed = seededFloat(index * 41 + 7);
-		return (seed - 0.5) * GAME_HEIGHT * 0.25;
 	},
 	boardLayout: () => {
 		const mainLayout = stateLayoutDerived.mainLayout();

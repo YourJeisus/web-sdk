@@ -9,6 +9,7 @@
 	import { GameVersion, Modals } from 'components-ui-html';
 
 	import { getContext } from '../game/context';
+	import { stateConfig } from 'state-shared';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import GameField from './GameField.svelte';
@@ -20,6 +21,7 @@
 	import CollisionFx from './CollisionFx.svelte';
 	import DifficultySelector from './DifficultySelector.svelte';
 	import BonusOverlay from './BonusOverlay.svelte';
+	import ResultPanel from './ResultPanel.svelte';
 
 	const context = getContext();
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
@@ -33,6 +35,12 @@
 	const showLogo = $derived(layoutType !== 'portrait');
 
 	onMount(() => (context.stateLayout.showLoadingScreen = true));
+
+	$effect(() => {
+		if (!stateConfig.jurisdiction.disabledSpacebar) {
+			stateConfig.jurisdiction.disabledSpacebar = true;
+		}
+	});
 </script>
 
 <App>
@@ -58,6 +66,7 @@
 
 		<CollisionFx />
 		<BonusOverlay />
+		<ResultPanel />
 
 			<UI>
 			{#snippet gameName()}

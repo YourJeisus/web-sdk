@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { stateBetDerived, stateBet, stateConfig } from 'state-shared';
 	import { getContext } from '../game/context';
@@ -29,7 +30,6 @@
 	const speedY = $derived(flapY + FLAP_HEIGHT / 2 + BUTTON_GAP + SPEED_HEIGHT / 2);
 
 	const flap = () => {
-		if (!context.stateGame.isRoundActive) return;
 		context.eventEmitter.broadcast({ type: 'birdFlap' });
 	};
 
@@ -40,6 +40,26 @@
 
 	const speedLabel = $derived(stateBet.isTurbo ? 'FAST' : 'SPEED');
 	const speedDisabled = $derived(stateConfig.jurisdiction.disabledTurbo);
+
+	const shouldIgnoreKey = (event: KeyboardEvent) => {
+		if (event.defaultPrevented) return true;
+		if (event.metaKey || event.ctrlKey || event.altKey) return true;
+		const target = event.target as HTMLElement | null;
+		if (!target) return false;
+		const tag = target.tagName;
+		return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+	};
+
+	onMount(() => {
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.code !== 'Space' && event.key !== ' ') return;
+			if (shouldIgnoreKey(event)) return;
+			event.preventDefault();
+			flap();
+		};
+		window.addEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown);
+	});
 </script>
 
 <Container x={buttonX} y={flapY}>
