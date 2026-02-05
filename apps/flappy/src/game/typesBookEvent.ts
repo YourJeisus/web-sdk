@@ -2,28 +2,72 @@ import type { BetType } from 'rgs-requests';
 
 export type GameMode = 'easy' | 'medium' | 'hard' | 'expert';
 export type SpeedProfile = 'normal' | 'fast';
+export type FruitType =
+	| 'apple'
+	| 'banana'
+	| 'cherry'
+	| 'strawberry'
+	| 'blueberry'
+	| 'golden_apple'
+	| 'shield'
+	| 'star'
+	| 'rotten'
+	| 'poison';
 
 export type BookEventRoundStart = {
 	index: number;
 	type: 'roundStart';
 	mode: GameMode;
-	gateMultipliers: number[];
-	collisionIndex: number;
+	pipeCount: number;
 	speedProfile: SpeedProfile;
 };
 
-export type BookEventGatePassed = {
+export type BookEventPipe = {
 	index: number;
-	type: 'gatePassed';
-	gateIndex: number;
-	multiplier: number;
-	cumulative: number;
+	type: 'pipe';
+	baseMult: number;
 };
 
-export type BookEventCollision = {
+export type BookEventFruitCollected = {
 	index: number;
-	type: 'collision';
-	gateIndex: number;
+	type: 'fruitCollected';
+	fruit: FruitType;
+	value: number;
+	bonusId?: number;
+};
+
+export type BookEventFruitMissed = {
+	index: number;
+	type: 'fruitMissed';
+	fruit: FruitType;
+	value: number;
+};
+
+export type BookEventFruitDecor = {
+	index: number;
+	type: 'fruitDecor';
+	fruit: FruitType;
+};
+
+export type BookEventBonusStart = {
+	index: number;
+	type: 'bonusStart';
+	bonusId: number;
+	prizes: number[];
+	pickedIndex: number;
+};
+
+export type BookEventBonusEnd = {
+	index: number;
+	type: 'bonusEnd';
+	bonusId: number;
+	value: number;
+};
+
+export type BookEventEndRound = {
+	index: number;
+	type: 'endRound';
+	payoutMultiplier: number;
 };
 
 export type BookEventSetWin = {
@@ -41,8 +85,13 @@ export type BookEventFinalWin = {
 
 export type BookEvent =
 	| BookEventRoundStart
-	| BookEventGatePassed
-	| BookEventCollision
+	| BookEventPipe
+	| BookEventFruitCollected
+	| BookEventFruitMissed
+	| BookEventFruitDecor
+	| BookEventBonusStart
+	| BookEventBonusEnd
+	| BookEventEndRound
 	| BookEventSetWin
 	| BookEventFinalWin;
 

@@ -1,37 +1,74 @@
-import type { GameMode, SpeedProfile } from './typesBookEvent';
+import type { FruitType, GameMode, SpeedProfile } from './typesBookEvent';
 import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH } from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { seededFloat } from './helpers';
 
-export type GateState = {
+export type PipeState = {
 	index: number;
-	multiplier: number;
+	baseMult: number;
 	gapY: number;
+};
+
+export type FruitState = {
+	id: number;
+	eventIndex: number;
+	pipeIndex: number;
+	slotIndex: number;
+	fruit: FruitType;
+	value: number;
+	x: number;
+	y: number;
+	kind: 'collected' | 'missed' | 'decor';
+};
+
+export type BonusState = {
+	active: boolean;
+	bonusId: number;
+	prizes: number[];
+	pickedIndex: number;
+	value: number;
 };
 
 export const stateGame = $state({
 	mode: 'easy' as GameMode,
 	speedProfile: 'normal' as SpeedProfile,
-	gateMultipliers: [] as number[],
-	collisionIndex: 0,
-	totalGates: 0,
-	currentGateIndex: -1,
-	currentMultiplier: 0,
-	activeGateX: 0,
-	gates: [] as GateState[],
+	pipeCount: 0,
+	currentPipeIndex: -1,
+	pipesPassed: 0,
+	currentMultiplier: 100,
+	fruitCollected: 0,
+	fruitMissed: 0,
+	fruitDecor: 0,
+	activePipeX: 0,
+	pipes: [] as PipeState[],
+	fruits: [] as FruitState[],
+	bonus: {
+		active: false,
+		bonusId: 0,
+		prizes: [],
+		pickedIndex: -1,
+		value: 0,
+	} as BonusState,
 	isRoundActive: false,
 	crashed: false,
 	roundStartTime: 0,
 	minRoundDurationMs: 0,
+	birdBaseY: BIRD_BASE_Y,
+	birdTargetY: BIRD_BASE_Y,
+	birdOffsetY: 0,
 	birdY: BIRD_BASE_Y,
 });
 
 export const stateGameDerived = {
-	gateGapForIndex: (index: number) => {
+	pipeGapForIndex: (index: number) => {
 		const seed = seededFloat(index * 97 + 13);
 		const minY = -GAME_HEIGHT * 0.25;
 		const maxY = GAME_HEIGHT * 0.25;
 		return minY + (maxY - minY) * seed;
+	},
+	fruitOffsetForIndex: (index: number) => {
+		const seed = seededFloat(index * 41 + 7);
+		return (seed - 0.5) * GAME_HEIGHT * 0.25;
 	},
 	boardLayout: () => {
 		const mainLayout = stateLayoutDerived.mainLayout();

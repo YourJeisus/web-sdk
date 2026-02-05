@@ -16,7 +16,7 @@ export const flappyBetModeMeta: BetModeMeta = {
 		},
 		text: {
 			title: 'EASY',
-			dialog: 'Large gates, smaller multipliers.',
+			dialog: 'Gentle pipes, safer fruit bonuses.',
 			button: 'EASY',
 			tickerIdle: 'EASY MODE',
 			tickerSpin: 'FLY SAFE',
@@ -38,12 +38,12 @@ export const flappyBetModeMeta: BetModeMeta = {
 		},
 		text: {
 			title: 'MEDIUM',
-			dialog: 'Balanced gates and multipliers.',
+			dialog: 'Balanced pipes and fruit bonuses.',
 			button: 'MEDIUM',
 			tickerIdle: 'MEDIUM MODE',
 			tickerSpin: 'GOOD LUCK',
 		},
-		maxWin: 150,
+		maxWin: 250,
 	},
 	HARD: {
 		mode: 'hard',
@@ -60,12 +60,12 @@ export const flappyBetModeMeta: BetModeMeta = {
 		},
 		text: {
 			title: 'HARD',
-			dialog: 'Tight gates, bigger rewards.',
+			dialog: 'Tighter pipes, bigger rewards.',
 			button: 'HARD',
 			tickerIdle: 'HARD MODE',
 			tickerSpin: 'HOLD ON',
 		},
-		maxWin: 400,
+		maxWin: 2500,
 	},
 	EXPERT: {
 		mode: 'expert',
@@ -82,12 +82,12 @@ export const flappyBetModeMeta: BetModeMeta = {
 		},
 		text: {
 			title: 'EXPERT',
-			dialog: 'Narrow gates, rare huge multipliers.',
+			dialog: 'Narrow pipes, rare huge bonuses.',
 			button: 'EXPERT',
 			tickerIdle: 'EXPERT MODE',
 			tickerSpin: 'FULL FOCUS',
 		},
-		maxWin: 1000,
+		maxWin: 50000,
 	},
 };
 
@@ -100,7 +100,7 @@ const gameRules: GameRuleData[] = [
 			{
 				title: 'FLIGHT',
 				text:
-					'The flight path is pre-determined. Each gate adds its multiplier to your total. If a collision occurs, the round ends.',
+					'The flight path is pre-determined. Each pipe multiplies the current multiplier. Fruits and bonuses multiply (or reduce) the total.',
 				image: '',
 				imagePosition: 'left',
 				row: 0,
@@ -109,7 +109,7 @@ const gameRules: GameRuleData[] = [
 			{
 				title: 'MULTIPLIERS',
 				text:
-					'Gate multipliers are additive. Total win equals play amount × (sum of passed gate multipliers).',
+					'Pipes and fruits are multiplicative. Total win equals play amount × (product of pipe factors and fruit/bonus multipliers).',
 				image: '',
 				imagePosition: 'left',
 				row: 1,
@@ -132,7 +132,7 @@ const gameRules: GameRuleData[] = [
 		containers: [
 			{
 				title: 'EASY',
-				text: 'Large gates, smaller multipliers. Max win 50x.',
+				text: 'Gentle pipes, safer fruit bonuses. Max win 50x.',
 				image: '',
 				imagePosition: 'left',
 				row: 0,
@@ -140,7 +140,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'MEDIUM',
-				text: 'Balanced risk and reward. Max win 150x.',
+				text: 'Balanced risk and reward. Max win 250x.',
 				image: '',
 				imagePosition: 'left',
 				row: 1,
@@ -148,7 +148,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'HARD',
-				text: 'Tight gates, bigger rewards. Max win 400x.',
+				text: 'Tighter pipes, bigger rewards. Max win 2500x.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -156,7 +156,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'EXPERT',
-				text: 'Narrow gates, rare huge multipliers. Max win 1000x.',
+				text: 'Narrow pipes, rare huge bonuses. Max win 50000x.',
 				image: '',
 				imagePosition: 'left',
 				row: 3,
@@ -212,9 +212,9 @@ const payTable: GameRuleData[] = [
 		columns: 1,
 		containers: [
 			{
-				title: 'GATE MULTIPLIERS',
+				title: 'PIPE + FRUIT VALUES',
 				text:
-					'EASY: 1.05x–2x | MEDIUM: 1.1x–5x | HARD: 1.2x–12x | EXPERT: 1.5x–1000x',
+					'PIPES: 0.02x–0.30x per pipe (mode dependent). FRUITS: Apple +0.10x, Banana +0.20x, Strawberry +1.00x, Golden Apple +2–5x, Rotten -0.10x, Poison -50% (Expert). Bonus adds a picked prize.',
 				image: '',
 				imagePosition: 'top',
 				row: 0,

@@ -27,7 +27,7 @@
 		processServerResponseWithPlayerInput,
 	} from '../game/mockData';
 	import { playBookEvents } from '../game/utils';
-	import type { GameMode, BookEventServerReveal } from '../game/typesBookEvent';
+	import type { GameMode } from '../game/typesBookEvent';
 
 	const context = getContext();
 
@@ -35,7 +35,7 @@
 
 	// Store the server response (predetermined outcome)
 	// This is what the real RGS would send
-	let serverResponse = $state<BookEventServerReveal | null>(null);
+	let serverResponse = $state<any | null>(null);
 
 	// Derived state from game state
 	const phase = $derived(context.stateGame.demo.phase);

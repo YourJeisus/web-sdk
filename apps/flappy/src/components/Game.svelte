@@ -12,12 +12,14 @@
 	import EnableGameActor from './EnableGameActor.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import GameField from './GameField.svelte';
-	import GateManager from './GateManager.svelte';
+	import PipeManager from './PipeManager.svelte';
 	import Bird from './Bird.svelte';
+	import FruitManager from './FruitManager.svelte';
 	import Hud from './Hud.svelte';
 	import Buttons from './Buttons.svelte';
 	import CollisionFx from './CollisionFx.svelte';
 	import DifficultySelector from './DifficultySelector.svelte';
+	import BonusOverlay from './BonusOverlay.svelte';
 
 	const context = getContext();
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
@@ -43,7 +45,8 @@
 	{:else}
 		<MainContainer>
 			<GameField />
-			<GateManager />
+			<PipeManager />
+			<FruitManager />
 			<Bird />
 		</MainContainer>
 
@@ -54,6 +57,7 @@
 		</MainContainer>
 
 		<CollisionFx />
+		<BonusOverlay />
 
 			<UI>
 			{#snippet gameName()}

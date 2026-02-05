@@ -45,17 +45,27 @@ export const setContext = () => {
 				round: {
 					isActive: stateGame.isRoundActive,
 					crashed: stateGame.crashed,
-					gateIndex: stateGame.currentGateIndex,
-					totalGates: stateGame.totalGates,
-					multiplier: stateGame.currentMultiplier,
+					pipeIndex: stateGame.currentPipeIndex,
+					totalPipes: stateGame.pipeCount,
+					multiplier: stateGame.currentMultiplier / 100,
+					fruit: {
+						collected: stateGame.fruitCollected,
+						missed: stateGame.fruitMissed,
+					},
+					bonus: {
+						active: stateGame.bonus.active,
+						prizes: stateGame.bonus.prizes,
+						pickedIndex: stateGame.bonus.pickedIndex,
+						value: stateGame.bonus.value,
+					},
 				},
 				bird: {
 					x: BIRD_X,
 					y: stateGame.birdY,
 				},
-				gate: {
-					activeX: stateGame.activeGateX,
-					multipliers: stateGame.gateMultipliers,
+				pipe: {
+					activeX: stateGame.activePipeX,
+					count: stateGame.pipeCount,
 				},
 			});
 		};

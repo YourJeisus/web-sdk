@@ -8,12 +8,9 @@
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 
 	const modeLabel = $derived(stateGame.mode.toUpperCase());
-	const multiplierLabel = $derived(`${stateGame.currentMultiplier.toFixed(2)}x`);
-	const gateLabel = $derived(
-		stateGame.totalGates > 0
-			? `${Math.max(stateGame.currentGateIndex + 1, 0)}/${stateGame.totalGates}`
-			: '--',
-	);
+	const multiplierLabel = $derived(`${(stateGame.currentMultiplier / 100).toFixed(2)}x`);
+	const pipeLabel = $derived(`${stateGame.pipesPassed}`);
+	const fruitLabel = $derived(`${stateGame.fruitCollected}`);
 </script>
 
 <Container x={layout.width * 0.5} y={HUD_MARGIN}>
@@ -46,12 +43,24 @@
 		x={0}
 		y={64}
 		anchor={{ x: 0.5, y: 0 }}
-		text={`GATES: ${gateLabel}`}
+		text={`PIPES: ${pipeLabel}`}
 		style={{
 			fontFamily: 'proxima-nova',
 			fontSize: 18,
 			fontWeight: '600',
 			fill: 0xb8c7ff,
+		}}
+	/>
+	<Text
+		x={0}
+		y={88}
+		anchor={{ x: 0.5, y: 0 }}
+		text={`FRUITS: ${fruitLabel}`}
+		style={{
+			fontFamily: 'proxima-nova',
+			fontSize: 16,
+			fontWeight: '600',
+			fill: 0x9bb0ff,
 		}}
 	/>
 </Container>

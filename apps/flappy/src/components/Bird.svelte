@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Graphics, Container } from 'pixi-svelte';
 	import { getContext } from '../game/context';
-	import { BIRD_BASE_Y, BIRD_FLAP_DURATION, BIRD_FLAP_OFFSET, BIRD_X, GAME_WIDTH, GAME_HEIGHT } from '../game/constants';
+	import { BIRD_BASE_Y, BIRD_FLAP_DURATION, BIRD_FLAP_OFFSET, BIRD_X } from '../game/constants';
 	import { stateGame } from '../game/stateGame.svelte';
 
 	const context = getContext();
@@ -10,18 +10,36 @@
 	let rotation = $state(0);
 	let crashed = $state(false);
 	let flapActive = $state(false);
+	let autopilotActive = false;
+
+	const updateBirdY = () => {
+		stateGame.birdY = stateGame.birdBaseY + stateGame.birdOffsetY;
+	};
+
+	const startAutopilot = () => {
+		autopilotActive = true;
+		const tick = () => {
+			if (!autopilotActive) return;
+			const delta = stateGame.birdTargetY - stateGame.birdBaseY;
+			stateGame.birdBaseY += delta * 0.08;
+			updateBirdY();
+			requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	};
 
 	const animateFlap = () => {
 		if (flapActive || crashed) return;
 		flapActive = true;
 		const start = Date.now();
-		const startY = stateGame.birdY;
+		const startOffset = stateGame.birdOffsetY;
 
 		const tick = () => {
 			const elapsed = Date.now() - start;
 			const progress = Math.min(elapsed / BIRD_FLAP_DURATION, 1);
 			const ease = Math.sin(progress * Math.PI);
-			stateGame.birdY = startY + BIRD_FLAP_OFFSET * ease;
+			stateGame.birdOffsetY = startOffset + BIRD_FLAP_OFFSET * ease;
+			updateBirdY();
 			rotation = -0.3 + 0.6 * progress;
 			if (progress < 1) {
 				requestAnimationFrame(tick);
@@ -38,11 +56,23 @@
 		birdCrash: () => {
 			crashed = true;
 			rotation = 1.2;
+			autopilotActive = false;
 		},
 		birdReset: () => {
 			crashed = false;
-			stateGame.birdY = BIRD_BASE_Y;
+			stateGame.birdBaseY = BIRD_BASE_Y;
+			stateGame.birdTargetY = BIRD_BASE_Y;
+			stateGame.birdOffsetY = 0;
+			updateBirdY();
 			rotation = 0;
+		},
+		roundStart: () => {
+			crashed = false;
+			rotation = 0;
+			startAutopilot();
+		},
+		roundEnd: () => {
+			autopilotActive = false;
 		},
 	});
 </script>

@@ -46,20 +46,70 @@
 />
 
 <Story
-	name="gatePassed"
+	name="pipe"
 	args={templateArgs({
 		skipLoadingScreen: true,
-		data: events.gatePassed,
+		data: events.pipe,
 		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
 	})}
 	{template}
 />
 
 <Story
-	name="collision"
+	name="fruitCollected"
 	args={templateArgs({
 		skipLoadingScreen: true,
-		data: events.collision,
+		data: events.fruitCollected,
+		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
+	})}
+	{template}
+/>
+
+<Story
+	name="fruitDecor"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: events.fruitDecor,
+		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
+	})}
+	{template}
+/>
+
+<Story
+	name="fruitMissed"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: events.fruitMissed,
+		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
+	})}
+	{template}
+/>
+
+<Story
+	name="bonusStart"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: events.bonusStart,
+		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
+	})}
+	{template}
+/>
+
+<Story
+	name="bonusEnd"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: events.bonusEnd,
+		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
+	})}
+	{template}
+/>
+
+<Story
+	name="endRound"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: events.endRound,
 		action: async (data) => await playBookEvent(data, { bookEvents: [] }),
 	})}
 	{template}
