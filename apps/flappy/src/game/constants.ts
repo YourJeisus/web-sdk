@@ -24,6 +24,7 @@ export const PIPE_PADDING_X = 140;
 export const PIPE_SPACING = GAME_WIDTH;
 export const PIPE_INTERVAL_MS = 3600;
 export const PIPE_INTERVAL_MS_FAST = 2550;
+export const PIPE_SPEED_INCREMENT = 0.06;
 
 export const FRUIT_FLOAT_MS = 600;
 

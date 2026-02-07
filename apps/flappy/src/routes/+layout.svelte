@@ -3,7 +3,7 @@
 	import { page } from '$app/stores';
 	import { GlobalStyle } from 'components-ui-html';
 	import { Authenticate, LoaderStakeEngine, LoaderExample, LoadI18n } from 'components-shared';
-	import { stateMeta } from 'state-shared';
+	import { stateMeta, stateBet } from 'state-shared';
 	import Game from '../components/Game.svelte';
 	import { setContext } from '../game/context';
 	import { flappyBetModeMeta, flappyGameRuleMeta } from '../game/meta';
@@ -19,13 +19,15 @@
 	// Check if we're on demo page - skip authentication for demo mode
 	const isDemo = $derived($page.url.pathname.startsWith('/demo'));
 
-	// For now, use placeholder loaders - replace with actual loader assets
-	const loaderUrlStakeEngine = new URL('../../static/stake-engine-loader.gif', import.meta.url).href;
-	const loaderUrl = new URL('../../static/loader.gif', import.meta.url).href;
+	// Use simple relative URLs - static/ files end up at build root alongside index.html.
+	// Avoid new URL(..., import.meta.url) which breaks on subpath deployments (e.g. /v3/).
+	const loaderUrlStakeEngine = 'stake-engine-loader.gif';
+	const loaderUrl = 'loader.gif';
 
 	setContext();
 	stateMeta.betModeMeta = flappyBetModeMeta;
 	stateMeta.gameRuleMeta = flappyGameRuleMeta;
+	stateBet.activeBetModeKey = 'EASY';
 </script>
 
 {#if isDemo}

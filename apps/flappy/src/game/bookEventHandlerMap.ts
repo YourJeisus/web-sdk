@@ -11,6 +11,7 @@ import {
 	PIPE_INTERVAL_MS,
 	PIPE_INTERVAL_MS_FAST,
 	PIPE_SPACING,
+	PIPE_SPEED_INCREMENT,
 	WIN_LEVEL_THRESHOLDS,
 } from './constants';
 import { buildFieldPipes } from './pipeLayout';
@@ -53,6 +54,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
 		stateGame.crashTargetY = null;
+		stateGame.roundSeed = Math.floor(Math.random() * 100000);
+		stateGame.speedMultiplier = 1;
 		const interval =
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		stateGame.activePipeX = BIRD_X + PIPE_SPACING;
@@ -96,6 +99,21 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			cumulative: 0,
 		});
 
+		// Immediate crash (0 pipe events) — set crash target NOW so bird flies
+		// toward pipe body during the full approach interval, not into the gap
+		if (bookEvents) {
+			const pipeEvents = bookEvents.filter((e) => e.type === 'pipe');
+			if (pipeEvents.length === 0) {
+				const crashPipe = stateGame.pipes[0];
+				if (crashPipe) {
+					const birdY = stateGame.birdBaseY;
+					const direction = birdY <= crashPipe.gapY ? -1 : 1;
+					const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
+					stateGame.crashTargetY = crashPipe.gapY + offset;
+				}
+			}
+		}
+
 		await waitScaled(interval);
 	},
 	pipe: async (bookEvent: BookEventOfType<'pipe'>, { bookEvents }) => {
@@ -104,6 +122,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.birdTargetY = gapY;
 		stateGame.currentPipeIndex = pipeIndex;
 		stateGame.pipesPassed = pipeIndex + 1;
+		stateGame.speedMultiplier = 1 + stateGame.pipesPassed * PIPE_SPEED_INCREMENT;
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.baseMult);
 
 		await eventEmitter.broadcastAsync({
@@ -130,7 +149,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				.slice(bookEvent.index + 1)
 				.filter((e) => e.type === 'pipe');
 			if (remainingPipeEvents.length === 0) {
-				const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+				let crashPipe = stateGame.pipes[stateGame.pipesPassed];
+				// Fallback: if all pipes passed (server allows full wins), add virtual crash pipe
+				if (!crashPipe) {
+					const virtualIndex = stateGame.pipesPassed;
+					const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
+					stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY });
+					crashPipe = stateGame.pipes[virtualIndex];
+				}
 				if (crashPipe) {
 					const birdY = stateGame.birdY;
 					const direction = birdY <= crashPipe.gapY ? -1 : 1;
@@ -140,9 +166,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			}
 		}
 
-		await waitScaled(
-			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS,
-		);
+		const pipeInterval =
+			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
+		await waitScaled(pipeInterval / stateGame.speedMultiplier);
 	},
 	fruitCollected: async (bookEvent: BookEventOfType<'fruitCollected'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
@@ -229,7 +255,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;
 		// Bird ALWAYS crashes — set crash target if not already set
 		if (stateGame.crashTargetY === null) {
-			const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+			let crashPipe = stateGame.pipes[stateGame.pipesPassed];
+			// Fallback: if all pipes passed, add virtual crash pipe
+			if (!crashPipe) {
+				const virtualIndex = stateGame.pipesPassed;
+				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
+				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY });
+				crashPipe = stateGame.pipes[virtualIndex];
+			}
 			if (crashPipe) {
 				const birdY = stateGame.birdY;
 				const direction = birdY <= crashPipe.gapY ? -1 : 1;

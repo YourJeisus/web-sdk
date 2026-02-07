@@ -3,8 +3,23 @@
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
-		<link rel="stylesheet" href="https://use.typekit.net/aba0ebl.css" />
-		<meta name="viewport" content="width=device-width" />
+		<!-- Local Inter font (replacement for Proxima Nova) -->
+		<link rel="stylesheet" href="%sveltekit.assets%/fonts/fonts.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<script>
+			// Pre-load fonts for PixiJS Canvas rendering
+			// CSS @font-face doesn't work for Canvas API - must use document.fonts
+			(function() {
+				if (document.fonts && document.fonts.load) {
+					Promise.all([
+						document.fonts.load('400 16px "proxima-nova"'),
+						document.fonts.load('600 16px "proxima-nova"'),
+						document.fonts.load('700 16px "proxima-nova"'),
+						document.fonts.load('800 16px "proxima-nova"'),
+					]).catch(function(e) { console.warn('Font preload failed:', e); });
+				}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body style="margin: 0; padding: 0; overflow: hidden; background-color: black">

@@ -45,11 +45,13 @@ export const stateGame = $state({
 	birdOffsetY: 0,
 	birdY: BIRD_BASE_Y,
 	crashTargetY: null as number | null,
+	roundSeed: 0,
+	speedMultiplier: 1,
 });
 
 export const stateGameDerived = {
 	pipeGapForIndex: (index: number) => {
-		const seed = seededFloat(index * 97 + 13);
+		const seed = seededFloat(index * 97 + 13 + stateGame.roundSeed);
 		const minY = -GAME_HEIGHT * 0.25;
 		const maxY = GAME_HEIGHT * 0.25;
 		return minY + (maxY - minY) * seed;

@@ -26,7 +26,7 @@ from gamestate import GameState
 
 DEV_CONFIG = {
     "num_threads": 1,
-    "compression": False,
+    "compression": True,
     "num_sim_args": {},
     "run_conditions": {
         "run_sims": True,
@@ -168,6 +168,14 @@ def create_books(mode: str, num_sims: int) -> List[Dict[str, Any]]:
 
 
 def write_books_file(books: List[Dict[str, Any]], mode: str) -> str:
+    # Always write uncompressed for local use (export_demo_books.py etc.)
+    uncompressed_filepath = LIBRARY_DIR / "books" / f"books_{mode}.jsonl"
+    with open(uncompressed_filepath, "w") as f:
+        for book in books:
+            f.write(json.dumps(book, separators=(",", ":")) + "\n")
+    print(f"Wrote uncompressed books to {uncompressed_filepath}")
+
+    # Write compressed for Stake Engine publishing
     if compression:
         filename = f"books_{mode}.jsonl.zst"
         filepath = LIBRARY_DIR / "books_compressed" / filename
@@ -180,17 +188,9 @@ def write_books_file(books: List[Dict[str, Any]], mode: str) -> str:
                     compressor.write(line.encode("utf-8"))
 
         print(f"Wrote compressed books to {filepath}")
+        return filename
     else:
-        filename = f"books_{mode}.jsonl"
-        filepath = LIBRARY_DIR / "books" / filename
-
-        with open(filepath, "w") as f:
-            for book in books:
-                f.write(json.dumps(book, separators=(",", ":")) + "\n")
-
-        print(f"Wrote uncompressed books to {filepath}")
-
-    return filename
+        return f"books_{mode}.jsonl"
 
 
 def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> str:
@@ -241,6 +241,11 @@ def copy_to_publish(modes_info: Dict[str, Dict[str, str]]) -> None:
     import shutil
 
     publish_dir = LIBRARY_DIR / "publish_files"
+
+    # Clean old files (keep directory)
+    for f in publish_dir.iterdir():
+        if f.is_file():
+            f.unlink()
 
     for mode_name, mode_info in modes_info.items():
         if compression:
@@ -387,8 +392,8 @@ def main():
             all_stats.append(stats)
             print_statistics(stats)
 
-        write_index_file(modes_info)
         copy_to_publish(modes_info)
+        write_index_file(modes_info)
         write_config_files()
 
     if run_conditions["run_optimization"]:

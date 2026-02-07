@@ -91,21 +91,13 @@
 		return clamp(posY, gapY - softHalfGap, gapY + softHalfGap);
 	};
 
-	/** Check if bird collides with nearest pipe geometry. Returns true if collision. */
-	const checkPipeCollision = (): boolean => {
-		if (!stateGame.pipes.length) return false;
-		const { currentIndex, nextIndex, pipe0, pipe1, nearestX } = getPipeContext();
-		const distX = Math.abs(nearestX - BIRD_X);
-		if (distX > PIPE_WIDTH / 2 + BIRD_RADIUS) return false;
-		const nearestPipe =
-			Math.abs(nearestX - pipeXForIndex(currentIndex)) <=
-			Math.abs(nearestX - pipeXForIndex(nextIndex))
-				? pipe0
-				: pipe1;
-		const gapHalf = PIPE_GAP / 2;
-		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
-		return birdTop < nearestPipe.gapY - gapHalf || birdBottom > nearestPipe.gapY + gapHalf;
+	/** Check if crash pipe has reached the bird's X position. No gap check — crash is unconditional. */
+	const checkCrashPipeReached = (): boolean => {
+		const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+		if (!crashPipe) return false;
+		const crashPipeX = pipeXForIndex(stateGame.pipesPassed);
+		// Crash when pipe's leading edge reaches the bird
+		return crashPipeX - PIPE_WIDTH / 2 <= BIRD_X + BIRD_RADIUS;
 	};
 
 	const triggerCrash = () => {
@@ -176,8 +168,21 @@
 
 			stateGame.birdY = stateGame.birdBaseY;
 
-			// --- Collision detection: instant crash on pipe contact ---
-			if (stateGame.crashTargetY !== null && !crashed && checkPipeCollision()) {
+			// --- Collision detection: crash when crash pipe reaches bird ---
+			if (stateGame.crashTargetY !== null && !crashed && checkCrashPipeReached()) {
+				// Snap bird Y to nearest pipe edge for visual clarity
+				const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+				if (crashPipe) {
+					const gapHalf = PIPE_GAP / 2;
+					const distToTop = Math.abs(stateGame.birdBaseY - (crashPipe.gapY - gapHalf));
+					const distToBottom = Math.abs(stateGame.birdBaseY - (crashPipe.gapY + gapHalf));
+					if (distToTop < distToBottom) {
+						stateGame.birdBaseY = crashPipe.gapY - gapHalf - BIRD_RADIUS * 0.3;
+					} else {
+						stateGame.birdBaseY = crashPipe.gapY + gapHalf + BIRD_RADIUS * 0.3;
+					}
+					stateGame.birdY = stateGame.birdBaseY;
+				}
 				triggerCrash();
 				return; // Stop tick — autopilot is now off
 			}

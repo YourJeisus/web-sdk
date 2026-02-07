@@ -27,7 +27,7 @@
 	const getScrollSpeed = () => {
 		const interval =
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		return PIPE_SPACING / Math.max(1, interval) / stateBetDerived.timeScale();
+		return (PIPE_SPACING * stateGame.speedMultiplier) / Math.max(1, interval) / stateBetDerived.timeScale();
 	};
 
 	let rafId = 0;
