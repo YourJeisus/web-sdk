@@ -2,7 +2,20 @@ import type { BookEvent } from './typesBookEvent';
 import type { PipeState } from './stateGame.svelte';
 import { stateGameDerived } from './stateGame.svelte';
 
-export const buildFieldPipes = (bookEvents: BookEvent[]): PipeState[] => {
+export const buildFieldPipes = (
+	bookEvents: BookEvent[],
+	pipeCount?: number,
+	pipeMultipliers?: number[],
+): PipeState[] => {
+	if (pipeMultipliers && pipeMultipliers.length > 0) {
+		const total = pipeCount ?? pipeMultipliers.length;
+		return Array.from({ length: total }, (_, i) => ({
+			index: i,
+			baseMult: pipeMultipliers[i] ?? 100,
+			gapY: stateGameDerived.pipeGapForIndex(i),
+		}));
+	}
+	// Fallback: scan pipe events (old books without pipeMultipliers)
 	const pipes: PipeState[] = [];
 	let index = 0;
 	for (const event of bookEvents) {
@@ -10,6 +23,11 @@ export const buildFieldPipes = (bookEvents: BookEvent[]): PipeState[] => {
 		const gapY = stateGameDerived.pipeGapForIndex(index);
 		pipes.push({ index, baseMult: event.baseMult, gapY });
 		index += 1;
+	}
+	const totalPipes = pipeCount ?? pipes.length;
+	while (pipes.length < totalPipes) {
+		const idx = pipes.length;
+		pipes.push({ index: idx, baseMult: 100, gapY: stateGameDerived.pipeGapForIndex(idx) });
 	}
 	return pipes;
 };

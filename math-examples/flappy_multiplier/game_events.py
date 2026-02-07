@@ -28,14 +28,17 @@ def get_win_level(amount: int) -> int:
     return 0
 
 
-def round_start_event(index: int, mode: str, pipe_count: int, speed_profile: str) -> Dict:
-    return {
+def round_start_event(index: int, mode: str, pipe_count: int, speed_profile: str, pipe_multipliers: List[int] = None) -> Dict:
+    event = {
         "index": index,
         "type": "roundStart",
         "mode": mode,
         "pipeCount": pipe_count,
         "speedProfile": speed_profile,
     }
+    if pipe_multipliers is not None:
+        event["pipeMultipliers"] = pipe_multipliers
+    return event
 
 
 def pipe_event(index: int, base_mult: int) -> Dict:

@@ -16,7 +16,6 @@ from game_calculations import (
     select_decor_fruit_count,
     sample_decor_fruit_name,
     sample_bonus_prizes,
-    select_win,
 )
 from game_events import (
     round_start_event,
@@ -60,37 +59,35 @@ class GameState:
         mode_config = self.config.mode_configs[self.mode]
 
         max_pipe_count = select_pipe_count(self.mode)
-        did_win = select_win(self.mode)
-        if did_win or max_pipe_count <= 1:
-            self.pipe_count = max_pipe_count
-        else:
-            self.pipe_count = random.randint(1, max_pipe_count - 1)
-        self.pipe_multipliers = sample_pipe_multipliers(self.pipe_count, self.mode)
+        self.pipe_count = max_pipe_count
+        self.pipe_multipliers = sample_pipe_multipliers(max_pipe_count, self.mode)
+        self.passed_pipe_count = random.randint(0, max_pipe_count - 1)
 
         cap = self.config.get_mode_max_win(self.mode) * 100
 
         events = []
         index = 0
-        events.append(round_start_event(index, self.mode, self.pipe_count, mode_config["speed_profile"]))
+        events.append(round_start_event(index, self.mode, self.pipe_count, mode_config["speed_profile"], pipe_multipliers=self.pipe_multipliers))
         index += 1
 
         current = 100
         shield_active = False
         bonus_id = 0
 
-        fruit_total = select_fruit_count(self.mode)
-        fruit_schedule = {i: [] for i in range(self.pipe_count)}
-        for _ in range(fruit_total):
-            pipe_index = random.randrange(self.pipe_count)
-            fruit_schedule[pipe_index].append(sample_fruit_name(self.mode))
+        fruit_schedule = {i: [] for i in range(self.passed_pipe_count)}
+        decor_schedule = {i: [] for i in range(self.passed_pipe_count)}
+        if self.passed_pipe_count > 0:
+            fruit_total = select_fruit_count(self.mode)
+            for _ in range(fruit_total):
+                pipe_index = random.randrange(self.passed_pipe_count)
+                fruit_schedule[pipe_index].append(sample_fruit_name(self.mode))
 
-        decor_schedule = {i: [] for i in range(self.pipe_count)}
-        for pipe_index in range(self.pipe_count):
-            decor_count = select_decor_fruit_count(self.mode)
-            for _ in range(decor_count):
-                decor_schedule[pipe_index].append(sample_decor_fruit_name(self.mode))
+            for pipe_index in range(self.passed_pipe_count):
+                decor_count = select_decor_fruit_count(self.mode)
+                for _ in range(decor_count):
+                    decor_schedule[pipe_index].append(sample_decor_fruit_name(self.mode))
 
-        for pipe_index in range(self.pipe_count):
+        for pipe_index in range(self.passed_pipe_count):
             base_mult = self.pipe_multipliers[pipe_index]
             base_mult, current = self._apply_bounds(base_mult, current, cap)
             events.append(pipe_event(index, base_mult))
@@ -141,7 +138,7 @@ class GameState:
                     events.append(fruit_collected_event(index, fruit, value))
                 index += 1
 
-        payout = current if did_win else 0
+        payout = current if self.passed_pipe_count > 0 else 0
         events.append(end_round_event(index, payout))
         index += 1
         events.append(set_win_event(index, payout))

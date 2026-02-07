@@ -20,7 +20,10 @@
 		PIPE_GAP_SAFETY_MARGIN,
 		PIPE_SNAP_DISTANCE,
 		PIPE_SPACING,
+		PIPE_WIDTH,
 	} from '../game/constants';
+
+	const BIRD_RADIUS = 26;
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
@@ -88,6 +91,32 @@
 		return clamp(posY, gapY - softHalfGap, gapY + softHalfGap);
 	};
 
+	/** Check if bird collides with nearest pipe geometry. Returns true if collision. */
+	const checkPipeCollision = (): boolean => {
+		if (!stateGame.pipes.length) return false;
+		const { currentIndex, nextIndex, pipe0, pipe1, nearestX } = getPipeContext();
+		const distX = Math.abs(nearestX - BIRD_X);
+		if (distX > PIPE_WIDTH / 2 + BIRD_RADIUS) return false;
+		const nearestPipe =
+			Math.abs(nearestX - pipeXForIndex(currentIndex)) <=
+			Math.abs(nearestX - pipeXForIndex(nextIndex))
+				? pipe0
+				: pipe1;
+		const gapHalf = PIPE_GAP / 2;
+		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
+		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
+		return birdTop < nearestPipe.gapY - gapHalf || birdBottom > nearestPipe.gapY + gapHalf;
+	};
+
+	const triggerCrash = () => {
+		crashed = true;
+		rotation = 1.2;
+		autopilotActive = false;
+		stateGame.crashed = true;
+		context.eventEmitter.broadcast({ type: 'birdCrash' });
+		context.eventEmitter.broadcast({ type: 'collisionFx' });
+	};
+
 	const startAutopilot = () => {
 		autopilotActive = true;
 		lastTs = 0;
@@ -98,7 +127,7 @@
 			lastTs = ts;
 			const dt = Math.min(deltaMs / 1000, 0.05);
 
-			const targetY = getTargetY();
+			const targetY = stateGame.crashTargetY !== null ? stateGame.crashTargetY : getTargetY();
 			const error = targetY - stateGame.birdBaseY;
 			// error > 0 → bird is ABOVE target (needs to fall down)
 			// error < 0 → bird is BELOW target (needs to rise up)
@@ -106,24 +135,24 @@
 			const nearPipe = proximity < 1;
 
 			// --- Autopilot strength ---
-			// Reduces right after a player flap, ramps back to full
+			// When crash target set: full strength always (no flap interference)
+			// Otherwise: reduces right after a player flap, ramps back to full
 			// Near pipes: always strong (at least 0.7, up to 1.0)
 			const sinceFlap = Date.now() - lastFlapTime;
 			const flapFade = clamp(sinceFlap / BIRD_RECENT_FLAP_WINDOW_MS, 0, 1);
-			const autopilot = nearPipe
-				? Math.max(flapFade, 0.7 + 0.3 * (1 - proximity))
-				: 0.3 + 0.7 * flapFade;
+			const autopilot =
+				stateGame.crashTargetY !== null
+					? 1.0
+					: nearPipe
+						? Math.max(flapFade, 0.7 + 0.3 * (1 - proximity))
+						: 0.3 + 0.7 * flapFade;
 
 			// --- Layer 1: Gravity with partial cancellation ---
-			// At full autopilot: cancel GRAV_CANCEL fraction of gravity
-			// Bird still feels gravity but reduced, creating a "floaty" feel
 			const gravFraction = 1 - autopilot * BIRD_GRAV_CANCEL;
 			velocityY += BIRD_GRAVITY * gravFraction * dt;
 
 			// --- Layer 2: Spring-damper toward target ---
-			// Spring: proportional pull toward target position
 			velocityY += error * BIRD_SPRING_K * autopilot * dt;
-			// Damper: oppose velocity to prevent oscillation
 			velocityY *= 1 - BIRD_DAMPING_K * autopilot * dt;
 
 			// --- Apply velocity ---
@@ -135,18 +164,23 @@
 			stateGame.birdBaseY = clamp(stateGame.birdBaseY, -maxY, maxY);
 
 			// --- Layer 3: Smooth pipe guidance ---
-			// Near pipes: gently lerp toward clamped position (NOT a hard snap)
-			if (nearPipe) {
+			// Skip when crash target is set — bird should fly toward pipe body, not gap
+			if (nearPipe && stateGame.crashTargetY === null) {
 				const clamped = getPipeClampedY(stateGame.birdBaseY);
 				if (Math.abs(clamped - stateGame.birdBaseY) > 0.5) {
 					const lerpStrength = (1 - proximity) * 0.15;
 					stateGame.birdBaseY += (clamped - stateGame.birdBaseY) * lerpStrength;
-					// Damp velocity when being guided to prevent fighting
 					velocityY *= 1 - (1 - proximity) * 0.08;
 				}
 			}
 
 			stateGame.birdY = stateGame.birdBaseY;
+
+			// --- Collision detection: instant crash on pipe contact ---
+			if (stateGame.crashTargetY !== null && !crashed && checkPipeCollision()) {
+				triggerCrash();
+				return; // Stop tick — autopilot is now off
+			}
 
 			// --- Rotation (visual tilt based on velocity) ---
 			if (Math.abs(velocityY) > 10) {
@@ -161,24 +195,20 @@
 	};
 
 	const animateFlap = () => {
-		if (crashed) return;
+		// Block flaps when crashed or when crash target is set (bird heading to pipe body)
+		if (crashed || stateGame.crashTargetY !== null) return;
 		lastFlapTime = Date.now();
 
 		const targetY = getTargetY();
 		const error = targetY - stateGame.birdBaseY;
-		// error > 0 → bird is ABOVE target → dampen flap (don't fly up more)
-		// error < 0 → bird is BELOW target → boost flap (help reach target)
 
 		let impulseScale = 1;
 		if (error > 0) {
-			// Bird is ABOVE target — dampen the upward flap
 			impulseScale = BIRD_FLAP_DAMPEN_ABOVE;
 		} else if (error < -BIRD_AUTO_FLAP_THRESHOLD * 0.5) {
-			// Bird is well BELOW target — boost the flap
 			impulseScale = BIRD_FLAP_BOOST_BELOW;
 		}
 
-		// Cancel some downward velocity before applying impulse (feels snappier)
 		if (velocityY > 0) velocityY *= 0.4;
 		velocityY += BIRD_FLAP_IMPULSE * impulseScale;
 		rotation = -0.6;
@@ -225,7 +255,7 @@
 		rotation={rotation}
 		draw={(g) => {
 			g.clear();
-			g.circle(0, 0, 26);
+			g.circle(0, 0, BIRD_RADIUS);
 			g.fill({ color: crashed ? 0xff5a5a : 0xffd166 });
 				g.moveTo(20, 0);
 				g.lineTo(38, -6);

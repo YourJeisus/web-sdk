@@ -90,7 +90,6 @@ class GameConfig(Config):
                 "pipe_random_range": None,
                 "fruit_slots_range": (3, 6),
                 "decor_slots_range": (0, 2),
-                "win_chance": 0.22,
                 "fruit_pool": {
                     "apple": 65,
                     "banana": 35,
@@ -111,7 +110,6 @@ class GameConfig(Config):
                 "pipe_random_range": None,
                 "fruit_slots_range": (4, 8),
                 "decor_slots_range": (0, 2),
-                "win_chance": 0.0295,
                 "fruit_pool": {
                     "apple": 35,
                     "banana": 30,
@@ -134,7 +132,6 @@ class GameConfig(Config):
                 "pipe_random_range": None,
                 "fruit_slots_range": (5, 10),
                 "decor_slots_range": (0, 2),
-                "win_chance": 0.00125,
                 "fruit_pool": {
                     "apple": 20,
                     "banana": 18,
@@ -162,7 +159,6 @@ class GameConfig(Config):
                 "pipe_random_range": (500, 1000),
                 "fruit_slots_range": (6, 12),
                 "decor_slots_range": (0, 2),
-                "win_chance": 0.000019,
                 "fruit_pool": {
                     "apple": 15,
                     "banana": 12,

@@ -105,13 +105,26 @@ def validate_simulation(result: Dict[str, Any]) -> bool:
 
     pipe_count = round_start.get("pipeCount")
     pipe_events = [e for e in events if e.get("type") == "pipe"]
-    if pipe_count is not None and len(pipe_events) != pipe_count:
-        return False
+    if pipe_count is not None:
+        # Bird must always crash into a pipe — never passes all
+        if len(pipe_events) >= pipe_count:
+            return False
+
+    # Validate pipeMultipliers length matches pipeCount
+    pipe_multipliers = round_start.get("pipeMultipliers")
+    if pipe_multipliers is not None:
+        if len(pipe_multipliers) != pipe_count:
+            return False
 
     payout_multiplier = end_round_events[0].get("payoutMultiplier")
+
+    # Payout 0 → must have 0 pipe events (immediate crash)
     if payout_multiplier == 0:
+        if len(pipe_events) != 0:
+            return False
         return True
 
+    # Payout > 0 → verify accumulated mult matches declared payout
     payout_from_events = 100
     for event in events:
         if event.get("type") == "pipe":

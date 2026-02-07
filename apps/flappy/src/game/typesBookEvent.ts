@@ -20,6 +20,7 @@ export type BookEventRoundStart = {
 	mode: GameMode;
 	pipeCount: number;
 	speedProfile: SpeedProfile;
+	pipeMultipliers?: number[];
 };
 
 export type BookEventPipe = {

@@ -44,6 +44,7 @@ export const stateGame = $state({
 	birdTargetY: BIRD_BASE_Y,
 	birdOffsetY: 0,
 	birdY: BIRD_BASE_Y,
+	crashTargetY: null as number | null,
 });
 
 export const stateGameDerived = {

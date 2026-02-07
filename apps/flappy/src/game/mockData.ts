@@ -1,4 +1,26 @@
 import type { BookEvent } from './typesBookEvent';
+import { demoBooks } from './demoBooks';
+
+let demoBookIndex = 0;
+let shuffledBooks = [...demoBooks];
+
+const shuffleArray = <T>(arr: T[]): T[] => {
+	for (let i = arr.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[arr[i], arr[j]] = [arr[j], arr[i]];
+	}
+	return arr;
+};
+
+shuffleArray(shuffledBooks);
+
+export const getRandomDemoBook = (): BookEvent[] => {
+	if (demoBookIndex >= shuffledBooks.length) {
+		demoBookIndex = 0;
+		shuffleArray(shuffledBooks);
+	}
+	return shuffledBooks[demoBookIndex++];
+};
 
 export const mockRound: BookEvent[] = [
 	{
@@ -7,6 +29,7 @@ export const mockRound: BookEvent[] = [
 		mode: 'easy',
 		pipeCount: 6,
 		speedProfile: 'normal',
+		pipeMultipliers: [110, 115, 120, 125, 130, 135],
 	},
 	{ index: 1, type: 'pipe', baseMult: 110 },
 	{ index: 2, type: 'fruitDecor', fruit: 'banana' },
@@ -34,6 +57,7 @@ export const mockBigRound: BookEvent[] = [
 		mode: 'expert',
 		pipeCount: 10,
 		speedProfile: 'fast',
+		pipeMultipliers: [150, 155, 160, 170, 200, 250, 300, 350, 150, 155],
 	},
 	{ index: 1, type: 'pipe', baseMult: 150 },
 	{ index: 2, type: 'fruitDecor', fruit: 'apple' },
@@ -56,4 +80,41 @@ export const mockBigRound: BookEvent[] = [
 	{ index: 19, type: 'endRound', payoutMultiplier: 25000 },
 	{ index: 20, type: 'setWin', amount: 25000, winLevel: 3 },
 	{ index: 21, type: 'finalWin', amount: 25000 },
+];
+
+// Partial win: bird passes 3 pipes, crashes at pipe 4
+// Cumulative: 110 * 115 * 120 / 100^2 = 151 (with fruits: ~159)
+export const mockPartialWin: BookEvent[] = [
+	{
+		index: 0,
+		type: 'roundStart',
+		mode: 'easy',
+		pipeCount: 6,
+		speedProfile: 'normal',
+		pipeMultipliers: [110, 115, 120, 125, 130, 135],
+	},
+	{ index: 1, type: 'pipe', baseMult: 110 },
+	{ index: 2, type: 'fruitCollected', fruit: 'apple', value: 105 },
+	{ index: 3, type: 'pipe', baseMult: 115 },
+	{ index: 4, type: 'fruitDecor', fruit: 'banana' },
+	{ index: 5, type: 'pipe', baseMult: 120 },
+	{ index: 6, type: 'fruitCollected', fruit: 'banana', value: 110 },
+	{ index: 7, type: 'endRound', payoutMultiplier: 175 },
+	{ index: 8, type: 'setWin', amount: 175, winLevel: 0 },
+	{ index: 9, type: 'finalWin', amount: 175 },
+];
+
+// Immediate crash: 0 pipes passed, crash at pipe 1, payout 0
+export const mockImmediateCrash: BookEvent[] = [
+	{
+		index: 0,
+		type: 'roundStart',
+		mode: 'easy',
+		pipeCount: 6,
+		speedProfile: 'normal',
+		pipeMultipliers: [110, 115, 120, 125, 130, 135],
+	},
+	{ index: 1, type: 'endRound', payoutMultiplier: 0 },
+	{ index: 2, type: 'setWin', amount: 0, winLevel: 0 },
+	{ index: 3, type: 'finalWin', amount: 0 },
 ];

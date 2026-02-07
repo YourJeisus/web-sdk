@@ -7,6 +7,7 @@ import { delay } from './helpers';
 import {
 	BIRD_BASE_Y,
 	BIRD_X,
+	PIPE_GAP,
 	PIPE_INTERVAL_MS,
 	PIPE_INTERVAL_MS_FAST,
 	PIPE_SPACING,
@@ -51,10 +52,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.fruitCollected = 0;
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
+		stateGame.crashTargetY = null;
 		const interval =
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		stateGame.activePipeX = BIRD_X + PIPE_SPACING;
-		stateGame.pipes = bookEvents ? buildFieldPipes(bookEvents) : [];
+		stateGame.pipes = bookEvents
+			? buildFieldPipes(bookEvents, bookEvent.pipeCount, bookEvent.pipeMultipliers)
+			: [];
 		stateGame.bonus = {
 			active: false,
 			bonusId: 0,
@@ -94,7 +98,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		await waitScaled(interval);
 	},
-	pipe: async (bookEvent: BookEventOfType<'pipe'>) => {
+	pipe: async (bookEvent: BookEventOfType<'pipe'>, { bookEvents }) => {
 		const pipeIndex = stateGame.pipesPassed;
 		const gapY = stateGame.pipes[pipeIndex]?.gapY ?? stateGameDerived.pipeGapForIndex(pipeIndex);
 		stateGame.birdTargetY = gapY;
@@ -118,6 +122,23 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			fruitMissed: stateGame.fruitMissed,
 			cumulative: stateGame.currentMultiplier,
 		});
+
+		// After last pipe event — redirect bird toward crash pipe body
+		// BEFORE the wait, so the bird flies toward it during approach
+		if (bookEvents) {
+			const remainingPipeEvents = bookEvents
+				.slice(bookEvent.index + 1)
+				.filter((e) => e.type === 'pipe');
+			if (remainingPipeEvents.length === 0) {
+				const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+				if (crashPipe) {
+					const birdY = stateGame.birdY;
+					const direction = birdY <= crashPipe.gapY ? -1 : 1;
+					const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
+					stateGame.crashTargetY = crashPipe.gapY + offset;
+				}
+			}
+		}
 
 		await waitScaled(
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS,
@@ -206,7 +227,20 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;
-		if (bookEvent.payoutMultiplier <= 0) {
+		// Bird ALWAYS crashes — set crash target if not already set
+		if (stateGame.crashTargetY === null) {
+			const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+			if (crashPipe) {
+				const birdY = stateGame.birdY;
+				const direction = birdY <= crashPipe.gapY ? -1 : 1;
+				const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
+				stateGame.crashTargetY = crashPipe.gapY + offset;
+			}
+			// Wait for bird to fly toward crash target
+			await waitScaled(400);
+		}
+		// Bird.svelte collision detection may have already triggered crash
+		if (!stateGame.crashed) {
 			stateGame.crashed = true;
 			eventEmitter.broadcast({ type: 'birdCrash' });
 			eventEmitter.broadcast({ type: 'collisionFx' });

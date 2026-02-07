@@ -57,6 +57,3 @@ def sample_bonus_prizes(mode: str, count: int = 3) -> List[int]:
     return random.choices(prize_pool, k=count)
 
 
-def select_win(mode: str) -> bool:
-    win_chance = config.mode_configs[mode].get("win_chance", 0.2)
-    return random.random() < win_chance
