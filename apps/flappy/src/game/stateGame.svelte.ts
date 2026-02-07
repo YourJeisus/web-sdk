@@ -45,6 +45,8 @@ export const stateGame = $state({
 	birdOffsetY: 0,
 	birdY: BIRD_BASE_Y,
 	crashTargetY: null as number | null,
+	crashStartTime: 0,
+	crashDirection: 0 as -1 | 0 | 1,
 	roundSeed: 0,
 	speedMultiplier: 1,
 });

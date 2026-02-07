@@ -54,6 +54,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
 		stateGame.crashTargetY = null;
+		stateGame.crashStartTime = 0;
+		stateGame.crashDirection = 0;
 		stateGame.roundSeed = Math.floor(Math.random() * 100000);
 		stateGame.speedMultiplier = 1;
 		const interval =
@@ -101,16 +103,29 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// Immediate crash (0 pipe events) — set crash target NOW so bird flies
 		// toward pipe body during the full approach interval, not into the gap
-		if (bookEvents) {
-			const pipeEvents = bookEvents.filter((e) => e.type === 'pipe');
-			if (pipeEvents.length === 0) {
-				const crashPipe = stateGame.pipes[0];
-				if (crashPipe) {
-					const birdY = stateGame.birdBaseY;
-					const direction = birdY <= crashPipe.gapY ? -1 : 1;
-					const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
-					stateGame.crashTargetY = crashPipe.gapY + offset;
-				}
+		const pipeEventCount = bookEvents
+			? bookEvents.filter((e) => e.type === 'pipe').length
+			: -1;
+		console.log('[CRASH-DEBUG] roundStart:', {
+			bookEventsAvailable: !!bookEvents,
+			bookEventsLength: bookEvents?.length,
+			pipeEventCount,
+			pipeCount: bookEvent.pipeCount,
+			pipesBuilt: stateGame.pipes.length,
+			pipeMultipliers: bookEvent.pipeMultipliers,
+			pipe0GapY: stateGame.pipes[0]?.gapY,
+			birdY: stateGame.birdBaseY,
+		});
+		if (pipeEventCount === 0) {
+			const crashPipe = stateGame.pipes[0];
+			if (crashPipe) {
+				const birdY = stateGame.birdBaseY;
+				const direction = birdY <= crashPipe.gapY ? -1 : 1;
+				const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
+				stateGame.crashTargetY = crashPipe.gapY + offset;
+				stateGame.crashStartTime = Date.now();
+				stateGame.crashDirection = direction as -1 | 1;
+						console.log('[CRASH-DEBUG] roundStart: SET crashTargetY =', stateGame.crashTargetY, 'gapY =', crashPipe.gapY, 'direction =', direction);
 			}
 		}
 
@@ -123,6 +138,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.currentPipeIndex = pipeIndex;
 		stateGame.pipesPassed = pipeIndex + 1;
 		stateGame.speedMultiplier = 1 + stateGame.pipesPassed * PIPE_SPEED_INCREMENT;
+		console.log('[CRASH-DEBUG] pipe event:', { pipeIndex, pipesPassed: stateGame.pipesPassed, gapY, baseMult: bookEvent.baseMult });
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.baseMult);
 
 		await eventEmitter.broadcastAsync({
@@ -148,6 +164,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			const remainingPipeEvents = bookEvents
 				.slice(bookEvent.index + 1)
 				.filter((e) => e.type === 'pipe');
+			console.log('[CRASH-DEBUG] pipe handler: remaining pipe events =', remainingPipeEvents.length, 'bookEvent.index =', bookEvent.index, 'total bookEvents =', bookEvents.length);
 			if (remainingPipeEvents.length === 0) {
 				let crashPipe = stateGame.pipes[stateGame.pipesPassed];
 				// Fallback: if all pipes passed (server allows full wins), add virtual crash pipe
@@ -162,7 +179,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 					const direction = birdY <= crashPipe.gapY ? -1 : 1;
 					const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
 					stateGame.crashTargetY = crashPipe.gapY + offset;
-				}
+					stateGame.crashStartTime = Date.now();
+					stateGame.crashDirection = direction as -1 | 1;
+							}
 			}
 		}
 
@@ -253,6 +272,17 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;
+		console.log('[CRASH-DEBUG] endRound:', {
+			payoutMultiplier: bookEvent.payoutMultiplier,
+			pipesPassed: stateGame.pipesPassed,
+			pipeCount: stateGame.pipeCount,
+			crashTargetY: stateGame.crashTargetY,
+			crashed: stateGame.crashed,
+			birdY: stateGame.birdY,
+			birdBaseY: stateGame.birdBaseY,
+			pipesLength: stateGame.pipes.length,
+			crashPipeGapY: stateGame.pipes[stateGame.pipesPassed]?.gapY,
+		});
 		// Bird ALWAYS crashes — set crash target if not already set
 		if (stateGame.crashTargetY === null) {
 			let crashPipe = stateGame.pipes[stateGame.pipesPassed];
@@ -268,12 +298,31 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				const direction = birdY <= crashPipe.gapY ? -1 : 1;
 				const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
 				stateGame.crashTargetY = crashPipe.gapY + offset;
+				stateGame.crashStartTime = Date.now();
+				stateGame.crashDirection = direction as -1 | 1;
+						console.log('[CRASH-DEBUG] endRound: SET crashTargetY =', stateGame.crashTargetY);
 			}
 			// Wait for bird to fly toward crash target
 			await waitScaled(400);
 		}
 		// Bird.svelte collision detection may have already triggered crash
 		if (!stateGame.crashed) {
+			// If bird is still inside the gap, nudge it to nearest pipe edge
+			const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+			if (crashPipe) {
+				const gapHalf = PIPE_GAP / 2;
+				const birdY = stateGame.birdBaseY;
+				if (birdY > crashPipe.gapY - gapHalf && birdY < crashPipe.gapY + gapHalf) {
+					const distToTop = Math.abs(birdY - (crashPipe.gapY - gapHalf));
+					const distToBottom = Math.abs(birdY - (crashPipe.gapY + gapHalf));
+					if (distToTop < distToBottom) {
+						stateGame.birdBaseY = crashPipe.gapY - gapHalf - 5;
+					} else {
+						stateGame.birdBaseY = crashPipe.gapY + gapHalf + 5;
+					}
+					stateGame.birdY = stateGame.birdBaseY;
+				}
+			}
 			stateGame.crashed = true;
 			eventEmitter.broadcast({ type: 'birdCrash' });
 			eventEmitter.broadcast({ type: 'collisionFx' });
