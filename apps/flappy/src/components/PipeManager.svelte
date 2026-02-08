@@ -4,6 +4,8 @@
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import {
+		BIRD_RADIUS,
+		BIRD_X,
 		GAME_WIDTH,
 		GAME_HEIGHT,
 		PIPE_GAP,
@@ -41,6 +43,16 @@
 		if (stateGame.isRoundActive && !stateGame.crashed) {
 			const speed = getScrollSpeed();
 			stateGame.activePipeX -= speed * delta;
+
+			// Hard wall: crash pipe must NEVER scroll past bird
+			if (stateGame.crashTargetY !== null) {
+				const crashPipeIndex = stateGame.pipesPassed;
+				const crashPipeX = stateGame.activePipeX + crashPipeIndex * PIPE_SPACING;
+				const minCrashPipeX = BIRD_X + BIRD_RADIUS + PIPE_WIDTH / 2;
+				if (crashPipeX < minCrashPipeX) {
+					stateGame.activePipeX = minCrashPipeX - crashPipeIndex * PIPE_SPACING;
+				}
+			}
 		}
 
 		rafId = requestAnimationFrame(tick);

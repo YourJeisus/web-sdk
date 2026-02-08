@@ -2,6 +2,7 @@ export const GAME_WIDTH = 1400;
 export const GAME_HEIGHT = 700;
 
 export const BIRD_X = -120;
+export const BIRD_RADIUS = 26;
 export const BIRD_BASE_Y = 0;
 export const BIRD_FLAP_OFFSET = -90;
 export const BIRD_FLAP_DURATION = 220;

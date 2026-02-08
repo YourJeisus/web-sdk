@@ -12,6 +12,7 @@
 		BIRD_GRAV_CANCEL,
 		BIRD_GRAVITY,
 		BIRD_MAX_VELOCITY,
+		BIRD_RADIUS,
 		BIRD_RECENT_FLAP_WINDOW_MS,
 		BIRD_SPRING_K,
 		BIRD_X,
@@ -24,8 +25,6 @@
 		PIPE_SPACING,
 		PIPE_WIDTH,
 	} from '../game/constants';
-
-	const BIRD_RADIUS = 26;
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
@@ -103,20 +102,34 @@
 		return clamp(posY, gapY - softHalfGap, gapY + softHalfGap);
 	};
 
-	/** Check if crash pipe has reached the bird AND bird is outside the gap (hitting pipe body). */
+	/** Check if crash pipe's leading edge has reached the bird's position. */
 	const checkCrashPipeReached = (): boolean => {
 		const crashPipe = stateGame.pipes[stateGame.pipesPassed];
 		if (!crashPipe) return false;
 		const crashPipeX = pipeXForIndex(stateGame.pipesPassed);
-		// Pipe must have reached bird's X
-		if (crashPipeX - PIPE_WIDTH / 2 > BIRD_X + BIRD_RADIUS) return false;
-		// Bird must be outside the gap (actually hitting pipe body)
-		const gapHalf = PIPE_GAP / 2;
-		const birdY = stateGame.birdBaseY;
-		return birdY < crashPipe.gapY - gapHalf || birdY > crashPipe.gapY + gapHalf;
+		// Pipe leading edge (left side) must have reached bird's right edge
+		return crashPipeX - PIPE_WIDTH / 2 <= BIRD_X + BIRD_RADIUS;
 	};
 
 	const triggerCrash = () => {
+		const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+		if (crashPipe) {
+			const gapHalf = PIPE_GAP / 2;
+			const birdY = stateGame.birdBaseY;
+			const gapTop = crashPipe.gapY - gapHalf;
+			const gapBottom = crashPipe.gapY + gapHalf;
+			const wasInGap = birdY > gapTop && birdY < gapBottom;
+
+			if (wasInGap) {
+				const distToTop = Math.abs(birdY - gapTop);
+				const distToBottom = Math.abs(birdY - gapBottom);
+				const newY =
+					distToTop < distToBottom ? gapTop - 5 : gapBottom + 5;
+
+				stateGame.birdBaseY = newY;
+				stateGame.birdY = stateGame.birdBaseY;
+			}
+		}
 		crashed = true;
 		rotation = 1.2;
 		autopilotActive = false;
@@ -205,6 +218,24 @@
 			const maxY = GAME_HEIGHT * 0.5 - 40;
 			stateGame.birdBaseY = clamp(stateGame.birdBaseY, -maxY, maxY);
 
+			// --- Direct position pull: smoothly move bird toward crash target ---
+			// Physics-based magnetism alone can't overcome gravity for large distances.
+			// This bypasses physics and directly blends position toward crash target.
+			if (stateGame.crashTargetY !== null) {
+				const progress = getCrashProgress();
+				if (progress > 0.4) {
+					const t = (progress - 0.4) / 0.6; // 0 at 0.4, 1 at 1.0
+					const pullStrength = t * t * t; // cubic ease-in: gentle early, strong late
+					const pullRate = pullStrength * 0.15; // up to 15% of remaining distance per frame
+					const crashErr = stateGame.crashTargetY - stateGame.birdBaseY;
+					stateGame.birdBaseY += crashErr * pullRate;
+					// Also align velocity toward crash target to prevent fighting
+					if (pullStrength > 0.3) {
+						velocityY += crashErr * pullStrength * 8 * dt;
+					}
+				}
+			}
+
 			// --- Auto-flap: simulate player flaps when player isn't pressing ---
 			// Only during normal flight (not crash approach)
 			// Bird drops below target → auto-flap fires → bird arcs up → repeat
@@ -276,10 +307,15 @@
 
 		let impulseScale = 1;
 		if (stateGame.crashTargetY !== null) {
-			// Progressive amplification: normal at start, overwhelming near pipe
-			// progress 0→1.0x, 0.3→1.2x, 0.5→1.6x, 0.7→2.2x, 1.0→3.5x
 			const progress = getCrashProgress();
-			impulseScale = 1.0 + 2.5 * Math.pow(progress, 2);
+			if (progress < 0.5) {
+				// Early: slight amplification (player overshoots = their fault)
+				impulseScale = 1.0 + 1.5 * Math.pow(progress, 2);
+			} else {
+				// Late: fade out flaps so direct position pull wins
+				// 0.5→1.0x, 0.7→0.5x, 0.9→0.1x, 1.0→0x
+				impulseScale = Math.max(0, 1 - (progress - 0.5) * 2);
+			}
 		} else if (error > 0) {
 			impulseScale = BIRD_FLAP_DAMPEN_ABOVE;
 		} else if (error < -BIRD_AUTO_FLAP_THRESHOLD * 0.5) {
