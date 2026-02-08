@@ -9,12 +9,18 @@ export type PipeState = {
 	gapY: number;
 };
 
+export type BonusPhase = 'hidden' | 'picking' | 'reveal' | 'result';
+
 export type BonusState = {
 	active: boolean;
 	bonusId: number;
 	prizes: number[];
 	pickedIndex: number;
 	value: number;
+	phase: BonusPhase;
+	playerPick: number;
+	displayValues: number[];
+	pickResolve: (() => void) | null;
 };
 
 export const stateGame = $state({
@@ -35,6 +41,10 @@ export const stateGame = $state({
 		prizes: [],
 		pickedIndex: -1,
 		value: 0,
+		phase: 'hidden',
+		playerPick: -1,
+		displayValues: [],
+		pickResolve: null,
 	} as BonusState,
 	isRoundActive: false,
 	crashed: false,

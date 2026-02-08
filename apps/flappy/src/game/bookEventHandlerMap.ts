@@ -70,6 +70,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			prizes: [],
 			pickedIndex: -1,
 			value: 0,
+			phase: 'hidden',
+			playerPick: -1,
+			displayValues: [],
+			pickResolve: null,
 		};
 		stateGame.isRoundActive = true;
 		stateGame.crashed = false;
@@ -229,33 +233,34 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			prizes: bookEvent.prizes,
 			pickedIndex: bookEvent.pickedIndex,
 			value: 0,
+			phase: 'picking',
+			playerPick: -1,
+			displayValues: [],
+			pickResolve: null,
 		};
-		await eventEmitter.broadcastAsync({
+		eventEmitter.broadcast({
 			type: 'bonusStart',
 			bonusId: bookEvent.bonusId,
 			prizes: bookEvent.prizes,
 			pickedIndex: bookEvent.pickedIndex,
 		});
+		// Pause event processing until player picks a card and reveal animation finishes
+		await new Promise<void>((resolve) => {
+			stateGame.bonus.pickResolve = resolve;
+		});
 	},
 	bonusEnd: async (bookEvent: BookEventOfType<'bonusEnd'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
-		stateGame.bonus = {
-			active: true,
-			bonusId: bookEvent.bonusId,
-			prizes: stateGame.bonus.prizes,
-			pickedIndex: stateGame.bonus.pickedIndex,
-			value: bookEvent.value,
-		};
-		await eventEmitter.broadcastAsync({
+		stateGame.bonus.value = bookEvent.value;
+		stateGame.bonus.phase = 'result';
+		eventEmitter.broadcast({
 			type: 'bonusEnd',
 			bonusId: bookEvent.bonusId,
 			value: bookEvent.value,
 		});
-		await delay(600);
-		stateGame.bonus = {
-			...stateGame.bonus,
-			active: false,
-		};
+		await delay(2500);
+		stateGame.bonus.active = false;
+		stateGame.bonus.phase = 'hidden';
 	},
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;

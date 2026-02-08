@@ -29,6 +29,8 @@
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 
+	import { onDestroy } from 'svelte';
+
 	let rotation = $state(0);
 	let crashed = $state(false);
 	let autopilotActive = false;
@@ -36,6 +38,7 @@
 	let lastTs = 0;
 	let lastFlapTime = 0;
 	let lastAutoFlapTime = 0;
+	let rafId = 0;
 
 	const clamp = (value: number, min: number, max: number) =>
 		Math.min(max, Math.max(min, value));
@@ -138,11 +141,23 @@
 		context.eventEmitter.broadcast({ type: 'collisionFx' });
 	};
 
+	onDestroy(() => {
+		autopilotActive = false;
+		if (rafId) cancelAnimationFrame(rafId);
+	});
+
 	const startAutopilot = () => {
 		autopilotActive = true;
 		lastTs = 0;
+		if (rafId) cancelAnimationFrame(rafId);
 		const tick = (ts: number) => {
 			if (!autopilotActive) return;
+			// Pause physics during bonus overlay
+			if (stateGame.bonus.phase !== 'hidden') {
+				lastTs = 0;
+				rafId = requestAnimationFrame(tick);
+				return;
+			}
 			if (!lastTs) lastTs = ts;
 			const deltaMs = ts - lastTs;
 			lastTs = ts;
@@ -291,9 +306,9 @@
 				rotation *= 0.9;
 			}
 
-			requestAnimationFrame(tick);
+			rafId = requestAnimationFrame(tick);
 		};
-		requestAnimationFrame(tick);
+		rafId = requestAnimationFrame(tick);
 	};
 
 	const animateFlap = () => {

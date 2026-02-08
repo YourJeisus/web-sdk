@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Graphics, Container, Text } from 'pixi-svelte';
+	import { onDestroy } from 'svelte';
 	import { stateBetDerived } from 'state-shared';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -35,7 +36,17 @@
 	let rafId = 0;
 	let lastTs = 0;
 
+	onDestroy(() => {
+		if (rafId) cancelAnimationFrame(rafId);
+	});
+
 	const tick = (ts: number) => {
+		// Freeze during bonus — reset lastTs so no jump on resume
+		if (stateGame.bonus.phase !== 'hidden') {
+			lastTs = 0;
+			rafId = requestAnimationFrame(tick);
+			return;
+		}
 		if (!lastTs) lastTs = ts;
 		const delta = ts - lastTs;
 		lastTs = ts;
