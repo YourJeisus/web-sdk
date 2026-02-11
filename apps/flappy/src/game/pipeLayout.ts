@@ -1,6 +1,7 @@
 import type { BookEvent } from './typesBookEvent';
 import type { PipeState } from './stateGame.svelte';
 import { stateGameDerived } from './stateGame.svelte';
+import { gapForPipe } from './constants';
 
 export const buildFieldPipes = (
 	bookEvents: BookEvent[],
@@ -13,6 +14,7 @@ export const buildFieldPipes = (
 			index: i,
 			baseMult: pipeMultipliers[i] ?? 100,
 			gapY: stateGameDerived.pipeGapForIndex(i),
+			gap: gapForPipe(i, total),
 		}));
 	}
 	// Fallback: scan pipe events (old books without pipeMultipliers)
@@ -21,13 +23,17 @@ export const buildFieldPipes = (
 	for (const event of bookEvents) {
 		if (event.type !== 'pipe') continue;
 		const gapY = stateGameDerived.pipeGapForIndex(index);
-		pipes.push({ index, baseMult: event.baseMult, gapY });
+		pipes.push({ index, baseMult: event.baseMult, gapY, gap: 0 });
 		index += 1;
 	}
 	const totalPipes = pipeCount ?? pipes.length;
 	while (pipes.length < totalPipes) {
 		const idx = pipes.length;
-		pipes.push({ index: idx, baseMult: 100, gapY: stateGameDerived.pipeGapForIndex(idx) });
+		pipes.push({ index: idx, baseMult: 100, gapY: stateGameDerived.pipeGapForIndex(idx), gap: 0 });
+	}
+	// Assign progressive gap sizes now that we know totalPipes
+	for (const pipe of pipes) {
+		pipe.gap = gapForPipe(pipe.index, pipes.length);
 	}
 	return pipes;
 };

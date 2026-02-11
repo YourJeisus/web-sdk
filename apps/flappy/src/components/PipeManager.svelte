@@ -1,15 +1,11 @@
 <script lang="ts">
-	import { Graphics, Container, Text } from 'pixi-svelte';
+	import { Sprite, Container, Text } from 'pixi-svelte';
 	import { onDestroy } from 'svelte';
 	import { stateBetDerived } from 'state-shared';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import {
-		BIRD_RADIUS,
-		BIRD_X,
 		GAME_WIDTH,
-		GAME_HEIGHT,
-		PIPE_GAP,
 		PIPE_PADDING_X,
 		PIPE_SPACING,
 		PIPE_INTERVAL_MS,
@@ -20,6 +16,16 @@
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
+
+	// Pipe sprite: 311x1472 px. Scale to match PIPE_WIDTH in game units.
+	const PIPE_IMG_W = 311;
+	const PIPE_IMG_H = 1472;
+	const PIPE_PART_IMG_H = 1186;
+	const PIPE_SCALE = PIPE_WIDTH / PIPE_IMG_W;
+
+	// Rendered heights in game units
+	const PIPE_RENDERED_H = PIPE_IMG_H * PIPE_SCALE;
+	const PIPE_PART_RENDERED_H = PIPE_PART_IMG_H * PIPE_SCALE;
 
 	const getRightMargin = () =>
 		layoutType === 'landscape' ? 220 : layoutType === 'portrait' ? 160 : 0;
@@ -54,16 +60,6 @@
 		if (stateGame.isRoundActive && !stateGame.crashed) {
 			const speed = getScrollSpeed();
 			stateGame.activePipeX -= speed * delta;
-
-			// Hard wall: crash pipe must NEVER scroll past bird
-			if (stateGame.crashTargetY !== null) {
-				const crashPipeIndex = stateGame.pipesPassed;
-				const crashPipeX = stateGame.activePipeX + crashPipeIndex * PIPE_SPACING;
-				const minCrashPipeX = BIRD_X + BIRD_RADIUS + PIPE_WIDTH / 2;
-				if (crashPipeX < minCrashPipeX) {
-					stateGame.activePipeX = minCrashPipeX - crashPipeIndex * PIPE_SPACING;
-				}
-			}
 		}
 
 		rafId = requestAnimationFrame(tick);
@@ -96,20 +92,48 @@
 
 <Container x={boardLayout.x} y={boardLayout.y} scale={boardLayout.scale}>
 	{#each visiblePipes as pipe (pipe.index)}
-		<Graphics
+		{@const gapTop = pipe.gapY - pipe.gap / 2}
+		{@const gapBottom = pipe.gapY + pipe.gap / 2}
+
+		<!-- Bottom pipe: cap at top (facing gap), body extends downward -->
+		<Sprite
+			key="pipe"
 			x={pipe.x}
-			draw={(g) => {
-				g.clear();
-				const gapTop = pipe.gapY - PIPE_GAP / 2;
-				const gapBottom = pipe.gapY + PIPE_GAP / 2;
-				g.rect(-PIPE_WIDTH / 2, -GAME_HEIGHT / 2, PIPE_WIDTH, gapTop + GAME_HEIGHT / 2);
-				g.rect(-PIPE_WIDTH / 2, gapBottom, PIPE_WIDTH, GAME_HEIGHT / 2 - gapBottom);
-				g.fill({ color: 0x2ec4b6 });
-				g.rect(-PIPE_WIDTH / 2, gapTop - 12, PIPE_WIDTH, 12);
-				g.rect(-PIPE_WIDTH / 2, gapBottom, PIPE_WIDTH, 12);
-				g.fill({ color: 0x0f8279 });
-			}}
+			y={gapBottom}
+			anchor={{ x: 0.5, y: 0 }}
+			scale={{ x: PIPE_SCALE, y: PIPE_SCALE }}
 		/>
+		<!-- Bottom pipe body extensions (3 segments for full coverage on mobile) -->
+		{#each [1, 2, 3] as seg}
+			<Sprite
+				key="pipePart"
+				x={pipe.x}
+				y={gapBottom + PIPE_RENDERED_H + (seg - 1) * PIPE_PART_RENDERED_H - 1}
+				anchor={{ x: 0.5, y: 0 }}
+				scale={{ x: PIPE_SCALE, y: PIPE_SCALE }}
+			/>
+		{/each}
+
+		<!-- Top pipe: flipped vertically, cap at bottom (facing gap), body extends upward -->
+		<Sprite
+			key="pipe"
+			x={pipe.x}
+			y={gapTop}
+			anchor={{ x: 0.5, y: 0 }}
+			scale={{ x: PIPE_SCALE, y: -PIPE_SCALE }}
+		/>
+		<!-- Top pipe body extensions (3 segments for full coverage on mobile) -->
+		{#each [1, 2, 3] as seg}
+			<Sprite
+				key="pipePart"
+				x={pipe.x}
+				y={gapTop - PIPE_RENDERED_H - (seg - 1) * PIPE_PART_RENDERED_H + 1}
+				anchor={{ x: 0.5, y: 0 }}
+				scale={{ x: PIPE_SCALE, y: -PIPE_SCALE }}
+			/>
+		{/each}
+
+		<!-- Multiplier label in gap center -->
 		<Text
 			x={pipe.x}
 			y={pipe.gapY}

@@ -7,6 +7,7 @@ export type PipeState = {
 	index: number;
 	baseMult: number;
 	gapY: number;
+	gap: number;
 };
 
 export type BonusPhase = 'hidden' | 'picking' | 'reveal' | 'result';
@@ -57,6 +58,7 @@ export const stateGame = $state({
 	crashTargetY: null as number | null,
 	crashStartTime: 0,
 	crashDirection: 0 as -1 | 0 | 1,
+	crashMode: null as 'body' | 'edge' | 'ground' | null,
 	roundSeed: 0,
 	speedMultiplier: 1,
 });

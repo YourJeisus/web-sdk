@@ -6,8 +6,9 @@ import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { delay } from './helpers';
 import {
 	BIRD_BASE_Y,
+	BIRD_RADIUS,
 	BIRD_X,
-	PIPE_GAP,
+	gapForPipe,
 	PIPE_INTERVAL_MS,
 	PIPE_INTERVAL_MS_FAST,
 	PIPE_SPACING,
@@ -42,6 +43,36 @@ const waitScaled = (ms: number) => {
 	return delay(scale > 0 ? ms / scale : ms);
 };
 
+/** Set crash target to nearest point on pipe body based on bird position */
+const initCrashTarget = (crashPipe: { gapY: number; gap: number }, birdY: number) => {
+	const gapHalf = crashPipe.gap / 2;
+	const margin = 10 + Math.random() * 20;
+
+	// Position-first: bird above gap → top pipe, below → bottom pipe
+	if (birdY < crashPipe.gapY - gapHalf) {
+		// Bird is already above the gap → target near bird on top pipe body
+		stateGame.crashDirection = -1;
+		stateGame.crashTargetY = Math.min(crashPipe.gapY - gapHalf - margin, birdY - margin);
+	} else if (birdY > crashPipe.gapY + gapHalf) {
+		// Bird is already below the gap → target near bird on bottom pipe body
+		stateGame.crashDirection = 1;
+		stateGame.crashTargetY = Math.max(crashPipe.gapY + gapHalf + margin, birdY + margin);
+	} else {
+		// Bird is in the gap → use position relative to center
+		const direction = birdY <= crashPipe.gapY ? -1 : 1;
+		stateGame.crashDirection = direction as -1 | 1;
+		stateGame.crashTargetY = crashPipe.gapY + (gapHalf + margin) * direction;
+	}
+	stateGame.crashStartTime = Date.now();
+};
+
+const waitForCrashOrTimeout = async (timeoutMs: number) => {
+	const started = Date.now();
+	while (!stateGame.crashed && Date.now() - started < timeoutMs) {
+		await delay(16);
+	}
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
 		stateGame.mode = bookEvent.mode;
@@ -56,6 +87,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.crashTargetY = null;
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
+		stateGame.crashMode = null;
 		stateGame.roundSeed = Math.floor(Math.random() * 100000);
 		stateGame.speedMultiplier = 1;
 		const interval =
@@ -113,12 +145,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (pipeEventCount === 0) {
 			const crashPipe = stateGame.pipes[0];
 			if (crashPipe) {
-				const birdY = stateGame.birdBaseY;
-				const direction = birdY <= crashPipe.gapY ? -1 : 1;
-				const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
-				stateGame.crashTargetY = crashPipe.gapY + offset;
-				stateGame.crashStartTime = Date.now();
-				stateGame.crashDirection = direction as -1 | 1;
+				initCrashTarget(crashPipe, stateGame.birdBaseY);
 			}
 		}
 
@@ -162,17 +189,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				if (!crashPipe) {
 					const virtualIndex = stateGame.pipesPassed;
 					const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-					stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY });
+					stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
 					crashPipe = stateGame.pipes[virtualIndex];
 				}
 				if (crashPipe) {
-					const birdY = stateGame.birdY;
-					const direction = birdY <= crashPipe.gapY ? -1 : 1;
-					const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
-					stateGame.crashTargetY = crashPipe.gapY + offset;
-					stateGame.crashStartTime = Date.now();
-					stateGame.crashDirection = direction as -1 | 1;
-							}
+					initCrashTarget(crashPipe, stateGame.birdY);
+				}
 			}
 		}
 
@@ -197,7 +219,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			fruitMissed: stateGame.fruitMissed,
 			cumulative: stateGame.currentMultiplier,
 		});
-		await waitScaled(stateGame.speedProfile === 'fast' ? 40 : 60);
+		// Star triggers bonus next — wait for fall animation (650ms) before overlay appears
+		if (bookEvent.fruit === 'star') {
+			await waitScaled(700);
+		} else {
+			await waitScaled(stateGame.speedProfile === 'fast' ? 40 : 60);
+		}
 	},
 	fruitMissed: async (bookEvent: BookEventOfType<'fruitMissed'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
@@ -264,49 +291,38 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;
-		// Bird ALWAYS crashes — set crash target if not already set
+		// Bird ALWAYS crashes on the predetermined terminal segment.
+		// We only tune trajectory visuals and wait for a natural impact.
 		if (stateGame.crashTargetY === null) {
 			let crashPipe = stateGame.pipes[stateGame.pipesPassed];
 			// Fallback: if all pipes passed, add virtual crash pipe
 			if (!crashPipe) {
 				const virtualIndex = stateGame.pipesPassed;
 				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY });
+				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
 				crashPipe = stateGame.pipes[virtualIndex];
 			}
 			if (crashPipe) {
-				const birdY = stateGame.birdY;
-				const direction = birdY <= crashPipe.gapY ? -1 : 1;
-				const offset = (PIPE_GAP / 2 + 10 + Math.random() * 20) * direction;
-				stateGame.crashTargetY = crashPipe.gapY + offset;
-				stateGame.crashStartTime = Date.now();
-				stateGame.crashDirection = direction as -1 | 1;
+				initCrashTarget(crashPipe, stateGame.birdY);
 			}
-			// Wait for bird to fly toward crash target
-			await waitScaled(400);
 		}
-		// Bird.svelte collision detection may have already triggered crash
+		await waitForCrashOrTimeout(1800);
+
+		// Safety fallback to preserve deterministic round completion.
 		if (!stateGame.crashed) {
-			// If bird is still inside the gap, nudge it to nearest pipe edge
 			const crashPipe = stateGame.pipes[stateGame.pipesPassed];
-			if (crashPipe) {
-				const gapHalf = PIPE_GAP / 2;
-				const birdY = stateGame.birdBaseY;
-				if (birdY > crashPipe.gapY - gapHalf && birdY < crashPipe.gapY + gapHalf) {
-					const distToTop = Math.abs(birdY - (crashPipe.gapY - gapHalf));
-					const distToBottom = Math.abs(birdY - (crashPipe.gapY + gapHalf));
-					if (distToTop < distToBottom) {
-						stateGame.birdBaseY = crashPipe.gapY - gapHalf - 5;
-					} else {
-						stateGame.birdBaseY = crashPipe.gapY + gapHalf + 5;
-					}
-					stateGame.birdY = stateGame.birdBaseY;
-				}
+			if (crashPipe && stateGame.crashDirection !== 0) {
+				const edgeY =
+					crashPipe.gapY + (crashPipe.gap / 2 + 28) * stateGame.crashDirection;
+				stateGame.birdBaseY = edgeY;
+				stateGame.birdY = edgeY;
 			}
 			stateGame.crashed = true;
 			eventEmitter.broadcast({ type: 'birdCrash' });
 			eventEmitter.broadcast({ type: 'collisionFx' });
 		}
+		// Wait for post-crash fall animation (bird falls to ground, bounces)
+		await waitScaled(800);
 		await ensureMinimumRoundDuration();
 		stateGame.isRoundActive = false;
 		eventEmitter.broadcast({ type: 'roundEnd' });
