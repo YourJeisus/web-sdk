@@ -1,0 +1,20 @@
+{
+	"src": [
+		"./assets/audio/sounds.ogg",
+		"./assets/audio/sounds.mp3"
+	],
+	"sprite": {
+		"sfx_wing": [0, 341],
+		"sfx_point": [2000, 1000],
+		"sfx_hit": [4000, 550],
+		"sfx_die": [6000, 759],
+		"sfx_swooshing": [8000, 2000]
+	},
+	"config": {
+		"sfx_wing": { "volume": 1 },
+		"sfx_point": { "volume": 1 },
+		"sfx_hit": { "volume": 1 },
+		"sfx_die": { "volume": 1 },
+		"sfx_swooshing": { "volume": 1 }
+	}
+}

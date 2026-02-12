@@ -1,5 +1,5 @@
 import type { GameMode, SpeedProfile } from './typesBookEvent';
-import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH } from './constants';
+import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH, GROUND_SURFACE_Y, GROUND_TILE_HEIGHT, PIPE_GAP_START, PIPE_GAP_GROUND_MARGIN, PIPE_GAP_CEILING_MARGIN } from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { seededFloat } from './helpers';
 
@@ -22,6 +22,7 @@ export type BonusState = {
 	playerPick: number;
 	displayValues: number[];
 	pickResolve: (() => void) | null;
+	continueResolve: (() => void) | null;
 };
 
 export const stateGame = $state({
@@ -46,6 +47,7 @@ export const stateGame = $state({
 		playerPick: -1,
 		displayValues: [],
 		pickResolve: null,
+		continueResolve: null,
 	} as BonusState,
 	isRoundActive: false,
 	crashed: false,
@@ -58,7 +60,7 @@ export const stateGame = $state({
 	crashTargetY: null as number | null,
 	crashStartTime: 0,
 	crashDirection: 0 as -1 | 0 | 1,
-	crashMode: null as 'body' | 'edge' | 'ground' | null,
+	crashMode: null as 'body' | 'ground' | null,
 	roundSeed: 0,
 	speedMultiplier: 1,
 });
@@ -66,8 +68,10 @@ export const stateGame = $state({
 export const stateGameDerived = {
 	pipeGapForIndex: (index: number) => {
 		const seed = seededFloat(index * 97 + 13 + stateGame.roundSeed);
-		const minY = -GAME_HEIGHT * 0.25;
-		const maxY = GAME_HEIGHT * 0.25;
+		const halfGap = PIPE_GAP_START / 2;
+		// Gap top must stay below ceiling + margin; gap bottom must stay above ground - margin
+		const minY = -GAME_HEIGHT / 2 + PIPE_GAP_CEILING_MARGIN + halfGap;
+		const maxY = GROUND_SURFACE_Y - PIPE_GAP_GROUND_MARGIN - halfGap;
 		return minY + (maxY - minY) * seed;
 	},
 	boardLayout: () => {
@@ -82,13 +86,23 @@ export const stateGameDerived = {
 				? Math.min(160, Math.max(80, mainLayout.height * 0.12))
 				: Math.min(100, Math.max(40, mainLayout.height * 0.06));
 		const availableHeight = Math.max(1, mainLayout.height - reservedBottom - reservedTop);
-		const scale = Math.min(mainLayout.width / GAME_WIDTH, availableHeight / GAME_HEIGHT);
+		// Visible game height: from ceiling to ground surface (ground extends below)
+		const visibleGameHeight = GAME_HEIGHT / 2 + GROUND_SURFACE_Y;
+		const scale = Math.min(mainLayout.width / GAME_WIDTH, availableHeight / visibleGameHeight);
+
+		// Anchor ground strip bottom to canvas bottom:
+		// Convert canvas bottom to design-space Y, then position so
+		// (GROUND_SURFACE_Y + GROUND_TILE_HEIGHT) maps there.
+		const pivotY = mainLayout.height * mainLayout.anchor;
+		const canvasBottomDesignY = pivotY + mainLayout.y / mainLayout.scale;
+		const y = canvasBottomDesignY - (GROUND_SURFACE_Y + GROUND_TILE_HEIGHT) * scale;
+
 		return {
 			x: mainLayout.width * 0.5,
-			y: reservedTop + availableHeight * 0.5,
+			y,
 			scale,
 			width: GAME_WIDTH * scale,
-			height: GAME_HEIGHT * scale,
+			height: visibleGameHeight * scale,
 		};
 	},
 };

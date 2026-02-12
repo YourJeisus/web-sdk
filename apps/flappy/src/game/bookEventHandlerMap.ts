@@ -8,6 +8,12 @@ import {
 	BIRD_BASE_Y,
 	BIRD_RADIUS,
 	BIRD_X,
+	CRASH_GAP_MIN_DELTA,
+	CRASH_GAP_SHRINK,
+	GAME_HEIGHT,
+	GROUND_SURFACE_Y,
+	PIPE_GAP_GROUND_MARGIN,
+	PIPE_GAP_CEILING_MARGIN,
 	gapForPipe,
 	PIPE_INTERVAL_MS,
 	PIPE_INTERVAL_MS_FAST,
@@ -41,6 +47,29 @@ const applyFactor = (current: number, factor: number) => {
 const waitScaled = (ms: number) => {
 	const scale = stateBetDerived.timeScale();
 	return delay(scale > 0 ? ms / scale : ms);
+};
+
+/** Reposition crash pipe gap to unreachable extreme — bird physically can't reach in time */
+const positionCrashPipeGap = (crashPipeIndex: number) => {
+	const crashPipe = stateGame.pipes[crashPipeIndex];
+	if (!crashPipe) return;
+	const prevPipe = crashPipeIndex > 0 ? stateGame.pipes[crashPipeIndex - 1] : null;
+	const prevGapY = prevPipe ? prevPipe.gapY : 0;
+	const halfGap = crashPipe.gap / 2;
+	const fieldTop = -GAME_HEIGHT / 2 + PIPE_GAP_CEILING_MARGIN + halfGap;
+	const fieldBottom = GROUND_SURFACE_Y - PIPE_GAP_GROUND_MARGIN - halfGap;
+	// Place gap at opposite extreme from previous pipe
+	let newGapY = prevGapY >= 0
+		? fieldTop + Math.random() * 50
+		: fieldBottom - Math.random() * 50;
+	// Ensure minimum distance
+	if (Math.abs(newGapY - prevGapY) < CRASH_GAP_MIN_DELTA) {
+		const sign = newGapY > prevGapY ? 1 : -1;
+		newGapY = prevGapY + CRASH_GAP_MIN_DELTA * sign;
+	}
+	newGapY = Math.max(fieldTop, Math.min(fieldBottom, newGapY));
+	crashPipe.gapY = newGapY;
+	crashPipe.gap = Math.round(crashPipe.gap * CRASH_GAP_SHRINK);
 };
 
 /** Set crash target to nearest point on pipe body based on bird position */
@@ -106,6 +135,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			playerPick: -1,
 			displayValues: [],
 			pickResolve: null,
+			continueResolve: null,
 		};
 		stateGame.isRoundActive = true;
 		stateGame.crashed = false;
@@ -142,6 +172,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const pipeEventCount = bookEvents
 			? bookEvents.filter((e) => e.type === 'pipe').length
 			: -1;
+		// Position crash pipe gap at unreachable extreme
+		if (pipeEventCount >= 0 && pipeEventCount < stateGame.pipes.length) {
+			positionCrashPipeGap(pipeEventCount);
+		}
 		if (pipeEventCount === 0) {
 			const crashPipe = stateGame.pipes[0];
 			if (crashPipe) {
@@ -191,6 +225,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 					const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
 					stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
 					crashPipe = stateGame.pipes[virtualIndex];
+					positionCrashPipeGap(virtualIndex);
 				}
 				if (crashPipe) {
 					initCrashTarget(crashPipe, stateGame.birdY);
@@ -285,7 +320,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			bonusId: bookEvent.bonusId,
 			value: bookEvent.value,
 		});
-		await delay(2500);
+		// Wait for player to tap "continue" on the result screen
+		await new Promise<void>((resolve) => {
+			stateGame.bonus.continueResolve = resolve;
+		});
 		stateGame.bonus.active = false;
 		stateGame.bonus.phase = 'hidden';
 	},
@@ -301,6 +339,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
 				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
 				crashPipe = stateGame.pipes[virtualIndex];
+				positionCrashPipeGap(virtualIndex);
 			}
 			if (crashPipe) {
 				initCrashTarget(crashPipe, stateGame.birdY);

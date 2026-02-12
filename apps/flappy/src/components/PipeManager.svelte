@@ -11,21 +11,29 @@
 		PIPE_INTERVAL_MS,
 		PIPE_INTERVAL_MS_FAST,
 		PIPE_WIDTH,
+		GROUND_TILE_HEIGHT,
+		GROUND_SURFACE_Y,
 	} from '../game/constants';
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
 
-	// Pipe sprite: 311x1472 px. Scale to match PIPE_WIDTH in game units.
+	// Monolithic pipe sprite: 311x1472 px. Scale to match PIPE_WIDTH in game units.
 	const PIPE_IMG_W = 311;
 	const PIPE_IMG_H = 1472;
-	const PIPE_PART_IMG_H = 1186;
 	const PIPE_SCALE = PIPE_WIDTH / PIPE_IMG_W;
+	// Pipe height in game units (for extension calculation)
+	const PIPE_GU_H = PIPE_IMG_H * PIPE_SCALE;
 
-	// Rendered heights in game units
-	const PIPE_RENDERED_H = PIPE_IMG_H * PIPE_SCALE;
-	const PIPE_PART_RENDERED_H = PIPE_PART_IMG_H * PIPE_SCALE;
+	// Ground tile: 1029x183 px — uniform scale for 2.5x thickness
+	const GROUND_IMG_W = 1029;
+	const GROUND_IMG_H = 183;
+	const GROUND_SCALE = GROUND_TILE_HEIGHT / GROUND_IMG_H;
+	const GROUND_TILE_GU_W = GROUND_IMG_W * GROUND_SCALE;
+
+	// How many ground tiles needed to cover visible width + buffer
+	const GROUND_TILE_COUNT = Math.ceil(GAME_WIDTH / GROUND_TILE_GU_W) + 3;
 
 	const getRightMargin = () =>
 		layoutType === 'landscape' ? 220 : layoutType === 'portrait' ? 160 : 0;
@@ -88,6 +96,18 @@
 			.map((pipe) => ({ ...pipe, x: pipeXForIndex(pipe.index) }))
 			.filter((pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH),
 	);
+
+	// Ground tile X positions — derived from scroll offset
+	const halfW = GAME_WIDTH / 2;
+	const groundTileXs = $derived.by(() => {
+		// Compute scroll offset modulo tile width
+		const scrollOffset = ((stateGame.activePipeX % GROUND_TILE_GU_W) + GROUND_TILE_GU_W) % GROUND_TILE_GU_W;
+		const xs: number[] = [];
+		for (let i = -1; i < GROUND_TILE_COUNT; i++) {
+			xs.push(-halfW + scrollOffset + i * GROUND_TILE_GU_W);
+		}
+		return xs;
+	});
 </script>
 
 <Container x={boardLayout.x} y={boardLayout.y} scale={boardLayout.scale}>
@@ -95,43 +115,34 @@
 		{@const gapTop = pipe.gapY - pipe.gap / 2}
 		{@const gapBottom = pipe.gapY + pipe.gap / 2}
 
-		<!-- Bottom pipe: cap at top (facing gap), body extends downward -->
+		<!-- BOTTOM PIPE: cap at top (facing gap), body extends down behind ground -->
 		<Sprite
 			key="pipe"
 			x={pipe.x}
 			y={gapBottom}
 			anchor={{ x: 0.5, y: 0 }}
 			scale={{ x: PIPE_SCALE, y: PIPE_SCALE }}
+			zIndex={5}
 		/>
-		<!-- Bottom pipe body extensions (3 segments for full coverage on mobile) -->
-		{#each [1, 2, 3] as seg}
-			<Sprite
-				key="pipePart"
-				x={pipe.x}
-				y={gapBottom + PIPE_RENDERED_H + (seg - 1) * PIPE_PART_RENDERED_H - 1}
-				anchor={{ x: 0.5, y: 0 }}
-				scale={{ x: PIPE_SCALE, y: PIPE_SCALE }}
-			/>
-		{/each}
 
-		<!-- Top pipe: flipped vertically, cap at bottom (facing gap), body extends upward -->
+		<!-- TOP PIPE: flipped vertically, cap at bottom (facing gap), body extends up -->
 		<Sprite
 			key="pipe"
 			x={pipe.x}
 			y={gapTop}
 			anchor={{ x: 0.5, y: 0 }}
 			scale={{ x: PIPE_SCALE, y: -PIPE_SCALE }}
+			zIndex={5}
 		/>
-		<!-- Top pipe body extensions (3 segments for full coverage on mobile) -->
-		{#each [1, 2, 3] as seg}
-			<Sprite
-				key="pipePart"
-				x={pipe.x}
-				y={gapTop - PIPE_RENDERED_H - (seg - 1) * PIPE_PART_RENDERED_H + 1}
-				anchor={{ x: 0.5, y: 0 }}
-				scale={{ x: PIPE_SCALE, y: -PIPE_SCALE }}
-			/>
-		{/each}
+		<!-- TOP PIPE EXTENSION: body segment to reach past screen top -->
+		<Sprite
+			key="pipePart"
+			x={pipe.x}
+			y={gapTop - PIPE_GU_H + 2}
+			anchor={{ x: 0.5, y: 0 }}
+			scale={{ x: PIPE_SCALE, y: -PIPE_SCALE }}
+			zIndex={5}
+		/>
 
 		<!-- Multiplier label in gap center -->
 		<Text
@@ -146,6 +157,19 @@
 				fill: 0xffffff,
 				stroke: { color: 0x0b1633, width: 3 },
 			}}
+			zIndex={6}
+		/>
+	{/each}
+
+	<!-- GROUND TILES: scrolling textured surface, rendered on top of pipes -->
+	{#each groundTileXs as gtx, i (i)}
+		<Sprite
+			key="ground"
+			x={gtx}
+			y={GROUND_SURFACE_Y}
+			anchor={{ x: 0, y: 0 }}
+			scale={{ x: GROUND_SCALE, y: GROUND_SCALE }}
+			zIndex={10}
 		/>
 	{/each}
 </Container>

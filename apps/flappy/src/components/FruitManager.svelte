@@ -1,10 +1,64 @@
 <script lang="ts">
-	import { Container, Graphics, Text } from 'pixi-svelte';
+	import { Container, Sprite, Text } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { BIRD_X, GAME_HEIGHT, GAME_WIDTH } from '../game/constants';
 	import type { FruitType } from '../game/typesBookEvent';
 	import { seededFloat } from '../game/helpers';
+
+	// ── FruitType → sprite asset key ─────────────────
+	const FRUIT_KEY: Record<FruitType, string> = {
+		apple: 'fruitApple',
+		banana: 'fruitBanana',
+		cherry: 'fruitStrawberry', // no dedicated sprite — use strawberry
+		strawberry: 'fruitStrawberry',
+		blueberry: 'fruitApple', // no dedicated sprite — use apple
+		golden_apple: 'fruitGoldenApple',
+		shield: 'fruitShield',
+		star: 'fruitStar',
+		rotten: 'fruitRotten',
+		poison: 'fruitPoison',
+	};
+
+	// ── FruitType → natural aspect ratio (width / height) ──
+	const FRUIT_ASPECT: Record<FruitType, number> = {
+		apple: 356 / 374,
+		banana: 432 / 351,
+		cherry: 286 / 336,
+		strawberry: 286 / 336,
+		blueberry: 356 / 374,
+		golden_apple: 256 / 380,
+		shield: 860 / 749,
+		star: 611 / 661,
+		rotten: 420 / 470,
+		poison: 542 / 578,
+	};
+
+	/** Compute width & height that fit within `size` while keeping aspect ratio */
+	const fruitDims = (fruit: FruitType, size: number) => {
+		const aspect = FRUIT_ASPECT[fruit] ?? 1;
+		if (aspect >= 1) {
+			// wider than tall — width = size, height scales down
+			return { w: size, h: size / aspect };
+		} else {
+			// taller than wide — height = size, width scales down
+			return { w: size * aspect, h: size };
+		}
+	};
+
+	// ── FruitType → display multiplier value (hundredths) ──
+	const FRUIT_VALUE: Record<FruitType, number> = {
+		apple: 115,
+		banana: 130,
+		cherry: 160,
+		strawberry: 200,
+		blueberry: 300,
+		golden_apple: 500,
+		shield: 100,
+		star: 100,
+		rotten: 80,
+		poison: 50,
+	};
 
 	/** A fruit falling vertically on screen */
 	type FallingFruit = {
@@ -18,16 +72,16 @@
 		y: number;
 		alpha: number;
 		scale: number;
-		radius: number;
+		size: number;
 		start: number;
 		duration: number;
 	};
 
-	/** A floating label after collection/miss */
+	/** A floating multiplier label that rises, grows, and fades */
 	type FloatLabel = {
 		id: number;
 		value: number;
-		kind: 'collected' | 'missed';
+		kind: 'collected' | 'missed' | 'pipe';
 		baseX: number;
 		baseY: number;
 		x: number;
@@ -41,7 +95,12 @@
 	const FALL_DURATION_COLLECTED = 650;
 	const FALL_DURATION_MISSED = 850;
 	const FALL_DURATION_DECOR = 1200;
-	const FLOAT_DURATION = 600;
+	const FLOAT_DURATION_COLLECTED = 1500;
+	const FLOAT_DURATION_MISSED = 1000;
+	const FLOAT_DURATION_PIPE = 1400;
+
+	const FRUIT_SIZE = 80; // game units for collected/missed
+	const FRUIT_SIZE_DECOR = 56;
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
@@ -51,32 +110,12 @@
 	let nextId = 0;
 	let animating = false;
 
-	const fruitLabel = (value: number) => {
+	/** Short badge label for inline display: "x1.5", "x2" */
+	const badgeLabel = (value: number) => {
+		const v = Math.abs(value) / 100;
 		const sign = value < 0 ? '-' : '';
-		return `${sign}${Math.abs(value / 100).toFixed(2)}x`;
-	};
-
-	const fruitColor = (fruit: FruitType, kind: 'collected' | 'missed' | 'decor') => {
-		if (kind === 'missed') return 0xff6b6b;
-		if (kind === 'decor') return 0x7a8ba8;
-		switch (fruit) {
-			case 'banana':
-				return 0xffd166;
-			case 'cherry':
-				return 0xff7aa2;
-			case 'strawberry':
-				return 0xff6b6b;
-			case 'blueberry':
-				return 0x6fa8ff;
-			case 'golden_apple':
-				return 0xffc300;
-			case 'shield':
-				return 0x6ee7ff;
-			case 'star':
-				return 0x9b5de5;
-			default:
-				return 0x9bde7e;
-		}
+		const str = v.toFixed(2).replace(/\.?0+$/, '');
+		return `${sign}x${str}`;
 	};
 
 	const ensureAnimating = () => {
@@ -93,7 +132,9 @@
 
 		// Small X jitter so fruits don't stack in a perfect line
 		const x = BIRD_X + (seed - 0.5) * 40;
-		const startY = -GAME_HEIGHT / 2 - 50;
+		const size = fruit === 'star' ? FRUIT_SIZE * 2 : FRUIT_SIZE;
+		// Start fully off-screen: half the sprite + margin
+		const startY = -GAME_HEIGHT / 2 - size - 20;
 		const endY = stateGame.birdY;
 
 		fallingFruits = [
@@ -101,14 +142,14 @@
 			{
 				id, fruit, value, kind: 'collected',
 				x, startY, endY, y: startY,
-				alpha: 1, scale: 0.5, radius: 20,
+				alpha: 1, scale: 1.0, size,
 				start: Date.now(), duration: FALL_DURATION_COLLECTED,
 			},
 		];
 		ensureAnimating();
 	};
 
-	/** Missed fruit: falls straight down, offset to the side of the bird */
+	/** Missed fruit: falls straight down, offset to the side of the bird — full brightness */
 	const spawnMissed = (fruit: FruitType, value: number) => {
 		const id = nextId++;
 		const seed = seededFloat(id * 53 + 7);
@@ -117,45 +158,48 @@
 		const side = seed > 0.5 ? 1 : -1;
 		const offset = 120 + seededFloat(id * 19 + 3) * 160;
 		const x = BIRD_X + side * offset;
-		const startY = -GAME_HEIGHT / 2 - 50;
-		const endY = GAME_HEIGHT / 2 + 80;
+		const startY = -GAME_HEIGHT / 2 - FRUIT_SIZE - 20;
+		const endY = GAME_HEIGHT / 2 + FRUIT_SIZE + 20;
 
 		fallingFruits = [
 			...fallingFruits,
 			{
 				id, fruit, value, kind: 'missed',
 				x, startY, endY, y: startY,
-				alpha: 1, scale: 0.5, radius: 20,
+				alpha: 1, scale: 1.0, size: FRUIT_SIZE,
 				start: Date.now(), duration: FALL_DURATION_MISSED,
 			},
 		];
 		ensureAnimating();
 	};
 
-	/** Decor/ambient fruit: falls across the field, dim and small */
+	/** Decor/ambient fruit: falls across the field, same look as other fruits */
 	const spawnDecor = (fruit: FruitType) => {
 		const id = nextId++;
 		const seed = seededFloat(id * 61 + 17);
 
 		// Random X across the visible field width
 		const x = (seed - 0.5) * GAME_WIDTH * 0.5;
-		const startY = -GAME_HEIGHT / 2 - 40;
-		const endY = GAME_HEIGHT / 2 + 60;
+		const startY = -GAME_HEIGHT / 2 - FRUIT_SIZE - 20;
+		const endY = GAME_HEIGHT / 2 + FRUIT_SIZE + 20;
 
 		fallingFruits = [
 			...fallingFruits,
 			{
-				id, fruit, value: 0, kind: 'decor',
+				id, fruit, value: FRUIT_VALUE[fruit] ?? 100, kind: 'decor',
 				x, startY, endY, y: startY,
-				alpha: 0.45, scale: 0.7, radius: 14,
+				alpha: 1, scale: 1.0, size: FRUIT_SIZE,
 				start: Date.now(), duration: FALL_DURATION_DECOR,
 			},
 		];
 		ensureAnimating();
 	};
 
-	const spawnFloatLabel = (value: number, kind: 'collected' | 'missed', atX: number, atY: number) => {
+	const spawnFloatLabel = (value: number, kind: 'collected' | 'missed' | 'pipe', atX: number, atY: number) => {
 		const id = nextId++;
+		const duration = kind === 'collected' ? FLOAT_DURATION_COLLECTED
+			: kind === 'pipe' ? FLOAT_DURATION_PIPE
+			: FLOAT_DURATION_MISSED;
 		floatLabels = [
 			...floatLabels,
 			{
@@ -163,7 +207,7 @@
 				baseX: atX, baseY: atY,
 				x: atX, y: atY,
 				alpha: 1, scale: 1,
-				start: Date.now(), duration: FLOAT_DURATION,
+				start: Date.now(), duration,
 			},
 		];
 	};
@@ -187,11 +231,9 @@
 
 				const scale = f.scale;
 
-				// Alpha: decor stays dim; missed fades near bottom
+				// Alpha: decor fades near bottom; missed stays full brightness
 				let alpha = f.alpha;
-				if (f.kind === 'missed' && progress > 0.7) {
-					alpha = (1 - (progress - 0.7) / 0.3);
-				} else if (f.kind === 'decor' && progress > 0.8) {
+				if (f.kind === 'decor' && progress > 0.8) {
 					alpha = f.alpha * (1 - (progress - 0.8) / 0.2);
 				}
 
@@ -208,22 +250,50 @@
 
 		// Spawn float labels for collected fruits that arrived
 		for (const f of completedCollected) {
-			spawnFloatLabel(f.value, 'collected', f.x + 40, f.endY);
+			spawnFloatLabel(f.value, 'collected', f.x, f.endY);
 		}
 
 		// Animate float labels
 		floatLabels = floatLabels
 			.map((fl) => {
 				const progress = Math.min((now - fl.start) / fl.duration, 1);
-				const driftY = fl.kind === 'missed' ? 30 * progress : -40 * progress;
-				const driftX = 50 * progress;
-				return {
-					...fl,
-					x: fl.baseX + driftX,
-					y: fl.baseY + driftY,
-					alpha: 1 - progress,
-					scale: 1 + 0.15 * progress,
-				};
+
+				if (fl.kind === 'collected') {
+					// Collected: rise up, grow 1→2.2x, hold visible then fade
+					const eased = 1 - (1 - progress) * (1 - progress); // ease-out quadratic
+					const fadeStart = 0.5;
+					const alpha = progress < fadeStart ? 1 : 1 - (progress - fadeStart) / (1 - fadeStart);
+					return {
+						...fl,
+						x: fl.baseX,
+						y: fl.baseY - 100 * eased,
+						alpha,
+						scale: 1 + 1.2 * eased,
+					};
+				} else if (fl.kind === 'pipe') {
+					// Pipe: rise up, scale 1→1.8x, hold then fade
+					const eased = 1 - (1 - progress) * (1 - progress);
+					const fadeStart = 0.5;
+					const alpha = progress < fadeStart ? 1 : 1 - (progress - fadeStart) / (1 - fadeStart);
+					return {
+						...fl,
+						x: fl.baseX,
+						y: fl.baseY - 90 * eased,
+						alpha,
+						scale: 1 + 0.8 * eased,
+					};
+				} else {
+					// Missed: drift down-right, hold then fade
+					const fadeStart = 0.4;
+					const alpha = progress < fadeStart ? 1 : 1 - (progress - fadeStart) / (1 - fadeStart);
+					return {
+						...fl,
+						x: fl.baseX + 50 * progress,
+						y: fl.baseY + 30 * progress,
+						alpha,
+						scale: 1 + 0.15 * progress,
+					};
+				}
 			})
 			.filter((fl) => now - fl.start < fl.duration);
 
@@ -235,36 +305,58 @@
 	};
 
 	context.eventEmitter.subscribeOnMount({
-		fruitCollected: (event) => spawnCollected(event.fruit, event.value),
-		fruitMissed: (event) => {
-			spawnMissed(event.fruit, event.value);
-			spawnFloatLabel(event.value, 'missed', BIRD_X + 60, stateGame.birdY + 30);
+		pipePassed: (event) => {
+			if (stateGame.crashed) return;
+			spawnFloatLabel(event.baseMult, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
 			ensureAnimating();
 		},
-		fruitDecor: (event) => spawnDecor(event.fruit),
+		fruitCollected: (event) => {
+			if (stateGame.crashed) return;
+			spawnCollected(event.fruit, event.value);
+		},
+		fruitMissed: (event) => {
+			if (stateGame.crashed) return;
+			// Rotten/poison hit the bird (bad fruit collected); others fly past
+			if (event.fruit === 'rotten' || event.fruit === 'poison') {
+				spawnCollected(event.fruit, event.value);
+			} else {
+				spawnMissed(event.fruit, event.value);
+				spawnFloatLabel(event.value, 'missed', BIRD_X + 60, stateGame.birdY + 30);
+				ensureAnimating();
+			}
+		},
+		fruitDecor: (event) => {
+			if (stateGame.crashed) return;
+			spawnDecor(event.fruit);
+		},
 	});
 </script>
 
 <Container x={boardLayout.x} y={boardLayout.y} scale={boardLayout.scale}>
 	{#each fallingFruits as fruit (fruit.id)}
+		{@const dims = fruitDims(fruit.fruit, fruit.size)}
 		<Container x={fruit.x} y={fruit.y} alpha={fruit.alpha} scale={fruit.scale}>
-			<Graphics
-				draw={(g) => {
-					g.clear();
-					g.circle(0, 0, fruit.radius);
-					g.fill({ color: fruitColor(fruit.fruit, fruit.kind) });
-				}}
+			<!-- Fruit sprite (proportional) -->
+			<Sprite
+				key={FRUIT_KEY[fruit.fruit] ?? 'fruitApple'}
+				width={dims.w}
+				height={dims.h}
+				anchor={0.5}
 			/>
-			{#if fruit.kind !== 'decor'}
+
+			{#if fruit.value !== 0}
+				<!-- Multiplier badge — top-right, flies with the fruit -->
 				<Text
-					anchor={{ x: 0.5, y: 0.5 }}
-					text={fruitLabel(fruit.value)}
+					x={fruit.size * 0.35}
+					y={-fruit.size * 0.55}
+					anchor={{ x: 0, y: 0.5 }}
+					text={badgeLabel(fruit.value)}
 					style={{
 						fontFamily: 'proxima-nova',
-						fontSize: 14,
-						fontWeight: '700',
-						fill: fruit.kind === 'missed' ? 0xffd6d6 : 0xffffff,
-						stroke: { color: 0x0b1633, width: 3 },
+						fontSize: 44,
+						fontWeight: '800',
+						fill: 0xffffff,
+						stroke: { color: 0x0b1633, width: 6 },
 					}}
 				/>
 			{/if}
@@ -275,13 +367,13 @@
 		<Container x={fl.x} y={fl.y} alpha={fl.alpha} scale={fl.scale}>
 			<Text
 				anchor={{ x: 0.5, y: 0.5 }}
-				text={fruitLabel(fl.value)}
+				text={badgeLabel(fl.value)}
 				style={{
 					fontFamily: 'proxima-nova',
-					fontSize: 16,
+					fontSize: fl.kind === 'pipe' ? 38 : 44,
 					fontWeight: '800',
-					fill: fl.kind === 'missed' ? 0xff6b6b : 0x9bde7e,
-					stroke: { color: 0x0b1633, width: 3 },
+					fill: fl.kind === 'collected' ? 0x9bde7e : fl.kind === 'pipe' ? 0xffd166 : 0xff6b6b,
+					stroke: { color: 0x0b1633, width: 6 },
 				}}
 			/>
 		</Container>

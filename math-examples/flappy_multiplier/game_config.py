@@ -64,15 +64,15 @@ class GameConfig(Config):
         }
 
         self.fruit_defs = {
-            "apple": {"value": 105, "kind": "positive"},
-            "banana": {"value": 110, "kind": "positive"},
-            "cherry": {"value": 125, "kind": "positive"},
-            "strawberry": {"value": 150, "kind": "positive"},
-            "blueberry": {"value": 200, "kind": "positive"},
+            "apple": {"value": 115, "kind": "positive"},
+            "banana": {"value": 130, "kind": "positive"},
+            "cherry": {"value": 160, "kind": "positive"},
+            "strawberry": {"value": 200, "kind": "positive"},
+            "blueberry": {"value": 300, "kind": "positive"},
             "golden_apple": {"value": 500, "kind": "positive"},
             "shield": {"value": 100, "kind": "shield"},
             "star": {"value": 100, "kind": "star"},
-            "rotten": {"value": 90, "kind": "negative"},
+            "rotten": {"value": 80, "kind": "negative"},
             "poison": {"value": 50, "kind": "poison"},
         }
 
@@ -88,8 +88,8 @@ class GameConfig(Config):
                 "pipe_range": (6, 6),
                 "pipe_factors": [110, 115, 120, 125, 130, 135],
                 "pipe_random_range": None,
-                "fruit_slots_range": (3, 6),
-                "decor_slots_range": (0, 2),
+                "fruit_slots_range": (0, 2),
+                "decor_slots_range": (0, 1),
                 "fruit_pool": {
                     "apple": 65,
                     "banana": 35,
@@ -108,8 +108,8 @@ class GameConfig(Config):
                 "pipe_range": (8, 8),
                 "pipe_factors": [120, 125, 130, 135, 140, 145, 150, 155],
                 "pipe_random_range": None,
-                "fruit_slots_range": (4, 8),
-                "decor_slots_range": (0, 2),
+                "fruit_slots_range": (1, 2),
+                "decor_slots_range": (0, 1),
                 "fruit_pool": {
                     "apple": 35,
                     "banana": 30,
@@ -130,8 +130,8 @@ class GameConfig(Config):
                 "pipe_range": (10, 10),
                 "pipe_factors": [130, 135, 140, 145, 150, 160, 170, 180, 190, 200],
                 "pipe_random_range": None,
-                "fruit_slots_range": (5, 10),
-                "decor_slots_range": (0, 2),
+                "fruit_slots_range": (1, 3),
+                "decor_slots_range": (0, 1),
                 "fruit_pool": {
                     "apple": 20,
                     "banana": 18,
@@ -157,8 +157,8 @@ class GameConfig(Config):
                 "pipe_range": (15, 15),
                 "pipe_factors": [150, 155, 160, 170, 200, 250, 300, 350, 400, 450],
                 "pipe_random_range": (500, 1000),
-                "fruit_slots_range": (6, 12),
-                "decor_slots_range": (0, 2),
+                "fruit_slots_range": (1, 3),
+                "decor_slots_range": (0, 1),
                 "fruit_pool": {
                     "apple": 15,
                     "banana": 12,

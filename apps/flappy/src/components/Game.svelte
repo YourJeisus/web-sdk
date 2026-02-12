@@ -22,6 +22,10 @@
 	import DifficultySelector from './DifficultySelector.svelte';
 	import BonusOverlay from './BonusOverlay.svelte';
 	import ResultPanel from './ResultPanel.svelte';
+	import EnableSound from './EnableSound.svelte';
+	import Sound from './Sound.svelte';
+
+	let { hideUI = false } = $props();
 
 	const context = getContext();
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
@@ -47,12 +51,14 @@
 	<EnableHotkey />
 	<EnableGameActor />
 	<EnablePixiExtension />
+	<EnableSound />
+	<Sound />
 
 	{#if context.stateLayout.showLoadingScreen}
 		<LoadingScreen onloaded={() => (context.stateLayout.showLoadingScreen = false)} />
 	{:else}
+		<GameField />
 		<MainContainer>
-			<GameField />
 			<PipeManager />
 			<FruitManager />
 			<Bird />
@@ -68,26 +74,28 @@
 		<BonusOverlay />
 		<ResultPanel />
 
+		{#if !hideUI}
 			<UI>
-			{#snippet gameName()}
-				<UiGameName name={gameNameText} />
-			{/snippet}
-			{#snippet logo()}
-				{#if showLogo}
-					<Text
-						anchor={{ x: 1, y: 0 }}
-						text="FLAPPY"
-						style={{
-							fontFamily: 'proxima-nova',
-							fontSize: REM * 2,
-							fontWeight: '700',
-							lineHeight: REM * 2.5,
-							fill: 0xffd166,
-						}}
-					/>
-				{/if}
-			{/snippet}
-		</UI>
+				{#snippet gameName()}
+					<UiGameName name={gameNameText} />
+				{/snippet}
+				{#snippet logo()}
+					{#if showLogo}
+						<Text
+							anchor={{ x: 1, y: 0 }}
+							text="FLAPPY"
+							style={{
+								fontFamily: 'proxima-nova',
+								fontSize: REM * 2,
+								fontWeight: '700',
+								lineHeight: REM * 2.5,
+								fill: 0xffd166,
+							}}
+						/>
+					{/if}
+				{/snippet}
+			</UI>
+		{/if}
 	{/if}
 </App>
 

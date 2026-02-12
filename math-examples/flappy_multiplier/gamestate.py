@@ -77,15 +77,19 @@ class GameState:
         fruit_schedule = {i: [] for i in range(self.passed_pipe_count)}
         decor_schedule = {i: [] for i in range(self.passed_pipe_count)}
         if self.passed_pipe_count > 0:
-            fruit_total = select_fruit_count(self.mode)
-            for _ in range(fruit_total):
-                pipe_index = random.randrange(self.passed_pipe_count)
-                fruit_schedule[pipe_index].append(sample_fruit_name(self.mode))
+            # Max 1 fruit per pipe — shuffle pipe indices, assign one each
+            fruit_total = min(select_fruit_count(self.mode), self.passed_pipe_count)
+            pipe_indices = list(range(self.passed_pipe_count))
+            random.shuffle(pipe_indices)
+            for pipe_index in pipe_indices[:fruit_total]:
+                fruit_schedule[pipe_index] = [sample_fruit_name(self.mode)]
 
-            for pipe_index in range(self.passed_pipe_count):
-                decor_count = select_decor_fruit_count(self.mode)
-                for _ in range(decor_count):
-                    decor_schedule[pipe_index].append(sample_decor_fruit_name(self.mode))
+            # Decor only on pipes that have no fruit
+            decor_total = min(select_decor_fruit_count(self.mode), self.passed_pipe_count)
+            empty_pipes = [i for i in range(self.passed_pipe_count) if not fruit_schedule[i]]
+            random.shuffle(empty_pipes)
+            for pipe_index in empty_pipes[:decor_total]:
+                decor_schedule[pipe_index] = [sample_decor_fruit_name(self.mode)]
 
         for pipe_index in range(self.passed_pipe_count):
             base_mult = self.pipe_multipliers[pipe_index]

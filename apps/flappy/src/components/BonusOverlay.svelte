@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { Container, Graphics, Text } from 'pixi-svelte';
+	import { Container, Sprite, Graphics, Text } from 'pixi-svelte';
+	import { onDestroy } from 'svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 
 	const context = getContext();
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
-	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 
 	const visible = $derived(stateGame.bonus.active);
 	const phase = $derived(stateGame.bonus.phase);
@@ -14,34 +14,78 @@
 	const displayValues = $derived(stateGame.bonus.displayValues);
 	const bonusValue = $derived(stateGame.bonus.value);
 
-	const cardWidth = 120;
-	const cardHeight = 160;
-	const cardGap = 18;
+	// Card sprite dimensions (images are 469x681)
+	const CARD_W = 120;
+	const CARD_H = Math.round(CARD_W * (681 / 469)); // ≈ 174
+	const CARD_GAP = 18;
+	const FLIP_MS = 450;
 
-	// Track which non-picked cards have been revealed (delayed flip)
-	let othersRevealed = $state(false);
+	// Multiplier text centered on card; sublabel below
+	const LABEL_Y = 0;
+	const SUBLABEL_Y = 28;
 
-	// Reset othersRevealed when phase changes
+	// ── Flip animation state ──────────────────────────
+	let flipProgress: number[] = $state([]);
+	let flipStartMs: number[] = $state([]);
+	let rafId = 0;
+
+	// Reset flip state when entering picking phase
 	$effect(() => {
 		if (phase === 'picking') {
-			othersRevealed = false;
+			flipProgress = prizes.map(() => 0);
+			flipStartMs = prizes.map(() => -1);
 		}
 	});
 
-	/**
-	 * Swap display values so the player's chosen card shows the predetermined result.
-	 * All other cards show the remaining prizes in their original positions.
-	 */
-	function createDisplayValues(
-		allPrizes: number[],
-		serverPick: number,
-		playerChoice: number,
-	): number[] {
-		const display = [...allPrizes];
-		if (playerChoice !== serverPick) {
-			[display[playerChoice], display[serverPick]] = [display[serverPick], display[playerChoice]];
+	onDestroy(() => cancelAnimationFrame(rafId));
+
+	function tick() {
+		const now = performance.now();
+		let active = false;
+		for (let i = 0; i < flipProgress.length; i++) {
+			if (flipStartMs[i] < 0 || flipProgress[i] >= 1) continue;
+			active = true;
+			flipProgress[i] = Math.min(1, (now - flipStartMs[i]) / FLIP_MS);
 		}
-		return display;
+		if (active) rafId = requestAnimationFrame(tick);
+	}
+
+	function startFlip(index: number) {
+		flipStartMs[index] = performance.now();
+		cancelAnimationFrame(rafId);
+		rafId = requestAnimationFrame(tick);
+	}
+
+	/** scaleX via cosine — natural card-rotation curve (1→0→1) */
+	function cardScaleX(i: number): number {
+		const t = flipProgress[i] ?? 0;
+		return Math.max(0.01, Math.abs(Math.cos(t * Math.PI)));
+	}
+
+	/** Subtle vertical stretch at midpoint — fake perspective depth */
+	function cardScaleY(i: number): number {
+		const t = flipProgress[i] ?? 0;
+		return 1 + 0.05 * Math.sin(t * Math.PI);
+	}
+
+	/** Small upward bounce during flip */
+	function cardBounceY(i: number): number {
+		const t = flipProgress[i] ?? 0;
+		return -10 * Math.sin(t * Math.PI);
+	}
+
+	/** True once card has passed the edge-on midpoint */
+	function showFront(i: number): boolean {
+		return (flipProgress[i] ?? 0) >= 0.5;
+	}
+
+	// ── Swap logic (illusion of choice) ──────────────
+	function createDisplayValues(all: number[], serverPick: number, playerChoice: number): number[] {
+		const d = [...all];
+		if (playerChoice !== serverPick) {
+			[d[playerChoice], d[serverPick]] = [d[serverPick], d[playerChoice]];
+		}
+		return d;
 	}
 
 	function handleCardClick(index: number) {
@@ -52,50 +96,44 @@
 		stateGame.bonus.displayValues = display;
 		stateGame.bonus.phase = 'reveal';
 
-		// After 800ms, reveal the other cards
+		// 1. Flip picked card immediately
+		startFlip(index);
+
+		// 2. Flip other cards after picked card is done + small gap
 		setTimeout(() => {
-			othersRevealed = true;
+			for (let i = 0; i < prizes.length; i++) {
+				if (i !== index) startFlip(i);
+			}
 		}, 800);
 
-		// After 1600ms total, resolve the pick promise (unblocks bonusEnd handler)
+		// 3. Resolve promise after all animations complete
 		setTimeout(() => {
 			const resolve = stateGame.bonus.pickResolve;
 			if (resolve) {
 				stateGame.bonus.pickResolve = null;
 				resolve();
 			}
-		}, 1600);
+		}, 800 + FLIP_MS + 200);
 	}
 
-	// Helper: is this card the player's pick?
-	function isPicked(index: number): boolean {
-		return index === playerPick;
-	}
-
-	// Helper: should this card show its value?
-	function isRevealed(index: number): boolean {
-		if (phase === 'result') return true;
-		if (phase === 'reveal') {
-			if (isPicked(index)) return true;
-			return othersRevealed;
+	function handleContinue() {
+		if (phase !== 'result') return;
+		const resolve = stateGame.bonus.continueResolve;
+		if (resolve) {
+			stateGame.bonus.continueResolve = null;
+			resolve();
 		}
-		return false;
 	}
-
-	// Card colors
-	const CARD_GOLD = 0xffd166;
-	const CARD_GOLD_INNER = 0xffefb5;
-	const CARD_BLUE = 0x1f3b6b;
-	const CARD_BLUE_INNER = 0x14264d;
-	const CARD_DIM = 0x152a52;
-	const CARD_DIM_INNER = 0x0f1e3d;
 </script>
 
 {#if visible}
 	<Container>
-		<!-- Dark overlay -->
+		<!-- Dark overlay (tappable in result phase) -->
 		<Graphics
 			alpha={0.7}
+			eventMode={phase === 'result' ? 'static' : 'none'}
+			cursor={phase === 'result' ? 'pointer' : 'default'}
+			onpointerdown={phase === 'result' ? handleContinue : undefined}
 			draw={(g) => {
 				g.clear();
 				g.rect(0, 0, canvas.width, canvas.height);
@@ -104,10 +142,26 @@
 		/>
 
 		{#if phase === 'result'}
-			<!-- Result splash: large BONUS text + multiplier value -->
-			<Container x={boardLayout.x} y={boardLayout.y}>
+			<!-- Result board: BONUS! + multiplier + tap to continue -->
+			<Container
+				x={canvas.width / 2}
+				y={canvas.height / 2}
+				eventMode="static"
+				cursor="pointer"
+				onpointerdown={handleContinue}
+			>
+				<!-- Board background -->
+				<Graphics
+					draw={(g) => {
+						g.clear();
+						g.roundRect(-160, -110, 320, 220, 20);
+						g.fill({ color: 0x162044 });
+						g.roundRect(-160, -110, 320, 220, 20);
+						g.stroke({ color: 0xffd166, width: 3 });
+					}}
+				/>
 				<Text
-					y={-50}
+					y={-60}
 					anchor={{ x: 0.5, y: 0.5 }}
 					text="BONUS!"
 					style={{
@@ -118,7 +172,7 @@
 					}}
 				/>
 				<Text
-					y={20}
+					y={10}
 					anchor={{ x: 0.5, y: 0.5 }}
 					text={`x${(bonusValue / 100).toFixed(2)}`}
 					style={{
@@ -128,13 +182,24 @@
 						fill: 0xffffff,
 					}}
 				/>
+				<Text
+					y={75}
+					anchor={{ x: 0.5, y: 0.5 }}
+					text="TAP TO CONTINUE"
+					style={{
+						fontFamily: 'proxima-nova',
+						fontSize: 16,
+						fontWeight: '700',
+						fill: 0x8899bb,
+					}}
+				/>
 			</Container>
 		{:else}
-			<!-- Picking / Reveal phases: show cards -->
-			<Container x={boardLayout.x} y={boardLayout.y}>
-				<!-- Header text -->
+			<!-- Picking / Reveal phases -->
+			<Container x={canvas.width / 2} y={canvas.height / 2}>
+				<!-- Header -->
 				<Text
-					y={-cardHeight / 2 - 50}
+					y={-CARD_H / 2 - 50}
 					anchor={{ x: 0.5, y: 0.5 }}
 					text={phase === 'picking' ? 'PICK A CARD' : 'YOUR PICK'}
 					style={{
@@ -146,55 +211,35 @@
 				/>
 
 				{#each prizes as _, index}
-					{@const revealed = isRevealed(index)}
-					{@const picked = isPicked(index)}
-					{@const displayValue = displayValues[index]}
-					{@const cardX = (index - (prizes.length - 1) / 2) * (cardWidth + cardGap)}
+					{@const cardX = (index - (prizes.length - 1) / 2) * (CARD_W + CARD_GAP)}
+					{@const front = showFront(index)}
+					{@const picked = index === playerPick}
+					{@const sx = cardScaleX(index)}
+					{@const sy = cardScaleY(index)}
+					{@const by = cardBounceY(index)}
+					{@const val = displayValues[index]}
 
 					<Container
 						x={cardX}
-						y={0}
+						y={by}
+						scale={{ x: sx, y: sy }}
 						eventMode={phase === 'picking' ? 'static' : 'none'}
 						cursor={phase === 'picking' ? 'pointer' : 'default'}
 						onpointerdown={() => handleCardClick(index)}
 					>
-						<!-- Card background -->
-						<Graphics
-							draw={(g) => {
-								g.clear();
-								// Outer rect
-								g.roundRect(-cardWidth / 2, -cardHeight / 2, cardWidth, cardHeight, 16);
-								if (revealed && picked) {
-									g.fill({ color: CARD_GOLD });
-								} else if (revealed && !picked) {
-									g.fill({ color: CARD_DIM });
-								} else {
-									g.fill({ color: CARD_BLUE });
-								}
-								// Inner rect
-								g.roundRect(
-									-cardWidth / 2 + 8,
-									-cardHeight / 2 + 8,
-									cardWidth - 16,
-									cardHeight - 16,
-									12,
-								);
-								if (revealed && picked) {
-									g.fill({ color: CARD_GOLD_INNER });
-								} else if (revealed && !picked) {
-									g.fill({ color: CARD_DIM_INNER });
-								} else {
-									g.fill({ color: CARD_BLUE_INNER });
-								}
-							}}
-						/>
-
-						{#if revealed && displayValue != null}
-							<!-- Revealed: show multiplier value -->
+						{#if front && val != null}
+							<!-- Revealed face: card_back sprite (nameplate) + multiplier -->
+							<Sprite
+								key="cardBack"
+								width={CARD_W}
+								height={CARD_H}
+								anchor={0.5}
+								alpha={picked ? 1 : 0.55}
+							/>
 							<Text
-								y={-8}
+								y={LABEL_Y}
 								anchor={{ x: 0.5, y: 0.5 }}
-								text={`${(displayValue / 100).toFixed(2)}x`}
+								text={`${(val / 100).toFixed(2)}x`}
 								style={{
 									fontFamily: 'proxima-nova',
 									fontSize: 24,
@@ -203,7 +248,7 @@
 								}}
 							/>
 							<Text
-								y={32}
+								y={SUBLABEL_Y}
 								anchor={{ x: 0.5, y: 0.5 }}
 								text={picked ? 'YOUR PICK' : 'BONUS'}
 								style={{
@@ -213,18 +258,13 @@
 									fill: picked ? 0x1a1a1a : 0x4a6a9a,
 								}}
 							/>
-						{:else}
-							<!-- Face-down: show "?" -->
-							<Text
-								y={-4}
-								anchor={{ x: 0.5, y: 0.5 }}
-								text="?"
-								style={{
-									fontFamily: 'proxima-nova',
-									fontSize: 48,
-									fontWeight: '900',
-									fill: 0x3a6aaf,
-								}}
+						{:else if !front}
+							<!-- Unrevealed face: card_front sprite (SUPER GAME) -->
+							<Sprite
+								key="cardFront"
+								width={CARD_W}
+								height={CARD_H}
+								anchor={0.5}
 							/>
 						{/if}
 					</Container>
