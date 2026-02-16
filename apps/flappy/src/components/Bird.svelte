@@ -27,7 +27,6 @@
 		PIPE_INTERVAL_MS,
 		PIPE_INTERVAL_MS_FAST,
 		PIPE_SNAP_DISTANCE,
-		PIPE_SPACING,
 		PIPE_WIDTH,
 		POST_CRASH_BOUNCE_DAMPING,
 		POST_CRASH_MAX_ROTATION,
@@ -36,12 +35,73 @@
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
+	const pipeSpacing = $derived(context.stateGameDerived.pipeSpacing());
 
 	import { onDestroy } from 'svelte';
 
-	// Bird sprite dimensions (image is 708x603)
-	const BIRD_SPRITE_W = BIRD_RADIUS * 3.75;
-	const BIRD_SPRITE_H = BIRD_SPRITE_W * (603 / 708);
+	// Bird sprite dimensions — anim: 1000x700, armor: 1621x1144, die: 1148x796
+	const BIRD_SPRITE_W = BIRD_RADIUS * 7.5;
+	const BIRD_SPRITE_H = BIRD_SPRITE_W * (700 / 1000);
+	const BIRD_ARMOR_H = BIRD_SPRITE_W * (1144 / 1621);
+	const BIRD_DIE_H = BIRD_SPRITE_W * (796 / 1148);
+
+	// Wing animation: ping-pong cycle [0,1,2,3,2,1] at ~10fps
+	const ANIM_SEQUENCE = [0, 1, 2, 3, 2, 1];
+	const ANIM_FRAME_MS = 100;
+	const ANIM_KEYS = ['birdAnim0', 'birdAnim1', 'birdAnim2', 'birdAnim3'] as const;
+
+	let animSeqIndex = 0;
+	let animTimer = 0;
+	let currentFrame = $state(0);
+	let armored = $state(false);
+	let armorTimeout: ReturnType<typeof setTimeout> | null = null;
+	let shieldRecoveryTimeout: ReturnType<typeof setTimeout> | null = null;
+
+	const SHIELD_CRASH_DURATION_MS = 500;
+
+	/** Shield crash-and-recover: bird visually crashes, falls, then shield breaks and bird flies back up */
+	const shieldCrashAndRecover = () => {
+		// Phase 1: visual crash (bird falls, rotates — same as normal crash)
+		crashed = true;
+		postCrashActive = true;
+		autopilotActive = false;
+		stateGame.crashed = true;
+		context.eventEmitter.broadcast({ type: 'birdCrash' });
+		context.eventEmitter.broadcast({ type: 'collisionFx' });
+		startPostCrashFall();
+
+		// Phase 2: recovery after brief fall
+		if (shieldRecoveryTimeout) clearTimeout(shieldRecoveryTimeout);
+		shieldRecoveryTimeout = setTimeout(() => {
+			shieldRecoveryTimeout = null;
+
+			// Stop falling
+			postCrashActive = false;
+
+			// Reset crash state
+			crashed = false;
+			stateGame.crashed = false;
+			armored = false;
+			crashModeLocal = null;
+			crashModeChosen = false;
+			stateGame.crashTargetY = null;
+			stateGame.crashStartTime = 0;
+			stateGame.crashDirection = 0;
+			stateGame.crashMode = null;
+
+			// Note: pipesPassed is NOT advanced here — the next pipe event
+			// from the book handles it (the crash pipe becomes a normal pass after gap restoration)
+
+			// Upward impulse — bird springs back to life
+			velocityY = BIRD_FLAP_IMPULSE * 1.5;
+			rotation = -0.6;
+
+			// Restart autopilot
+			startAutopilot();
+
+			context.eventEmitter.broadcast({ type: 'shieldBreak' });
+		}, SHIELD_CRASH_DURATION_MS);
+	};
 
 	let rotation = $state(0);
 	let crashed = $state(false);
@@ -78,7 +138,7 @@
 		return clamp(weighted / FLAP_PRESSURE_MAX_WEIGHT, 0, 1);
 	};
 
-	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * PIPE_SPACING;
+	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
 	const clampIndex = (value: number) =>
 		clamp(value, 0, Math.max(0, stateGame.pipes.length - 1));
 
@@ -86,7 +146,7 @@
 		const interval =
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		const scaled =
-			(PIPE_SPACING * stateGame.speedMultiplier) /
+			(pipeSpacing * stateGame.speedMultiplier) /
 			Math.max(1, interval) /
 			Math.max(0.01, stateBetDerived.timeScale());
 		return scaled * 1000;
@@ -180,7 +240,7 @@
 				nearestX: 0,
 			};
 		}
-		const raw = Math.floor((BIRD_X - stateGame.activePipeX) / PIPE_SPACING);
+		const raw = Math.floor((BIRD_X - stateGame.activePipeX) / pipeSpacing);
 		const currentIndex = clampIndex(raw);
 		const nextIndex = clampIndex(currentIndex + 1);
 		const pipe0 = stateGame.pipes[currentIndex] ?? stateGame.pipes[0];
@@ -205,7 +265,7 @@
 		if (stateGame.crashTargetY === null || stateGame.crashStartTime === 0) return 0;
 		const crashPipeX = pipeXForIndex(stateGame.pipesPassed);
 		const currentDistance = crashPipeX - PIPE_WIDTH / 2 - BIRD_X;
-		const progress = 1 - clamp(currentDistance / PIPE_SPACING, 0, 1);
+		const progress = 1 - clamp(currentDistance / pipeSpacing, 0, 1);
 		return progress;
 	};
 
@@ -310,6 +370,10 @@
 	};
 
 	const triggerCrash = (hit: CrashHit | 'forced' = 'forced') => {
+		// Cancel pending shield timeouts — prevent armor activating on dead bird
+		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+
+		// Position snap — bird visually hits the pipe wall
 		const geometry = getCrashPipeGeometry();
 		if (geometry) {
 			if (hit === 'top') {
@@ -330,6 +394,13 @@
 			}
 			stateGame.birdY = stateGame.birdBaseY;
 		}
+
+		// Shield absorbs — crash visually, then recover
+		if (armored && !crashed) {
+			shieldCrashAndRecover();
+			return;
+		}
+
 		crashed = true;
 		postCrashActive = true;
 		autopilotActive = false;
@@ -343,8 +414,19 @@
 
 	/** Trigger ground crash (bird fell below GROUND_Y) */
 	const triggerGroundCrash = () => {
+		// Snap to ground
 		stateGame.birdBaseY = GROUND_Y;
 		stateGame.birdY = GROUND_Y;
+
+		// Cancel pending shield timeouts — prevent armor activating on dead bird
+		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+
+		// Shield absorbs — crash visually, then recover
+		if (armored && !crashed) {
+			shieldCrashAndRecover();
+			return;
+		}
+
 		crashed = true;
 		postCrashActive = false; // Already at ground
 		autopilotActive = false;
@@ -402,6 +484,8 @@
 		autopilotActive = false;
 		postCrashActive = false;
 		if (rafId) cancelAnimationFrame(rafId);
+		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+		if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
 	});
 
 	const startAutopilot = () => {
@@ -422,6 +506,14 @@
 			const deltaMs = ts - lastTs;
 			lastTs = ts;
 			const dt = Math.min(deltaMs / 1000, 0.05);
+
+			// --- Wing animation frame cycling ---
+			animTimer += deltaMs;
+			if (animTimer >= ANIM_FRAME_MS) {
+				animTimer %= ANIM_FRAME_MS;
+				animSeqIndex = (animSeqIndex + 1) % ANIM_SEQUENCE.length;
+				currentFrame = ANIM_SEQUENCE[animSeqIndex];
+			}
 
 			// --- Phase B: Choose crash mode on first frame with crashTargetY ---
 			if (stateGame.crashTargetY !== null && !crashModeChosen) {
@@ -539,6 +631,12 @@
 
 		stateGame.birdY = stateGame.birdBaseY;
 
+		// Ground collision — bird hit the ground before reaching the pipe
+		if (!crashed && stateGame.birdBaseY >= GROUND_Y) {
+			triggerGroundCrash();
+			return;
+		}
+
 		// Collision detection
 		const hit = checkCrashCollision();
 		if (!crashed && hit) {
@@ -646,6 +744,13 @@
 		birdFlap: () => animateFlap(),
 		birdCrash: () => {
 			if (crashed) return;
+			// Cancel pending shield timeouts — prevent armor activating on dead bird
+			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+			// Shield absorbs external crash signal (safety fallback)
+			if (armored) {
+				shieldCrashAndRecover();
+				return;
+			}
 			crashed = true;
 			autopilotActive = false;
 			stateGame.crashed = true;
@@ -654,11 +759,29 @@
 				startPostCrashFall();
 			}
 		},
+		fruitCollected: (event) => {
+			if (event.fruit === 'shield') {
+				// Don't schedule armor if bird is already crashed
+				if (crashed || stateGame.crashed) return;
+				// Delay armor activation to match fruit fall animation (650ms)
+				if (armorTimeout) clearTimeout(armorTimeout);
+				armorTimeout = setTimeout(() => {
+					// Double-check crash state when timeout fires
+					if (!crashed && !stateGame.crashed) armored = true;
+				}, 650);
+			}
+		},
 		birdReset: () => {
 			crashed = false;
 			postCrashActive = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
+			armored = false;
+			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+			if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
+			animSeqIndex = 0;
+			animTimer = 0;
+			currentFrame = 0;
 			stateGame.birdBaseY = BIRD_BASE_Y;
 			stateGame.birdTargetY = BIRD_BASE_Y;
 			stateGame.birdOffsetY = 0;
@@ -677,6 +800,12 @@
 			postCrashActive = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
+			armored = false;
+			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+			if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
+			animSeqIndex = 0;
+			animTimer = 0;
+			currentFrame = 0;
 			stateGame.crashMode = null;
 			rotation = 0;
 			velocityY = 0;
@@ -697,13 +826,12 @@
 	scale={boardLayout.scale}
 >
 	<Sprite
-		key="bird"
+		key={armored ? 'birdArmor' : crashed ? 'birdDie' : ANIM_KEYS[currentFrame]}
 		x={BIRD_X}
 		y={stateGame.birdY}
 		rotation={rotation}
 		width={BIRD_SPRITE_W}
-		height={BIRD_SPRITE_H}
+		height={armored ? BIRD_ARMOR_H : crashed ? BIRD_DIE_H : BIRD_SPRITE_H}
 		anchor={0.5}
-		tint={crashed ? 0xff5a5a : 0xffffff}
 	/>
 </Container>

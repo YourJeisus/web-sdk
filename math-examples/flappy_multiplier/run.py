@@ -21,7 +21,7 @@ except ImportError:
     print("Install with: pip install zstandard")
 
 from game_config import config
-from gamestate import GameState
+from gamestate import GameState, WEIGHTS_FILE
 
 
 DEV_CONFIG = {
@@ -282,10 +282,21 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str) -> Dict[str, An
     max_payout = max(payouts)
     avg_win = sum(wins) / len(wins) / 100 if wins else 0
 
+    # Base/Bonus RTP decomposition
+    total_bonus_payout = 0
+    for book in books:
+        for event in book["events"]:
+            if event["type"] == "bonusEnd":
+                total_bonus_payout += event["value"]
+    bonus_rtp = (total_bonus_payout / 100) / num_sims * 100
+    base_rtp = rtp - bonus_rtp
+
     stats = {
         "mode": mode,
         "num_simulations": num_sims,
         "rtp_percent": round(rtp, 2),
+        "base_rtp_percent": round(base_rtp, 2),
+        "bonus_rtp_percent": round(bonus_rtp, 2),
         "hit_rate_percent": round(hit_rate, 2),
         "max_payout_x": max_payout / 100,
         "avg_win_x": round(avg_win, 2),
@@ -307,7 +318,9 @@ def print_statistics(stats: Dict[str, Any]) -> None:
     print(f"Flappy Multiplier Statistics - Mode: {stats['mode']}")
     print("=" * 60)
     print(f"Simulations: {stats['num_simulations']:,}")
-    print(f"RTP: {stats['rtp_percent']:.2f}%")
+    print(f"Total RTP: {stats['rtp_percent']:.2f}%")
+    print(f"  Base RTP:  {stats['base_rtp_percent']:.2f}%")
+    print(f"  Bonus RTP: {stats['bonus_rtp_percent']:.2f}%")
     print(f"Hit Rate: {stats['hit_rate_percent']:.2f}%")
     print(f"Max Payout: {stats['max_payout_x']:.2f}x")
     print(f"Average Win: {stats['avg_win_x']:.2f}x")
@@ -363,12 +376,32 @@ def write_config_files() -> None:
     print(f"Wrote config files to {LIBRARY_DIR / 'configs'}")
 
 
+def run_calibration():
+    """Run RTP calibration to generate crash_weights.json if missing or forced."""
+    from rtp_calibrator import calibrate_all_modes
+    if not WEIGHTS_FILE.exists():
+        print("\n--- Running RTP Calibration (crash_weights.json not found) ---")
+        calibrate_all_modes(samples=5000)
+    else:
+        print(f"\nUsing existing crash weights from {WEIGHTS_FILE}")
+        print("  (Delete crash_weights.json to force re-calibration)")
+
+
 def main():
     print()
     print("=" * 60)
     print("Flappy Multiplier")
     print("Stake Engine Math SDK Simulation Runner")
     print("=" * 60)
+
+    # Calibration phase: ensure crash_weights.json exists
+    if "--calibrate" in sys.argv:
+        from rtp_calibrator import calibrate_all_modes
+        samples = 10000 if "--production" in sys.argv or "-p" in sys.argv else 5000
+        print(f"\n--- Forced RTP Calibration ({samples} samples) ---")
+        calibrate_all_modes(samples=samples)
+    else:
+        run_calibration()
 
     modes_info = {}
     all_stats = []
@@ -403,14 +436,17 @@ def main():
         print("Lookup table weights remain at 1 (pre-optimization).")
 
     if run_conditions["run_analysis"]:
+        target = config.rtp * 100
         print()
         print("--- Analysis Summary ---")
+        print(f"Target RTP: {target:.1f}% (±0.5%)")
         for stats in all_stats:
-            rtp_status = "OK" if 96.5 <= stats["rtp_percent"] <= 97.5 else "NEEDS ADJUSTMENT"
+            rtp_status = "OK" if target - 0.5 <= stats["rtp_percent"] <= target + 0.5 else "NEEDS ADJUSTMENT"
             hit_status = "OK" if stats["hit_rate_percent"] >= 5 else "NEEDS ADJUSTMENT"
             print(
-                f"Mode {stats['mode']}: RTP={stats['rtp_percent']:.2f}% [{rtp_status}], "
-                f"Hit Rate={stats['hit_rate_percent']:.2f}% [{hit_status}]"
+                f"Mode {stats['mode']}: RTP={stats['rtp_percent']:.2f}% "
+                f"(base={stats['base_rtp_percent']:.2f}%, bonus={stats['bonus_rtp_percent']:.2f}%) "
+                f"[{rtp_status}], Hit Rate={stats['hit_rate_percent']:.2f}% [{hit_status}]"
             )
 
     print()

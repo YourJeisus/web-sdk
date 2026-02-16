@@ -1,5 +1,5 @@
 import type { GameMode, SpeedProfile } from './typesBookEvent';
-import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH, GROUND_SURFACE_Y, GROUND_TILE_HEIGHT, PIPE_GAP_START, PIPE_GAP_GROUND_MARGIN, PIPE_GAP_CEILING_MARGIN } from './constants';
+import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH, GROUND_SURFACE_Y, GROUND_TILE_HEIGHT, PIPE_GAP_START, PIPE_GAP_GROUND_MARGIN, PIPE_GAP_CEILING_MARGIN, PIPE_SPACING } from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { seededFloat } from './helpers';
 
@@ -65,7 +65,15 @@ export const stateGame = $state({
 	speedMultiplier: 1,
 });
 
+// Desktop pipe spacing: 1.5x wider than mobile/portrait
+const DESKTOP_PIPE_SPACING_MULT = 1.5;
+
 export const stateGameDerived = {
+	/** Effective pipe spacing — 1.5x on desktop/landscape/tablet, base on portrait */
+	pipeSpacing: (): number => {
+		const lt = stateLayoutDerived.layoutType();
+		return lt === 'portrait' ? PIPE_SPACING : PIPE_SPACING * DESKTOP_PIPE_SPACING_MULT;
+	},
 	pipeGapForIndex: (index: number) => {
 		const seed = seededFloat(index * 97 + 13 + stateGame.roundSeed);
 		const halfGap = PIPE_GAP_START / 2;

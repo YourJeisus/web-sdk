@@ -2,6 +2,7 @@
 	import { onMount, onDestroy } from 'svelte';
 
 	import { getContextEventEmitter } from 'utils-event-emitter';
+	import { stateConfig } from 'state-shared';
 
 	import type { EmitterEventHotKey } from '../types';
 
@@ -16,6 +17,7 @@
 		if (getValidElement(e)) {
 			const isSpace = e.key === ' ';
 			const key = isSpace ? 'Space' : e.key;
+			if (key === 'Space' && stateConfig.jurisdiction.disabledSpacebar) return;
 			if (PREVENT_DEFAULT_KEYS.includes(key)) e.preventDefault();
 			if (key) context.eventEmitter.broadcast({ type: 'hotKey', key, action: 'keyDown' });
 		}
@@ -25,6 +27,7 @@
 		if (getValidElement(e)) {
 			const isSpace = e.key === ' ';
 			const key = isSpace ? 'Space' : e.key;
+			if (key === 'Space' && stateConfig.jurisdiction.disabledSpacebar) return;
 			if (PREVENT_DEFAULT_KEYS.includes(key)) e.preventDefault();
 			if (key) context.eventEmitter.broadcast({ type: 'hotKey', key, action: 'keyUp' });
 		}

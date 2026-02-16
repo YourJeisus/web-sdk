@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { Container, Sprite, Text } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { BIRD_X, GAME_HEIGHT, GAME_WIDTH } from '../game/constants';
+	import BitmapNumber from './BitmapNumber.svelte';
 	import type { FruitType } from '../game/typesBookEvent';
 	import { seededFloat } from '../game/helpers';
 
@@ -28,7 +29,7 @@
 		strawberry: 286 / 336,
 		blueberry: 356 / 374,
 		golden_apple: 256 / 380,
-		shield: 860 / 749,
+		shield: 1070 / 1384,
 		star: 611 / 661,
 		rotten: 420 / 470,
 		poison: 542 / 578,
@@ -99,8 +100,8 @@
 	const FLOAT_DURATION_MISSED = 1000;
 	const FLOAT_DURATION_PIPE = 1400;
 
-	const FRUIT_SIZE = 80; // game units for collected/missed
-	const FRUIT_SIZE_DECOR = 56;
+	const FRUIT_SIZE = 110; // game units for collected/missed
+	const FRUIT_SIZE_DECOR = 78;
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
@@ -223,11 +224,17 @@
 				const raw = (now - f.start) / f.duration;
 				const progress = Math.min(raw, 1);
 
+				// Collected fruits: track bird's current Y (homing effect)
+				let endY = f.endY;
+				if (f.kind === 'collected') {
+					endY = stateGame.birdY;
+				}
+
 				// Ease-in for collected (accelerating fall), linear for others
 				const t = f.kind === 'collected' ? progress * progress : progress;
 
 				// Straight vertical interpolation
-				const y = f.startY + (f.endY - f.startY) * t;
+				const y = f.startY + (endY - f.startY) * t;
 
 				const scale = f.scale;
 
@@ -238,10 +245,10 @@
 				}
 
 				if (progress >= 1 && f.kind === 'collected') {
-					completedCollected.push(f);
+					completedCollected.push({ ...f, endY });
 				}
 
-				return { ...f, y, scale, alpha };
+				return { ...f, y, endY, scale, alpha };
 			})
 			.filter((f) => {
 				const raw = (now - f.start) / f.duration;
@@ -346,36 +353,22 @@
 
 			{#if fruit.value !== 0}
 				<!-- Multiplier badge — top-right, flies with the fruit -->
-				<Text
-					x={fruit.size * 0.35}
-					y={-fruit.size * 0.55}
-					anchor={{ x: 0, y: 0.5 }}
-					text={badgeLabel(fruit.value)}
-					style={{
-						fontFamily: 'proxima-nova',
-						fontSize: 44,
-						fontWeight: '800',
-						fill: 0xffffff,
-						stroke: { color: 0x0b1633, width: 6 },
-					}}
-				/>
+				<Container x={fruit.size * 0.35} y={-fruit.size * 0.55 - 25}>
+					<BitmapNumber text={badgeLabel(fruit.value)} height={50} />
+				</Container>
 			{/if}
 		</Container>
 	{/each}
 
 	{#each floatLabels as fl (fl.id)}
 		<Container x={fl.x} y={fl.y} alpha={fl.alpha} scale={fl.scale}>
-			<Text
-				anchor={{ x: 0.5, y: 0.5 }}
-				text={badgeLabel(fl.value)}
-				style={{
-					fontFamily: 'proxima-nova',
-					fontSize: fl.kind === 'pipe' ? 38 : 44,
-					fontWeight: '800',
-					fill: fl.kind === 'collected' ? 0x9bde7e : fl.kind === 'pipe' ? 0xffd166 : 0xff6b6b,
-					stroke: { color: 0x0b1633, width: 6 },
-				}}
-			/>
+			<Container y={-22}>
+				<BitmapNumber
+					text={badgeLabel(fl.value)}
+					height={45}
+					anchor={0.5}
+				/>
+			</Container>
 		</Container>
 	{/each}
 </Container>

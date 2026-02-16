@@ -3,6 +3,7 @@
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { stateBetDerived, stateBet, stateConfig } from 'state-shared';
 	import { getContext } from '../game/context';
+	import { i18nDerived } from '../i18n/i18nDerived';
 
 	const context = getContext();
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
@@ -38,7 +39,7 @@
 		stateBetDerived.updateIsTurbo(!stateBet.isTurbo, { persistent: true });
 	};
 
-	const speedLabel = $derived(stateBet.isTurbo ? 'FAST' : 'SPEED');
+	const speedLabel = $derived(stateBet.isTurbo ? i18nDerived.fast() : i18nDerived.speed());
 	const speedDisabled = $derived(stateConfig.jurisdiction.disabledTurbo);
 
 	const shouldIgnoreKey = (event: KeyboardEvent) => {
@@ -74,12 +75,12 @@
 		}}
 	/>
 	<Text
-		text="FLAP"
+		text={i18nDerived.flap()}
 		anchor={{ x: 0.5, y: 0.5 }}
 		style={{
 			fontFamily: 'proxima-nova',
 			fontSize: 22,
-			fontWeight: '800',
+			fontWeight: '700',
 			fill: 0x0b1633,
 		}}
 	/>

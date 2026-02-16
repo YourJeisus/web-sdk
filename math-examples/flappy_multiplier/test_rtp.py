@@ -53,6 +53,7 @@ def run_rtp_test(num_simulations: int = 1000, mode: str = None, verbose: bool = 
     print(f"RTP: {rtp:.2f}%")
     print(f"Target RTP: {target_rtp:.2f}% (±0.5%)")
     print(f"RTP Status: {'OK' if target_rtp - 0.5 <= rtp <= target_rtp + 0.5 else 'NEEDS ADJUSTMENT'}")
+    print(f"Note: High-volatility modes (expert) require 500k+ sims to converge")
 
     print()
     print(f"Hit Rate: {hit_rate:.1f}%")

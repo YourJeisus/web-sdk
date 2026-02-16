@@ -1,23 +1,26 @@
 <script lang="ts">
-	import { Sprite, Container, Text } from 'pixi-svelte';
+	import { Sprite, Container } from 'pixi-svelte';
 	import { onDestroy } from 'svelte';
 	import { stateBetDerived } from 'state-shared';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import {
-		GAME_WIDTH,
-		PIPE_PADDING_X,
-		PIPE_SPACING,
+		BIRD_X,
 		PIPE_INTERVAL_MS,
 		PIPE_INTERVAL_MS_FAST,
 		PIPE_WIDTH,
 		GROUND_TILE_HEIGHT,
 		GROUND_SURFACE_Y,
 	} from '../game/constants';
+	import BitmapNumber from './BitmapNumber.svelte';
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
-	const layoutType = $derived(context.stateLayoutDerived.layoutType());
+	const mainLayout = $derived(context.stateLayoutDerived.mainLayout());
+	const pipeSpacing = $derived(context.stateGameDerived.pipeSpacing());
+
+	// Actual visible half-width in design space (wider than GAME_WIDTH on desktop due to height-constrained scaling)
+	const visibleHalfW = $derived(mainLayout.width / (2 * boardLayout.scale));
 
 	// Monolithic pipe sprite: 311x1472 px. Scale to match PIPE_WIDTH in game units.
 	const PIPE_IMG_W = 311;
@@ -32,20 +35,21 @@
 	const GROUND_SCALE = GROUND_TILE_HEIGHT / GROUND_IMG_H;
 	const GROUND_TILE_GU_W = GROUND_IMG_W * GROUND_SCALE;
 
-	// How many ground tiles needed to cover visible width + buffer
-	const GROUND_TILE_COUNT = Math.ceil(GAME_WIDTH / GROUND_TILE_GU_W) + 3;
+	// Ground tile count is computed reactively based on actual visible width
 
-	const getRightMargin = () =>
-		layoutType === 'landscape' ? 220 : layoutType === 'portrait' ? 160 : 0;
-
-	const getStartX = () => GAME_WIDTH / 2 + PIPE_PADDING_X - getRightMargin();
-	const getEndX = () => -GAME_WIDTH / 2 - PIPE_PADDING_X;
+	// Pipe visibility bounds: use actual visible width so pipes scroll in from off-screen
+	const getStartX = () => visibleHalfW + PIPE_WIDTH;
+	const getEndX = () => -(visibleHalfW + PIPE_WIDTH);
 
 	const getScrollSpeed = () => {
 		const interval =
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		return (PIPE_SPACING * stateGame.speedMultiplier) / Math.max(1, interval) / stateBetDerived.timeScale();
+		return (pipeSpacing * stateGame.speedMultiplier) / Math.max(1, interval) / stateBetDerived.timeScale();
 	};
+
+	// Label fade distance: how many px of scrolling to fully fade the label after passing
+	const LABEL_FADE_PX = 300;
+	const easeOut = (t: number) => 1 - (1 - t) * (1 - t);
 
 	let rafId = 0;
 	let lastTs = 0;
@@ -89,7 +93,7 @@
 		rafId = requestAnimationFrame(tick);
 	}
 
-	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * PIPE_SPACING;
+	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
 
 	const visiblePipes = $derived(
 		stateGame.pipes
@@ -97,14 +101,14 @@
 			.filter((pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH),
 	);
 
-	// Ground tile X positions — derived from scroll offset
-	const halfW = GAME_WIDTH / 2;
+	// Ground tile X positions — derived from scroll offset and actual visible width
 	const groundTileXs = $derived.by(() => {
-		// Compute scroll offset modulo tile width
+		const halfVisible = visibleHalfW;
 		const scrollOffset = ((stateGame.activePipeX % GROUND_TILE_GU_W) + GROUND_TILE_GU_W) % GROUND_TILE_GU_W;
+		const tileCount = Math.ceil((halfVisible * 2) / GROUND_TILE_GU_W) + 3;
 		const xs: number[] = [];
-		for (let i = -1; i < GROUND_TILE_COUNT; i++) {
-			xs.push(-halfW + scrollOffset + i * GROUND_TILE_GU_W);
+		for (let i = -1; i < tileCount; i++) {
+			xs.push(-halfVisible + scrollOffset + i * GROUND_TILE_GU_W);
 		}
 		return xs;
 	});
@@ -144,21 +148,25 @@
 			zIndex={5}
 		/>
 
-		<!-- Multiplier label in gap center -->
-		<Text
-			x={pipe.x}
-			y={pipe.gapY}
-			anchor={{ x: 0.5, y: 0.5 }}
-			text={`${(pipe.baseMult / 100).toFixed(2)}x`}
-			style={{
-				fontFamily: 'proxima-nova',
-				fontSize: 26,
-				fontWeight: '700',
-				fill: 0xffffff,
-				stroke: { color: 0x0b1633, width: 3 },
-			}}
-			zIndex={6}
-		/>
+		<!-- Multiplier label — fades out as pipe scrolls past bird -->
+		{@const passed = pipe.index < stateGame.pipesPassed}
+		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipe.x) / LABEL_FADE_PX) : 0}
+		{@const fadeT = easeOut(fadeRaw)}
+		{#if fadeT < 1}
+			<Container
+				x={pipe.x}
+				y={pipe.gapY - fadeT * 100 - 35}
+				alpha={1 - fadeT}
+				scale={1 + fadeT * 0.3}
+				zIndex={6}
+			>
+				<BitmapNumber
+					text={`${(pipe.baseMult / 100).toFixed(2)}x`}
+					height={70}
+					anchor={0.5}
+				/>
+			</Container>
+		{/if}
 	{/each}
 
 	<!-- GROUND TILES: scrolling textured surface, rendered on top of pipes -->

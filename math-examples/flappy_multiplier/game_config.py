@@ -46,7 +46,7 @@ class GameConfig(Config):
         self.working_name = "Flappy Multiplier"
         self.version = "0.0.1"
         self.provider_number = 1
-        self.rtp = 0.97
+        self.rtp = 0.96
         self.default_mode = "easy"
 
         self.max_win_by_mode = {

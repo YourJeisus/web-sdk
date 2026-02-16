@@ -1,0 +1,43 @@
+export default {
+	// Game identity
+	FLAPPY: 'FLAPPY',
+	FLAPPY_MULTIPLIER: 'Flappy Multiplier',
+	// Buttons
+	FLAP: 'ВЗМАХ',
+	SPEED: 'СКОРОСТЬ',
+	FAST: 'БЫСТРО',
+	// Modes
+	EASY: 'Лёгкий',
+	MEDIUM: 'Средний',
+	HARD: 'Сложный',
+	EXPERT: 'Эксперт',
+	// HUD
+	MODE: 'РЕЖИМ',
+	MULTI: 'МУЛЬТ',
+	PIPES: 'ТРУБЫ',
+	FRUITS: 'ФРУКТЫ',
+	// Win labels
+	NICE_WIN: 'НЕПЛОХО',
+	GREAT_WIN: 'ОТЛИЧНО',
+	BIG_WIN: 'МЕГА ВЫИГРЫШ',
+	MEGA_WIN: 'СУПЕР ВЫИГРЫШ',
+	TOTAL_WIN: 'ИТОГО',
+	// Bonus
+	BONUS: 'БОНУС!',
+	PICK_A_CARD: 'ВЫБЕРИ КАРТУ',
+	YOUR_PICK: 'ТВОЙ ВЫБОР',
+	TAP_TO_CONTINUE: 'НАЖМИ ДЛЯ ПРОДОЛЖЕНИЯ',
+	BONUS_LABEL: 'БОНУС',
+	// Loading
+	LOADING: 'Загрузка...',
+	CLICK_TO_CONTINUE: 'Нажмите в любое место для продолжения',
+	// Ticker
+	EASY_MODE: 'ЛЁГКИЙ РЕЖИМ',
+	MEDIUM_MODE: 'СРЕДНИЙ РЕЖИМ',
+	HARD_MODE: 'СЛОЖНЫЙ РЕЖИМ',
+	EXPERT_MODE: 'РЕЖИМ ЭКСПЕРТ',
+	FLY_SAFE: 'ЛЕТИ БЕЗОПАСНО',
+	GOOD_LUCK: 'УДАЧИ',
+	HOLD_ON: 'ДЕРЖИСЬ',
+	FULL_FOCUS: 'ПОЛНЫЙ ФОКУС',
+};

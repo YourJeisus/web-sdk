@@ -9,9 +9,11 @@
 </script>
 
 <script lang="ts">
-	import { Graphics, Container, Text, REM } from 'pixi-svelte';
+	import { Sprite, Container, Text, REM } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { WIN_LEVELS } from '../game/constants';
+	import { i18nDerived } from '../i18n/i18nDerived';
+	import BitmapNumber from './BitmapNumber.svelte';
 
 	const context = getContext();
 
@@ -87,88 +89,66 @@
 
 	const canvasSizes = $derived(context.stateLayoutDerived.canvasSizes());
 
-	// Win level colors
-	const winColors = {
-		0: 0xffffff,
-		1: 0x00ff00, // Small - green
-		2: 0x00bfff, // Medium - cyan
-		3: 0xffd700, // Big - gold
-		4: 0xff00ff, // Mega - magenta
-	};
+	// Win label color (warm brown, contrasts with gold board)
+	const WIN_LABEL_COLOR = 0x8b4513;
 
-	const winLabels = {
+	const winLabels = $derived({
 		0: '',
-		1: 'NICE WIN',
-		2: 'GREAT WIN',
-		3: 'BIG WIN',
-		4: 'MEGA WIN',
-	};
+		1: i18nDerived.niceWin(),
+		2: i18nDerived.greatWin(),
+		3: i18nDerived.bigWin(),
+		4: i18nDerived.megaWin(),
+	});
 
 	const panelScale = $derived(winLevel >= WIN_LEVELS.BIG ? 1 + Math.sin(pulseTime * 3) * 0.05 : 1);
-	const panelColor = $derived(winColors[winLevel] || 0xffffff);
+
+	// Board inner content area (inside gold frame)
+	const BOARD_W = 500;
+	const BOARD_H = 315;
+	const INNER_W = 400; // usable content width
+
+	// Scale BitmapNumber to fit within board
+	const numberText = $derived(`${displayAmount.toFixed(2)}x`);
+	const baseHeight = $derived(winLevel >= WIN_LEVELS.BIG ? 70 : 60);
+	const numberScale = $derived.by(() => {
+		// Estimate total width: each char ≈ 0.8 * height, dot/x slightly different
+		const charCount = numberText.length;
+		const estimatedWidth = charCount * baseHeight * 0.72;
+		if (estimatedWidth > INNER_W) {
+			return INNER_W / estimatedWidth;
+		}
+		return 1;
+	});
 </script>
 
 {#if visible && amount > 0}
 	<Container x={canvasSizes.width / 2} y={canvasSizes.height / 2} scale={panelScale}>
-		<!-- Panel background -->
-		<Graphics
-			alpha={0.9}
-			draw={(g) => {
-				g.clear();
-				g.roundRect(-200, -80, 400, 160, 20);
-				g.fill({ color: 0x1a1a2e });
-				g.stroke({ color: panelColor, width: 4 });
-			}}
-		/>
+		<!-- Gold table background -->
+		<Sprite key="tableWin" width={BOARD_W} height={BOARD_H} anchor={0.5} />
 
-		<!-- Win level label -->
+		<!-- Win level label (above multiplier) -->
 		{#if winLevel > 0}
 			<Text
-				y={-45}
+				y={0}
 				anchor={{ x: 0.5, y: 0.5 }}
 				text={winLabels[winLevel]}
 				style={{
-					fontFamily: 'proxima-nova',
-					fontSize: REM * 1.5,
-					fontWeight: '900',
-					fill: panelColor,
+					fontFamily: 'Bungee',
+					fontSize: REM * 1.8,
+					fontWeight: '400',
+					fill: 0x8b4513,
 					letterSpacing: 3,
 				}}
 			/>
 		{/if}
 
-		<!-- Amount display -->
-		<Text
-			y={winLevel > 0 ? 10 : 0}
-			anchor={{ x: 0.5, y: 0.5 }}
-			text={`${displayAmount.toFixed(2)}x`}
-			style={{
-				fontFamily: 'proxima-nova',
-				fontSize: REM * (winLevel >= WIN_LEVELS.BIG ? 4 : 3),
-				fontWeight: '900',
-				fill: panelColor,
-				dropShadow: {
-					color: 0x000000,
-					blur: 10,
-					distance: 3,
-				},
-			}}
-		/>
-
-		<!-- Final indicator -->
-		{#if isFinal}
-			<Text
-				y={55}
-				anchor={{ x: 0.5, y: 0.5 }}
-				text="TOTAL WIN"
-				style={{
-					fontFamily: 'proxima-nova',
-					fontSize: REM * 1,
-					fontWeight: '600',
-					fill: 0xaaaaaa,
-					letterSpacing: 2,
-				}}
+		<!-- Bitmap multiplier display -->
+		<Container y={winLevel > 0 ? 25 : -15} x={0} scale={numberScale}>
+			<BitmapNumber
+				text={numberText}
+				height={baseHeight}
+				anchor={0.5}
 			/>
-		{/if}
+		</Container>
 	</Container>
 {/if}

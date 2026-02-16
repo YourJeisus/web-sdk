@@ -21,6 +21,7 @@ export type BookEventRoundStart = {
 	pipeCount: number;
 	speedProfile: SpeedProfile;
 	pipeMultipliers?: number[];
+	shieldCrashPipe?: number;
 };
 
 export type BookEventPipe = {
@@ -65,6 +66,11 @@ export type BookEventBonusEnd = {
 	value: number;
 };
 
+export type BookEventShieldCrash = {
+	index: number;
+	type: 'shieldCrash';
+};
+
 export type BookEventEndRound = {
 	index: number;
 	type: 'endRound';
@@ -92,6 +98,7 @@ export type BookEvent =
 	| BookEventFruitDecor
 	| BookEventBonusStart
 	| BookEventBonusEnd
+	| BookEventShieldCrash
 	| BookEventEndRound
 	| BookEventSetWin
 	| BookEventFinalWin;

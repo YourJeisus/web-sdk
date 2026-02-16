@@ -1,0 +1,43 @@
+export default {
+	// Game identity
+	FLAPPY: 'FLAPPY',
+	FLAPPY_MULTIPLIER: 'Flappy Multiplier',
+	// Buttons
+	FLAP: 'ÇIRP',
+	SPEED: 'HIZ',
+	FAST: 'HIZLI',
+	// Modes
+	EASY: 'Kolay',
+	MEDIUM: 'Orta',
+	HARD: 'Zor',
+	EXPERT: 'Uzman',
+	// HUD
+	MODE: 'MOD',
+	MULTI: 'ÇARPAN',
+	PIPES: 'BORULAR',
+	FRUITS: 'MEYVELER',
+	// Win labels
+	NICE_WIN: 'İYİ KAZANÇ',
+	GREAT_WIN: 'HARİKA KAZANÇ',
+	BIG_WIN: 'BÜYÜK KAZANÇ',
+	MEGA_WIN: 'MEGA KAZANÇ',
+	TOTAL_WIN: 'TOPLAM KAZANÇ',
+	// Bonus
+	BONUS: 'BONUS!',
+	PICK_A_CARD: 'BİR KART SEÇ',
+	YOUR_PICK: 'SEÇİMİN',
+	TAP_TO_CONTINUE: 'DEVAM ETMEK İÇİN DOKUN',
+	BONUS_LABEL: 'BONUS',
+	// Loading
+	LOADING: 'Yükleniyor...',
+	CLICK_TO_CONTINUE: 'Devam etmek için herhangi bir yere tıklayın',
+	// Ticker
+	EASY_MODE: 'KOLAY MOD',
+	MEDIUM_MODE: 'ORTA MOD',
+	HARD_MODE: 'ZOR MOD',
+	EXPERT_MODE: 'UZMAN MOD',
+	FLY_SAFE: 'GÜVENLİ UÇ',
+	GOOD_LUCK: 'İYİ ŞANSLAR',
+	HOLD_ON: 'DAYANIN',
+	FULL_FOCUS: 'TAM ODAK',
+};

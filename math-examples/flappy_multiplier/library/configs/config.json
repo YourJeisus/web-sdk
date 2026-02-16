@@ -1,0 +1,29 @@
+{
+  "gameId": "flappy_multiplier",
+  "betModes": [
+    {
+      "name": "easy",
+      "cost": 1.0,
+      "maxWin": 50,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "medium",
+      "cost": 1.0,
+      "maxWin": 250,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "hard",
+      "cost": 1.0,
+      "maxWin": 2500,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "expert",
+      "cost": 1.0,
+      "maxWin": 50000,
+      "targetRtp": 0.96
+    }
+  ]
+}

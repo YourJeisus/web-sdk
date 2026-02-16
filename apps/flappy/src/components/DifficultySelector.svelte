@@ -2,9 +2,16 @@
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { stateBet } from 'state-shared';
 	import { getContext } from '../game/context';
+	import { i18nDerived } from '../i18n/i18nDerived';
 
 	const context = getContext();
 	const modes = ['easy', 'medium', 'hard', 'expert'] as const;
+	const modeLabels: Record<string, () => string> = {
+		easy: i18nDerived.easy,
+		medium: i18nDerived.medium,
+		hard: i18nDerived.hard,
+		expert: i18nDerived.expert,
+	};
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
@@ -45,7 +52,7 @@
 				}}
 			/>
 			<Text
-				text={mode.toUpperCase()}
+				text={modeLabels[mode]()}
 				anchor={{ x: 0.5, y: 0.5 }}
 				style={{
 					fontFamily: 'proxima-nova',

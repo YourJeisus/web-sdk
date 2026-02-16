@@ -97,6 +97,14 @@ def bonus_end_event(index: int, bonus_id: int, value: int) -> Dict:
     }
 
 
+def shield_crash_event(index: int, base_mult: int) -> Dict:
+    return {
+        "index": index,
+        "type": "shieldCrash",
+        "baseMult": base_mult,
+    }
+
+
 def end_round_event(index: int, payout_multiplier: int) -> Dict:
     return {
         "index": index,

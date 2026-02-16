@@ -1,0 +1,43 @@
+export default {
+	// Game identity
+	FLAPPY: 'FLAPPY',
+	FLAPPY_MULTIPLIER: 'Flappy Multiplier',
+	// Buttons
+	FLAP: 'ALETEAR',
+	SPEED: 'VELOCIDAD',
+	FAST: 'RÁPIDO',
+	// Modes
+	EASY: 'Fácil',
+	MEDIUM: 'Medio',
+	HARD: 'Difícil',
+	EXPERT: 'Experto',
+	// HUD
+	MODE: 'MODO',
+	MULTI: 'MULTI',
+	PIPES: 'TUBOS',
+	FRUITS: 'FRUTAS',
+	// Win labels
+	NICE_WIN: 'BUENA GANANCIA',
+	GREAT_WIN: 'GRAN GANANCIA',
+	BIG_WIN: 'MEGA GANANCIA',
+	MEGA_WIN: 'SUPER GANANCIA',
+	TOTAL_WIN: 'GANANCIA TOTAL',
+	// Bonus
+	BONUS: '¡BONUS!',
+	PICK_A_CARD: 'ELIGE UNA CARTA',
+	YOUR_PICK: 'TU ELECCIÓN',
+	TAP_TO_CONTINUE: 'TOCA PARA CONTINUAR',
+	BONUS_LABEL: 'BONUS',
+	// Loading
+	LOADING: 'Cargando...',
+	CLICK_TO_CONTINUE: 'Haz clic en cualquier lugar para continuar',
+	// Ticker
+	EASY_MODE: 'MODO FÁCIL',
+	MEDIUM_MODE: 'MODO MEDIO',
+	HARD_MODE: 'MODO DIFÍCIL',
+	EXPERT_MODE: 'MODO EXPERTO',
+	FLY_SAFE: 'VUELA SEGURO',
+	GOOD_LUCK: 'BUENA SUERTE',
+	HOLD_ON: 'AGUANTA',
+	FULL_FOCUS: 'CONCENTRACIÓN',
+};

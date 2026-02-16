@@ -3,10 +3,16 @@ Flappy Multiplier Game State
 Core game logic and simulation engine
 """
 
+import json
 import random
-from typing import Dict, Any, Optional
+from pathlib import Path
+from typing import Dict, Any, Optional, List, Tuple
 
 from game_config import config
+
+WEIGHTS_FILE = Path(__file__).parent / "crash_weights.json"
+_crash_weights_cache: Dict[str, Any] = {}
+
 from game_calculations import (
     init_random_seed,
     select_pipe_count,
@@ -25,6 +31,7 @@ from game_events import (
     fruit_decor_event,
     bonus_start_event,
     bonus_end_event,
+    shield_crash_event,
     end_round_event,
     set_win_event,
     final_win_event,
@@ -52,46 +59,84 @@ class GameState:
         modes = list(self.config.mode_configs.keys())
         return random.choice(modes)
 
-    def run_spin(self, simulation_id: int, forced_mode: Optional[str] = None) -> Dict[str, Any]:
-        init_random_seed(simulation_id)
+    def _select_crash_position(self, max_pipe_count: int) -> int:
+        global _crash_weights_cache
+        if not _crash_weights_cache and WEIGHTS_FILE.exists():
+            with open(WEIGHTS_FILE) as f:
+                _crash_weights_cache = json.load(f)
 
-        self.mode = self.select_mode(forced_mode)
-        mode_config = self.config.mode_configs[self.mode]
+        mode_data = _crash_weights_cache.get(self.mode)
+        if mode_data and "weights" in mode_data:
+            weights = mode_data["weights"][:max_pipe_count]
+            if len(weights) == max_pipe_count:
+                return random.choices(range(max_pipe_count), weights=weights, k=1)[0]
 
-        max_pipe_count = select_pipe_count(self.mode)
-        self.pipe_count = max_pipe_count
-        self.pipe_multipliers = sample_pipe_multipliers(max_pipe_count, self.mode)
-        self.passed_pipe_count = random.randint(0, max_pipe_count - 1)
+        return random.randint(0, max_pipe_count - 1)
 
-        cap = self.config.get_mode_max_win(self.mode) * 100
+    def _generate_fruit_schedule(self, pipe_range: range, exclude_shield: bool = False) -> Tuple[Dict, Dict]:
+        """Generate fruit and decor schedules for a range of pipes."""
+        count = len(pipe_range)
+        fruit_schedule: Dict[int, List[str]] = {}
+        decor_schedule: Dict[int, List[str]] = {}
+        if count <= 0:
+            return fruit_schedule, decor_schedule
 
-        events = []
-        index = 0
-        events.append(round_start_event(index, self.mode, self.pipe_count, mode_config["speed_profile"], pipe_multipliers=self.pipe_multipliers))
-        index += 1
+        fruit_total = min(select_fruit_count(self.mode), count)
+        pipe_indices = list(pipe_range)
+        random.shuffle(pipe_indices)
+        for pi in pipe_indices[:fruit_total]:
+            fname = sample_fruit_name(self.mode)
+            if exclude_shield:
+                while fname == "shield":
+                    fname = sample_fruit_name(self.mode)
+            fruit_schedule[pi] = [fname]
 
-        current = 100
-        shield_active = False
-        bonus_id = 0
+        decor_total = min(select_decor_fruit_count(self.mode), count)
+        empty_pipes = [i for i in pipe_range if not fruit_schedule.get(i)]
+        random.shuffle(empty_pipes)
+        for pi in empty_pipes[:decor_total]:
+            decor_schedule[pi] = [sample_decor_fruit_name(self.mode)]
 
-        fruit_schedule = {i: [] for i in range(self.passed_pipe_count)}
-        decor_schedule = {i: [] for i in range(self.passed_pipe_count)}
-        if self.passed_pipe_count > 0:
-            # Max 1 fruit per pipe — shuffle pipe indices, assign one each
-            fruit_total = min(select_fruit_count(self.mode), self.passed_pipe_count)
-            pipe_indices = list(range(self.passed_pipe_count))
-            random.shuffle(pipe_indices)
-            for pipe_index in pipe_indices[:fruit_total]:
-                fruit_schedule[pipe_index] = [sample_fruit_name(self.mode)]
+        return fruit_schedule, decor_schedule
 
-            # Decor only on pipes that have no fruit
-            decor_total = min(select_decor_fruit_count(self.mode), self.passed_pipe_count)
-            empty_pipes = [i for i in range(self.passed_pipe_count) if not fruit_schedule[i]]
-            random.shuffle(empty_pipes)
-            for pipe_index in empty_pipes[:decor_total]:
-                decor_schedule[pipe_index] = [sample_decor_fruit_name(self.mode)]
+    def _process_fruit(self, fruit: str, events: list, index: int, current: int, cap: int, bonus_id: int) -> Tuple[int, int, int]:
+        """Process a single fruit — append events, update multiplier. Returns (index, current, bonus_id)."""
+        if fruit == "shield":
+            events.append(fruit_collected_event(index, fruit, 100))
+            return index + 1, current, bonus_id
 
-        for pipe_index in range(self.passed_pipe_count):
+        if fruit == "star":
+            bonus_id += 1
+            events.append(fruit_collected_event(index, fruit, 100, bonus_id))
+            index += 1
+            prizes = sample_bonus_prizes(self.mode, count=3)
+            picked_index = random.randrange(len(prizes))
+            events.append(bonus_start_event(index, bonus_id, prizes, picked_index))
+            index += 1
+            bonus_value = prizes[picked_index]
+            bonus_value, current = self._apply_bounds(bonus_value, current, cap)
+            events.append(bonus_end_event(index, bonus_id, bonus_value))
+            return index + 1, current, bonus_id
+
+        if fruit == "golden_apple":
+            value = 500
+        elif fruit == "poison":
+            value = 50
+        else:
+            value = self.config.fruit_defs[fruit]["value"]
+
+        value, current = self._apply_bounds(value, current, cap)
+
+        if fruit in ("rotten", "poison"):
+            events.append(fruit_missed_event(index, fruit, value))
+        else:
+            events.append(fruit_collected_event(index, fruit, value))
+        return index + 1, current, bonus_id
+
+    def _emit_pipe_segment(self, events: list, index: int, current: int, cap: int, bonus_id: int,
+                           pipe_range: range, fruit_schedule: Dict, decor_schedule: Dict) -> Tuple[int, int, int]:
+        """Emit pipe + fruit/decor events for a range of pipes. Returns (index, current, bonus_id)."""
+        for pipe_index in pipe_range:
             base_mult = self.pipe_multipliers[pipe_index]
             base_mult, current = self._apply_bounds(base_mult, current, cap)
             events.append(pipe_event(index, base_mult))
@@ -102,47 +147,92 @@ class GameState:
                 index += 1
 
             for fruit in fruit_schedule.get(pipe_index, []):
+                index, current, bonus_id = self._process_fruit(fruit, events, index, current, cap, bonus_id)
 
-                if fruit == "shield":
-                    shield_active = True
-                    events.append(fruit_collected_event(index, fruit, 100))
-                    index += 1
-                    continue
+        return index, current, bonus_id
 
-                if fruit in ("rotten", "poison") and shield_active:
-                    shield_active = False
-                    continue
+    def run_spin(self, simulation_id: int, forced_mode: Optional[str] = None, forced_crash_at: Optional[int] = None) -> Dict[str, Any]:
+        init_random_seed(simulation_id)
 
-                if fruit == "star":
-                    bonus_id += 1
-                    events.append(fruit_collected_event(index, fruit, 100, bonus_id))
-                    index += 1
-                    prizes = sample_bonus_prizes(self.mode, count=3)
-                    picked_index = random.randrange(len(prizes))
-                    events.append(bonus_start_event(index, bonus_id, prizes, picked_index))
-                    index += 1
-                    bonus_value = prizes[picked_index]
-                    bonus_value, current = self._apply_bounds(bonus_value, current, cap)
-                    events.append(bonus_end_event(index, bonus_id, bonus_value))
-                    index += 1
-                    continue
+        self.mode = self.select_mode(forced_mode)
+        mode_config = self.config.mode_configs[self.mode]
 
-                if fruit == "golden_apple":
-                    value = 500
-                elif fruit == "poison":
-                    value = 50
-                else:
-                    value = self.config.fruit_defs[fruit]["value"]
+        max_pipe_count = select_pipe_count(self.mode)
+        self.pipe_count = max_pipe_count
+        self.pipe_multipliers = sample_pipe_multipliers(max_pipe_count, self.mode)
 
-                value, current = self._apply_bounds(value, current, cap)
+        # Always consume the random draw for crash position to keep PRNG aligned
+        natural_crash = self._select_crash_position(max_pipe_count)
+        if forced_crash_at is not None:
+            crash1 = min(forced_crash_at, max_pipe_count - 1)
+        else:
+            crash1 = natural_crash
 
-                if fruit in ("rotten", "poison"):
-                    events.append(fruit_missed_event(index, fruit, value))
-                else:
-                    events.append(fruit_collected_event(index, fruit, value))
-                index += 1
+        cap = self.config.get_mode_max_win(self.mode) * 100
 
-        payout = current if self.passed_pipe_count > 0 else 0
+        # --- Phase 1 fruit schedule (pipes 0..crash1-1) ---
+        fruit_schedule_1, decor_schedule_1 = self._generate_fruit_schedule(range(crash1))
+
+        # Check if shield was collected before crash
+        shield_collected = any(
+            f == "shield" for fruits in fruit_schedule_1.values() for f in fruits
+        )
+
+        # --- Determine second crash if shield gives extra life ---
+        shield_crash_pipe = None
+        crash2 = None
+        fruit_schedule_2: Dict[int, List[str]] = {}
+        decor_schedule_2: Dict[int, List[str]] = {}
+
+        if shield_collected and crash1 < max_pipe_count - 1:
+            shield_crash_pipe = crash1
+            remaining = max_pipe_count - crash1 - 1
+            if remaining > 0:
+                crash2 = crash1 + 1 + self._select_crash_position(remaining)
+                crash2 = min(crash2, max_pipe_count)
+            else:
+                crash2 = max_pipe_count
+
+            # Extended section fruits (no shield — already used)
+            ext_range = range(crash1 + 1, crash2)
+            fruit_schedule_2, decor_schedule_2 = self._generate_fruit_schedule(ext_range, exclude_shield=True)
+
+        actual_passed = crash2 if crash2 is not None else crash1
+        self.passed_pipe_count = actual_passed
+
+        # --- Build event list ---
+        events = []
+        index = 0
+
+        rs_event = round_start_event(index, self.mode, self.pipe_count, mode_config["speed_profile"], pipe_multipliers=self.pipe_multipliers)
+        if shield_crash_pipe is not None:
+            rs_event["shieldCrashPipe"] = shield_crash_pipe
+        events.append(rs_event)
+        index += 1
+
+        current = 100
+        bonus_id = 0
+
+        # Phase 1: pipes 0..crash1-1
+        index, current, bonus_id = self._emit_pipe_segment(
+            events, index, current, cap, bonus_id,
+            range(crash1), fruit_schedule_1, decor_schedule_1,
+        )
+
+        # Shield crash: bird crashes at pipe crash1, shield absorbs
+        if shield_crash_pipe is not None:
+            crash_pipe_mult = self.pipe_multipliers[crash1]
+            crash_pipe_mult, current = self._apply_bounds(crash_pipe_mult, current, cap)
+            events.append(shield_crash_event(index, crash_pipe_mult))
+            index += 1
+
+            # Phase 2: pipes crash1+1..crash2-1
+            index, current, bonus_id = self._emit_pipe_segment(
+                events, index, current, cap, bonus_id,
+                range(crash1 + 1, crash2), fruit_schedule_2, decor_schedule_2,
+            )
+
+        payout = current if actual_passed > 0 else 0
         events.append(end_round_event(index, payout))
         index += 1
         events.append(set_win_event(index, payout))

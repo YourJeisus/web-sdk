@@ -10,6 +10,7 @@
 
 	import { getContext } from '../game/context';
 	import { stateConfig } from 'state-shared';
+	import { i18nDerived } from '../i18n/i18nDerived';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import GameField from './GameField.svelte';
@@ -31,10 +32,10 @@
 	const layoutType = $derived(context.stateLayoutDerived.layoutType());
 	const gameNameText = $derived(
 		layoutType === 'portrait'
-			? 'FLAPPY'
+			? i18nDerived.flappy()
 			: layoutType === 'landscape'
-				? 'FLAPPY'
-				: 'FLAPPY MULTIPLIER',
+				? i18nDerived.flappy()
+				: i18nDerived.flappyMultiplier(),
 	);
 	const showLogo = $derived(layoutType !== 'portrait');
 
@@ -60,8 +61,8 @@
 		<GameField />
 		<MainContainer>
 			<PipeManager />
-			<FruitManager />
 			<Bird />
+			<FruitManager />
 		</MainContainer>
 
 		<MainContainer>
@@ -83,11 +84,11 @@
 					{#if showLogo}
 						<Text
 							anchor={{ x: 1, y: 0 }}
-							text="FLAPPY"
+							text={i18nDerived.flappy()}
 							style={{
-								fontFamily: 'proxima-nova',
+								fontFamily: 'Bungee',
 								fontSize: REM * 2,
-								fontWeight: '700',
+								fontWeight: '400',
 								lineHeight: REM * 2.5,
 								fill: 0xffd166,
 							}}

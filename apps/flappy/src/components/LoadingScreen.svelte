@@ -4,6 +4,7 @@
 	import { MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
+	import { i18nDerived } from '../i18n/i18nDerived';
 
 	type Props = {
 		onloaded: () => void;
@@ -61,11 +62,11 @@
 			<Text
 				y={-100}
 				anchor={{ x: 0.5, y: 0.5 }}
-				text="FLAPPY"
+				text={i18nDerived.flappy()}
 				style={{
-					fontFamily: 'proxima-nova',
+					fontFamily: 'Bungee',
 					fontSize: REM * 6,
-					fontWeight: '900',
+					fontWeight: '400',
 					fill: 0xffd166,
 					dropShadow: {
 						color: 0x2f2f4f,
@@ -79,7 +80,7 @@
 			<Text
 				y={0}
 				anchor={{ x: 0.5, y: 0.5 }}
-				text="Flappy Multiplier"
+				text={i18nDerived.flappyMultiplier()}
 				style={{
 					fontFamily: 'proxima-nova',
 					fontSize: REM * 2,
@@ -113,7 +114,7 @@
 					<Text
 						y={30}
 						anchor={{ x: 0.5, y: 0.5 }}
-						text={`Loading... ${Math.round(context.stateApp.progress || 0)}%`}
+						text={`${i18nDerived.loading()} ${Math.round(context.stateApp.progress || 0)}%`}
 						style={{
 							fontFamily: 'proxima-nova',
 							fontSize: REM * 1.2,
@@ -128,7 +129,7 @@
 				<Text
 					y={100}
 					anchor={{ x: 0.5, y: 0.5 }}
-					text="Click anywhere to continue"
+					text={i18nDerived.clickToContinue()}
 					style={{
 						fontFamily: 'proxima-nova',
 						fontSize: REM * 1.5,

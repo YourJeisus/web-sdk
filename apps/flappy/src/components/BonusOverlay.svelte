@@ -3,6 +3,8 @@
 	import { onDestroy } from 'svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
+	import { i18nDerived } from '../i18n/i18nDerived';
+	import BitmapNumber from './BitmapNumber.svelte';
 
 	const context = getContext();
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
@@ -20,20 +22,50 @@
 	const CARD_GAP = 18;
 	const FLIP_MS = 450;
 
-	// Multiplier text centered on card; sublabel below
-	const LABEL_Y = 0;
-	const SUBLABEL_Y = 28;
+	// Multiplier bitmap height on card
+	const CARD_MULT_H = 18;
 
 	// ── Flip animation state ──────────────────────────
 	let flipProgress: number[] = $state([]);
 	let flipStartMs: number[] = $state([]);
 	let rafId = 0;
 
-	// Reset flip state when entering picking phase
+	// ── Count-up animation state ─────────────────────
+	const COUNT_UP_MS = 900;
+	let cardCountStart: number[] = $state([]);
+	let cardCountProgress: number[] = $state([]);
+	let resultCountStart = $state(-1);
+	let resultCountProgress = $state(0);
+
+	function easeOut(t: number): number {
+		return 1 - Math.pow(1 - t, 3);
+	}
+
+	/** Animated card value (counts up from 0) */
+	function cardAnimValue(i: number, val: number): number {
+		return val * easeOut(cardCountProgress[i] ?? 0);
+	}
+
+	/** Animated result board value (counts up from 0) */
+	const resultAnimValue = $derived(bonusValue * easeOut(resultCountProgress));
+
+	// Reset flip & count-up state when entering picking phase
 	$effect(() => {
 		if (phase === 'picking') {
 			flipProgress = prizes.map(() => 0);
 			flipStartMs = prizes.map(() => -1);
+			cardCountStart = prizes.map(() => -1);
+			cardCountProgress = prizes.map(() => 0);
+		}
+	});
+
+	// Start result board count-up when entering result phase
+	$effect(() => {
+		if (phase === 'result') {
+			resultCountStart = performance.now();
+			resultCountProgress = 0;
+			cancelAnimationFrame(rafId);
+			rafId = requestAnimationFrame(tick);
 		}
 	});
 
@@ -42,11 +74,30 @@
 	function tick() {
 		const now = performance.now();
 		let active = false;
+
+		// Flip animations
 		for (let i = 0; i < flipProgress.length; i++) {
-			if (flipStartMs[i] < 0 || flipProgress[i] >= 1) continue;
-			active = true;
-			flipProgress[i] = Math.min(1, (now - flipStartMs[i]) / FLIP_MS);
+			if (flipStartMs[i] >= 0 && flipProgress[i] < 1) {
+				active = true;
+				flipProgress[i] = Math.min(1, (now - flipStartMs[i]) / FLIP_MS);
+			}
+			// Start card count-up when flip passes midpoint
+			if (flipProgress[i] >= 0.5 && cardCountStart[i] < 0) {
+				cardCountStart[i] = now;
+			}
+			// Drive card count-up
+			if (cardCountStart[i] >= 0 && cardCountProgress[i] < 1) {
+				active = true;
+				cardCountProgress[i] = Math.min(1, (now - cardCountStart[i]) / COUNT_UP_MS);
+			}
 		}
+
+		// Result board count-up
+		if (resultCountStart >= 0 && resultCountProgress < 1) {
+			active = true;
+			resultCountProgress = Math.min(1, (now - resultCountStart) / COUNT_UP_MS);
+		}
+
 		if (active) rafId = requestAnimationFrame(tick);
 	}
 
@@ -106,14 +157,14 @@
 			}
 		}, 800);
 
-		// 3. Resolve promise after all animations complete
+		// 3. Resolve promise after all cards revealed + 3s hold
 		setTimeout(() => {
 			const resolve = stateGame.bonus.pickResolve;
 			if (resolve) {
 				stateGame.bonus.pickResolve = null;
 				resolve();
 			}
-		}, 800 + FLIP_MS + 200);
+		}, 800 + FLIP_MS + 3000);
 	}
 
 	function handleContinue() {
@@ -145,52 +196,30 @@
 			<!-- Result board: BONUS! + multiplier + tap to continue -->
 			<Container
 				x={canvas.width / 2}
-				y={canvas.height / 2}
+				y={canvas.height / 2 + 50}
 				eventMode="static"
 				cursor="pointer"
 				onpointerdown={handleContinue}
 			>
-				<!-- Board background -->
-				<Graphics
-					draw={(g) => {
-						g.clear();
-						g.roundRect(-160, -110, 320, 220, 20);
-						g.fill({ color: 0x162044 });
-						g.roundRect(-160, -110, 320, 220, 20);
-						g.stroke({ color: 0xffd166, width: 3 });
-					}}
-				/>
+				<!-- Gold table background (same as win panel) -->
+				<Sprite key="tableWin" width={500} height={315} anchor={0.5} />
+				<!-- Bonus title sprite -->
+				<Sprite key="bonusTitle" width={350} height={87} anchor={0.5} y={-210} />
+				<Container y={20 - 32}>
+					<BitmapNumber
+						text={`x${(resultAnimValue / 100).toFixed(2)}`}
+						height={64}
+					/>
+				</Container>
 				<Text
-					y={-60}
+					y={85}
 					anchor={{ x: 0.5, y: 0.5 }}
-					text="BONUS!"
+					text={i18nDerived.tapToContinue()}
 					style={{
-						fontFamily: 'proxima-nova',
-						fontSize: 42,
-						fontWeight: '900',
-						fill: 0xffd166,
-					}}
-				/>
-				<Text
-					y={10}
-					anchor={{ x: 0.5, y: 0.5 }}
-					text={`x${(bonusValue / 100).toFixed(2)}`}
-					style={{
-						fontFamily: 'proxima-nova',
-						fontSize: 56,
-						fontWeight: '900',
-						fill: 0xffffff,
-					}}
-				/>
-				<Text
-					y={75}
-					anchor={{ x: 0.5, y: 0.5 }}
-					text="TAP TO CONTINUE"
-					style={{
-						fontFamily: 'proxima-nova',
-						fontSize: 16,
-						fontWeight: '700',
-						fill: 0x8899bb,
+						fontFamily: 'Bungee',
+						fontSize: 14,
+						fontWeight: '400',
+						fill: 0x996633,
 					}}
 				/>
 			</Container>
@@ -201,11 +230,11 @@
 				<Text
 					y={-CARD_H / 2 - 50}
 					anchor={{ x: 0.5, y: 0.5 }}
-					text={phase === 'picking' ? 'PICK A CARD' : 'YOUR PICK'}
+					text={phase === 'picking' ? i18nDerived.pickACard() : i18nDerived.yourPick()}
 					style={{
-						fontFamily: 'proxima-nova',
+						fontFamily: 'Bungee',
 						fontSize: 28,
-						fontWeight: '900',
+						fontWeight: '400',
 						fill: 0xffd166,
 					}}
 				/>
@@ -236,28 +265,12 @@
 								anchor={0.5}
 								alpha={picked ? 1 : 0.55}
 							/>
-							<Text
-								y={LABEL_Y}
-								anchor={{ x: 0.5, y: 0.5 }}
-								text={`${(val / 100).toFixed(2)}x`}
-								style={{
-									fontFamily: 'proxima-nova',
-									fontSize: 24,
-									fontWeight: '800',
-									fill: picked ? 0x1a1a1a : 0x6b8cc7,
-								}}
-							/>
-							<Text
-								y={SUBLABEL_Y}
-								anchor={{ x: 0.5, y: 0.5 }}
-								text={picked ? 'YOUR PICK' : 'BONUS'}
-								style={{
-									fontFamily: 'proxima-nova',
-									fontSize: 14,
-									fontWeight: '700',
-									fill: picked ? 0x1a1a1a : 0x4a6a9a,
-								}}
-							/>
+							<Container y={-CARD_MULT_H / 2} alpha={picked ? 1 : 0.55}>
+								<BitmapNumber
+									text={`${(val / 100).toFixed(2)}x`}
+									height={CARD_MULT_H}
+								/>
+							</Container>
 						{:else if !front}
 							<!-- Unrevealed face: card_front sprite (SUPER GAME) -->
 							<Sprite
