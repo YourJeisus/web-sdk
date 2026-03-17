@@ -15,15 +15,52 @@
 	const playerPick = $derived(stateGame.bonus.playerPick);
 	const displayValues = $derived(stateGame.bonus.displayValues);
 	const bonusValue = $derived(stateGame.bonus.value);
+	const isPortraitMobile = $derived(canvas.width < 500 && canvas.height > canvas.width);
+	const isShortLandscape = $derived(canvas.height < 380 && canvas.width > canvas.height);
 
 	// Card sprite dimensions (images are 469x681)
 	const CARD_W = 120;
 	const CARD_H = Math.round(CARD_W * (681 / 469)); // ≈ 174
 	const CARD_GAP = 18;
 	const FLIP_MS = 450;
+	const RESULT_BOARD_W = 500;
+	const RESULT_BOARD_H = 315;
+	const RESULT_TITLE_W = 350;
+	const RESULT_TITLE_H = 87;
 
 	// Multiplier bitmap height on card
 	const CARD_MULT_H = 18;
+
+	const cardAreaWidth = $derived(
+		Math.max(1, prizes.length * CARD_W + Math.max(0, prizes.length - 1) * CARD_GAP),
+	);
+	const cardsScale = $derived.by(() => {
+		const maxByWidth = (canvas.width * (isPortraitMobile ? 0.84 : isShortLandscape ? 0.72 : 0.9)) / cardAreaWidth;
+		const maxByHeight =
+			(canvas.height * (isPortraitMobile ? 0.26 : isShortLandscape ? 0.32 : 0.42)) / CARD_H;
+		return Math.min(1, maxByWidth, maxByHeight);
+	});
+	const cardsY = $derived.by(() => {
+		if (isPortraitMobile) return canvas.height * 0.34;
+		if (isShortLandscape) return canvas.height * 0.42;
+		return canvas.height / 2;
+	});
+	const headerFontSize = $derived(isPortraitMobile ? 22 : isShortLandscape ? 24 : 28);
+	const resultScale = $derived.by(() => {
+		const maxByWidth =
+			(canvas.width * (isPortraitMobile ? 0.84 : isShortLandscape ? 0.72 : 0.9)) / RESULT_BOARD_W;
+		const maxByHeight =
+			(canvas.height * (isPortraitMobile ? 0.52 : isShortLandscape ? 0.58 : 0.74)) /
+			(RESULT_BOARD_H + 180);
+		return Math.min(1, maxByWidth, maxByHeight);
+	});
+	const resultY = $derived.by(() => {
+		if (isPortraitMobile) return canvas.height * 0.42;
+		if (isShortLandscape) return canvas.height * 0.47;
+		return canvas.height / 2 + 50;
+	});
+	const resultNumberHeight = $derived(isPortraitMobile ? 54 : isShortLandscape ? 56 : 64);
+	const tapFontSize = $derived(isPortraitMobile ? 12 : 14);
 
 	// ── Flip animation state ──────────────────────────
 	let flipProgress: number[] = $state([]);
@@ -196,19 +233,20 @@
 			<!-- Result board: BONUS! + multiplier + tap to continue -->
 			<Container
 				x={canvas.width / 2}
-				y={canvas.height / 2 + 50}
+				y={resultY}
+				scale={resultScale}
 				eventMode="static"
 				cursor="pointer"
 				onpointerdown={handleContinue}
 			>
 				<!-- Gold table background (same as win panel) -->
-				<Sprite key="tableWin" width={500} height={315} anchor={0.5} />
+				<Sprite key="tableWin" width={RESULT_BOARD_W} height={RESULT_BOARD_H} anchor={0.5} />
 				<!-- Bonus title sprite -->
-				<Sprite key="bonusTitle" width={350} height={87} anchor={0.5} y={-210} />
+				<Sprite key="bonusTitle" width={RESULT_TITLE_W} height={RESULT_TITLE_H} anchor={0.5} y={-210} />
 				<Container y={20 - 32}>
 					<BitmapNumber
 						text={`x${(resultAnimValue / 100).toFixed(2)}`}
-						height={64}
+						height={resultNumberHeight}
 					/>
 				</Container>
 				<Text
@@ -217,7 +255,7 @@
 					text={i18nDerived.tapToContinue()}
 					style={{
 						fontFamily: 'Bungee',
-						fontSize: 14,
+						fontSize: tapFontSize,
 						fontWeight: '400',
 						fill: 0x996633,
 					}}
@@ -225,7 +263,7 @@
 			</Container>
 		{:else}
 			<!-- Picking / Reveal phases -->
-			<Container x={canvas.width / 2} y={canvas.height / 2}>
+			<Container x={canvas.width / 2} y={cardsY} scale={cardsScale}>
 				<!-- Header -->
 				<Text
 					y={-CARD_H / 2 - 50}
@@ -233,7 +271,7 @@
 					text={phase === 'picking' ? i18nDerived.pickACard() : i18nDerived.yourPick()}
 					style={{
 						fontFamily: 'Bungee',
-						fontSize: 28,
+						fontSize: headerFontSize,
 						fontWeight: '400',
 						fill: 0xffd166,
 					}}

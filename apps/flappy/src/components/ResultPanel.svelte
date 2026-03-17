@@ -88,6 +88,8 @@
 	});
 
 	const canvasSizes = $derived(context.stateLayoutDerived.canvasSizes());
+	const isPortraitMobile = $derived(canvasSizes.width < 500 && canvasSizes.height > canvasSizes.width);
+	const isShortLandscape = $derived(canvasSizes.height < 380 && canvasSizes.width > canvasSizes.height);
 
 	// Win label color (warm brown, contrasts with gold board)
 	const WIN_LABEL_COLOR = 0x8b4513;
@@ -100,16 +102,36 @@
 		4: i18nDerived.megaWin(),
 	});
 
-	const panelScale = $derived(winLevel >= WIN_LEVELS.BIG ? 1 + Math.sin(pulseTime * 3) * 0.05 : 1);
+	const pulseScale = $derived(winLevel >= WIN_LEVELS.BIG ? 1 + Math.sin(pulseTime * 3) * 0.05 : 1);
 
 	// Board inner content area (inside gold frame)
 	const BOARD_W = 500;
 	const BOARD_H = 315;
 	const INNER_W = 400; // usable content width
 
+	const responsiveScale = $derived.by(() => {
+		if (!isPortraitMobile && !isShortLandscape) return 1;
+		const maxByWidth = (canvasSizes.width * (isPortraitMobile ? 0.78 : 0.62)) / BOARD_W;
+		const maxByHeight = (canvasSizes.height * (isPortraitMobile ? 0.3 : 0.26)) / BOARD_H;
+		return Math.min(1, maxByWidth, maxByHeight);
+	});
+	const panelScale = $derived(responsiveScale * pulseScale);
+	const panelY = $derived.by(() => {
+		if (isPortraitMobile) return canvasSizes.height * 0.31;
+		if (isShortLandscape) return canvasSizes.height * 0.44;
+		return canvasSizes.height / 2;
+	});
+
 	// Scale BitmapNumber to fit within board
 	const numberText = $derived(`${displayAmount.toFixed(2)}x`);
-	const baseHeight = $derived(winLevel >= WIN_LEVELS.BIG ? 70 : 60);
+	const labelFontSize = $derived(
+		isPortraitMobile ? REM * 1.45 : isShortLandscape ? REM * 1.15 : REM * 1.8,
+	);
+	const baseHeight = $derived.by(() => {
+		if (isPortraitMobile) return winLevel >= WIN_LEVELS.BIG ? 58 : 50;
+		if (isShortLandscape) return winLevel >= WIN_LEVELS.BIG ? 42 : 36;
+		return winLevel >= WIN_LEVELS.BIG ? 70 : 60;
+	});
 	const numberScale = $derived.by(() => {
 		// Estimate total width: each char ≈ 0.8 * height, dot/x slightly different
 		const charCount = numberText.length;
@@ -122,7 +144,7 @@
 </script>
 
 {#if visible && amount > 0}
-	<Container x={canvasSizes.width / 2} y={canvasSizes.height / 2} scale={panelScale}>
+	<Container x={canvasSizes.width / 2} y={panelY} scale={panelScale}>
 		<!-- Gold table background -->
 		<Sprite key="tableWin" width={BOARD_W} height={BOARD_H} anchor={0.5} />
 
@@ -134,9 +156,9 @@
 				text={winLabels[winLevel]}
 				style={{
 					fontFamily: 'Bungee',
-					fontSize: REM * 1.8,
+					fontSize: labelFontSize,
 					fontWeight: '400',
-					fill: 0x8b4513,
+					fill: WIN_LABEL_COLOR,
 					letterSpacing: 3,
 				}}
 			/>

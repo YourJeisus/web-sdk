@@ -14,7 +14,6 @@
 		injectFruits,
 	} from '../game/mockData';
 	import type { FruitType } from '../game/typesBookEvent';
-	import { stateGame } from '../game/stateGame.svelte';
 	import { stateApp } from '../game/stateApp';
 	import { stateLayout } from '../game/stateLayout';
 
@@ -94,33 +93,35 @@
 	};
 </script>
 
-<Game hideUI />
+<Game />
 
 <div class="demo-controls">
 	<div class="demo-buttons">
-		<button type="button" onclick={playRound} disabled={playing}>PLAY</button>
-		<button type="button" onclick={playBigRound} disabled={playing}>BIG WIN</button>
-		<button type="button" onclick={playPartialWin} disabled={playing}>PARTIAL</button>
-		<button type="button" onclick={playCrash} disabled={playing}>CRASH</button>
+		<button data-testid="demo-play" type="button" onclick={playRound} disabled={playing}>PLAY</button>
+		<button data-testid="demo-big-win" type="button" onclick={playBigRound} disabled={playing}>BIG WIN</button>
+		<button data-testid="demo-partial" type="button" onclick={playPartialWin} disabled={playing}>PARTIAL</button>
+		<button data-testid="demo-crash" type="button" onclick={playCrash} disabled={playing}>CRASH</button>
 		{#if rounds > 0}
-			<span class="counter">{wins}/{rounds}</span>
+			<span class="counter" data-testid="demo-counter">{wins}/{rounds}</span>
 		{/if}
 	</div>
-	<div class="fruit-checks">
-		{#each ALL_FRUITS as { type, label }}
-			<label class="fruit-check" class:active={selectedFruits.has(type)}>
-				<input type="checkbox" checked={selectedFruits.has(type)} onchange={() => toggleFruit(type)} />
-				{label}
-			</label>
-		{/each}
-	</div>
+	{#if !playing}
+		<div class="fruit-checks">
+			{#each ALL_FRUITS as { type, label }}
+				<label class="fruit-check" class:active={selectedFruits.has(type)}>
+					<input type="checkbox" checked={selectedFruits.has(type)} onchange={() => toggleFruit(type)} />
+					{label}
+				</label>
+			{/each}
+		</div>
+	{/if}
 </div>
 
 <style>
 	.demo-controls {
 		position: fixed;
 		top: 24px;
-		left: 20px;
+		left: 152px;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -137,7 +138,7 @@
 	@media (max-width: 900px), (max-height: 500px) {
 		.demo-controls {
 			top: 56px;
-			left: 12px;
+			left: 132px;
 			transform: scale(0.85);
 			transform-origin: top left;
 		}
@@ -146,7 +147,7 @@
 	@media (max-height: 500px) {
 		.demo-controls {
 			top: 64px;
-			left: 72px;
+			left: 144px;
 			transform: scale(0.7);
 		}
 	}
@@ -154,16 +155,49 @@
 	@media (max-width: 600px) {
 		.demo-controls {
 			top: 72px;
-			left: 8px;
+			left: 118px;
 			transform: scale(0.7);
 		}
 	}
 
 	@media (max-width: 600px) and (max-height: 700px) {
 		.demo-controls {
-			top: 92px;
-			left: 8px;
-			transform: scale(0.6);
+			top: 12px;
+			left: 50%;
+			transform: translateX(-50%) scale(0.58);
+			transform-origin: top center;
+			align-items: center;
+		}
+
+		.demo-buttons {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 8px;
+		}
+
+		.fruit-checks {
+			display: none !important;
+		}
+	}
+
+	@media (max-height: 320px) {
+		.demo-controls {
+			top: 4px;
+			left: 50%;
+			transform: translateX(-50%) scale(0.42);
+			transform-origin: top center;
+			align-items: center;
+			gap: 2px;
+		}
+
+		.demo-buttons {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 4px;
+		}
+
+		.fruit-checks {
+			display: none !important;
 		}
 	}
 

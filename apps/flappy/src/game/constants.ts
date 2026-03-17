@@ -70,6 +70,32 @@ export const EDGE_POSITION_PULL_START = 0.65;
 export const EDGE_POSITION_PULL_RATE = 0.08;
 export const EDGE_FLAP_DAMPEN_START = 0.55;
 
+// ── UI Color Palette ──────────────────────────────────────
+export const UI_PIPE_GREEN = 0x4ec04e;
+export const UI_PIPE_GREEN_DARK = 0x3a9a3a;
+export const UI_GOLD = 0xffd166;
+export const UI_GOLD_DARK = 0xccaa52;
+export const UI_EARTH_BROWN = 0x8b6914;
+export const UI_EARTH_DARK = 0x6b5010;
+export const UI_SKY_BLUE = 0x4ab8e8;
+export const UI_DANGER_RED = 0xef476f;
+export const UI_MUTED = 0x9ca3af;
+export const UI_DARK_BG = 0x2a3558;
+export const UI_TEXT_WHITE = 0xffffff;
+export const UI_TEXT_DARK = 0x1a1a1a;
+
+// ── UI Sizing ─────────────────────────────────────────────
+export const UI_BTN_W = 120;
+export const UI_BTN_H = 48;
+export const UI_BTN_SM_W = 56;
+export const UI_BTN_SM_H = 48;
+export const UI_BTN_PLAY_W = 160;
+export const UI_BTN_PLAY_H = 56;
+export const UI_BTN_RADIUS = 14;
+export const UI_BTN_SHADOW = 4;
+export const UI_PADDING = 16;
+export const UI_BOTTOM_BAR_HEIGHT = 120;
+
 export const WIN_LEVEL_THRESHOLDS = {
 	SMALL: 2,
 	MEDIUM: 10,

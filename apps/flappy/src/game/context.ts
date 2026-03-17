@@ -29,8 +29,24 @@ export const setContext = () => {
 				new Promise<void>((resolve) => setTimeout(resolve, ms));
 		}
 
+		(window as any).__flappyDebug = {
+			hideResultPanel: () => {
+				eventEmitter.broadcast({ type: 'resultPanelHide' });
+			},
+			showResultPanel: (amount: number, winLevel: 0 | 1 | 2 | 3 | 4 = 0) => {
+				eventEmitter.broadcast({ type: 'resultPanelShow' });
+				eventEmitter.broadcast({
+					type: 'resultPanelUpdate',
+					amount,
+					winLevel,
+				});
+				eventEmitter.broadcast({ type: 'resultPanelFinal', amount });
+			},
+		};
+
 		(window as any).render_game_to_text = () => {
 			const board = stateGameDerived.boardLayout();
+			const ui = (window as any).__flappyUi ?? null;
 			return JSON.stringify({
 				coords: { origin: 'center', x: 'right', y: 'down' },
 				board: {
@@ -42,6 +58,7 @@ export const setContext = () => {
 				mode: stateGame.mode,
 				speedProfile: stateGame.speedProfile,
 				turbo: stateBet.isTurbo,
+				winAmount: stateBet.winBookEventAmount / 100,
 				round: {
 					isActive: stateGame.isRoundActive,
 					crashed: stateGame.crashed,
@@ -54,6 +71,7 @@ export const setContext = () => {
 					},
 					bonus: {
 						active: stateGame.bonus.active,
+						phase: stateGame.bonus.phase,
 						prizes: stateGame.bonus.prizes,
 						pickedIndex: stateGame.bonus.pickedIndex,
 						value: stateGame.bonus.value,
@@ -67,6 +85,7 @@ export const setContext = () => {
 					activeX: stateGame.activePipeX,
 					count: stateGame.pipeCount,
 				},
+				ui,
 			});
 		};
 	}

@@ -19,7 +19,7 @@
 	setContext();
 	stateMeta.betModeMeta = flappyBetModeMeta;
 	stateMeta.gameRuleMeta = flappyGameRuleMeta;
-	stateBet.activeBetModeKey = 'easy';
+	stateBet.activeBetModeKey = 'EASY';
 	stateBet.balanceAmount = 1000;
 	stateBet.betAmount = 1;
 </script>
