@@ -10,6 +10,7 @@
 		mockBigRound,
 		mockPartialWin,
 		mockImmediateCrash,
+		mockShieldRound,
 		getRandomDemoBook,
 		injectFruits,
 	} from '../game/mockData';
@@ -91,6 +92,15 @@
 		rounds += 1;
 		playing = false;
 	};
+
+	const playShield = async () => {
+		if (playing) return;
+		playing = true;
+		await playBookEvents(mockShieldRound);
+		rounds += 1;
+		wins += 1;
+		playing = false;
+	};
 </script>
 
 <Game />
@@ -101,6 +111,7 @@
 		<button data-testid="demo-big-win" type="button" onclick={playBigRound} disabled={playing}>BIG WIN</button>
 		<button data-testid="demo-partial" type="button" onclick={playPartialWin} disabled={playing}>PARTIAL</button>
 		<button data-testid="demo-crash" type="button" onclick={playCrash} disabled={playing}>CRASH</button>
+		<button data-testid="demo-shield" type="button" onclick={playShield} disabled={playing}>SHIELD</button>
 		{#if rounds > 0}
 			<span class="counter" data-testid="demo-counter">{wins}/{rounds}</span>
 		{/if}
@@ -225,6 +236,11 @@
 
 	button:nth-of-type(4) {
 		background: #ef476f;
+		color: #fff;
+	}
+
+	button:nth-of-type(5) {
+		background: #4ab8e8;
 		color: #fff;
 	}
 

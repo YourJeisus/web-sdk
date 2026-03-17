@@ -96,6 +96,29 @@ export const mockPartialWin: BookEvent[] = [
 	{ index: 8, type: 'finalWin', amount: 175 },
 ];
 
+// Shield crash: 3 pipes, shield fruit on pipe 2, shieldCrash at pipe 4, then 2 more pipes
+export const mockShieldRound: BookEvent[] = [
+	{
+		index: 0,
+		type: 'roundStart',
+		mode: 'hard',
+		pipeCount: 8,
+		speedProfile: 'normal',
+		pipeMultipliers: [120, 130, 140, 150, 160, 170, 180, 190],
+		shieldCrashPipe: 3,
+	},
+	{ index: 1, type: 'pipe', baseMult: 120 },
+	{ index: 2, type: 'fruitCollected', fruit: 'shield', value: 100 },
+	{ index: 3, type: 'pipe', baseMult: 130 },
+	{ index: 4, type: 'pipe', baseMult: 140 },
+	{ index: 5, type: 'shieldCrash' },
+	{ index: 6, type: 'pipe', baseMult: 150 },
+	{ index: 7, type: 'pipe', baseMult: 160 },
+	{ index: 8, type: 'endRound', payoutMultiplier: 520 },
+	{ index: 9, type: 'setWin', amount: 520, winLevel: 1 },
+	{ index: 10, type: 'finalWin', amount: 520 },
+];
+
 // Immediate crash: 0 pipes passed, crash at pipe 1, payout 0
 export const mockImmediateCrash: BookEvent[] = [
 	{

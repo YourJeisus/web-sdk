@@ -22,6 +22,7 @@ export default {
 	BIG_WIN: 'BÜYÜK KAZANÇ',
 	MEGA_WIN: 'MEGA KAZANÇ',
 	TOTAL_WIN: 'TOPLAM KAZANÇ',
+	YOU_WON: 'KAZANDINIZ',
 	// Bonus
 	BONUS: 'BONUS!',
 	PICK_A_CARD: 'BİR KART SEÇ',

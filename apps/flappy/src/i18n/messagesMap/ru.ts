@@ -22,6 +22,7 @@ export default {
 	BIG_WIN: 'МЕГА ВЫИГРЫШ',
 	MEGA_WIN: 'СУПЕР ВЫИГРЫШ',
 	TOTAL_WIN: 'ИТОГО',
+	YOU_WON: 'ВЫ ВЫИГРАЛИ',
 	// Bonus
 	BONUS: 'БОНУС!',
 	PICK_A_CARD: 'ВЫБЕРИ КАРТУ',

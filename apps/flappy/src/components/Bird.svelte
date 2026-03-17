@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Sprite, Container } from 'pixi-svelte';
+	import { Sprite, Container, Graphics } from 'pixi-svelte';
 	import { stateBetDerived } from 'state-shared';
 	import { getContext } from '../game/context';
-	import { stateGame } from '../game/stateGame.svelte';
+	import { stateGame, stateGameDerived } from '../game/stateGame.svelte';
 	import {
 		BIRD_AUTO_FLAP_THRESHOLD,
 		BIRD_BASE_Y,
@@ -56,8 +56,148 @@
 	let armored = $state(false);
 	let armorTimeout: ReturnType<typeof setTimeout> | null = null;
 	let shieldRecoveryTimeout: ReturnType<typeof setTimeout> | null = null;
+	let shieldRecoveryActive = false;
+	let shieldGlowAlpha = $state(0);
+	let shieldGlowRotation = $state(0);
+	let armorFadeAlpha = $state(0); // >0 means armor is fading out
 
-	const SHIELD_CRASH_DURATION_MS = 500;
+	const SHIELD_CRASH_DURATION_MS = 700;
+	const SHIELD_RECOVERY_DURATION_MS = 1500;
+	const ARMOR_FADE_FRAMES = 15; // ~250ms at 60fps
+
+	// Glow ray constants
+	const GLOW_RAY_COUNT = 12;
+	const GLOW_RAY_LENGTH = BIRD_RADIUS * 5;
+	const GLOW_RAY_HALF_WIDTH = 14;
+
+	const drawGlowRays = (g: { clear: () => void; circle: (x: number, y: number, r: number) => void; fill: (opts: { color: number; alpha: number }) => void; poly: (pts: number[]) => void }) => {
+		g.clear();
+		// Central bright glow
+		g.circle(0, 0, BIRD_RADIUS * 2);
+		g.fill({ color: 0xfff8e0, alpha: 0.5 });
+		g.circle(0, 0, BIRD_RADIUS * 1.2);
+		g.fill({ color: 0xffffff, alpha: 0.35 });
+		// Rays
+		for (let i = 0; i < GLOW_RAY_COUNT; i++) {
+			const angle = (i * Math.PI * 2) / GLOW_RAY_COUNT;
+			const cos = Math.cos(angle);
+			const sin = Math.sin(angle);
+			const perpCos = Math.cos(angle + Math.PI / 2);
+			const perpSin = Math.sin(angle + Math.PI / 2);
+			g.poly([
+				perpCos * GLOW_RAY_HALF_WIDTH, perpSin * GLOW_RAY_HALF_WIDTH,
+				cos * GLOW_RAY_LENGTH, sin * GLOW_RAY_LENGTH,
+				-perpCos * GLOW_RAY_HALF_WIDTH, -perpSin * GLOW_RAY_HALF_WIDTH,
+			]);
+			g.fill({ color: 0xffd166, alpha: 0.35 });
+		}
+	};
+
+	/** Smooth shield recovery: bird rises in armor to gap level, armor fades, then flight resumes */
+	const startShieldRecovery = () => {
+		postCrashActive = false;
+		shieldRecoveryActive = true;
+
+		// Freeze world scrolling during recovery
+		stateGame.worldPaused = true;
+
+		// Reset crash state so event handler can continue (restore gap, etc.)
+		// Keep armored = true — bird rises in armor
+		crashed = false;
+		stateGame.crashed = false;
+		crashModeLocal = null;
+		crashModeChosen = false;
+		stateGame.crashTargetY = null;
+		stateGame.crashStartTime = 0;
+		stateGame.crashDirection = 0;
+		stateGame.crashMode = null;
+
+		const startY = stateGame.birdBaseY;
+		// Rise to the normal gap level of the crash pipe
+		const normalGapY = stateGameDerived.pipeGapForIndex(stateGame.pipesPassed);
+		const targetY = normalGapY;
+		const startRotation = rotation;
+		const startTime = performance.now();
+		// Armor fade duration: ~15 frames at 60fps
+		const armorFadeDuration = ARMOR_FADE_FRAMES * (1000 / 60); // ~250ms
+		const armorFadeStart = SHIELD_RECOVERY_DURATION_MS * 0.65;
+
+		context.eventEmitter.broadcast({ type: 'shieldBreak' });
+
+		const recoveryTick = (now: number) => {
+			if (!shieldRecoveryActive) return;
+
+			const elapsed = now - startTime;
+			const t = Math.min(elapsed / SHIELD_RECOVERY_DURATION_MS, 1);
+
+			// Glow: fade in 0→0.10, full 0.10→0.60, fade out 0.60→0.90
+			if (t < 0.10) {
+				shieldGlowAlpha = t / 0.10;
+			} else if (t < 0.60) {
+				shieldGlowAlpha = 1;
+			} else if (t < 0.90) {
+				shieldGlowAlpha = Math.max(0, 1 - (t - 0.60) / 0.30);
+			} else {
+				shieldGlowAlpha = 0;
+			}
+
+			// Rays rotate
+			shieldGlowRotation += 0.025;
+
+			// Rise: ease-out cubic from t=0.06 to t=0.60
+			const riseStart = 0.06;
+			const riseEnd = 0.60;
+			if (t < riseStart) {
+				// Brief hover at crash position
+			} else if (t <= riseEnd) {
+				const riseT = (t - riseStart) / (riseEnd - riseStart);
+				const eased = 1 - Math.pow(1 - riseT, 3);
+				stateGame.birdBaseY = startY + (targetY - startY) * eased;
+				stateGame.birdY = stateGame.birdBaseY;
+			} else {
+				stateGame.birdBaseY = targetY;
+				stateGame.birdY = targetY;
+			}
+
+			// Armor fade: starts at 65% of recovery, lasts ~15 frames
+			if (elapsed >= armorFadeStart) {
+				const fadeElapsed = elapsed - armorFadeStart;
+				const fadeT = Math.min(fadeElapsed / armorFadeDuration, 1);
+				armorFadeAlpha = 1 - fadeT;
+				if (fadeT >= 1) {
+					armored = false;
+					armorFadeAlpha = 0;
+				}
+			}
+
+			// Rotation: smoothly from crash angle to slight nose-up
+			rotation = startRotation + ((-0.35) - startRotation) * (1 - Math.pow(1 - t, 2));
+
+			// Wing animation during recovery (underneath armor)
+			animTimer += 16;
+			if (animTimer >= ANIM_FRAME_MS) {
+				animTimer %= ANIM_FRAME_MS;
+				animSeqIndex = (animSeqIndex + 1) % ANIM_SEQUENCE.length;
+				currentFrame = ANIM_SEQUENCE[animSeqIndex];
+			}
+
+			if (t < 1) {
+				rafId = requestAnimationFrame(recoveryTick);
+			} else {
+				// Recovery complete — unfreeze world
+				shieldRecoveryActive = false;
+				shieldGlowAlpha = 0;
+				armorFadeAlpha = 0;
+				armored = false;
+				stateGame.worldPaused = false;
+				rotation = -0.3;
+				velocityY = 0;
+				startAutopilot();
+			}
+		};
+
+		rafId = requestAnimationFrame(recoveryTick);
+	};
 
 	/** Shield crash-and-recover: bird visually crashes, falls, then shield breaks and bird flies back up */
 	const shieldCrashAndRecover = () => {
@@ -70,36 +210,11 @@
 		context.eventEmitter.broadcast({ type: 'collisionFx' });
 		startPostCrashFall();
 
-		// Phase 2: recovery after brief fall
+		// Phase 2: after brief fall, begin dramatic recovery
 		if (shieldRecoveryTimeout) clearTimeout(shieldRecoveryTimeout);
 		shieldRecoveryTimeout = setTimeout(() => {
 			shieldRecoveryTimeout = null;
-
-			// Stop falling
-			postCrashActive = false;
-
-			// Reset crash state
-			crashed = false;
-			stateGame.crashed = false;
-			armored = false;
-			crashModeLocal = null;
-			crashModeChosen = false;
-			stateGame.crashTargetY = null;
-			stateGame.crashStartTime = 0;
-			stateGame.crashDirection = 0;
-			stateGame.crashMode = null;
-
-			// Note: pipesPassed is NOT advanced here — the next pipe event
-			// from the book handles it (the crash pipe becomes a normal pass after gap restoration)
-
-			// Upward impulse — bird springs back to life
-			velocityY = BIRD_FLAP_IMPULSE * 1.5;
-			rotation = -0.6;
-
-			// Restart autopilot
-			startAutopilot();
-
-			context.eventEmitter.broadcast({ type: 'shieldBreak' });
+			startShieldRecovery();
 		}, SHIELD_CRASH_DURATION_MS);
 	};
 
@@ -483,6 +598,7 @@
 	onDestroy(() => {
 		autopilotActive = false;
 		postCrashActive = false;
+		shieldRecoveryActive = false;
 		if (rafId) cancelAnimationFrame(rafId);
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 		if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
@@ -774,6 +890,11 @@
 		birdReset: () => {
 			crashed = false;
 			postCrashActive = false;
+			shieldRecoveryActive = false;
+			shieldGlowAlpha = 0;
+			shieldGlowRotation = 0;
+			armorFadeAlpha = 0;
+			stateGame.worldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
 			armored = false;
@@ -798,6 +919,11 @@
 		roundStart: () => {
 			crashed = false;
 			postCrashActive = false;
+			shieldRecoveryActive = false;
+			shieldGlowAlpha = 0;
+			shieldGlowRotation = 0;
+			armorFadeAlpha = 0;
+			stateGame.worldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
 			armored = false;
@@ -825,13 +951,47 @@
 	y={boardLayout.y}
 	scale={boardLayout.scale}
 >
-	<Sprite
-		key={armored ? 'birdArmor' : crashed ? 'birdDie' : ANIM_KEYS[currentFrame]}
-		x={BIRD_X}
-		y={stateGame.birdY}
-		rotation={rotation}
-		width={BIRD_SPRITE_W}
-		height={armored ? BIRD_ARMOR_H : crashed ? BIRD_DIE_H : BIRD_SPRITE_H}
-		anchor={0.5}
-	/>
+	<!-- Shield recovery glow rays (behind bird, zIndex ensures it stays behind) -->
+	{#if shieldGlowAlpha > 0}
+		<Container x={BIRD_X} y={stateGame.birdY} rotation={shieldGlowRotation} alpha={shieldGlowAlpha} zIndex={0}>
+			<Graphics draw={drawGlowRays} />
+		</Container>
+	{/if}
+
+	<!-- Bird sprite(s) -->
+	{#if armorFadeAlpha > 0 && !armored}
+		<!-- Armor fade-out: normal bird underneath, fading armor on top -->
+		<Sprite
+			key={ANIM_KEYS[currentFrame]}
+			x={BIRD_X}
+			y={stateGame.birdY}
+			rotation={rotation}
+			width={BIRD_SPRITE_W}
+			height={BIRD_SPRITE_H}
+			anchor={0.5}
+			zIndex={1}
+		/>
+		<Sprite
+			key="birdArmor"
+			x={BIRD_X}
+			y={stateGame.birdY}
+			rotation={rotation}
+			width={BIRD_SPRITE_W}
+			height={BIRD_ARMOR_H}
+			anchor={0.5}
+			alpha={armorFadeAlpha}
+			zIndex={2}
+		/>
+	{:else}
+		<Sprite
+			key={armored ? 'birdArmor' : crashed ? 'birdDie' : ANIM_KEYS[currentFrame]}
+			x={BIRD_X}
+			y={stateGame.birdY}
+			rotation={rotation}
+			width={BIRD_SPRITE_W}
+			height={armored ? BIRD_ARMOR_H : crashed ? BIRD_DIE_H : BIRD_SPRITE_H}
+			anchor={0.5}
+			zIndex={1}
+		/>
+	{/if}
 </Container>

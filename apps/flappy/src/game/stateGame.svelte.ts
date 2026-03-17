@@ -61,6 +61,7 @@ export const stateGame = $state({
 	crashStartTime: 0,
 	crashDirection: 0 as -1 | 0 | 1,
 	crashMode: null as 'body' | 'ground' | null,
+	worldPaused: false,
 	roundSeed: 0,
 	speedMultiplier: 1,
 });

@@ -29,6 +29,7 @@ export const i18nDerived = {
 	bigWin: () => stateI18nDerived.translate('BIG_WIN'),
 	megaWin: () => stateI18nDerived.translate('MEGA_WIN'),
 	totalWin: () => stateI18nDerived.translate('TOTAL_WIN'),
+	youWon: () => stateI18nDerived.translate('YOU_WON'),
 	// Bonus
 	bonus: () => stateI18nDerived.translate('BONUS'),
 	pickACard: () => stateI18nDerived.translate('PICK_A_CARD'),

@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { Sprite, Container, Text, REM } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { WIN_LEVELS } from '../game/constants';
@@ -31,36 +32,42 @@
 			return;
 		}
 
-		const startAmount = displayAmount;
+		const startAmount = untrack(() => displayAmount);
 		const targetAmount = amount;
 		const duration = 500;
-		const startTime = Date.now();
+		const startTime = performance.now();
+		let rafId: number;
 
-		const animate = () => {
-			const elapsed = Date.now() - startTime;
+		const animate = (now: number) => {
+			const elapsed = now - startTime;
 			const progress = Math.min(elapsed / duration, 1);
 
-			// Ease out
+			// Ease out cubic
 			const eased = 1 - Math.pow(1 - progress, 3);
 			displayAmount = startAmount + (targetAmount - startAmount) * eased;
 
 			if (progress < 1) {
-				requestAnimationFrame(animate);
+				rafId = requestAnimationFrame(animate);
 			}
 		};
 
-		animate();
+		rafId = requestAnimationFrame(animate);
+
+		return () => cancelAnimationFrame(rafId);
 	});
 
 	// Pulse animation for big wins
 	$effect(() => {
 		if (!visible || winLevel < WIN_LEVELS.BIG) return;
 
-		const interval = setInterval(() => {
+		let rafId: number;
+		const tick = () => {
 			pulseTime = Date.now() / 1000;
-		}, 50);
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
 
-		return () => clearInterval(interval);
+		return () => cancelAnimationFrame(rafId);
 	});
 
 	// Subscribe to events
@@ -127,6 +134,9 @@
 	const labelFontSize = $derived(
 		isPortraitMobile ? REM * 1.45 : isShortLandscape ? REM * 1.15 : REM * 1.8,
 	);
+	const youWonFontSize = $derived(
+		isPortraitMobile ? REM * 1.1 : isShortLandscape ? REM * 0.9 : REM * 1.35,
+	);
 	const baseHeight = $derived.by(() => {
 		if (isPortraitMobile) return winLevel >= WIN_LEVELS.BIG ? 58 : 50;
 		if (isShortLandscape) return winLevel >= WIN_LEVELS.BIG ? 42 : 36;
@@ -165,12 +175,28 @@
 		{/if}
 
 		<!-- Bitmap multiplier display -->
-		<Container y={winLevel > 0 ? 25 : -15} x={0} scale={numberScale}>
+		<Container y={winLevel > 0 ? 20 : -5} x={0} scale={numberScale}>
 			<BitmapNumber
 				text={numberText}
 				height={baseHeight}
 				anchor={0.5}
 			/>
 		</Container>
+
+		<!-- "You Won" label below multiplier (only when no win level label) -->
+		{#if winLevel === 0}
+			<Text
+				y={70}
+				anchor={{ x: 0.5, y: 0.5 }}
+				text={i18nDerived.youWon()}
+				style={{
+					fontFamily: 'Bungee',
+					fontSize: youWonFontSize,
+					fontWeight: '400',
+					fill: WIN_LABEL_COLOR,
+					letterSpacing: 2,
+				}}
+			/>
+		{/if}
 	</Container>
 {/if}

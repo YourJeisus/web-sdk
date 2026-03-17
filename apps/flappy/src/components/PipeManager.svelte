@@ -69,7 +69,7 @@
 		const delta = ts - lastTs;
 		lastTs = ts;
 
-		if (stateGame.isRoundActive && !stateGame.crashed) {
+		if (stateGame.isRoundActive && !stateGame.crashed && !stateGame.worldPaused) {
 			const speed = getScrollSpeed();
 			stateGame.activePipeX -= speed * delta;
 		}
