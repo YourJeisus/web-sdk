@@ -32,6 +32,8 @@ export default {
 	// UI Controls
 	SHIELD: 'ЩИТ',
 	STAR: 'ЗВЕЗДА',
+	BUY_STAR: '★ КУПИТЬ',
+	BUY_SHIELD: '◆ КУПИТЬ',
 	TURBO: 'ТУРБО',
 	MENU: 'МЕНЮ',
 	PLAY: 'СТАВКА',

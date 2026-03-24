@@ -32,6 +32,8 @@ export default {
 	// UI Controls
 	SHIELD: 'ESCUDO',
 	STAR: 'ESTRELA',
+	BUY_STAR: '★ BUY',
+	BUY_SHIELD: '◆ BUY',
 	TURBO: 'TURBO',
 	MENU: 'MENU',
 	PLAY: 'APOSTAR',

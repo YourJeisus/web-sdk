@@ -32,6 +32,8 @@ export default {
 	// UI Controls
 	SHIELD: 'KALKAN',
 	STAR: 'YILDIZ',
+	BUY_STAR: '★ BUY',
+	BUY_SHIELD: '◆ BUY',
 	TURBO: 'TURBO',
 	MENU: 'MENÜ',
 	PLAY: 'BAHİS',

@@ -55,7 +55,6 @@
 
 		<MainContainer>
 			<MultiplierDisplay />
-			<DifficultySelector />
 		</MainContainer>
 
 		<CollisionFx />
@@ -63,6 +62,7 @@
 		<ResultPanel />
 
 		<!-- Custom game-themed UI (replaces shared <UI> bottom panel) -->
+		<DifficultySelector />
 		<GameControls />
 		<BottomBar />
 	{/if}

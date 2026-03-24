@@ -106,6 +106,28 @@ async function captureScenario(browser, viewport, scenario, report) {
 			await page.waitForTimeout(500);
 		}
 
+		if (scenario === 'shield-recovery') {
+			await clickAndWait(
+				page,
+				'[data-testid="demo-shield"]',
+				(state) => state.round?.isActive,
+				12000,
+			);
+			// Wait for shield crash + recovery animation (~4-5s after round start)
+			await page.waitForTimeout(6000);
+		}
+
+		if (scenario === 'shield-glow') {
+			await clickAndWait(
+				page,
+				'[data-testid="demo-shield"]',
+				(state) => state.round?.isActive,
+				12000,
+			);
+			// Capture during glow phase (~3.5s is around crash + recovery start)
+			await page.waitForTimeout(3800);
+		}
+
 		if (scenario === 'win-panel') {
 			await page.evaluate(() => {
 				window.__flappyDebug?.showResultPanel(3.2, 3);
@@ -142,7 +164,7 @@ const report = [];
 
 try {
 	for (const viewport of activeViewports) {
-		for (const scenario of ['idle', 'play', 'bonus-pick', 'bonus-result', 'win-panel']) {
+		for (const scenario of ['idle', 'play', 'shield-glow', 'shield-recovery', 'bonus-pick', 'bonus-result', 'win-panel']) {
 			console.log(`Capturing ${viewport.name} :: ${scenario}`);
 			await captureScenario(browser, viewport, scenario, report);
 		}

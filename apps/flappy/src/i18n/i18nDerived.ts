@@ -39,6 +39,8 @@ export const i18nDerived = {
 	// UI Controls
 	shield: () => stateI18nDerived.translate('SHIELD'),
 	star: () => stateI18nDerived.translate('STAR'),
+	buyStar: () => stateI18nDerived.translate('BUY_STAR'),
+	buyShield: () => stateI18nDerived.translate('BUY_SHIELD'),
 	turbo: () => stateI18nDerived.translate('TURBO'),
 	menu: () => stateI18nDerived.translate('MENU'),
 	play: () => stateI18nDerived.translate('PLAY'),
