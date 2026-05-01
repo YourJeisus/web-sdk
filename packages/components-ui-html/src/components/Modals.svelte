@@ -13,9 +13,11 @@
 
 	type Props = {
 		version: Snippet;
+		useCustomGameInfoModals?: boolean;
 	};
 
 	const props: Props = $props();
+	const useCustomGameInfoModals = $derived(props.useCustomGameInfoModals ?? false);
 </script>
 
 <ModalError />
@@ -24,13 +26,15 @@
 <ModalBuyBonusConfirm />
 <ModalAutoSpin />
 <ModalAutoSpinMessage />
-<ModalPayTable>
-	{@render props.version()}
-</ModalPayTable>
-<ModalGameRules>
-	{@render props.version()}
-</ModalGameRules>
-<ModalSettings />
+{#if !useCustomGameInfoModals}
+	<ModalPayTable>
+		{@render props.version()}
+	</ModalPayTable>
+	<ModalGameRules>
+		{@render props.version()}
+	</ModalGameRules>
+	<ModalSettings />
+{/if}
 
 <style lang="scss">
 	:global(html) {

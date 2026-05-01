@@ -15,8 +15,12 @@
 		injectFruits,
 	} from '../game/mockData';
 	import type { FruitType } from '../game/typesBookEvent';
+	import { stateModal } from 'state-shared';
 	import { stateApp } from '../game/stateApp';
 	import { stateLayout } from '../game/stateLayout';
+	import { getContext } from '../game/context';
+
+	const context = getContext();
 
 	const ALL_FRUITS: { type: FruitType; label: string }[] = [
 		{ type: 'apple', label: '🍎apple' },
@@ -43,6 +47,7 @@
 	}
 
 	let playing = $state(false);
+	let overlayActive = $state(false);
 	let rounds = $state(0);
 	let wins = $state(0);
 
@@ -52,6 +57,12 @@
 		setTimeout(() => {
 			stateLayout.showLoadingScreen = false;
 		}, 0);
+	});
+
+	context.eventEmitter.subscribeOnMount({
+		roundStart: () => (overlayActive = false),
+		resultPanelShow: () => (overlayActive = true),
+		resultPanelHide: () => (overlayActive = false),
 	});
 
 	const playRound = async () => {
@@ -105,7 +116,7 @@
 
 <Game />
 
-<div class="demo-controls">
+<div class="demo-controls" class:hidden={playing || overlayActive || stateModal.modal !== null}>
 	<div class="demo-buttons">
 		<button data-testid="demo-play" type="button" onclick={playRound} disabled={playing}>PLAY</button>
 		<button data-testid="demo-big-win" type="button" onclick={playBigRound} disabled={playing}>BIG WIN</button>
@@ -131,13 +142,25 @@
 <style>
 	.demo-controls {
 		position: fixed;
-		top: 24px;
-		left: 152px;
+		top: 64px;
+		left: 96px;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
 		z-index: 1000;
+		opacity: 0;
 		pointer-events: auto;
+		transition: opacity 0.16s ease;
+	}
+
+	.demo-controls:hover,
+	.demo-controls:focus-within {
+		opacity: 1;
+	}
+
+	.demo-controls.hidden {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.demo-buttons {
@@ -148,8 +171,8 @@
 
 	@media (max-width: 900px), (max-height: 500px) {
 		.demo-controls {
-			top: 56px;
-			left: 132px;
+			top: 64px;
+			left: 96px;
 			transform: scale(0.85);
 			transform-origin: top left;
 		}

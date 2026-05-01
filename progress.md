@@ -473,3 +473,251 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - desktop idle: `output/playwright/background-offset-pass1/desktop-1200x675/idle.png`
 - popout S idle: `output/playwright/background-offset-pass1/popout-s-400x225/idle.png`
 - mobile L idle: `output/playwright/background-offset-pass1/mobile-l-425x812/idle.png`
+
+## 2026-04-16 (UI profile unification + Pencil reference boards)
+- Added a centralized viewport profile module in `apps/flappy/src/game/uiViewportProfile.ts`.
+- Side UI now scales from one source of truth instead of three unrelated formulas:
+  - `DifficultySelector.svelte` uses the shared profile for difficulty / buy sizing and spacing.
+  - `GameControls.svelte` uses the shared profile for menu / sound sizing and placement.
+- Compact viewports (`Popout S`, `Mobile L/M/S`) now use a shorter 2x2 difficulty grid plus a 2-button buy row instead of a tall vertical stack.
+- Landscape viewports keep the stacked difficulty layout, but with unified button sizes and lower ground-aligned placement.
+- Settings smoke check no longer depends on stale pixel coordinates:
+  - added `openSettings` / `closeSettings` debug hooks in `apps/flappy/src/game/context.ts`
+  - updated `apps/flappy/scripts/smoke-demo.mjs` to use the debug hook
+- `pnpm --filter flappy smoke:demo` passes again after the smoke script refresh.
+
+### Validation runs
+- `pnpm --filter flappy lint` — passes.
+- `pnpm --filter flappy build` — passes. Existing large bundle warning remains unchanged.
+- Full viewport matrix pass 1:
+  - `output/playwright/ui-revision-pass1/report.json`
+- Full viewport matrix pass 2:
+  - `output/playwright/ui-revision-pass2/report.json`
+
+### Representative screenshots
+- desktop idle: `output/playwright/ui-revision-pass2/desktop-1200x675/idle.png`
+- popout S idle: `output/playwright/ui-revision-pass2/popout-s-400x225/idle.png`
+- mobile M idle: `output/playwright/ui-revision-pass2/mobile-m-375x667/idle.png`
+- mobile S idle: `output/playwright/ui-revision-pass2/mobile-s-320x568/idle.png`
+
+### Pencil transfer
+- Updated `design/flappy.pen` with reference boards for:
+  - `Desktop 1200x675`
+  - `Laptop 1024x576`
+  - `Popout L 800x450`
+  - `Popout S 400x225`
+  - `Mobile L 425x812`
+  - `Mobile M 375x667`
+  - `Mobile S 320x568`
+- Each board uses the latest `ui-revision-pass2` idle screenshot as an image fill, so layout tweaks can now be done directly in Pencil against a live reference.
+- Added an in-file guide banner that points back to `apps/flappy/src/game/uiViewportProfile.ts` for code-side size tuning.
+
+## 2026-04-30 (mechanics audit + shield/turbo hardening)
+- Audited current `main`, local branches, and the linked Claude worktree:
+  - `codex/flappy-native-death-autopilot` is already an ancestor of `main`.
+  - `claude/loving-villani` points to the same commit as `main`.
+  - `.claude/worktrees/loving-villani` contains uncommitted UI experiments; not merged automatically because they overlap current local UI edits.
+- Mechanics findings:
+  - `flappyBetModeMeta` only defines EASY/MEDIUM/HARD/EXPERT default modes; Star/Shield buttons open the shared buy modal but no concrete buy modes exist in metadata.
+  - Math target is effectively ~96% RTP from `math-examples/flappy_multiplier/crash_weights.json`, while UI rules still say 97%.
+  - Shield/star are natural fruit outcomes only in HARD/EXPERT, each weighted 6% per fruit slot; shield is 1.00x and grants one extra crash segment, star is 1.00x plus bonus overlay.
+- Fixed high-risk runtime issues:
+  - Pipe scroll speed and crash ETA now multiply by `timeScale()` instead of dividing, so Turbo no longer desynchronizes book timing vs visuals.
+  - Shield is available immediately on `fruitCollected`, while armor visuals still wait for the fruit animation; this prevents a turbo/short-delay `shieldCrash` from killing the bird before armor renders.
+  - Shield armor fade branch now renders while `armorFadeAlpha > 0`.
+  - Space/flap input is ignored outside active flight and during bonus/world-pause/shield recovery.
+  - `render_game_to_text()` now exposes shield debug state.
+  - `viewport-matrix.mjs` waits for actual shield recovery/glow state instead of fixed sleeps.
+
+### Validation runs
+- `pnpm --filter flappy lint` — passes.
+ - `pnpm --filter flappy build` — Vite/SvelteKit emitted `✔ done` and wrote `build`; the pnpm process then hung and was terminated. Existing large bundle warning remains.
+- `pnpm --filter flappy smoke:demo` — passes.
+- Web-game client shield run:
+  - `output/web-game-shield-audit/shot-*.png`
+  - `output/web-game-shield-audit/state-*.json`
+- Targeted shield recovery check:
+  - `output/playwright/flappy-shield-targeted/shield-glow-targeted.png`
+  - `output/playwright/flappy-shield-targeted/shield-recovered-targeted.png`
+  - `output/playwright/flappy-shield-targeted/samples.json`
+- Viewport matrix after fixing shield waits:
+  - `output/playwright/flappy-audit-fixed-v2/report.json`
+  - desktop shield glow/recovery and bonus pick/result screenshots under `output/playwright/flappy-audit-fixed-v2/desktop-1200x675/`
+  - mobile M shield glow/recovery and bonus pick/result screenshots under `output/playwright/flappy-audit-fixed-v2/mobile-m-375x667/`
+- In-app browser opened `http://localhost:3003/demo`, clicked SHIELD, sent Space, and had no console errors; its screenshot capture timed out on the canvas, so visual verification used Playwright PNGs.
+
+### TODO
+- Define the product/RGS contract for actual Star/Shield purchases. Frontend alone cannot safely implement this because current math config has no buy modes for forced shield/star.
+- Align rules/paytable copy with actual multiplicative factors and ~96% RTP.
+- Consider making the autopilot less visibly magnetized by adding an authored intent/noise layer, but keep collision outcomes book-driven.
+
+## 2026-04-30 (math model + buy features + sound)
+- Added explicit buy bet modes for every difficulty:
+  - `easy_star`, `medium_star`, `hard_star`, `expert_star`
+  - `easy_shield`, `medium_shield`, `hard_shield`, `expert_shield`
+- Buy feature contract:
+  - Star buy guarantees a `fruitCollected star` and bonus pick sequence.
+  - Shield buy guarantees a `fruitCollected shield` and a `shieldCrash` recovery segment.
+  - The round still uses the selected base difficulty for pipe count, pipe factors, max win, speed profile, and natural fruit/decor pools.
+- Fixed math shield sequencing:
+  - `shieldCrash` no longer applies the crash pipe multiplier itself.
+  - After recovery, phase 2 starts at the restored crash pipe (`range(crash1, crash2)`), matching the frontend animation model.
+- Recalibrated base crash weights after the shield sequencing fix:
+  - easy 96.02%, medium 95.97%, hard 96.04%, expert 95.96% expected RTP.
+- Estimated buy costs from weighted expected payout at 96% RTP:
+  - easy star/shield: 2.86x / 2.29x
+  - medium star/shield: 3.23x / 4.01x
+  - hard star/shield: 3.84x / 5.35x
+  - expert star/shield: 3.86x / 6.15x
+- Updated FE/BE configs and Flappy metadata to expose the buy modes and corrected rules copy to 96% RTP.
+- Flappy buy buttons now pass `buyKind` + active difficulty into the shared buy modal, so Star and Shield each show one relevant card instead of a generic/empty list.
+- Flappy now handles `buyBonusConfirm` and can open the confirm dialog from the shared modal.
+- Sound mute fix:
+  - master volume 0 now forces Howler global mute/output off,
+  - `render_game_to_text()` exposes sound state for browser assertions.
+
+### Validation runs
+- `python3 -m py_compile ...` for flappy math files — passes.
+- JSON validation for `library/configs/config.json` and `config_fe.json` — passes.
+- `python3 math-examples/flappy_multiplier/rtp_calibrator.py --fast` — recalibrated base weights to 96% target.
+- `python3` validation loop over all 12 modes, 500 sims each — 0 invalid books; buy Star always emits bonus, buy Shield always emits shieldCrash.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 easy_star` — 96.49% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 easy_shield` — 96.33% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 50000 hard` — 96.07% RTP.
+- `pnpm --filter flappy lint` — passes.
+- `pnpm --filter flappy smoke:demo` — passes.
+- `pnpm --filter flappy build` — emitted `✔ done` and wrote `build`; pnpm/vite process hung afterward and was terminated with SIGTERM, same local hang pattern as the previous pass.
+- In-app browser reloaded `http://localhost:3003/demo`, clicked SHIELD demo, and reported 0 console errors.
+- Targeted Playwright assertions for sound + buy modal:
+  - `output/playwright/flappy-math-buy-sound/idle.png`
+  - `output/playwright/flappy-math-buy-sound/star-buy-modal.png`
+  - `output/playwright/flappy-math-buy-sound/shield-buy-modal.png`
+  - `output/playwright/flappy-math-buy-sound/states.json`
+- Web-game client shield regression:
+  - `output/web-game-math-shield-regression/shot-*.png`
+  - `output/web-game-math-shield-regression/state-*.json`
+
+### TODO
+- Production book generation/publish artifacts for the 8 buy modes still need a full production run when the RGS publishing flow is ready.
+- Expert-mode RTP and buy-mode RTP need larger production-scale sims/optimizer weights; short sequential samples are noisy because late expert outcomes are extremely high variance.
+
+## 2026-04-30 (production math + release validation)
+- Fixed production generation determinism:
+  - `run.py` now uses all configured bet modes, including the 8 buy modes.
+  - production generation is single-threaded because `GameState` seeds Python's global `random` per simulation.
+  - lookup-table optimization now writes weighted `_0.csv` files and reports weighted RTP.
+- Fixed payout cap consistency in `GameState._apply_bounds()` so emitted integer multipliers reproduce the declared capped payout.
+- Fixed production build hang by wrapping Vite's Node API in `apps/flappy/scripts/build.mjs`; `pnpm --filter flappy build` now exits cleanly after a successful build.
+- Generated production books for all 12 modes, 100,000 base books per mode:
+  - base: `easy`, `medium`, `hard`, `expert`
+  - buy: `easy_star`, `easy_shield`, `medium_star`, `medium_shield`, `hard_star`, `hard_shield`, `expert_star`, `expert_shield`
+- Published artifacts under `math-examples/flappy_multiplier/library/publish_files`:
+  - 12 compressed `books_*.jsonl.zst`
+  - 12 optimized `lookUpTable_*_0.csv`
+  - refreshed `index.json`
+  - preserved tracked `CLAUDE.md`
+
+### Production RTP validation
+- Weighted RTP from published lookup tables:
+  - easy 96.43%, medium 96.14%, hard 95.65%, expert 95.93%
+  - easy_star 95.91%, easy_shield 95.59%
+  - medium_star 96.08%, medium_shield 95.75%
+  - hard_star 96.00%, hard_shield 96.00%
+  - expert_star 95.87%, expert_shield 96.00%
+- Full validation loop passed across 1.2M books:
+  - `index.json` mode order matches configured bet modes.
+  - all required books, compressed books, and lookup tables exist.
+  - every mode has 100,000 books.
+  - every book passes `validate_simulation(book)`.
+  - every `*_star` book emits `bonusStart`.
+  - every `*_shield` book emits `shieldCrash`.
+  - lookup rows match books/payouts, weights are positive, weighted RTP is inside target range.
+  - compressed `.zst` books decompress and parse correctly for all 12 modes.
+
+### Release validation runs
+- `python3 -m py_compile ...` for flappy math files - passes.
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy smoke:demo` - passes.
+- `pnpm --filter flappy build` - passes with the existing large client bundle warning.
+- In-app browser on `http://localhost:3003/demo` - 0 console errors after reload.
+- Targeted Playwright UI assertions:
+  - sound button toggles Howler master/mute state correctly.
+  - Star buy button opens the `easy_star` buy modal with `$2.86` cost.
+  - Shield buy button opens the `easy_shield` buy modal with `$2.29` cost.
+  - screenshots: `output/playwright/flappy-production-ui/*.png`
+- Web-game shield regression:
+  - shield is available before crash, is consumed on `shieldCrash`, bird recovers upward, and round continues from the restored pipe.
+  - screenshots/states: `output/web-game-production-shield/shot-*.png`, `state-*.json`
+
+### Remaining production notes
+- Local Node is `v22.12.0`, while the repo engine asks for `>=22.16.0`; pnpm warns but validation commands still pass.
+- Vite still warns about the large Pixi/Svelte client bundle. This is non-blocking for release correctness but should be a later performance task.
+- Generated math artifacts are large: books ~726M, compressed books ~109M, publish files ~40M.
+
+## 2026-05-01 (Flappy design handoff integration)
+- Read `design/flappy/README.md` and the primary prototype `design/flappy/project/Flappy UI Design.html` plus its hifi component/screen/style imports.
+- Confirmed most production sprites already match the design `project/render` assets (background, ground, pipes, fruit/card/table assets); the integration target is Pixi UI composition, not DOM prototype reuse.
+- Began Pixi-based visual integration:
+  - restyled `GameButton.svelte` toward the chunky rounded Flappy button treatment,
+  - rebuilt `GameControls.svelte` as top balance/win chips plus top-right sound/menu controls,
+  - rebuilt `BottomBar.svelte` as a centered hifi-style `AUTO | bet stepper | PLAY/STOP | TURBO` action row,
+  - rebuilt `DifficultySelector.svelte` as an idle-only pill selector plus ornate Star/Shield buy cards,
+  - restyled `MultiplierDisplay.svelte` as a purple/gold top-center hero plaque,
+  - restyled `ResultPanel.svelte` for partial/big-win/crash overlays and emits crash result panels from zero-win `setWin`,
+  - restyled `BonusOverlay.svelte` with Pixi-drawn ornate pick cards and bonus result board,
+  - refreshed `LoadingScreen.svelte` toward the Flappy loading screen style,
+  - themed shared settings/rules/paytable modals from the Flappy app and replaced placeholder rules/paytable content with metadata-backed cards.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- Web-game Playwright client play capture:
+  - `output/web-game-flappy-design-pass2/shot-*.png`
+  - `output/web-game-flappy-design-pass2/state-*.json`
+- Web-game Playwright client crash capture:
+  - `output/web-game-flappy-design-crash/shot-*.png`
+  - `output/web-game-flappy-design-crash/state-*.json`
+- Full viewport matrix passed across desktop/laptop/popout/mobile screens:
+  - `output/playwright/flappy-design-final-matrix`
+- Modal screenshots checked:
+  - `output/playwright/flappy-design-modals2/settings.png`
+  - `output/playwright/flappy-design-modals2/paytable.png`
+  - `output/playwright/flappy-design-modals3/rules.png`
+- `pnpm --filter flappy smoke:demo` - passes.
+- Final `pnpm --filter flappy lint` - passes.
+- Final `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+
+### TODO
+- Later performance task remains: reduce the large Pixi/Svelte client bundle warning if needed.
+
+## 2026-05-01 (Prototype DOM overlay integration)
+- Checked the online StakeEngine frontend docs:
+  - Frontend SDK is PixiJS/Svelte, but the UI package docs explicitly say `components-ui-pixi` and `components-ui-html` are examples and can be ignored in favor of a custom UI from scratch.
+  - Task Breakdown docs emphasize splitting complex behavior into small emitter events/components, so the integration keeps the existing bookEvent/gameplay flow and only replaces the visual UI layer.
+- Replaced the Pixi-drawn approximation with `FlappyPrototypeOverlay.svelte`, a DOM/Svelte overlay that reuses the hifi prototype structure/classes for:
+  - loading screen,
+  - top HUD,
+  - difficulty and Star/Shield buy cards,
+  - bottom action row,
+  - multiplier plaque,
+  - result overlay,
+  - bonus pick/result screens,
+  - settings/paytable/rules modals.
+- Kept Pixi for the actual game scene and animation layer: `GameField`, `PipeManager`, `Bird`, `FruitManager`, and `CollisionFx` still render inside `<App>`.
+- Added `flappyPrototype.css` from the prototype stylesheet with production asset URLs and integration overrides.
+- Added `useCustomGameInfoModals` to shared `Modals.svelte` so Flappy can render prototype settings/paytable/rules while keeping shared bet/auto/buy/error modals.
+- Made `/demo` controls transparent by default and visible on hover/focus so QA selectors still work without polluting visual screenshots.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Full viewport matrix passed across 7 sizes and 7 scenarios:
+  - `output/playwright/prototype-dom-clean-final`
+- Manual modal screenshots checked:
+  - `output/playwright/prototype-dom-clean-final/manual-modals/desktop-settings.png`
+  - `output/playwright/prototype-dom-clean-final/manual-modals-v2/mobile-s-paytable.png`
+
+### Remaining notes
+- Local Node remains `v22.12.0`, while the repo requests `>=22.16.0`; pnpm warns but commands pass.
+- Vite still warns about the large client bundle; unrelated to the UI integration.
