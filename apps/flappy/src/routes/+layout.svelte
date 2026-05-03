@@ -2,9 +2,10 @@
 	import { type Snippet } from 'svelte';
 	import { page } from '$app/stores';
 	import { GlobalStyle } from 'components-ui-html';
-	import { Authenticate, LoaderStakeEngine, LoaderExample, LoadI18n } from 'components-shared';
+	import { Authenticate, LoadI18n } from 'components-shared';
 	import { stateMeta, stateBet } from 'state-shared';
 	import Game from '../components/Game.svelte';
+	import LoaderDiji from '../components/LoaderDiji.svelte';
 	import { setContext } from '../game/context';
 	import { flappyBetModeMeta, flappyGameRuleMeta } from '../game/meta';
 
@@ -14,15 +15,10 @@
 
 	const props: Props = $props();
 
-	let showYourLoader = $state(false);
-
 	// Check if we're on demo page - skip authentication for demo mode
 	const isDemo = $derived($page.url.pathname.startsWith('/demo'));
 
-	// Use simple relative URLs - static/ files end up at build root alongside index.html.
-	// Avoid new URL(..., import.meta.url) which breaks on subpath deployments (e.g. /v3/).
-	const loaderUrlStakeEngine = 'stake-engine-loader.gif';
-	const loaderUrl = 'loader.gif';
+	const dijiLogoUrl = './ui/diji_logo.png';
 
 	setContext();
 	stateMeta.betModeMeta = flappyBetModeMeta;
@@ -43,11 +39,7 @@
 		</Authenticate>
 	</GlobalStyle>
 
-	<LoaderStakeEngine src={loaderUrlStakeEngine} oncomplete={() => (showYourLoader = true)} />
-
-	{#if showYourLoader}
-		<LoaderExample src={loaderUrl} />
-	{/if}
+	<LoaderDiji logoSrc={dijiLogoUrl} />
 
 	{@render props.children()}
 {/if}

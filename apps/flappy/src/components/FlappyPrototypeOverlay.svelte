@@ -40,7 +40,9 @@
 	const isCompact = $derived(tier === 'xs' || tier === 'sm-land' || tier === 'sm-port');
 	const isNarrowMobile = $derived(canvas.width < 360 && canvas.height > canvas.width);
 	const showLoading = $derived(context.stateLayout.showLoadingScreen);
-	const loadingProgress = $derived(Math.max(0, Math.min(100, context.stateApp.progress || 0)));
+	const loadingProgress = $derived(
+		Math.max(0, Math.min(100, context.stateApp.loadingProgress || context.stateApp.progress || 0))
+	);
 	const loadingReady = $derived(context.stateApp.loaded);
 
 	let loadingClicked = $state(false);
@@ -74,6 +76,11 @@
 	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
 	const isReplay = $derived(stateUrlDerived.replay());
+	const dijiLogoUrl = $derived(
+		typeof document === 'undefined'
+			? './ui/diji_logo.png'
+			: new URL('./ui/diji_logo.png', document.baseURI).href
+	);
 
 	const smallestBet = $derived(stateConfig.betAmountOptions[0]);
 	const biggestBet = $derived(stateConfig.betAmountOptions[stateConfig.betAmountOptions.length - 1]);
@@ -643,42 +650,44 @@
 	style={`width:${canvas.width}px;height:${canvas.height}px;--ground-image:url("${asset('ground.png')}");--pipe-part-image:url("${asset('pipe_part.png')}");--bird-image:url("${asset('bird.png')}");`}
 >
 	{#if showLoading}
-		<button class="loading-hit" type="button" aria-label="Continue" onclick={handleLoadingClick}></button>
-		<div class="bg-layer">
-			<img class="bg-img" src={asset('bg.png')} alt="" />
-		</div>
-		<div
-			class="loading-stack"
-			style={`gap:${tier === 'xs' ? 16 : tier === 'sm-port' ? 20 : 28}px;`}
-		>
+		{#if !loadingReady}
+			<div class="diji-loader-wrap">
+				<div class="diji-loader-content">
+					<img class="diji-loader-logo" src={dijiLogoUrl} alt="DIJI" draggable="false" />
+					<div class="diji-progress-container">
+						<div class="diji-progress-track">
+							<div class="diji-progress-fill" style={`width:${loadingProgress}%;`}></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		{:else}
+			<button class="loading-hit" type="button" aria-label="Start" onclick={handleLoadingClick}></button>
+			<div class="bg-layer">
+				<img class="bg-img" src={asset('bg.png')} alt="" />
+			</div>
 			<div
-				class="logo-flappy"
-				style={`font-size:${tier === 'xs' ? 24 : tier === 'sm-port' ? 38 : 64}px;`}
+				class="loading-stack"
+				style={`gap:${tier === 'xs' ? 18 : tier === 'sm-port' ? 24 : 34}px;`}
 			>
-				Flappy
-				<span
-					class="sub"
-					style={`font-size:${tier === 'xs' ? 6 : tier === 'sm-port' ? 9 : 13}px;`}
+				<div
+					class="logo-flappy"
+					style={`font-size:${tier === 'xs' ? 24 : tier === 'sm-port' ? 38 : 64}px;`}
 				>
-					Multiplier
-				</span>
+					Flappy
+					<span
+						class="sub"
+						style={`font-size:${tier === 'xs' ? 6 : tier === 'sm-port' ? 9 : 13}px;`}
+					>
+						Multiplier
+					</span>
+				</div>
+				<div class="loading-caption">
+					TAP TO START
+				</div>
 			</div>
-			<div
-				class="load-bar"
-				style={`width:${tier === 'xs' ? 140 : tier === 'sm-port' ? 200 : 300}px;`}
-			>
-				<div class="fill" style={`width:${loadingReady ? 100 : loadingProgress}%`}></div>
-				<div class="shine"></div>
-			</div>
-			<div class="loading-caption">
-				{#if loadingReady}
-					CLICK TO CONTINUE
-				{:else}
-					LOADING | {Math.round(loadingProgress)}%
-				{/if}
-			</div>
-		</div>
-		<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
+			<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
+		{/if}
 	{:else}
 		{#if !bonusVisible && !resultShouldShow}
 			<div class="hud-top" style={`padding:${topHudPadding}px;`}>

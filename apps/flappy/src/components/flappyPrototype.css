@@ -680,39 +680,9 @@ html, body {
   letter-spacing: 0.4em;
   color: var(--cream);
   -webkit-text-fill-color: var(--cream);
-  margin-top: 4px;
+  margin-top: 12px;
   text-shadow: 0 2px 0 var(--red-deep);
   filter: none;
-}
-
-/* === LOADING BAR === */
-.load-bar {
-  width: 240px;
-  height: 18px;
-  background: rgba(0,0,0,0.35);
-  border: 3px solid var(--gold-deep);
-  border-radius: 999px;
-  overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
-  position: relative;
-}
-.load-bar .fill {
-  height: 100%;
-  background: linear-gradient(180deg, #ffd968 0%, #ff6a13 100%);
-  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -2px 0 rgba(0,0,0,0.2);
-  border-radius: 999px;
-  transition: width 0.3s ease-out;
-}
-.load-bar .shine {
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 30px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-  animation: shine 1.5s infinite;
-}
-@keyframes shine {
-  0% { left: -30px; }
-  100% { left: 100%; }
 }
 
 /* === OVERLAYS === */
@@ -1592,6 +1562,49 @@ html, body {
   align-items: center;
   justify-content: center;
   z-index: 12;
+}
+
+.flappy-prototype-ui .diji-loader-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.flappy-prototype-ui .diji-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.flappy-prototype-ui .diji-loader-logo {
+  width: min(200px, 48vw, 34vh);
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.flappy-prototype-ui .diji-progress-container {
+  width: min(300px, 72vw);
+}
+
+.flappy-prototype-ui .diji-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #333333;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.flappy-prototype-ui .diji-progress-fill {
+  height: 100%;
+  background: #ff0000;
+  border-radius: 3px;
+  transition: width 0.18s ease-out;
 }
 
 .flappy-prototype-ui .loading-hit {
