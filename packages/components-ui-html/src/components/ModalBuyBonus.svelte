@@ -9,6 +9,7 @@
 	import BonusContentWrapLarge from './BonusContentWrapLarge.svelte';
 	import BonusContentWrapPortrait from './BonusContentWrapPortrait.svelte';
 	import BonusContentWrapLandscape from './BonusContentWrapLandscape.svelte';
+	import { stateBonus } from '../stateBonus.svelte';
 
 	const { stateLayoutDerived } = getContextLayout();
 
@@ -17,7 +18,14 @@
 	);
 
 	const buyList = $derived(
-		stateMetaDerived.betModeMetaList().filter((item) => item.type === 'buy'),
+		stateMetaDerived.betModeMetaList().filter((item) => {
+			if (item.type !== 'buy') return false;
+			if (stateModal.modal?.name !== 'buyBonus') return true;
+			const { buyKind, parentMode } = stateModal.modal;
+			if (buyKind && item.children !== buyKind) return false;
+			if (parentMode && item.parent !== parentMode) return false;
+			return true;
+		}),
 	);
 
 	const COMPONENT_MAP = {
@@ -28,6 +36,12 @@
 	} as const;
 
 	const BonusContentWrap = $derived(COMPONENT_MAP[stateLayoutDerived.layoutType()]);
+
+	$effect(() => {
+		if (stateModal.modal?.name === 'buyBonus') {
+			stateBonus.buyBonusModal = stateModal.modal;
+		}
+	});
 </script>
 
 {#if stateModal.modal?.name === 'buyBonus'}

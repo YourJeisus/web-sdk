@@ -721,3 +721,26 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 ### Remaining notes
 - Local Node remains `v22.12.0`, while the repo requests `>=22.16.0`; pnpm warns but commands pass.
 - Vite still warns about the large client bundle; unrelated to the UI integration.
+
+## 2026-05-01 (Prototype responsive controls follow-up)
+- Checkpoint commit created before new responsive changes:
+  - `d2da736 Integrate Flappy prototype DOM overlay`
+- Updated popout/mobile idle UI:
+  - difficulty selector now always renders full labels (`EASY`, `MEDIUM`, `HARD`, `EXPERT`) instead of compact initials,
+  - selector is floated above the lower HUD so landscape/popout variants keep it above the grass line,
+  - Star/Shield buy cards are larger across desktop, popout, and portrait mobile; the smallest popout still keeps visible costs,
+  - bottom action row is one centered cluster tied to `BET`/`FLAP`, with `AUTO`/`TURBO` no longer laid out from the screen edges,
+  - `BET` and `FLAP` share the same computed width per viewport,
+  - compact `BET` stepper internals were tightened so +/- buttons do not overflow into `FLAP` on 320px mobile.
+- Increased `shield-recovery` viewport-matrix timeouts from 14/16s to 30s because portrait and popout recovery can legitimately take longer to reach the third pipe.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted visual matrix for critical sizes:
+  - `output/playwright/prototype-dom-controls-adjust4`
+- Landscape/popout matrix passed:
+  - `output/playwright/prototype-dom-controls-landscape-final`
+- Portrait mobile matrix passed:
+  - `output/playwright/prototype-dom-controls-portrait-final`

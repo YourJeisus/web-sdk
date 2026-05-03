@@ -8,7 +8,7 @@
 	import { GameVersion, Modals } from 'components-ui-html';
 
 	import { getContext } from '../game/context';
-	import { stateConfig, stateModal } from 'state-shared';
+	import { stateModal } from 'state-shared';
 	import EnableGameActor from './EnableGameActor.svelte';
 	import GameField from './GameField.svelte';
 	import PipeManager from './PipeManager.svelte';
@@ -29,11 +29,6 @@
 		},
 	});
 
-	$effect(() => {
-		if (!stateConfig.jurisdiction.disabledSpacebar) {
-			stateConfig.jurisdiction.disabledSpacebar = true;
-		}
-	});
 </script>
 
 <App>

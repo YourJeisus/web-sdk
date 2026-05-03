@@ -113,8 +113,22 @@ async function captureScenario(browser, viewport, scenario, report) {
 				(state) => state.round?.isActive,
 				12000,
 			);
-			// Wait for shield crash + recovery animation (~4-5s after round start)
-			await page.waitForTimeout(6000);
+			await waitForState(
+				page,
+				(state) => state.shield?.recoveryActive || state.shield?.glowAlpha > 0,
+				30000,
+			);
+			await waitForState(
+				page,
+				(state) =>
+					state.round?.isActive &&
+					!state.round?.crashed &&
+					!state.shield?.recoveryActive &&
+					!state.shield?.armored &&
+					state.round?.pipeIndex >= 3,
+				30000,
+			);
+			await page.waitForTimeout(300);
 		}
 
 		if (scenario === 'shield-glow') {
@@ -124,8 +138,12 @@ async function captureScenario(browser, viewport, scenario, report) {
 				(state) => state.round?.isActive,
 				12000,
 			);
-			// Capture during glow phase (~3.5s is around crash + recovery start)
-			await page.waitForTimeout(3800);
+			await waitForState(
+				page,
+				(state) => state.shield?.recoveryActive || state.shield?.glowAlpha > 0,
+				30000,
+			);
+			await page.waitForTimeout(200);
 		}
 
 		if (scenario === 'win-panel') {

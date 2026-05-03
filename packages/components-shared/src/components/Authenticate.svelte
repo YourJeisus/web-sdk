@@ -107,8 +107,16 @@
 	};
 
 	const handleReplay = async () => {
-		stateBet.betAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
-		stateBet.wageredBetAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
+		const replayCurrency = stateUrlDerived.currency();
+		if (replayCurrency) {
+			stateBet.currency = replayCurrency;
+		}
+
+		const replayAmount = (stateUrlDerived.amount() / API_AMOUNT_MULTIPLIER) || 0;
+		if (replayAmount > 0) {
+			stateBet.betAmount = replayAmount;
+			stateBet.wageredBetAmount = replayAmount;
+		}
 		stateBet.activeBetModeKey = stateUrlDerived.mode();
 
 		const data = await requestReplay({
@@ -127,6 +135,12 @@
 				active: true,
 				mode: stateUrlDerived.mode(),
 			};
+
+			if (!replayAmount && data?.amount) {
+				const betAmountValue = data.amount / API_AMOUNT_MULTIPLIER;
+				stateBet.betAmount = betAmountValue;
+				stateBet.wageredBetAmount = betAmountValue;
+			}
 		}
 	};
 

@@ -68,7 +68,7 @@
 		return Math.min(fontSize, maxByWidth);
 	});
 
-	const r = UI_BTN_RADIUS;
+	const r = Math.min(Math.max(UI_BTN_RADIUS, height / 2), height / 2);
 	const sh = UI_BTN_SHADOW;
 </script>
 
@@ -81,10 +81,8 @@
 			g.clear();
 
 			if (isPurchase && !disabled) {
-				// ── Purchase variant: gold outer frame ──
 				const frameGap = 3;
 				const frameR = r + 2;
-				// Gold frame glow
 				g.roundRect(
 					-width / 2 - frameGap,
 					-height / 2 - frameGap + 1,
@@ -96,29 +94,26 @@
 				g.stroke({ color: 0xffd166, width: 2, alpha: 0.85 });
 			}
 
-			// Shadow (offset down)
-			g.roundRect(-width / 2, -height / 2 + sh + 2, width, height, r);
-			g.fill({ color: shadowColor, alpha: isPurchase ? 0.65 : 0.55 });
+			g.roundRect(-width / 2, -height / 2 + sh, width, height, r);
+			g.fill({ color: shadowColor, alpha: isPurchase ? 0.7 : 0.62 });
 
-			// Main body
+			g.roundRect(-width / 2, -height / 2 + sh + 3, width, height, r);
+			g.fill({ color: 0x000000, alpha: disabled ? 0.08 : 0.13 });
+
 			g.roundRect(-width / 2, -height / 2, width, height, r);
 			g.fill({ color: fillColor });
-			g.stroke({ color: rimColor, width: isPurchase ? 2 : 2.5, alpha: disabled ? 0.45 : 0.95 });
+			g.stroke({ color: 0x5f3306, width: isPurchase ? 2.4 : 2.8, alpha: disabled ? 0.45 : 0.92 });
 
-			// Bottom shade
-			g.roundRect(-width / 2 + 2, -height / 2 + height * 0.45, width - 4, height * 0.43, r - 2);
-			g.fill({ color: innerShadeColor, alpha: disabled ? 0.14 : isPurchase ? 0.18 : 0.22 });
+			g.roundRect(-width / 2 + 2, -height / 2 + 2, width - 4, height - 5, Math.max(0, r - 2));
+			g.stroke({ color: rimColor, width: isPurchase ? 1.8 : 2.2, alpha: disabled ? 0.35 : 0.8 });
 
-			// Inner highlight (top bevel) — brighter for purchase
+			g.roundRect(-width / 2 + 4, -height / 2 + height * 0.52, width - 8, height * 0.34, Math.max(0, r - 4));
+			g.fill({ color: innerShadeColor, alpha: disabled ? 0.14 : isPurchase ? 0.2 : 0.28 });
+
 			g.roundRect(-width / 2 + 3, -height / 2 + 3, width - 6, height * 0.32, r - 2);
-			g.fill({ color: 0xffffff, alpha: disabled ? 0.08 : isPurchase ? 0.32 : 0.22 });
-
-			// Fine inner rim
-			g.roundRect(-width / 2 + 3, -height / 2 + 3, width - 6, height - 9, r - 3);
-			g.stroke({ color: 0x000000, width: 1.2, alpha: 0.2 });
+			g.fill({ color: 0xffffff, alpha: disabled ? 0.08 : isPurchase ? 0.36 : 0.28 });
 
 			if (isPurchase && !disabled) {
-				// Small diamond indicator in top-right corner
 				const dx = width / 2 - 8;
 				const dy = -height / 2 + 8;
 				const ds = Math.max(3, height * 0.12);
@@ -134,7 +129,7 @@
 			fontFamily: 'Bungee',
 			fontSize: safeFontSize,
 			fontWeight: '400',
-			letterSpacing: 0.8,
+			letterSpacing: 0.6,
 			fill: disabled ? 0x888888 : textColor,
 			stroke: { color: textStrokeColor, width: safeFontSize >= 14 ? 3 : 2 },
 			dropShadow: {

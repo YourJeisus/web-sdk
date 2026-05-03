@@ -6,11 +6,12 @@
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import {
 		GROUND_SURFACE_Y,
-		UI_PIPE_GREEN,
-		UI_GOLD,
 		UI_DANGER_RED,
+		UI_GOLD,
+		UI_PIPE_GREEN,
 		UI_TEXT_WHITE,
 	} from '../game/constants';
+	import { stateGame } from '../game/stateGame.svelte';
 	import GameButton from './GameButton.svelte';
 
 	const context = getContext();
@@ -19,41 +20,25 @@
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-	// Same groundScreenY calculation as GameField
 	const groundScreenY = $derived.by(() => {
 		const designY = boardLayout.y + GROUND_SURFACE_Y * boardLayout.scale;
 		const pivotY = mainLayout.height * mainLayout.anchor;
 		return mainLayout.y + (designY - pivotY) * mainLayout.scale;
 	});
 
-	// Bottom bar occupies the earth area below ground surface
-	const barY = $derived(groundScreenY + 12);
-	const barHeight = $derived(canvasSizes.height - groundScreenY);
-	const barWidth = $derived(canvasSizes.width);
-	const bottomScreenY = $derived(canvasSizes.height);
-	const isCompact = $derived(canvasSizes.width < 1180);
-	const isMobile = $derived(canvasSizes.width < 780);
-	const isNarrow = $derived(canvasSizes.width < 500);
-	const isShort = $derived(canvasSizes.height < 520);
-	const isUltraShort = $derived(canvasSizes.height < 320);
-	const isPortraitMobile = $derived(isNarrow && canvasSizes.height > canvasSizes.width);
-	const isHorizontalHud = $derived(!isPortraitMobile);
-	const portraitOuterInset = $derived(barWidth <= 340 ? 8 : barWidth <= 390 ? 10 : 12);
-
-	// ── Bet button logic (replicates ButtonBetProvider) ──
 	let stopDisabled = $state(false);
-	const isIdle = $derived(context.stateXstateDerived.isIdle());
+	const isIdle = $derived(context.stateXstateDerived.isIdle() && !stateGame.isRoundActive);
 
 	const bet = () => {
-		if (stateBetDerived.activeBetMode()?.type === 'buy') stateBet.activeBetModeKey = 'BASE';
+		const activeMode = stateBetDerived.activeBetMode();
+		if (activeMode?.type === 'buy') stateBet.activeBetModeKey = activeMode.parent || 'easy';
 		context.eventEmitter.broadcast({ type: 'bet' });
 	};
 
 	const stopBet = () => {
-		if (!stopDisabled) {
-			if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
-			context.eventEmitter.broadcast({ type: 'stopButtonClick' });
-		}
+		if (stopDisabled) return;
+		if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
+		context.eventEmitter.broadcast({ type: 'stopButtonClick' });
 	};
 
 	const onPressBet = () => {
@@ -74,11 +59,8 @@
 	});
 
 	const betDisabled = $derived(betKey === 'spin_disabled' || betKey === 'stop_disabled');
-	const betLabel = $derived(
-		betKey.startsWith('spin') ? i18nDerived.play() : i18nDerived.stop(),
-	);
+	const betLabel = $derived(betKey.startsWith('spin') ? i18nDerived.play() : i18nDerived.stop());
 
-	// ── Turbo / Auto ──
 	const turboDisabled = $derived(stateConfig.jurisdiction.disabledTurbo);
 	const autoSpinDisabled = $derived(stateConfig.jurisdiction.disabledAutoplay);
 
@@ -99,13 +81,13 @@
 		stopButtonEnable: () => (stopDisabled = false),
 	});
 
-	// ── Bet +/- logic ──
 	const smallest = $derived(stateConfig.betAmountOptions[0]);
 	const biggest = $derived(stateConfig.betAmountOptions[stateConfig.betAmountOptions.length - 1]);
 	const decDisabled = $derived(!isIdle || stateBet.betAmount === smallest);
 	const incDisabled = $derived(!isIdle || stateBet.betAmount === biggest);
 
 	const decreaseBet = () => {
+		if (decDisabled) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		const next = [...stateConfig.betAmountOptions]
 			.sort((a, b) => b - a)
@@ -114,6 +96,7 @@
 	};
 
 	const increaseBet = () => {
+		if (incDisabled) return;
 		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
 		const next = [...stateConfig.betAmountOptions]
 			.sort((a, b) => a - b)
@@ -121,219 +104,106 @@
 		if (next !== undefined) stateBetDerived.setBetAmount(next);
 	};
 
-	// ── Display values ──
-	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
-	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
+	const openBetMenu = () => {
+		if (!isIdle) return;
+		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		stateModal.modal = { name: 'betAmountMenu' };
+	};
+
 	const betStr = $derived(numberToCurrencyString(stateBet.betAmount));
 
-		// ── Layout ──
-		const labelFontSize = $derived(
-			isUltraShort ? 6 : isPortraitMobile ? (barWidth <= 340 ? 7 : 8) : isNarrow ? 9 : isMobile || isShort ? 10 : 12,
-		);
-		const valueFontSize = $derived(
-			isUltraShort ? 10 : isPortraitMobile ? (barWidth <= 340 ? 12 : 13) : isNarrow ? 15 : isMobile ? 16 : isShort ? 17 : 20,
-		);
-	const portraitControlsGap = $derived(barWidth <= 340 ? 4 : 5);
-	const portraitControlsPanelPaddingX = $derived(barWidth <= 340 ? 8 : 10);
-	const portraitControlsPanelPaddingY = $derived(barWidth <= 340 ? 7 : 8);
-	const portraitUsableWidth = $derived(
-		Math.max(180, barWidth - portraitOuterInset * 2 - portraitControlsPanelPaddingX * 2),
-	);
+	const isPortraitMobile = $derived(canvasSizes.width < 500 && canvasSizes.height > canvasSizes.width);
+	const isUltraShort = $derived(canvasSizes.height < 285 && canvasSizes.width > canvasSizes.height);
+	const isSmallLandscape = $derived(canvasSizes.height <= 470 && canvasSizes.width <= 850);
+	const isMobile = $derived(canvasSizes.width < 780 || isPortraitMobile);
+	const compact = $derived(isMobile || isSmallLandscape || isUltraShort);
 
-		const actionW = $derived(
-			isUltraShort
-				? 60
-			: isPortraitMobile
-				? clamp(Math.floor(portraitUsableWidth * 0.21), 58, 88)
-				: isNarrow
-					? 94
-					: isMobile
-						? 106
-						: isShort
-							? 108
-							: isCompact
-								? 124
-								: 132,
-		);
-		const actionH = $derived(
-			isUltraShort ? 24 : isPortraitMobile ? (barWidth <= 340 ? 34 : 36) : isNarrow ? 38 : isMobile ? 40 : isShort ? 40 : 48,
-		);
-		const playW = $derived(
-			isUltraShort
-				? 84
-			: isPortraitMobile
-				? Math.max(
-					84,
-					portraitUsableWidth - clamp(Math.floor(portraitUsableWidth * 0.21), 58, 88) * 2 - clamp(Math.floor(portraitUsableWidth * 0.12), 30, 40) * 2 - portraitControlsGap * 4,
-				)
-				: isNarrow
-					? 126
-					: isMobile
-						? 140
-						: isShort
-							? 146
-							: isCompact
-								? 164
-								: 176,
-		);
-		const playH = $derived(
-			isUltraShort ? 28 : isPortraitMobile ? (barWidth <= 340 ? 40 : 42) : isNarrow ? 42 : isMobile ? 46 : isShort ? 48 : 56,
-		);
-		const smallW = $derived(
-			isUltraShort ? 24 : isPortraitMobile ? clamp(Math.floor(portraitUsableWidth * 0.12), 30, 40) : isNarrow ? 36 : isMobile ? 42 : isShort ? 44 : 52,
-		);
-		const smallH = $derived(
-			isUltraShort ? 24 : isPortraitMobile ? (barWidth <= 340 ? 34 : 36) : isNarrow ? 36 : isMobile ? 40 : isShort ? 40 : 48,
-		);
-		const controlsGap = $derived(
-			isUltraShort ? 4 : isPortraitMobile ? portraitControlsGap : isNarrow ? 8 : isMobile || isShort ? 10 : 14,
-		);
-		const sideClusterGap = $derived(
-			isUltraShort ? 6 : isPortraitMobile ? 20 : isNarrow ? 18 : isMobile ? 22 : isShort ? 30 : 40,
-		);
-		const bottomInset = $derived(
-			isUltraShort ? 6 : isPortraitMobile ? 16 : isNarrow ? 54 : isMobile ? 36 : isShort ? 30 : 38,
-		);
-	const rowGap = $derived(
-		isUltraShort ? 4 : isPortraitMobile ? 6 : isNarrow ? 6 : isMobile || isShort ? 8 : 12,
-	);
-	const singleRowY = $derived(barY + Math.max(playH / 2 + bottomInset, barHeight - playH / 2 - bottomInset));
-	const ultraShortRowY = $derived(
-		bottomScreenY - Math.max(playH / 2 + bottomInset, controlsPanelPaddingY + playH / 2 + 6),
-	);
-	const stackedBottomY = $derived(
-		barY + Math.max(playH / 2 + bottomInset, barHeight - playH / 2 - bottomInset),
-	);
-	const stackedTopY = $derived(
-		stackedBottomY - (playH / 2 + actionH / 2 + rowGap),
-	);
-		const controlsPanelPaddingX = $derived(
-			isUltraShort ? 6 : isPortraitMobile ? portraitControlsPanelPaddingX : isNarrow ? 14 : isMobile ? 18 : 22,
-		);
-		const controlsPanelPaddingY = $derived(
-			isUltraShort ? 5 : isPortraitMobile ? portraitControlsPanelPaddingY : isNarrow ? 10 : isMobile ? 12 : 14,
-		);
-	const controlsPanelWidth = $derived.by(() => {
-		if (isUltraShort) {
-			return (
-				actionW * 2 +
-				playW +
-				smallW * 2 +
-				controlsGap * 2 +
-				sideClusterGap * 2 +
-				controlsPanelPaddingX * 2
-			);
-		}
-		if (isPortraitMobile) {
-			const rowWidth = playW + smallW * 2 + actionW * 2 + controlsGap * 4;
-			return Math.min(barWidth - portraitOuterInset * 2, rowWidth + controlsPanelPaddingX * 2);
-		}
-		if (isMobile) {
-			const topRowWidth = actionW * 2 + controlsGap + controlsPanelPaddingX * 2;
-			const bottomRowWidth = playW + smallW * 2 + controlsGap * 2 + controlsPanelPaddingX * 2;
-			return Math.max(topRowWidth, bottomRowWidth);
-		}
-		return actionW * 2 + playW + smallW * 2 + controlsGap * 2 + sideClusterGap * 2 + controlsPanelPaddingX * 2;
-	});
-	const controlsPanelHeight = $derived(
+	const actionW = $derived(
 		isUltraShort
-			? playH + controlsPanelPaddingY * 2
+			? 62
 			: isPortraitMobile
-				? playH + controlsPanelPaddingY * 2
-				: isMobile
-				? actionH + playH + rowGap + controlsPanelPaddingY * 2
-				: playH + controlsPanelPaddingY * 2,
+				? clamp(canvasSizes.width * 0.22, 64, 92)
+				: compact
+					? 88
+					: 120,
 	);
-	const portraitStatsBottomInset = $derived(barWidth <= 340 ? 2 : 4);
-	const controlsPanelY = $derived.by(() => {
-		if (isUltraShort) return ultraShortRowY;
-		if (isPortraitMobile) {
-			return (
-				bottomScreenY -
-				portraitStatsBottomInset -
-				statsPanelHeight -
-				statsToControlsGap -
-				controlsPanelHeight / 2
-			);
-		}
-		return isMobile ? (stackedTopY + stackedBottomY) / 2 : singleRowY;
+	const actionH = $derived(isUltraShort ? 24 : isPortraitMobile ? 34 : compact ? 34 : 44);
+	const playW = $derived(
+		isUltraShort
+			? 86
+			: isPortraitMobile
+				? clamp(canvasSizes.width * 0.28, 86, 118)
+				: compact
+					? 112
+					: 146,
+	);
+	const playH = $derived(isUltraShort ? 28 : isPortraitMobile ? 40 : compact ? 42 : 52);
+	const stepButton = $derived(isUltraShort ? 24 : isPortraitMobile ? 32 : compact ? 32 : 38);
+	const stepperW = $derived(
+		isUltraShort
+			? 116
+			: isPortraitMobile
+				? clamp(canvasSizes.width * 0.34, 112, 142)
+				: compact
+					? 142
+					: 176,
+	);
+	const stepperH = $derived(isUltraShort ? 30 : isPortraitMobile ? 40 : compact ? 40 : 48);
+	const sideGap = $derived(isUltraShort ? 5 : isPortraitMobile ? 6 : compact ? 10 : 18);
+	const clusterGap = $derived(isUltraShort ? 5 : compact ? 8 : 10);
+	const rowWidth = $derived(actionW * 2 + stepperW + playW + sideGap * 2 + clusterGap);
+	const fitScale = $derived(
+		Math.min(1, Math.max(0.72, (canvasSizes.width - (isPortraitMobile ? 12 : 28)) / rowWidth)),
+	);
+	const rowY = $derived.by(() => {
+		if (isPortraitMobile) return canvasSizes.height - 32;
+		if (isUltraShort) return canvasSizes.height - 18;
+		return canvasSizes.height - Math.max(34, Math.min(56, canvasSizes.height - groundScreenY - 18));
 	});
-		const panelRadius = $derived(isUltraShort ? 12 : isNarrow ? 18 : 24);
-		const actionLabelSize = $derived(isUltraShort ? 8 : isPortraitMobile ? 11 : isNarrow ? 12 : 14);
-		const playLabelSize = $derived(isUltraShort ? 12 : isPortraitMobile ? 16 : isNarrow ? 18 : 19);
-		const statsPanelWidth = $derived.by(() => {
-			if (isUltraShort) return Math.min(barWidth - 20, 286);
-		if (isPortraitMobile) return Math.min(barWidth - portraitOuterInset * 2, controlsPanelWidth + 6);
-		if (isNarrow) return Math.min(barWidth - 24, 292);
-		if (isMobile) return Math.min(barWidth - 36, 352);
-		if (isShort) return 430;
-		return 570;
-		});
-		const statsPanelHeight = $derived(
-			isUltraShort ? 34 : isPortraitMobile ? (barWidth <= 340 ? 40 : 42) : isNarrow ? 58 : isMobile ? 62 : 72,
-		);
-		const statsInnerPaddingX = $derived(
-			isUltraShort ? 12 : isPortraitMobile ? 18 : isNarrow ? 20 : isMobile ? 26 : 34,
-		);
-	const statsColumnOffset = $derived((statsPanelWidth - statsInnerPaddingX * 2) / 3);
-		const statsLabelY = $derived(
-			isUltraShort ? -5 : isPortraitMobile ? -7 : isNarrow ? -13 : isMobile ? -14 : -16,
-		);
-		const statsValueY = $derived(
-			isUltraShort ? 5 : isPortraitMobile ? 6 : isNarrow ? 12 : isMobile ? 14 : 16,
-		);
-		const statsToControlsGap = $derived(
-			isUltraShort ? 2 : isPortraitMobile ? 4 : isNarrow ? 8 : isMobile ? 10 : 12,
-		);
-		const ultraShortMinusX = $derived(-(playW / 2 + smallW / 2 + controlsGap));
-		const ultraShortPlusX = $derived(playW / 2 + smallW / 2 + controlsGap);
-		const ultraShortTurboX = $derived(
-			ultraShortMinusX - (smallW / 2 + actionW / 2 + sideClusterGap),
-		);
-		const ultraShortAutoX = $derived(
-			ultraShortPlusX + smallW / 2 + actionW / 2 + sideClusterGap,
-		);
-		const statsY = $derived.by(() => {
-			if (isUltraShort) {
-				return controlsPanelY - controlsPanelHeight / 2 - statsPanelHeight / 2 - statsToControlsGap;
-		}
-		if (isPortraitMobile) {
-			return bottomScreenY - portraitStatsBottomInset - statsPanelHeight / 2;
-		}
-		return controlsPanelY - controlsPanelHeight / 2 - statsPanelHeight / 2 - statsToControlsGap;
-	});
-	const minusColor = 0x596987;
-	const plusColor = 0xffc84a;
-	const autoColor = 0x2bb4ff;
+	const rowH = $derived(Math.max(playH, stepperH, actionH) * fitScale);
+	const rowTop = $derived(rowY - rowH / 2);
+	const rowBottom = $derived(rowY + rowH / 2 + 5);
+	const autoX = $derived(-rowWidth / 2 + actionW / 2);
+	const stepperX = $derived(autoX + actionW / 2 + sideGap + stepperW / 2);
+	const playX = $derived(stepperX + stepperW / 2 + clusterGap + playW / 2);
+	const turboX = $derived(rowWidth / 2 - actionW / 2);
+	const actionLabelSize = $derived(isUltraShort ? 8 : compact ? 11 : 13);
+	const playLabelSize = $derived(isUltraShort ? 12 : compact ? 15 : 18);
+	const stepFont = $derived(isUltraShort ? 16 : compact ? 20 : 23);
+	const amountLabelFont = $derived(isUltraShort ? 6 : compact ? 7 : 8);
+	const amountValueFont = $derived(isUltraShort ? 10 : compact ? 12 : 15);
 
-		const horizontalHudGap = $derived(isUltraShort ? 1 : isMobile ? 4 : 6);
-		const horizontalHudTopLimit = $derived(barY + (isUltraShort ? 2 : isShort ? 4 : 6));
-		const horizontalHudBottomInset = $derived(isUltraShort ? 3 : isMobile ? 6 : 10);
-	const horizontalHudGroupHeight = $derived(
-		statsPanelHeight + horizontalHudGap + controlsPanelHeight,
-	);
-	const horizontalHudScale = $derived.by(() => {
-		if (!isHorizontalHud) return 1;
-		const availableHeight = Math.max(
-			1,
-			bottomScreenY - horizontalHudBottomInset - horizontalHudTopLimit,
-		);
-			return Math.min(isUltraShort ? 0.84 : 0.92, availableHeight / horizontalHudGroupHeight);
-	});
-	const statsRenderY = $derived.by(() => {
-		if (!isHorizontalHud) return statsY;
-		return horizontalHudTopLimit + (statsPanelHeight * horizontalHudScale) / 2;
-	});
-	const controlsRenderY = $derived.by(() => {
-		if (!isHorizontalHud) return controlsPanelY;
-		return (
-			horizontalHudTopLimit +
-			(statsPanelHeight + horizontalHudGap + controlsPanelHeight / 2) * horizontalHudScale
-		);
-	});
-	const hudRenderScale = $derived(isHorizontalHud ? horizontalHudScale : 1);
-	const hudTop = $derived(statsRenderY - (statsPanelHeight * hudRenderScale) / 2);
-	const hudBottom = $derived(controlsRenderY + (controlsPanelHeight * hudRenderScale) / 2);
+	const drawStepperShell = (g: any) => {
+		g.clear();
+		const r = stepperH / 2;
+		g.roundRect(-stepperW / 2, -stepperH / 2 + 4, stepperW, stepperH, r);
+		g.fill({ color: 0x1a0e04, alpha: 0.55 });
+		g.roundRect(-stepperW / 2, -stepperH / 2, stepperW, stepperH, r);
+		g.fill({ color: 0x362109, alpha: 0.94 });
+		g.stroke({ color: 0x6b3d05, width: compact ? 2 : 3, alpha: 0.95 });
+		g.roundRect(-stepperW / 2 + 4, -stepperH / 2 + 4, stepperW - 8, stepperH * 0.34, r - 4);
+		g.fill({ color: 0xffffff, alpha: 0.08 });
+	};
+
+	const drawStepButton = (g: any, disabled: boolean) => {
+		g.clear();
+		const r = stepButton / 2;
+		const fill = disabled ? 0x676767 : UI_GOLD;
+		g.circle(0, 3, r);
+		g.fill({ color: disabled ? 0x333333 : 0xa9620e, alpha: 0.75 });
+		g.circle(0, 0, r);
+		g.fill({ color: fill });
+		g.stroke({ color: disabled ? 0x343434 : 0x6b1208, width: compact ? 1.8 : 2.2 });
+		g.circle(-stepButton * 0.15, -stepButton * 0.18, stepButton * 0.18);
+		g.fill({ color: 0xffffff, alpha: disabled ? 0.08 : 0.25 });
+	};
+
+	const drawAmountHit = (g: any) => {
+		g.clear();
+		const amountW = stepperW - stepButton * 2 - 12;
+		g.roundRect(-amountW / 2, -stepperH / 2 + 4, amountW, stepperH - 8, 10);
+		g.fill({ color: 0x120804, alpha: isIdle ? 0.16 : 0.08 });
+	};
 
 	$effect(() => {
 		if (typeof window === 'undefined') return;
@@ -341,421 +211,131 @@
 		(window as any).__flappyUi = {
 			...current,
 			bottomHud: {
-				top: hudTop,
-				bottom: hudBottom,
-				limit: horizontalHudTopLimit,
-				scale: hudRenderScale,
-				horizontal: isHorizontalHud,
+				top: rowTop,
+				bottom: rowBottom,
+				limit: groundScreenY,
+				scale: fitScale,
+				horizontal: true,
 			},
 		};
 	});
 </script>
 
-<Container x={barWidth / 2} y={statsRenderY} scale={hudRenderScale}>
-	<Graphics
-		draw={(g) => {
-			g.clear();
-			g.roundRect(-statsPanelWidth / 2, -statsPanelHeight / 2 + 6, statsPanelWidth, statsPanelHeight, panelRadius);
-			g.fill({ color: 0x120d1e, alpha: 0.28 });
-			g.roundRect(-statsPanelWidth / 2, -statsPanelHeight / 2, statsPanelWidth, statsPanelHeight, panelRadius);
-			g.fill({ color: 0x20314a, alpha: 0.92 });
-			g.stroke({ color: UI_GOLD, width: 2, alpha: 0.55 });
-			g.roundRect(
-				-statsPanelWidth / 2 + 3,
-				-statsPanelHeight / 2 + 3,
-				statsPanelWidth - 6,
-				statsPanelHeight * 0.42,
-				panelRadius - 2,
-			);
-			g.fill({ color: 0xffffff, alpha: 0.08 });
-		}}
+<Container x={canvasSizes.width / 2} y={rowY} scale={fitScale}>
+	<GameButton
+		x={autoX}
+		width={actionW}
+		height={actionH}
+		label={i18nDerived.autoSpin()}
+		fontSize={actionLabelSize}
+		color={0xffd166}
+		textColor={0x2a1a05}
+		disabled={autoSpinDisabled}
+		onclick={openAutoSpin}
 	/>
 
-	<!-- BALANCE -->
-	<Container x={-statsColumnOffset} y={0}>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsLabelY}
-			text={i18nDerived.balance()}
-			style={{
-				fontFamily: 'Bungee',
-				fontSize: labelFontSize,
-				fontWeight: '400',
-				fill: 0xd8d4c3,
-				letterSpacing: 1.2,
-				stroke: { color: 0x162234, width: 2 },
-			}}
-		/>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsValueY}
-			text={balanceStr}
-			style={{
-				fontFamily: 'Montserrat',
-				fontSize: valueFontSize,
-				fontWeight: '700',
-				fill: UI_TEXT_WHITE,
-				stroke: { color: 0x0d1522, width: 3 },
-				dropShadow: {
-					color: 0x000000,
-					alpha: 0.35,
-					blur: 0,
-					distance: 2,
-				},
-			}}
-		/>
+	<Container x={stepperX}>
+		<Graphics draw={drawStepperShell} />
+
+		<Container x={-stepperW / 2 + stepButton / 2 + 5}>
+			<Graphics
+				eventMode={decDisabled ? 'none' : 'static'}
+				cursor={decDisabled ? 'default' : 'pointer'}
+				onclick={decreaseBet}
+				draw={(g) => drawStepButton(g, decDisabled)}
+			/>
+			<Text
+				text="−"
+				anchor={{ x: 0.5, y: 0.5 }}
+				y={-1}
+				style={{
+					fontFamily: 'Bungee',
+					fontSize: stepFont,
+					fontWeight: '400',
+					fill: decDisabled ? 0x999999 : 0x2a1a05,
+					stroke: { color: 0xfff3cf, width: compact ? 1.5 : 2 },
+				}}
+			/>
+		</Container>
+
+		<Container>
+			<Graphics
+				eventMode={isIdle ? 'static' : 'none'}
+				cursor={isIdle ? 'pointer' : 'default'}
+				onclick={openBetMenu}
+				draw={drawAmountHit}
+			/>
+			<Text
+				text={i18nDerived.betLabel()}
+				anchor={{ x: 0.5, y: 0.5 }}
+				y={-stepperH * 0.17}
+				style={{
+					fontFamily: 'Bungee',
+					fontSize: amountLabelFont,
+					fontWeight: '400',
+					letterSpacing: 1.1,
+					fill: 0xffb938,
+					stroke: { color: 0x2a1a05, width: 1.5 },
+				}}
+			/>
+			<Text
+				text={betStr}
+				anchor={{ x: 0.5, y: 0.5 }}
+				y={stepperH * 0.14}
+				style={{
+					fontFamily: 'Montserrat',
+					fontSize: amountValueFont,
+					fontWeight: '800',
+					fill: UI_TEXT_WHITE,
+					stroke: { color: 0x2a1a05, width: compact ? 2 : 2.5 },
+				}}
+			/>
+		</Container>
+
+		<Container x={stepperW / 2 - stepButton / 2 - 5}>
+			<Graphics
+				eventMode={incDisabled ? 'none' : 'static'}
+				cursor={incDisabled ? 'default' : 'pointer'}
+				onclick={increaseBet}
+				draw={(g) => drawStepButton(g, incDisabled)}
+			/>
+			<Text
+				text="+"
+				anchor={{ x: 0.5, y: 0.5 }}
+				y={-1}
+				style={{
+					fontFamily: 'Bungee',
+					fontSize: stepFont,
+					fontWeight: '400',
+					fill: incDisabled ? 0x999999 : 0x2a1a05,
+					stroke: { color: 0xfff3cf, width: compact ? 1.5 : 2 },
+				}}
+			/>
+		</Container>
 	</Container>
 
-	<!-- WIN -->
-	<Container x={0} y={0}>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsLabelY}
-			text={i18nDerived.win()}
-			style={{
-				fontFamily: 'Bungee',
-				fontSize: labelFontSize,
-				fontWeight: '400',
-				fill: 0xd8d4c3,
-				letterSpacing: 1.2,
-				stroke: { color: 0x162234, width: 2 },
-			}}
-		/>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsValueY}
-			text={winStr}
-			style={{
-				fontFamily: 'Montserrat',
-				fontSize: valueFontSize,
-				fontWeight: '700',
-				fill: UI_GOLD,
-				stroke: { color: 0x4a2a05, width: 3 },
-				dropShadow: {
-					color: 0x000000,
-					alpha: 0.35,
-					blur: 0,
-					distance: 2,
-				},
-			}}
-		/>
-	</Container>
+	<GameButton
+		x={playX}
+		width={playW}
+		height={playH}
+		label={betLabel}
+		fontSize={playLabelSize}
+		color={UI_PIPE_GREEN}
+		textColor={UI_TEXT_WHITE}
+		disabled={betDisabled}
+		onclick={onPressBet}
+	/>
 
-	<!-- BET -->
-	<Container x={statsColumnOffset} y={0}>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsLabelY}
-			text={i18nDerived.betLabel()}
-			style={{
-				fontFamily: 'Bungee',
-				fontSize: labelFontSize,
-				fontWeight: '400',
-				fill: 0xd8d4c3,
-				letterSpacing: 1.2,
-				stroke: { color: 0x162234, width: 2 },
-			}}
-		/>
-		<Text
-			anchor={{ x: 0.5, y: 0.5 }}
-			y={statsValueY}
-			text={betStr}
-			style={{
-				fontFamily: 'Montserrat',
-				fontSize: valueFontSize,
-				fontWeight: '700',
-				fill: UI_TEXT_WHITE,
-				stroke: { color: 0x0d1522, width: 3 },
-				dropShadow: {
-					color: 0x000000,
-					alpha: 0.35,
-					blur: 0,
-					distance: 2,
-				},
-			}}
-		/>
-	</Container>
-</Container>
-
-<Container x={barWidth / 2} y={controlsRenderY} scale={hudRenderScale}>
-	<Graphics
-		draw={(g) => {
-			g.clear();
-			g.roundRect(
-				-controlsPanelWidth / 2,
-				-controlsPanelHeight / 2 + 7,
-				controlsPanelWidth,
-				controlsPanelHeight,
-				panelRadius,
-			);
-			g.fill({ color: 0x120d1e, alpha: 0.3 });
-			g.roundRect(
-				-controlsPanelWidth / 2,
-				-controlsPanelHeight / 2,
-				controlsPanelWidth,
-				controlsPanelHeight,
-				panelRadius,
-			);
-			g.fill({ color: 0x1e2a3e, alpha: 0.9 });
-			g.stroke({ color: UI_GOLD, width: 2, alpha: 0.45 });
-			g.roundRect(
-				-controlsPanelWidth / 2 + 4,
-				-controlsPanelHeight / 2 + 4,
-				controlsPanelWidth - 8,
-				controlsPanelHeight * 0.38,
-				panelRadius - 3,
-			);
-			g.fill({ color: 0xffffff, alpha: 0.05 });
-		}}
+	<GameButton
+		x={turboX}
+		width={actionW}
+		height={actionH}
+		label={i18nDerived.turbo()}
+		fontSize={actionLabelSize}
+		color={stateBet.isTurbo ? UI_DANGER_RED : 0xffd166}
+		textColor={stateBet.isTurbo ? UI_TEXT_WHITE : 0x2a1a05}
+		active={stateBet.isTurbo}
+		disabled={turboDisabled}
+		onclick={toggleTurbo}
 	/>
 </Container>
-
-{#if isPortraitMobile}
-	<!-- Portrait mobile: wide bottom row -->
-	<Container x={barWidth / 2} y={controlsRenderY} scale={hudRenderScale}>
-		<GameButton
-			x={-(playW / 2 + smallW + actionW / 2 + controlsGap * 2)}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.turbo()}
-			fontSize={actionLabelSize}
-			color={UI_DANGER_RED}
-			active={stateBet.isTurbo}
-			disabled={turboDisabled}
-			onclick={toggleTurbo}
-		/>
-
-		<GameButton
-			x={-(playW / 2 + smallW / 2 + controlsGap)}
-			width={smallW}
-			height={smallH}
-			label="−"
-			fontSize={22}
-			color={minusColor}
-			disabled={decDisabled}
-			onclick={decreaseBet}
-		/>
-
-		<GameButton
-			x={0}
-			width={playW}
-			height={playH}
-			label={betLabel}
-			fontSize={playLabelSize}
-			color={UI_PIPE_GREEN}
-			textColor={UI_TEXT_WHITE}
-			disabled={betDisabled}
-			onclick={onPressBet}
-		/>
-
-		<GameButton
-			x={playW / 2 + smallW / 2 + controlsGap}
-			width={smallW}
-			height={smallH}
-			label="+"
-			fontSize={22}
-			color={plusColor}
-			textColor={0x2b1b00}
-			disabled={incDisabled}
-			onclick={increaseBet}
-		/>
-
-		<GameButton
-			x={playW / 2 + smallW + actionW / 2 + controlsGap * 2}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.autoSpin()}
-			fontSize={actionLabelSize}
-			color={autoColor}
-			disabled={autoSpinDisabled}
-			onclick={openAutoSpin}
-		/>
-	</Container>
-	{:else if isUltraShort}
-		<!-- Ultra-short landscape / popout: one compact centered action row -->
-		<Container x={barWidth / 2} y={controlsRenderY} scale={hudRenderScale}>
-			<GameButton
-				x={ultraShortTurboX}
-				width={actionW}
-				height={actionH}
-				label={i18nDerived.turbo()}
-			fontSize={actionLabelSize}
-			color={UI_DANGER_RED}
-			active={stateBet.isTurbo}
-			disabled={turboDisabled}
-			onclick={toggleTurbo}
-		/>
-
-			<GameButton
-				x={ultraShortMinusX}
-				width={smallW}
-				height={smallH}
-				label="−"
-			fontSize={18}
-			color={minusColor}
-			disabled={decDisabled}
-			onclick={decreaseBet}
-		/>
-
-		<GameButton
-			x={0}
-			width={playW}
-			height={playH}
-			label={betLabel}
-			fontSize={playLabelSize}
-			color={UI_PIPE_GREEN}
-			textColor={UI_TEXT_WHITE}
-			disabled={betDisabled}
-			onclick={onPressBet}
-		/>
-
-			<GameButton
-				x={ultraShortPlusX}
-				width={smallW}
-				height={smallH}
-				label="+"
-			fontSize={18}
-			color={plusColor}
-			textColor={0x2b1b00}
-			disabled={incDisabled}
-			onclick={increaseBet}
-		/>
-
-			<GameButton
-				x={ultraShortAutoX}
-				width={actionW}
-				height={actionH}
-				label={i18nDerived.autoSpin()}
-			fontSize={actionLabelSize}
-			color={autoColor}
-			disabled={autoSpinDisabled}
-			onclick={openAutoSpin}
-		/>
-	</Container>
-{:else if isMobile}
-	<!-- Mobile / narrow layout: action buttons stack into two centered rows -->
-	<Container x={barWidth / 2} y={controlsRenderY} scale={hudRenderScale}>
-		<GameButton
-			x={-(actionW / 2 + controlsGap / 2)}
-			y={stackedTopY - controlsPanelY}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.turbo()}
-			fontSize={actionLabelSize}
-			color={UI_DANGER_RED}
-			active={stateBet.isTurbo}
-			disabled={turboDisabled}
-			onclick={toggleTurbo}
-		/>
-
-		<GameButton
-			x={actionW / 2 + controlsGap / 2}
-			y={stackedTopY - controlsPanelY}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.autoSpin()}
-			fontSize={actionLabelSize}
-			color={autoColor}
-			disabled={autoSpinDisabled}
-			onclick={openAutoSpin}
-		/>
-		<GameButton
-			x={-(playW / 2 + smallW / 2 + controlsGap)}
-			y={stackedBottomY - controlsPanelY}
-			width={smallW}
-			height={smallH}
-			label="−"
-			fontSize={22}
-			color={minusColor}
-			disabled={decDisabled}
-			onclick={decreaseBet}
-		/>
-
-		<GameButton
-			x={0}
-			y={stackedBottomY - controlsPanelY}
-			width={playW}
-			height={playH}
-			label={betLabel}
-			fontSize={playLabelSize}
-			color={UI_PIPE_GREEN}
-			textColor={UI_TEXT_WHITE}
-			disabled={betDisabled}
-			onclick={onPressBet}
-		/>
-
-		<GameButton
-			x={playW / 2 + smallW / 2 + controlsGap}
-			y={stackedBottomY - controlsPanelY}
-			width={smallW}
-			height={smallH}
-			label="+"
-			fontSize={22}
-			color={plusColor}
-			textColor={0x2b1b00}
-			disabled={incDisabled}
-			onclick={increaseBet}
-		/>
-	</Container>
-{:else}
-	<!-- Desktop / tablet layout: one centered action row -->
-	<Container x={barWidth / 2} y={controlsRenderY} scale={hudRenderScale}>
-		<GameButton
-			x={-(playW / 2 + smallW / 2 + actionW / 2 + controlsGap + sideClusterGap)}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.turbo()}
-			fontSize={actionLabelSize}
-			color={UI_DANGER_RED}
-			active={stateBet.isTurbo}
-			disabled={turboDisabled}
-			onclick={toggleTurbo}
-		/>
-
-		<GameButton
-			x={-(playW / 2 + smallW / 2 + controlsGap)}
-			width={smallW}
-			height={smallH}
-			label="−"
-			fontSize={22}
-			color={minusColor}
-			disabled={decDisabled}
-			onclick={decreaseBet}
-		/>
-
-		<GameButton
-			x={0}
-			width={playW}
-			height={playH}
-			label={betLabel}
-			fontSize={playLabelSize}
-			color={UI_PIPE_GREEN}
-			textColor={UI_TEXT_WHITE}
-			disabled={betDisabled}
-			onclick={onPressBet}
-		/>
-
-		<GameButton
-			x={playW / 2 + smallW / 2 + controlsGap}
-			width={smallW}
-			height={smallH}
-			label="+"
-			fontSize={22}
-			color={plusColor}
-			textColor={0x2b1b00}
-			disabled={incDisabled}
-			onclick={increaseBet}
-		/>
-
-		<GameButton
-			x={playW / 2 + smallW / 2 + actionW / 2 + controlsGap + sideClusterGap}
-			width={actionW}
-			height={actionH}
-			label={i18nDerived.autoSpin()}
-			fontSize={actionLabelSize}
-			color={autoColor}
-			disabled={autoSpinDisabled}
-			onclick={openAutoSpin}
-		/>
-	</Container>
-{/if}

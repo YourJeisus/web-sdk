@@ -3,6 +3,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateBet, stateModal, stateUi, INFINITY_MARK } from 'state-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
+	import { numberToCurrencyString } from 'utils-shared/amount';
 
 	import BaseIcon from './BaseIcon.svelte';
 	import BaseTitle from './BaseTitle.svelte';
@@ -15,6 +16,10 @@
 	import type { EmitterEventModal } from '../types';
 
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
+
+	const selectedBetModeData = $derived(stateBonusDerived.selectedBetModeData());
+	const selectedCostMultiplier = $derived(selectedBetModeData?.costMultiplier ?? 1);
+	const realCost = $derived(stateBet.betAmount * selectedCostMultiplier);
 
 	const confirm = () => {
 		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
@@ -31,13 +36,21 @@
 </script>
 
 {#if stateModal.modal?.name === 'buyBonusConfirm'}
-	<Popup zIndex={zIndex.dialog} onclose={() => (stateModal.modal = { name: 'buyBonus' })}>
+	<Popup zIndex={zIndex.dialog} onclose={() => (stateModal.modal = stateBonus.buyBonusModal ?? { name: 'buyBonus' })}>
 		<BaseContent maxWidth="500px">
 			<BaseTitle>
-				{stateBonusDerived.selectedBetModeData().text.title}
+				{selectedBetModeData.text.title}
 			</BaseTitle>
 			<BaseScrollable type="column">
-				{stateBonusDerived.selectedBetModeData().text.dialog}
+				<div>{selectedBetModeData.text.dialog}</div>
+				<div class="real-cost-confirm">
+					<div>{selectedBetModeData.text.title}</div>
+					<strong>
+						BET {numberToCurrencyString(stateBet.betAmount)}
+						x{selectedCostMultiplier.toFixed(2)}
+						= {numberToCurrencyString(realCost)} REAL COST
+					</strong>
+				</div>
 			</BaseScrollable>
 			<BaseButtonWrap type="max-width">
 				<Button
@@ -57,3 +70,24 @@
 		</BaseContent>
 	</Popup>
 {/if}
+
+<style lang="scss">
+	.real-cost-confirm {
+		margin-top: 0.85rem;
+		padding: 0.75rem;
+		border: 2px solid rgba(107, 61, 5, 0.35);
+		border-radius: 0.5rem;
+		background: rgba(255, 248, 232, 0.75);
+		font-size: 0.82rem;
+		font-weight: 700;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	.real-cost-confirm strong {
+		display: block;
+		margin-top: 0.25rem;
+		font-size: 0.9rem;
+		white-space: normal;
+	}
+</style>

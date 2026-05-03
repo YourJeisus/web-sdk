@@ -62,6 +62,10 @@ export const stateGame = $state({
 	crashDirection: 0 as -1 | 0 | 1,
 	crashMode: null as 'body' | 'ground' | null,
 	worldPaused: false,
+	shieldAvailable: false,
+	shieldArmored: false,
+	shieldRecoveryActive: false,
+	shieldGlowAlpha: 0,
 	roundSeed: 0,
 	speedMultiplier: 1,
 });

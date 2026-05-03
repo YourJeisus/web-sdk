@@ -103,6 +103,10 @@ const waitForCrashOrTimeout = async (timeoutMs: number) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
+		const activeMode = stateBetDerived.activeBetMode();
+		if (activeMode?.type === 'buy') {
+			stateBet.activeBetModeKey = activeMode.parent || bookEvent.mode;
+		}
 		stateGame.mode = bookEvent.mode;
 		stateGame.speedProfile = bookEvent.speedProfile;
 		stateGame.pipeCount = bookEvent.pipeCount;
@@ -457,6 +461,17 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				type: 'resultPanelUpdate',
 				amount: multiplier,
 				winLevel: winLevel as 0 | 1 | 2 | 3 | 4,
+			});
+		} else {
+			eventEmitter.broadcast({ type: 'resultPanelShow' });
+			eventEmitter.broadcast({
+				type: 'resultPanelUpdate',
+				amount: 0,
+				winLevel: 0,
+			});
+			eventEmitter.broadcast({
+				type: 'resultPanelFinal',
+				amount: 0,
 			});
 		}
 	},

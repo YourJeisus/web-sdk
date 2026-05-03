@@ -69,6 +69,7 @@ export type BookEventBonusEnd = {
 export type BookEventShieldCrash = {
 	index: number;
 	type: 'shieldCrash';
+	baseMult?: number;
 };
 
 export type BookEventEndRound = {

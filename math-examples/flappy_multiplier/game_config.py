@@ -2,7 +2,7 @@
 Flappy Multiplier Game Configuration
 """
 
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass
 
 try:
@@ -48,6 +48,7 @@ class GameConfig(Config):
         self.provider_number = 1
         self.rtp = 0.96
         self.default_mode = "easy"
+        self.buy_features = ("star", "shield")
 
         self.max_win_by_mode = {
             "easy": 50,
@@ -183,12 +184,53 @@ class GameConfig(Config):
             },
         }
 
+        self.buy_mode_configs: Dict[str, Dict] = {}
+        for base_mode in self.mode_configs:
+            for feature in self.buy_features:
+                mode_name = f"{base_mode}_{feature}"
+                self.buy_mode_configs[mode_name] = {
+                    "base_mode": base_mode,
+                    "feature": feature,
+                }
+
+        # Cost multipliers are priced from the guaranteed-feature expected payout
+        # at the 96% target RTP. Re-run the estimator after math tuning.
+        self.buy_cost_multipliers = {
+            "easy_star": 2.86,
+            "easy_shield": 2.29,
+            "medium_star": 3.23,
+            "medium_shield": 4.01,
+            "hard_star": 3.84,
+            "hard_shield": 5.35,
+            "expert_star": 3.86,
+            "expert_shield": 6.15,
+        }
+
         self.bet_modes = [
             BetMode(name="easy", cost=1.0, rtp=self.rtp, max_win=self.max_win_by_mode["easy"], distributions=[]),
             BetMode(name="medium", cost=1.0, rtp=self.rtp, max_win=self.max_win_by_mode["medium"], distributions=[]),
             BetMode(name="hard", cost=1.0, rtp=self.rtp, max_win=self.max_win_by_mode["hard"], distributions=[]),
             BetMode(name="expert", cost=1.0, rtp=self.rtp, max_win=self.max_win_by_mode["expert"], distributions=[]),
+            *[
+                BetMode(
+                    name=mode_name,
+                    cost=self.buy_cost_multipliers[mode_name],
+                    rtp=self.rtp,
+                    max_win=self.max_win_by_mode[data["base_mode"]],
+                    distributions=[],
+                )
+                for mode_name, data in self.buy_mode_configs.items()
+            ],
         ]
+
+    def resolve_bet_mode(self, mode: Optional[str]) -> Tuple[str, Optional[str], str]:
+        requested_mode = mode or self.default_mode
+        if requested_mode in self.mode_configs:
+            return requested_mode, None, requested_mode
+        if requested_mode in self.buy_mode_configs:
+            data = self.buy_mode_configs[requested_mode]
+            return data["base_mode"], data["feature"], requested_mode
+        raise KeyError(f"Unknown Flappy bet mode: {requested_mode}")
 
     def get_mode_config(self, mode: str) -> Dict:
         return self.mode_configs[mode]

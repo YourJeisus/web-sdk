@@ -3,10 +3,11 @@
 
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateModal } from 'state-shared';
+	import { stateMeta, stateModal } from 'state-shared';
 
 	import BaseContent from './BaseContent.svelte';
 	import BaseScrollable from './BaseScrollable.svelte';
+	import BaseTitle from './BaseTitle.svelte';
 
 	type Props = {
 		children: Snippet;
@@ -18,8 +19,18 @@
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<BaseContent maxWidth="100%">
+			<BaseTitle>Paytable</BaseTitle>
 			<BaseScrollable type="column">
-				<span>ADD YOUR PAY TABLE</span>
+				<div class="flappy-rules-list">
+					{#each stateMeta.gameRuleMeta.payTable as section}
+						{#each section.containers as item}
+							<article class="flappy-rule-card">
+								<h3>{item.title}</h3>
+								<p>{item.text}</p>
+							</article>
+						{/each}
+					{/each}
+				</div>
 				{@render props.children()}
 			</BaseScrollable>
 		</BaseContent>

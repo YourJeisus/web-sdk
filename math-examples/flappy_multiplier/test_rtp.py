@@ -18,7 +18,12 @@ def run_rtp_test(num_simulations: int = 1000, mode: str = None, verbose: bool = 
     print()
 
     total_payout = 0.0
-    total_bet = num_simulations
+    _, _, resolved_mode = config.resolve_bet_mode(mode)
+    cost = next(
+        (getattr(bet_mode, "cost", 1.0) for bet_mode in config.bet_modes if bet_mode.name == resolved_mode),
+        1.0,
+    )
+    total_bet = num_simulations * cost
     winning_rounds = 0
     payouts = []
 
@@ -51,6 +56,7 @@ def run_rtp_test(num_simulations: int = 1000, mode: str = None, verbose: bool = 
     target_rtp = config.rtp * 100
 
     print(f"RTP: {rtp:.2f}%")
+    print(f"Bet cost multiplier: {cost:.2f}x")
     print(f"Target RTP: {target_rtp:.2f}% (±0.5%)")
     print(f"RTP Status: {'OK' if target_rtp - 0.5 <= rtp <= target_rtp + 0.5 else 'NEEDS ADJUSTMENT'}")
     print(f"Note: High-volatility modes (expert) require 500k+ sims to converge")

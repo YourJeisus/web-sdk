@@ -24,6 +24,54 @@
       "cost": 1.0,
       "maxWin": 50000,
       "targetRtp": 0.96
+    },
+    {
+      "name": "easy_star",
+      "cost": 2.86,
+      "maxWin": 50,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "easy_shield",
+      "cost": 2.29,
+      "maxWin": 50,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "medium_star",
+      "cost": 3.23,
+      "maxWin": 250,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "medium_shield",
+      "cost": 4.01,
+      "maxWin": 250,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "hard_star",
+      "cost": 3.84,
+      "maxWin": 2500,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "hard_shield",
+      "cost": 5.35,
+      "maxWin": 2500,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "expert_star",
+      "cost": 3.86,
+      "maxWin": 50000,
+      "targetRtp": 0.96
+    },
+    {
+      "name": "expert_shield",
+      "cost": 6.15,
+      "maxWin": 50000,
+      "targetRtp": 0.96
     }
   ]
 }

@@ -100,13 +100,21 @@ function createSound<TSoundName extends string>() {
 		Howler.mute(false);
 	};
 
+	const syncOutputEnabled = () => {
+		const muted =
+			audioContextState !== 'running' ||
+			visibilityState !== 'visible' ||
+			stateSoundDerived.volumeMaster() <= 0;
+		if (muted) {
+			disable();
+		} else {
+			enable();
+		}
+	};
+
 	const enableEffect = () => {
 		$effect(() => {
-			if (audioContextState === 'running' && visibilityState === 'visible') {
-				enable();
-			} else {
-				disable();
-			}
+			syncOutputEnabled();
 		});
 	};
 
@@ -130,6 +138,10 @@ function createSound<TSoundName extends string>() {
 	};
 
 	const volumeEffect = () => {
+		$effect(() => {
+			syncOutputEnabled();
+		});
+
 		$effect(() => {
 			volumeMusicEffect();
 		});

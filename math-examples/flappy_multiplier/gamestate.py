@@ -6,7 +6,7 @@ Core game logic and simulation engine
 import json
 import random
 from pathlib import Path
-from typing import Dict, Any, Optional, List, Tuple
+from typing import Dict, Any, Optional, List, Tuple, Set
 
 from game_config import config
 
@@ -49,6 +49,8 @@ class GameState:
         self.config = game_config if game_config is not None else config
         self.events = []
         self.mode = self.config.default_mode
+        self.bet_mode = self.config.default_mode
+        self.buy_feature = None
         self.pipe_multipliers = []
         self.pipe_count = 0
         self.payout_hundredths = 0
@@ -73,8 +75,9 @@ class GameState:
 
         return random.randint(0, max_pipe_count - 1)
 
-    def _generate_fruit_schedule(self, pipe_range: range, exclude_shield: bool = False) -> Tuple[Dict, Dict]:
+    def _generate_fruit_schedule(self, pipe_range: range, exclude: Optional[Set[str]] = None) -> Tuple[Dict, Dict]:
         """Generate fruit and decor schedules for a range of pipes."""
+        excluded = exclude or set()
         count = len(pipe_range)
         fruit_schedule: Dict[int, List[str]] = {}
         decor_schedule: Dict[int, List[str]] = {}
@@ -86,8 +89,8 @@ class GameState:
         random.shuffle(pipe_indices)
         for pi in pipe_indices[:fruit_total]:
             fname = sample_fruit_name(self.mode)
-            if exclude_shield:
-                while fname == "shield":
+            if excluded:
+                while fname in excluded:
                     fname = sample_fruit_name(self.mode)
             fruit_schedule[pi] = [fname]
 
@@ -154,7 +157,8 @@ class GameState:
     def run_spin(self, simulation_id: int, forced_mode: Optional[str] = None, forced_crash_at: Optional[int] = None) -> Dict[str, Any]:
         init_random_seed(simulation_id)
 
-        self.mode = self.select_mode(forced_mode)
+        self.bet_mode = self.select_mode(forced_mode)
+        self.mode, self.buy_feature, _ = self.config.resolve_bet_mode(self.bet_mode)
         mode_config = self.config.mode_configs[self.mode]
 
         max_pipe_count = select_pipe_count(self.mode)
@@ -170,11 +174,21 @@ class GameState:
 
         cap = self.config.get_mode_max_win(self.mode) * 100
 
+        exclude_fruits: Set[str] = set()
+        if self.buy_feature in ("shield", "star"):
+            exclude_fruits.add(self.buy_feature)
+
+        if self.buy_feature == "shield" and max_pipe_count > 1:
+            crash1 = min(crash1, max_pipe_count - 2)
+
         # --- Phase 1 fruit schedule (pipes 0..crash1-1) ---
-        fruit_schedule_1, decor_schedule_1 = self._generate_fruit_schedule(range(crash1))
+        fruit_schedule_1, decor_schedule_1 = self._generate_fruit_schedule(
+            range(crash1),
+            exclude=exclude_fruits,
+        )
 
         # Check if shield was collected before crash
-        shield_collected = any(
+        shield_collected = self.buy_feature == "shield" or any(
             f == "shield" for fruits in fruit_schedule_1.values() for f in fruits
         )
 
@@ -194,8 +208,11 @@ class GameState:
                 crash2 = max_pipe_count
 
             # Extended section fruits (no shield — already used)
-            ext_range = range(crash1 + 1, crash2)
-            fruit_schedule_2, decor_schedule_2 = self._generate_fruit_schedule(ext_range, exclude_shield=True)
+            ext_range = range(crash1, crash2)
+            fruit_schedule_2, decor_schedule_2 = self._generate_fruit_schedule(
+                ext_range,
+                exclude=exclude_fruits | {"shield"},
+            )
 
         actual_passed = crash2 if crash2 is not None else crash1
         self.passed_pipe_count = actual_passed
@@ -213,6 +230,19 @@ class GameState:
         current = 100
         bonus_id = 0
 
+        if self.buy_feature == "shield":
+            events.append(fruit_collected_event(index, "shield", 100))
+            index += 1
+        elif self.buy_feature == "star":
+            index, current, bonus_id = self._process_fruit(
+                "star",
+                events,
+                index,
+                current,
+                cap,
+                bonus_id,
+            )
+
         # Phase 1: pipes 0..crash1-1
         index, current, bonus_id = self._emit_pipe_segment(
             events, index, current, cap, bonus_id,
@@ -222,17 +252,16 @@ class GameState:
         # Shield crash: bird crashes at pipe crash1, shield absorbs
         if shield_crash_pipe is not None:
             crash_pipe_mult = self.pipe_multipliers[crash1]
-            crash_pipe_mult, current = self._apply_bounds(crash_pipe_mult, current, cap)
             events.append(shield_crash_event(index, crash_pipe_mult))
             index += 1
 
-            # Phase 2: pipes crash1+1..crash2-1
+            # Phase 2: pass the restored crash pipe, then continue until the second crash.
             index, current, bonus_id = self._emit_pipe_segment(
                 events, index, current, cap, bonus_id,
-                range(crash1 + 1, crash2), fruit_schedule_2, decor_schedule_2,
+                range(crash1, crash2), fruit_schedule_2, decor_schedule_2,
             )
 
-        payout = current if actual_passed > 0 else 0
+        payout = current if actual_passed > 0 or self.buy_feature == "star" else 0
         events.append(end_round_event(index, payout))
         index += 1
         events.append(set_win_event(index, payout))
@@ -260,6 +289,8 @@ class GameState:
     def get_state_summary(self) -> Dict[str, Any]:
         return {
             "mode": self.mode,
+            "bet_mode": self.bet_mode,
+            "buy_feature": self.buy_feature,
             "pipe_count": self.pipe_count,
             "payout_multiplier": self.payout_hundredths / 100.0,
             "payout_hundredths": self.payout_hundredths,
@@ -269,8 +300,11 @@ class GameState:
     def _apply_bounds(value: int, current: int, cap: int) -> (int, int):
         next_total = int(round(current * value / 100))
         if next_total > cap:
-            value = max(0, int(round(cap * 100 / max(1, current))))
-            next_total = cap
+            value = max(0, int(cap * 100 / max(1, current)))
+            next_total = int(round(current * value / 100))
+            while next_total > cap and value > 0:
+                value -= 1
+                next_total = int(round(current * value / 100))
         if next_total < 1:
             value = max(0, value)
             next_total = max(1, next_total)

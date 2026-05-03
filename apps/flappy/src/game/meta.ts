@@ -1,94 +1,115 @@
 import type { BetModeMeta, GameRuleData } from 'state-shared';
 
-export const flappyBetModeMeta: BetModeMeta = {
-	EASY: {
-		mode: 'easy',
-		costMultiplier: 1.0,
-		type: 'default',
-		parent: '',
-		children: '',
-		assets: {
-			icon: '',
-			dialogImage: '',
-			dialogVolatility: '',
-			volatility: '',
-			button: '',
-		},
-		text: {
-			title: 'EASY',
-			dialog: 'Gentle pipes, safer fruit bonuses.',
-			button: 'EASY',
-			tickerIdle: 'EASY MODE',
-			tickerSpin: 'FLY SAFE',
-		},
+const modeCopy = {
+	easy: {
+		title: 'EASY',
+		dialog: 'Gentle pipes, safer fruit bonuses.',
+		button: 'EASY',
+		tickerIdle: 'EASY MODE',
+		tickerSpin: 'FLY SAFE',
 		maxWin: 50,
 	},
-	MEDIUM: {
-		mode: 'medium',
-		costMultiplier: 1.0,
-		type: 'default',
-		parent: '',
-		children: '',
-		assets: {
-			icon: '',
-			dialogImage: '',
-			dialogVolatility: '',
-			volatility: '',
-			button: '',
-		},
-		text: {
-			title: 'MEDIUM',
-			dialog: 'Balanced pipes and fruit bonuses.',
-			button: 'MEDIUM',
-			tickerIdle: 'MEDIUM MODE',
-			tickerSpin: 'GOOD LUCK',
-		},
+	medium: {
+		title: 'MEDIUM',
+		dialog: 'Balanced pipes and fruit bonuses.',
+		button: 'MEDIUM',
+		tickerIdle: 'MEDIUM MODE',
+		tickerSpin: 'GOOD LUCK',
 		maxWin: 250,
 	},
-	HARD: {
-		mode: 'hard',
-		costMultiplier: 1.0,
-		type: 'default',
-		parent: '',
-		children: '',
-		assets: {
-			icon: '',
-			dialogImage: '',
-			dialogVolatility: '',
-			volatility: '',
-			button: '',
-		},
-		text: {
-			title: 'HARD',
-			dialog: 'Tighter pipes, bigger rewards.',
-			button: 'HARD',
-			tickerIdle: 'HARD MODE',
-			tickerSpin: 'HOLD ON',
-		},
+	hard: {
+		title: 'HARD',
+		dialog: 'Tighter pipes, bigger rewards.',
+		button: 'HARD',
+		tickerIdle: 'HARD MODE',
+		tickerSpin: 'HOLD ON',
 		maxWin: 2500,
 	},
-	EXPERT: {
-		mode: 'expert',
-		costMultiplier: 1.0,
-		type: 'default',
-		parent: '',
-		children: '',
-		assets: {
-			icon: '',
-			dialogImage: '',
-			dialogVolatility: '',
-			volatility: '',
-			button: '',
-		},
-		text: {
-			title: 'EXPERT',
-			dialog: 'Narrow pipes, rare huge bonuses.',
-			button: 'EXPERT',
-			tickerIdle: 'EXPERT MODE',
-			tickerSpin: 'FULL FOCUS',
-		},
+	expert: {
+		title: 'EXPERT',
+		dialog: 'Narrow pipes, rare huge bonuses.',
+		button: 'EXPERT',
+		tickerIdle: 'EXPERT MODE',
+		tickerSpin: 'FULL FOCUS',
 		maxWin: 50000,
 	},
+} as const;
+
+const emptyAssets = {
+	icon: '',
+	dialogImage: '',
+	dialogVolatility: '',
+	volatility: '',
+	button: '',
+};
+
+const buyCosts = {
+	easy_star: 2.86,
+	easy_shield: 2.29,
+	medium_star: 3.23,
+	medium_shield: 4.01,
+	hard_star: 3.84,
+	hard_shield: 5.35,
+	expert_star: 3.86,
+	expert_shield: 6.15,
+} as const;
+
+const defaultMode = (mode: keyof typeof modeCopy) => {
+	const { maxWin, ...text } = modeCopy[mode];
+	return {
+		mode,
+		costMultiplier: 1.0,
+		type: 'default' as const,
+		parent: '',
+		children: '',
+		assets: emptyAssets,
+		text,
+		maxWin,
+	};
+};
+
+const buyMode = (
+	mode: keyof typeof modeCopy,
+	feature: 'star' | 'shield',
+	costMultiplier: number,
+) => {
+	const isStar = feature === 'star';
+	const title = `${modeCopy[mode].title} ${isStar ? 'STAR' : 'SHIELD'}`;
+	return {
+		mode: `${mode}_${feature}`,
+		costMultiplier,
+		type: 'buy' as const,
+		parent: mode,
+		children: feature,
+		assets: emptyAssets,
+		text: {
+			title,
+			dialog: isStar
+				? `Guarantees the Star bonus game in ${modeCopy[mode].title} difficulty.`
+				: `Guarantees a Shield in ${modeCopy[mode].title} difficulty; the first crash is absorbed and flight resumes.`,
+			description: isStar ? 'Guaranteed Star bonus mini-game.' : 'Guaranteed Shield extra life.',
+			button: 'BUY',
+			tickerIdle: 'PLACE YOUR BET',
+			tickerSpin: isStar ? 'STAR BUY ACTIVE' : 'SHIELD BUY ACTIVE',
+			betAmountLabel: title,
+		},
+		maxWin: modeCopy[mode].maxWin,
+	};
+};
+
+export const flappyBetModeMeta: BetModeMeta = {
+	EASY: defaultMode('easy'),
+	MEDIUM: defaultMode('medium'),
+	HARD: defaultMode('hard'),
+	EXPERT: defaultMode('expert'),
+	EASY_STAR: buyMode('easy', 'star', buyCosts.easy_star),
+	MEDIUM_STAR: buyMode('medium', 'star', buyCosts.medium_star),
+	HARD_STAR: buyMode('hard', 'star', buyCosts.hard_star),
+	EXPERT_STAR: buyMode('expert', 'star', buyCosts.expert_star),
+	EASY_SHIELD: buyMode('easy', 'shield', buyCosts.easy_shield),
+	MEDIUM_SHIELD: buyMode('medium', 'shield', buyCosts.medium_shield),
+	HARD_SHIELD: buyMode('hard', 'shield', buyCosts.hard_shield),
+	EXPERT_SHIELD: buyMode('expert', 'shield', buyCosts.expert_shield),
 };
 
 const gameRules: GameRuleData[] = [
@@ -117,7 +138,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'RTP',
-				text: 'The theoretical RTP for all modes is 97%.',
+				text: 'The theoretical RTP target for all modes and buy features is 96%.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -187,7 +208,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'BONUS BUY',
-				text: 'SHIELD / STAR BUTTONS | Open the buy-bonus flow when the jurisdiction allows it.',
+				text: 'SHIELD / STAR BUTTONS | Buy the selected feature for the active difficulty when the jurisdiction allows it.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -222,7 +243,7 @@ const payTable: GameRuleData[] = [
 			{
 				title: 'PIPE + FRUIT VALUES',
 				text:
-					'PIPES: 0.02x–0.30x per pipe (mode dependent). FRUITS: Apple +0.10x, Banana +0.20x, Strawberry +1.00x, Golden Apple +2–5x, Rotten -0.10x, Poison -50% (Expert). Bonus adds a picked prize.',
+					'PIPES: x1.10–x10.00 by difficulty and pipe index. FRUITS: Apple x1.15, Banana x1.30, Cherry x1.60, Strawberry x2.00, Blueberry x3.00, Golden Apple x5.00, Rotten x0.80, Poison x0.50. Shield is x1.00 plus one absorbed crash; Star is x1.00 plus a picked bonus prize.',
 				image: '',
 				imagePosition: 'top',
 				row: 0,

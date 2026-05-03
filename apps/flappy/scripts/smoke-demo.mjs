@@ -90,10 +90,10 @@ try {
 	await page.mouse.click(720, 480);
 	await delay(400);
 
-	// Open settings through the in-canvas menu button and ensure the modal is reachable.
-	await page.mouse.click(44, 44);
+	// Open settings through the debug hook so the smoke test does not depend on pixel coordinates.
+	await page.evaluate(() => window.__flappyDebug?.openSettings?.());
 	await page.getByText(/master/i).first().waitFor({ state: 'visible', timeout: 5_000 });
-	await page.keyboard.press('Escape');
+	await page.evaluate(() => window.__flappyDebug?.closeSettings?.());
 
 	const initialState = await readGameState(page);
 	if (initialState.round.isActive) {

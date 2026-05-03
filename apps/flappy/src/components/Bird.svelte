@@ -54,9 +54,10 @@
 	let animTimer = 0;
 	let currentFrame = $state(0);
 	let armored = $state(false);
+	let shieldAvailable = $state(false);
 	let armorTimeout: ReturnType<typeof setTimeout> | null = null;
 	let shieldRecoveryTimeout: ReturnType<typeof setTimeout> | null = null;
-	let shieldRecoveryActive = false;
+	let shieldRecoveryActive = $state(false);
 	let shieldGlowAlpha = $state(0);
 	let shieldGlowRotation = $state(0);
 	let armorFadeAlpha = $state(0); // >0 means armor is fading out
@@ -92,6 +93,13 @@
 			g.fill({ color: 0xffd166, alpha: 0.35 });
 		}
 	};
+
+	$effect(() => {
+		stateGame.shieldAvailable = shieldAvailable;
+		stateGame.shieldArmored = armored;
+		stateGame.shieldRecoveryActive = shieldRecoveryActive;
+		stateGame.shieldGlowAlpha = shieldGlowAlpha;
+	});
 
 	/** Smooth shield recovery: bird rises in armor to gap level, armor fades, then flight resumes */
 	const startShieldRecovery = () => {
@@ -201,6 +209,10 @@
 
 	/** Shield crash-and-recover: bird visually crashes, falls, then shield breaks and bird flies back up */
 	const shieldCrashAndRecover = () => {
+		shieldAvailable = false;
+		armored = true;
+		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
+
 		// Phase 1: visual crash (bird falls, rotates — same as normal crash)
 		crashed = true;
 		postCrashActive = true;
@@ -261,9 +273,8 @@
 		const interval =
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		const scaled =
-			(pipeSpacing * stateGame.speedMultiplier) /
-			Math.max(1, interval) /
-			Math.max(0.01, stateBetDerived.timeScale());
+			(pipeSpacing * stateGame.speedMultiplier * stateBetDerived.timeScale()) /
+			Math.max(1, interval);
 		return scaled * 1000;
 	};
 
@@ -511,7 +522,7 @@
 		}
 
 		// Shield absorbs — crash visually, then recover
-		if (armored && !crashed) {
+		if ((shieldAvailable || armored) && !crashed) {
 			shieldCrashAndRecover();
 			return;
 		}
@@ -537,7 +548,7 @@
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 
 		// Shield absorbs — crash visually, then recover
-		if (armored && !crashed) {
+		if ((shieldAvailable || armored) && !crashed) {
 			shieldCrashAndRecover();
 			return;
 		}
@@ -817,7 +828,9 @@
 	};
 
 	const animateFlap = () => {
+		if (!stateGame.isRoundActive) return;
 		if (crashed) return;
+		if (stateGame.bonus.phase !== 'hidden' || stateGame.worldPaused || shieldRecoveryActive) return;
 		const now = Date.now();
 		lastFlapTime = now;
 		flapHistory.push(now);
@@ -863,7 +876,7 @@
 			// Cancel pending shield timeouts — prevent armor activating on dead bird
 			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 			// Shield absorbs external crash signal (safety fallback)
-			if (armored) {
+			if (shieldAvailable || armored) {
 				shieldCrashAndRecover();
 				return;
 			}
@@ -879,12 +892,13 @@
 			if (event.fruit === 'shield') {
 				// Don't schedule armor if bird is already crashed
 				if (crashed || stateGame.crashed) return;
+				shieldAvailable = true;
 				// Delay armor activation to match fruit fall animation (650ms)
 				if (armorTimeout) clearTimeout(armorTimeout);
 				armorTimeout = setTimeout(() => {
 					// Double-check crash state when timeout fires
-					if (!crashed && !stateGame.crashed) armored = true;
-				}, 650);
+					if (!crashed && !stateGame.crashed && shieldAvailable) armored = true;
+				}, 650 / Math.max(0.01, stateBetDerived.timeScale()));
 			}
 		},
 		birdReset: () => {
@@ -897,6 +911,7 @@
 			stateGame.worldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
+			shieldAvailable = false;
 			armored = false;
 			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 			if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
@@ -926,6 +941,7 @@
 			stateGame.worldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
+			shieldAvailable = false;
 			armored = false;
 			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 			if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
@@ -959,7 +975,7 @@
 	{/if}
 
 	<!-- Bird sprite(s) -->
-	{#if armorFadeAlpha > 0 && !armored}
+	{#if armorFadeAlpha > 0}
 		<!-- Armor fade-out: normal bird underneath, fading armor on top -->
 		<Sprite
 			key={ANIM_KEYS[currentFrame]}

@@ -66,6 +66,7 @@ html, body {
   overflow: hidden;
   border-radius: 8px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  outline: none;
 }
 
 /* === BACKGROUND LAYERS === */
@@ -86,7 +87,7 @@ html, body {
 .ground-strip {
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  background-image: url('/assets/sprites/ground.png');
+  background-image: var(--ground-image);
   background-repeat: repeat-x;
   background-size: auto 100%;
   pointer-events: none;
@@ -103,7 +104,7 @@ html, body {
   position: absolute;
   left: 0;
   width: 100%;
-  background-image: url('/assets/sprites/pipe_part.png');
+  background-image: var(--pipe-part-image);
   background-repeat: repeat-y;
   background-size: 100% auto;
 }
@@ -123,7 +124,7 @@ html, body {
 .bird {
   position: absolute;
   z-index: 4;
-  background-image: url('/assets/sprites/bird.png');
+  background-image: var(--bird-image);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -196,6 +197,43 @@ html, body {
   font-size: 11px;
   flex-shrink: 0;
 }
+
+.replay-cost-chip {
+  display: inline-flex;
+  max-width: min(44vw, 460px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #fff8e8 0%, #d9f4ff 100%);
+  border: 3px solid var(--blue-deep);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.7),
+    0 3px 0 rgba(0,0,0,0.2),
+    0 6px 12px rgba(0,0,0,0.18);
+  color: var(--blue-deep);
+  line-height: 1.1;
+}
+.replay-cost-chip span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+.replay-cost-chip strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.replay-cost-chip.sm {
+  max-width: 38vw;
+  padding: 4px 8px;
+  border-width: 2px;
+}
+.replay-cost-chip.sm strong { font-size: 9px; }
 
 /* === ICON BUTTON — round golden === */
 .icon-btn {
@@ -328,8 +366,8 @@ html, body {
 
 /* === BONUS BUTTON — CSS-drawn SUPER GAME card === */
 .bonus-btn {
-  width: 64px;
-  height: 92px;
+  width: 74px;
+  height: 106px;
   position: relative;
   border: none;
   background: transparent;
@@ -417,12 +455,17 @@ html, body {
   box-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 .bonus-btn:active { transform: translateY(2px); }
-.bonus-btn.sm { width: 48px; height: 70px; }
+.bonus-btn.sm { width: 60px; height: 86px; }
 .bonus-btn.sm .bonus-card { border-width: 2.5px; border-radius: 11px; }
 .bonus-btn.sm .bonus-cost { font-size: 9px; padding: 1px 6px; }
-.bonus-btn.xs { width: 34px; height: 50px; }
+.bonus-btn.xs { width: 48px; height: 68px; }
 .bonus-btn.xs .bonus-card { border-width: 2px; border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 0 0 1.5px var(--gold-1), 0 2px 0 rgba(0,0,0,0.35); }
-.bonus-btn.xs .bonus-cost { display: none; }
+.bonus-btn.xs .bonus-cost {
+  display: block;
+  bottom: 6%;
+  padding: 0 4px;
+  font-size: 7px;
+}
 
 /* === MULTIPLIER DISPLAY — center top hero === */
 .mult-display {
@@ -522,17 +565,49 @@ html, body {
 
 /* Bottom action row: AUTO | center | TURBO */
 .action-row {
+  position: relative;
+  left: 50%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 8px;
+  justify-content: center;
+  width: max-content;
+  max-width: none;
+  gap: var(--action-gap, 8px);
+  margin: 0;
+  transform: translateX(-50%) scale(var(--action-scale, 1));
+  transform-origin: center bottom;
+}
+.bottom-difficulty {
+  position: relative;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  margin-bottom: 32px;
+  transform: translateX(-50%);
+  pointer-events: auto;
 }
 .center-cluster {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 auto;
+  gap: var(--action-gap, 8px);
+  margin: 0;
+}
+.action-row > .sec-btn {
+  width: var(--side-action-w, 96px);
+  padding-right: 0;
+  padding-left: 0;
+  flex: 0 0 var(--side-action-w, 96px);
+}
+.action-row .bet-stepper,
+.action-row .primary-btn {
+  width: var(--main-action-w, 154px);
+  flex: 0 0 var(--main-action-w, 154px);
+}
+.action-row .bet-stepper .bet-amount {
+  min-width: 0;
+  padding-right: 4px;
+  padding-left: 4px;
 }
 .bet-stepper .bet-amount .lbl {
   display: block;
@@ -552,6 +627,36 @@ html, body {
 .bet-stepper.sm .bet-amount { padding: 0 6px; min-width: 50px; }
 .bet-stepper.sm .bet-amount .lbl { font-size: 7px; }
 .bet-stepper.sm .bet-amount .val { font-size: 13px; }
+
+.flappy-prototype-ui[data-tier="xs"] .action-row .bet-stepper.sm,
+.flappy-prototype-ui[data-tier="sm-port"] .action-row .bet-stepper.sm {
+  gap: 2px;
+  padding: 2px;
+}
+
+.flappy-prototype-ui[data-tier="xs"] .action-row .bet-stepper.sm .step,
+.flappy-prototype-ui[data-tier="sm-port"] .action-row .bet-stepper.sm .step {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+.flappy-prototype-ui[data-tier="xs"] .action-row .bet-stepper.sm .bet-amount,
+.flappy-prototype-ui[data-tier="sm-port"] .action-row .bet-stepper.sm .bet-amount {
+  min-width: 34px;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+
+.flappy-prototype-ui[data-tier="xs"] .action-row .bet-stepper.sm .bet-amount .lbl,
+.flappy-prototype-ui[data-tier="sm-port"] .action-row .bet-stepper.sm .bet-amount .lbl {
+  font-size: 6px;
+}
+
+.flappy-prototype-ui[data-tier="xs"] .action-row .bet-stepper.sm .bet-amount .val,
+.flappy-prototype-ui[data-tier="sm-port"] .action-row .bet-stepper.sm .bet-amount .val {
+  font-size: 11px;
+}
 
 /* === LOGO === */
 .logo-flappy {
@@ -676,6 +781,19 @@ html, body {
   letter-spacing: 0.15em;
   color: var(--cream);
   font-weight: 600;
+}
+.result-banner .rb-cost {
+  max-width: min(78vw, 520px);
+  padding: 5px 10px;
+  border: 2px solid rgba(255,226,122,0.7);
+  border-radius: 999px;
+  background: rgba(0,0,0,0.24);
+  color: var(--gold-1);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 .result-banner .rb-actions {
   display: flex;
@@ -1545,12 +1663,13 @@ html, body {
 
 .flappy-prototype-ui .bonus-rail {
   position: absolute;
-  top: 50%;
+  top: var(--bonus-rail-top, 50%);
   z-index: 25;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scale(var(--bonus-rail-scale, 1));
+  transform-origin: left center;
   pointer-events: auto;
 }
 
@@ -1564,14 +1683,17 @@ html, body {
   pointer-events: none;
 }
 
-.flappy-prototype-ui .difficulty-row {
-  display: flex;
-  justify-content: flex-start;
+.flappy-prototype-ui .difficulty-float {
+  position: absolute;
+  bottom: var(--difficulty-float-bottom, calc(var(--bottom-hud-height, 110px) + 44px));
+  left: 16px;
+  z-index: 25;
+  pointer-events: auto;
 }
 
 .flappy-prototype-ui .diff-group.sm .diff-pill {
-  padding: 4px 8px;
-  font-size: 9px;
+  padding: 4px 7px;
+  font-size: 8.5px;
 }
 
 .flappy-prototype-ui .sec-btn.active {
@@ -1689,15 +1811,45 @@ html, body {
   }
 
   .flappy-prototype-ui .action-row {
-    gap: 4px;
+    gap: var(--action-gap, 6px);
   }
 
   .flappy-prototype-ui .center-cluster {
-    gap: 5px;
+    gap: var(--action-gap, 6px);
   }
 
   .flappy-prototype-ui .sec-btn.sm {
     padding: 3px 6px;
     font-size: 8px;
   }
+}
+
+.flappy-prototype-ui[data-tier="md"] .difficulty-float,
+.flappy-prototype-ui[data-tier="sm-land"] .difficulty-float,
+.flappy-prototype-ui[data-tier="xs"] .difficulty-float {
+  bottom: var(--difficulty-float-bottom, calc(var(--bottom-hud-height, 82px) + 46px));
+}
+
+.flappy-prototype-ui[data-tier="md"] .difficulty-float,
+.flappy-prototype-ui[data-tier="sm-land"] .difficulty-float {
+  left: clamp(96px, 12vw, 136px);
+}
+
+.flappy-prototype-ui[data-tier="sm-port"] .difficulty-float,
+.flappy-prototype-ui[data-tier="xs"] .difficulty-float {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.flappy-prototype-ui[data-tier="sm-port"] .difficulty-float {
+  bottom: var(--difficulty-float-bottom, calc(var(--bottom-hud-height, 92px) + 28px));
+}
+
+.flappy-prototype-ui[data-tier="xs"] .difficulty-float {
+  bottom: var(--difficulty-float-bottom, calc(var(--bottom-hud-height, 44px) + 24px));
+}
+
+.flappy-prototype-ui[data-tier="xs"] .diff-group.sm .diff-pill {
+  padding: 3px 6px;
+  font-size: 7.5px;
 }

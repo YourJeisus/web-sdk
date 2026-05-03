@@ -44,7 +44,7 @@
 	const getScrollSpeed = () => {
 		const interval =
 			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		return (pipeSpacing * stateGame.speedMultiplier) / Math.max(1, interval) / stateBetDerived.timeScale();
+		return (pipeSpacing * stateGame.speedMultiplier * stateBetDerived.timeScale()) / Math.max(1, interval);
 	};
 
 	// Label fade distance: how many px of scrolling to fully fade the label after passing

@@ -5,180 +5,182 @@
  * Individual sprites loaded as PIXI.Texture via pixi-svelte asset pipeline.
  */
 
+import { assetUrl } from './assetUrl';
+
 export default {
 	bg: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bg.png', import.meta.url).href,
+		src: assetUrl('sprites/bg.png'),
 		preload: true,
 	},
 	birdAnim0: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_anim_0.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_anim_0.png'),
 		preload: true,
 	},
 	birdAnim1: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_anim_1.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_anim_1.png'),
 		preload: true,
 	},
 	birdAnim2: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_anim_2.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_anim_2.png'),
 		preload: true,
 	},
 	birdAnim3: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_anim_3.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_anim_3.png'),
 		preload: true,
 	},
 	birdArmor: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_armor.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_armor.png'),
 		preload: true,
 	},
 	birdDie: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bird_die.png', import.meta.url).href,
+		src: assetUrl('sprites/bird_die.png'),
 		preload: true,
 	},
 	pipe: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/pipe.png', import.meta.url).href,
+		src: assetUrl('sprites/pipe.png'),
 		preload: true,
 	},
 	pipePart: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/pipe_part.png', import.meta.url).href,
+		src: assetUrl('sprites/pipe_part.png'),
 		preload: true,
 	},
 	ground: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/ground.png', import.meta.url).href,
+		src: assetUrl('sprites/ground.png'),
 		preload: true,
 	},
 	cardBack: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/card_back.png', import.meta.url).href,
+		src: assetUrl('sprites/card_back.png'),
 		preload: true,
 	},
 	cardFront: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/card_front.png', import.meta.url).href,
+		src: assetUrl('sprites/card_front.png'),
 		preload: true,
 	},
 	fruitApple: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_apple.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_apple.png'),
 		preload: true,
 	},
 	fruitBanana: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_banana.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_banana.png'),
 		preload: true,
 	},
 	fruitStrawberry: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_strawberry.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_strawberry.png'),
 		preload: true,
 	},
 	fruitStar: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_star.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_star.png'),
 		preload: true,
 	},
 	fruitGoldenApple: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_golden_apple.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_golden_apple.png'),
 		preload: true,
 	},
 	fruitShield: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_shield.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_shield.png'),
 		preload: true,
 	},
 	fruitRotten: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_rotten.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_rotten.png'),
 		preload: true,
 	},
 	fruitPoison: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/fruit_poison.png', import.meta.url).href,
+		src: assetUrl('sprites/fruit_poison.png'),
 		preload: true,
 	},
 	tableWin: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/table_win.png', import.meta.url).href,
+		src: assetUrl('sprites/table_win.png'),
 		preload: true,
 	},
 	bonusTitle: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/bonus.png', import.meta.url).href,
+		src: assetUrl('sprites/bonus.png'),
 		preload: true,
 	},
 	font0: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_0.png', import.meta.url).href,
+		src: assetUrl('sprites/font_0.png'),
 		preload: true,
 	},
 	font1: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_1.png', import.meta.url).href,
+		src: assetUrl('sprites/font_1.png'),
 		preload: true,
 	},
 	font2: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_2.png', import.meta.url).href,
+		src: assetUrl('sprites/font_2.png'),
 		preload: true,
 	},
 	font3: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_3.png', import.meta.url).href,
+		src: assetUrl('sprites/font_3.png'),
 		preload: true,
 	},
 	font4: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_4.png', import.meta.url).href,
+		src: assetUrl('sprites/font_4.png'),
 		preload: true,
 	},
 	font5: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_5.png', import.meta.url).href,
+		src: assetUrl('sprites/font_5.png'),
 		preload: true,
 	},
 	font6: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_6.png', import.meta.url).href,
+		src: assetUrl('sprites/font_6.png'),
 		preload: true,
 	},
 	font7: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_7.png', import.meta.url).href,
+		src: assetUrl('sprites/font_7.png'),
 		preload: true,
 	},
 	font8: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_8.png', import.meta.url).href,
+		src: assetUrl('sprites/font_8.png'),
 		preload: true,
 	},
 	font9: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_9.png', import.meta.url).href,
+		src: assetUrl('sprites/font_9.png'),
 		preload: true,
 	},
 	fontDot: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_dot.png', import.meta.url).href,
+		src: assetUrl('sprites/font_dot.png'),
 		preload: true,
 	},
 	fontX: {
 		type: 'sprite' as const,
-		src: new URL('../../static/assets/sprites/font_x.png', import.meta.url).href,
+		src: assetUrl('sprites/font_x.png'),
 		preload: true,
 	},
 	sound: {
 		type: 'audio' as const,
-		src: new URL('../../static/assets/audio/sounds.json', import.meta.url).href,
+		src: assetUrl('audio/sounds.json'),
 		preload: true,
 	},
 } as const;

@@ -10,9 +10,10 @@
 
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { Sprite, Container, Text, REM } from 'pixi-svelte';
+	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { WIN_LEVELS } from '../game/constants';
+	import { stateGame } from '../game/stateGame.svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import BitmapNumber from './BitmapNumber.svelte';
 
@@ -25,15 +26,10 @@
 	let isFinal = $state(false);
 	let pulseTime = $state(0);
 
-	// Animate amount counting up
 	$effect(() => {
-		if (amount === 0) {
-			displayAmount = 0;
-			return;
-		}
-
 		const startAmount = untrack(() => displayAmount);
 		const targetAmount = amount;
+		if (targetAmount === startAmount) return;
 		const duration = 500;
 		const startTime = performance.now();
 		let rafId: number;
@@ -41,36 +37,26 @@
 		const animate = (now: number) => {
 			const elapsed = now - startTime;
 			const progress = Math.min(elapsed / duration, 1);
-
-			// Ease out cubic
 			const eased = 1 - Math.pow(1 - progress, 3);
 			displayAmount = startAmount + (targetAmount - startAmount) * eased;
-
-			if (progress < 1) {
-				rafId = requestAnimationFrame(animate);
-			}
+			if (progress < 1) rafId = requestAnimationFrame(animate);
 		};
 
 		rafId = requestAnimationFrame(animate);
-
 		return () => cancelAnimationFrame(rafId);
 	});
 
-	// Pulse animation for big wins
 	$effect(() => {
-		if (!visible || winLevel < WIN_LEVELS.BIG) return;
-
+		if (!visible) return;
 		let rafId: number;
 		const tick = () => {
 			pulseTime = Date.now() / 1000;
 			rafId = requestAnimationFrame(tick);
 		};
 		rafId = requestAnimationFrame(tick);
-
 		return () => cancelAnimationFrame(rafId);
 	});
 
-	// Subscribe to events
 	context.eventEmitter.subscribeOnMount({
 		resultPanelShow: () => {
 			visible = true;
@@ -97,106 +83,127 @@
 	const canvasSizes = $derived(context.stateLayoutDerived.canvasSizes());
 	const isPortraitMobile = $derived(canvasSizes.width < 500 && canvasSizes.height > canvasSizes.width);
 	const isShortLandscape = $derived(canvasSizes.height < 380 && canvasSizes.width > canvasSizes.height);
-
-	// Win label color (warm brown, contrasts with gold board)
-	const WIN_LABEL_COLOR = 0x8b4513;
-
-	const winLabels = $derived({
-		0: '',
-		1: i18nDerived.niceWin(),
-		2: i18nDerived.greatWin(),
-		3: i18nDerived.bigWin(),
-		4: i18nDerived.megaWin(),
+	const isCrash = $derived(stateGame.crashed && amount <= 0);
+	const shouldShow = $derived(visible && (amount > 0 || isCrash || isFinal));
+	const isBig = $derived(winLevel >= WIN_LEVELS.BIG && amount > 0);
+	const panelW = $derived(isPortraitMobile ? 300 : isShortLandscape ? 340 : isBig ? 520 : 430);
+	const panelH = $derived(isPortraitMobile ? 190 : isShortLandscape ? 174 : isBig ? 300 : 240);
+	const scale = $derived.by(() => {
+		const maxW = (canvasSizes.width * (isPortraitMobile ? 0.86 : 0.72)) / panelW;
+		const maxH = (canvasSizes.height * (isShortLandscape ? 0.62 : isPortraitMobile ? 0.36 : 0.58)) / panelH;
+		return Math.min(1, maxW, maxH) * (isBig ? 1 + Math.sin(pulseTime * 3) * 0.025 : 1);
 	});
-
-	const pulseScale = $derived(winLevel >= WIN_LEVELS.BIG ? 1 + Math.sin(pulseTime * 3) * 0.05 : 1);
-
-	// Board inner content area (inside gold frame)
-	const BOARD_W = 500;
-	const BOARD_H = 315;
-	const INNER_W = 400; // usable content width
-
-	const responsiveScale = $derived.by(() => {
-		if (!isPortraitMobile && !isShortLandscape) return 1;
-		const maxByWidth = (canvasSizes.width * (isPortraitMobile ? 0.78 : 0.62)) / BOARD_W;
-		const maxByHeight = (canvasSizes.height * (isPortraitMobile ? 0.3 : 0.26)) / BOARD_H;
-		return Math.min(1, maxByWidth, maxByHeight);
-	});
-	const panelScale = $derived(responsiveScale * pulseScale);
 	const panelY = $derived.by(() => {
-		if (isPortraitMobile) return canvasSizes.height * 0.31;
-		if (isShortLandscape) return canvasSizes.height * 0.44;
-		return canvasSizes.height / 2;
+		if (isPortraitMobile) return canvasSizes.height * 0.36;
+		if (isShortLandscape) return canvasSizes.height * 0.45;
+		return canvasSizes.height * 0.46;
 	});
-
-	// Scale BitmapNumber to fit within board
-	const numberText = $derived(`${displayAmount.toFixed(2)}x`);
-	const labelFontSize = $derived(
-		isPortraitMobile ? REM * 1.45 : isShortLandscape ? REM * 1.15 : REM * 1.8,
-	);
-	const youWonFontSize = $derived(
-		isPortraitMobile ? REM * 1.1 : isShortLandscape ? REM * 0.9 : REM * 1.35,
-	);
-	const baseHeight = $derived.by(() => {
-		if (isPortraitMobile) return winLevel >= WIN_LEVELS.BIG ? 58 : 50;
-		if (isShortLandscape) return winLevel >= WIN_LEVELS.BIG ? 42 : 36;
-		return winLevel >= WIN_LEVELS.BIG ? 70 : 60;
-	});
-	const numberScale = $derived.by(() => {
-		// Estimate total width: each char ≈ 0.8 * height, dot/x slightly different
-		const charCount = numberText.length;
-		const estimatedWidth = charCount * baseHeight * 0.72;
-		if (estimatedWidth > INNER_W) {
-			return INNER_W / estimatedWidth;
+	const title = $derived.by(() => {
+		if (isCrash) return 'CRASHED';
+		if (isBig) return i18nDerived.bigWin();
+		if (winLevel > 0) {
+			const labels: Record<number, string> = {
+				1: i18nDerived.niceWin(),
+				2: i18nDerived.greatWin(),
+				3: i18nDerived.bigWin(),
+				4: i18nDerived.megaWin(),
+			};
+			return labels[winLevel] ?? i18nDerived.youWon();
 		}
-		return 1;
+		return 'CASHED OUT';
 	});
+	const numberText = $derived(isCrash ? '0.00x' : `${displayAmount.toFixed(2)}x`);
+	const numberHeight = $derived(isPortraitMobile ? 46 : isShortLandscape ? 44 : isBig ? 82 : 64);
+	const titleFont = $derived(isPortraitMobile ? 18 : isShortLandscape ? 16 : isBig ? 26 : 20);
+	const subFont = $derived(isPortraitMobile ? 10 : isShortLandscape ? 9 : 12);
+
+	const drawScrim = (g: any) => {
+		g.clear();
+		g.rect(0, 0, canvasSizes.width, canvasSizes.height);
+		g.fill({ color: isCrash ? 0x000000 : isBig ? 0x170033 : 0x0a0818, alpha: isCrash ? 0.58 : isBig ? 0.5 : 0.38 });
+	};
+
+	const drawRays = (g: any) => {
+		g.clear();
+		if (!isBig) return;
+		const radius = Math.max(canvasSizes.width, canvasSizes.height) * 0.75;
+		for (let i = 0; i < 24; i++) {
+			const a0 = (i / 24) * Math.PI * 2 + pulseTime * 0.35;
+			const a1 = a0 + Math.PI / 48;
+			g.poly([
+				0, 0,
+				Math.cos(a0) * radius, Math.sin(a0) * radius,
+				Math.cos(a1) * radius, Math.sin(a1) * radius,
+			]);
+			g.fill({ color: 0xffd166, alpha: 0.11 });
+		}
+	};
+
+	const drawPanel = (g: any) => {
+		g.clear();
+		const r = isPortraitMobile || isShortLandscape ? 18 : 24;
+		g.roundRect(-panelW / 2, -panelH / 2 + 8, panelW, panelH, r);
+		g.fill({ color: 0x000000, alpha: 0.34 });
+		g.roundRect(-panelW / 2, -panelH / 2, panelW, panelH, r);
+		g.fill({ color: isCrash ? 0x4e0d08 : 0x1d1464, alpha: 0.98 });
+		g.stroke({ color: isCrash ? 0xd62a1f : 0x6b3d05, width: isPortraitMobile ? 4 : 6 });
+		g.roundRect(-panelW / 2 + 6, -panelH / 2 + 6, panelW - 12, panelH - 12, Math.max(4, r - 5));
+		g.stroke({ color: isCrash ? 0xff5a4e : 0xffd166, width: isPortraitMobile ? 2 : 3, alpha: 0.9 });
+		g.roundRect(-panelW / 2 + 10, -panelH / 2 + 10, panelW - 20, panelH * 0.28, Math.max(4, r - 8));
+		g.fill({ color: 0xffffff, alpha: 0.1 });
+	};
 </script>
 
-{#if visible && amount > 0}
-	<Container x={canvasSizes.width / 2} y={panelY} scale={panelScale}>
-		<!-- Gold table background -->
-		<Sprite key="tableWin" width={BOARD_W} height={BOARD_H} anchor={0.5} />
-
-		<!-- Win level label (above multiplier) -->
-		{#if winLevel > 0}
+{#if shouldShow}
+	<Graphics draw={drawScrim} />
+	<Container x={canvasSizes.width / 2} y={canvasSizes.height / 2}>
+		<Graphics draw={drawRays} />
+	</Container>
+	<Container x={canvasSizes.width / 2} y={panelY} scale={scale}>
+		<Graphics draw={drawPanel} />
+		{#if isBig}
 			<Text
-				y={0}
+				text="★★★"
+				y={-panelH * 0.34}
 				anchor={{ x: 0.5, y: 0.5 }}
-				text={winLabels[winLevel]}
 				style={{
 					fontFamily: 'Bungee',
-					fontSize: labelFontSize,
+					fontSize: titleFont,
 					fontWeight: '400',
-					fill: WIN_LABEL_COLOR,
-					letterSpacing: 3,
+					letterSpacing: 8,
+					fill: 0xffd166,
+					stroke: { color: 0x6b3d05, width: 3 },
 				}}
 			/>
 		{/if}
-
-		<!-- Bitmap multiplier display -->
-		<Container y={winLevel > 0 ? 20 : -5} x={0} scale={numberScale}>
-			<BitmapNumber
-				text={numberText}
-				height={baseHeight}
-				anchor={0.5}
-			/>
+		<Text
+			text={title}
+			y={isBig ? -panelH * 0.18 : -panelH * 0.25}
+			anchor={{ x: 0.5, y: 0.5 }}
+			style={{
+				fontFamily: 'Bungee',
+				fontSize: titleFont,
+				fontWeight: '400',
+				letterSpacing: isPortraitMobile ? 2 : 4,
+				fill: isCrash ? 0xffd7cf : 0xffd166,
+				stroke: { color: isCrash ? 0x6b1208 : 0x2a0a6b, width: 3 },
+			}}
+		/>
+		<Container y={isBig ? panelH * 0.06 : panelH * 0.06}>
+			<BitmapNumber text={numberText} height={numberHeight} anchor={0.5} />
 		</Container>
-
-		<!-- "You Won" label below multiplier (only when no win level label) -->
-		{#if winLevel === 0}
-			<Text
-				y={70}
-				anchor={{ x: 0.5, y: 0.5 }}
-				text={i18nDerived.youWon()}
-				style={{
-					fontFamily: 'Bungee',
-					fontSize: youWonFontSize,
-					fontWeight: '400',
-					fill: WIN_LABEL_COLOR,
-					letterSpacing: 2,
-				}}
-			/>
-		{/if}
+		<Text
+			text={isCrash ? 'BET LOST' : i18nDerived.youWon()}
+			y={panelH * 0.32}
+			anchor={{ x: 0.5, y: 0.5 }}
+			style={{
+				fontFamily: 'Bungee',
+				fontSize: subFont,
+				fontWeight: '400',
+				letterSpacing: 2,
+				fill: isCrash ? 0xffc3b9 : 0xfff8e8,
+				stroke: { color: isCrash ? 0x6b1208 : 0x2a0a6b, width: 2 },
+			}}
+		/>
 	</Container>
 {/if}

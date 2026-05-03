@@ -9,7 +9,7 @@ import json
 import csv
 import time
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
@@ -37,7 +37,9 @@ DEV_CONFIG = {
 }
 
 PROD_CONFIG = {
-    "num_threads": 10,
+    # GameState seeds Python's global random module per simulation. Keep
+    # production generation single-threaded so published books are deterministic.
+    "num_threads": 1,
     "compression": True,
     "num_sim_args": {},
     "run_conditions": {
@@ -47,22 +49,6 @@ PROD_CONFIG = {
         "upload_data": False,
     },
 }
-
-modes = list(config.mode_configs.keys())
-DEV_CONFIG["num_sim_args"] = {mode: 100 for mode in modes}
-PROD_CONFIG["num_sim_args"] = {mode: 100000 for mode in modes}
-
-if "--production" in sys.argv or "-p" in sys.argv:
-    CURRENT_CONFIG = PROD_CONFIG
-    print("Running in PRODUCTION mode")
-else:
-    CURRENT_CONFIG = DEV_CONFIG
-    print("Running in DEVELOPMENT mode (use --production for full simulation)")
-
-num_threads = CURRENT_CONFIG["num_threads"]
-compression = CURRENT_CONFIG["compression"] and ZSTD_AVAILABLE
-num_sim_args = CURRENT_CONFIG["num_sim_args"]
-run_conditions = CURRENT_CONFIG["run_conditions"]
 
 GAME_DIR = Path(__file__).parent.absolute()
 LIBRARY_DIR = GAME_DIR / "library"
@@ -92,6 +78,36 @@ def _get_mode_cost(mode_obj) -> float:
     return getattr(mode_obj, "cost", 1.0)
 
 
+def _get_mode_max_win(mode_obj) -> int:
+    if hasattr(mode_obj, "get_wincap"):
+        return mode_obj.get_wincap()
+    return getattr(mode_obj, "max_win", config.max_win_by_mode.get(_get_mode_name(mode_obj), 0))
+
+
+def _get_cost_for_mode(mode: str) -> float:
+    for mode_obj in config.bet_modes:
+        if _get_mode_name(mode_obj) == mode:
+            return _get_mode_cost(mode_obj)
+    return 1.0
+
+
+modes = [_get_mode_name(mode) for mode in config.bet_modes]
+DEV_CONFIG["num_sim_args"] = {mode: 100 for mode in modes}
+PROD_CONFIG["num_sim_args"] = {mode: 100000 for mode in modes}
+
+if "--production" in sys.argv or "-p" in sys.argv:
+    CURRENT_CONFIG = PROD_CONFIG
+    print("Running in PRODUCTION mode")
+else:
+    CURRENT_CONFIG = DEV_CONFIG
+    print("Running in DEVELOPMENT mode (use --production for full simulation)")
+
+num_threads = CURRENT_CONFIG["num_threads"]
+compression = CURRENT_CONFIG["compression"] and ZSTD_AVAILABLE
+num_sim_args = CURRENT_CONFIG["num_sim_args"]
+run_conditions = CURRENT_CONFIG["run_conditions"]
+
+
 def run_single_simulation(simulation_id: int, mode: str) -> Dict[str, Any]:
     game = GameState()
     result = game.run_spin(simulation_id, forced_mode=mode)
@@ -109,6 +125,7 @@ def run_single_simulation(simulation_id: int, mode: str) -> Dict[str, Any]:
 def run_batch_simulations(start_id: int, count: int, mode: str, thread_id: int = 0) -> List[Dict[str, Any]]:
     books = []
     total_payout = 0
+    bet_cost = _get_cost_for_mode(mode)
 
     for i in range(count):
         sim_id = start_id + i
@@ -117,10 +134,10 @@ def run_batch_simulations(start_id: int, count: int, mode: str, thread_id: int =
         total_payout += book["payoutMultiplier"]
 
         if (i + 1) % 1000 == 0:
-            rtp = (total_payout / 100) / (i + 1) * 100
+            rtp = (total_payout / 100) / ((i + 1) * bet_cost) * 100
             print(f"  Thread {thread_id}: {i+1}/{count} simulations, RTP so far: {rtp:.2f}%")
 
-    batch_rtp = (total_payout / 100) / count * 100
+    batch_rtp = (total_payout / 100) / (count * bet_cost) * 100
     print(f"Thread {thread_id} finished with {batch_rtp:.2f}% RTP")
 
     return books
@@ -141,8 +158,8 @@ def create_books(mode: str, num_sims: int) -> List[Dict[str, Any]]:
         futures = []
 
         with ThreadPoolExecutor(max_workers=num_threads) as executor:
+            start_id = 1
             for t in range(num_threads):
-                start_id = t * batch_size + 1
                 count = batch_size + (1 if t < remaining else 0)
 
                 future = executor.submit(
@@ -153,6 +170,7 @@ def create_books(mode: str, num_sims: int) -> List[Dict[str, Any]]:
                     t,
                 )
                 futures.append(future)
+                start_id += count
 
             for future in as_completed(futures):
                 books.extend(future.result())
@@ -193,7 +211,108 @@ def write_books_file(books: List[Dict[str, Any]], mode: str) -> str:
         return f"books_{mode}.jsonl"
 
 
-def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> str:
+def _weighted_average_payout(payouts: List[int], weights: List[int]) -> float:
+    total_weight = sum(weights)
+    if total_weight <= 0:
+        return 0.0
+    return sum(payout * weight for payout, weight in zip(payouts, weights)) / total_weight
+
+
+def _rtp_from_average_payout(avg_payout: float, mode: str) -> float:
+    return avg_payout / (_get_cost_for_mode(mode) * 100)
+
+
+def optimize_lookup_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
+    payouts = [book["payoutMultiplier"] for book in books]
+    book_count = len(payouts)
+    weights = [1] * book_count
+    bet_cost = _get_cost_for_mode(mode)
+    target_avg = config.rtp * bet_cost * 100
+    initial_avg = _weighted_average_payout(payouts, weights)
+    initial_rtp = _rtp_from_average_payout(initial_avg, mode)
+
+    summary = {
+        "mode": mode,
+        "applied": False,
+        "initial_rtp_percent": round(initial_rtp * 100, 2),
+        "optimized_rtp_percent": round(initial_rtp * 100, 2),
+        "target_rtp_percent": round(config.rtp * 100, 2),
+        "total_weight": book_count,
+        "adjusted_books": 0,
+        "max_weight": 1,
+    }
+
+    if abs(initial_rtp - config.rtp) <= 0.005:
+        return weights, summary
+
+    needs_raise = initial_avg < target_avg
+    indexed = sorted(range(book_count), key=lambda idx: payouts[idx], reverse=needs_raise)
+    tail_fracs = (0.25, 0.20, 0.15, 0.10, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001)
+    best_weights: Optional[List[int]] = None
+    best_avg = initial_avg
+    best_score = float("inf")
+
+    for frac in tail_fracs:
+        tail_size = max(1, int(book_count * frac))
+        tail = indexed[:tail_size]
+        tail_avg = sum(payouts[idx] for idx in tail) / tail_size
+        if needs_raise and tail_avg <= target_avg:
+            continue
+        if not needs_raise and tail_avg >= target_avg:
+            continue
+
+        extra_total = book_count * abs(target_avg - initial_avg) / abs(tail_avg - target_avg)
+        extra_total = max(1, int(round(extra_total)))
+        candidate = [1] * book_count
+        base_extra, remainder = divmod(extra_total, tail_size)
+
+        for idx in tail:
+            candidate[idx] += base_extra
+        if remainder:
+            # Spread the remainder through the tail instead of assigning it to
+            # only the most extreme books; that keeps the achieved RTP close to
+            # the tail-average formula used above.
+            step = tail_size / remainder
+            for r in range(remainder):
+                idx = tail[min(tail_size - 1, int((r + 0.5) * step))]
+                candidate[idx] += 1
+
+        avg = _weighted_average_payout(payouts, candidate)
+        score = abs(avg - target_avg)
+        # Prefer smoother tables when two candidates land similarly close.
+        score += max(candidate) * 0.000001
+
+        if score < best_score:
+            best_score = score
+            best_weights = candidate
+            best_avg = avg
+
+    if best_weights is None:
+        # Fallback: keep all weights valid and add weight to the single best
+        # opposite-side book. This should only be needed for degenerate decks.
+        best_idx = indexed[0]
+        best_payout = payouts[best_idx]
+        if best_payout != target_avg:
+            extra_total = book_count * abs(target_avg - initial_avg) / abs(best_payout - target_avg)
+            best_weights = [1] * book_count
+            best_weights[best_idx] += max(1, int(round(extra_total)))
+            best_avg = _weighted_average_payout(payouts, best_weights)
+
+    if best_weights is not None:
+        weights = best_weights
+
+    optimized_rtp = _rtp_from_average_payout(best_avg, mode)
+    summary.update({
+        "applied": True,
+        "optimized_rtp_percent": round(optimized_rtp * 100, 2),
+        "total_weight": sum(weights),
+        "adjusted_books": sum(1 for weight in weights if weight != 1),
+        "max_weight": max(weights),
+    })
+    return weights, summary
+
+
+def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> tuple[str, List[int], Dict[str, Any]]:
     filename = f"lookUpTable_{mode}.csv"
     filepath = LIBRARY_DIR / "lookup_tables" / filename
 
@@ -206,13 +325,37 @@ def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> str:
 
     opt_filename = f"lookUpTable_{mode}_0.csv"
     opt_filepath = LIBRARY_DIR / "lookup_tables" / opt_filename
+    if run_conditions["run_optimization"]:
+        weights, optimization_summary = optimize_lookup_weights(books, mode)
+    else:
+        weights = [1] * len(books)
+        avg_payout = _weighted_average_payout([book["payoutMultiplier"] for book in books], weights)
+        rtp = _rtp_from_average_payout(avg_payout, mode)
+        optimization_summary = {
+            "mode": mode,
+            "applied": False,
+            "initial_rtp_percent": round(rtp * 100, 2),
+            "optimized_rtp_percent": round(rtp * 100, 2),
+            "target_rtp_percent": round(config.rtp * 100, 2),
+            "total_weight": len(books),
+            "adjusted_books": 0,
+            "max_weight": 1,
+        }
 
     with open(opt_filepath, "w", newline="") as f:
         writer = csv.writer(f)
-        for book in books:
-            writer.writerow([book["id"], 1, book["payoutMultiplier"]])
+        for book, weight in zip(books, weights):
+            writer.writerow([book["id"], weight, book["payoutMultiplier"]])
 
-    return opt_filename
+    if optimization_summary["applied"]:
+        print(
+            f"Optimized lookup table for {mode}: "
+            f"{optimization_summary['initial_rtp_percent']:.2f}% -> "
+            f"{optimization_summary['optimized_rtp_percent']:.2f}% RTP, "
+            f"total weight {optimization_summary['total_weight']:,}"
+        )
+
+    return opt_filename, weights, optimization_summary
 
 
 def write_index_file(modes_info: Dict[str, Dict[str, str]]) -> None:
@@ -242,10 +385,12 @@ def copy_to_publish(modes_info: Dict[str, Dict[str, str]]) -> None:
 
     publish_dir = LIBRARY_DIR / "publish_files"
 
-    # Clean old files (keep directory)
-    for f in publish_dir.iterdir():
-        if f.is_file():
-            f.unlink()
+    # Clean generated publish artifacts only; keep tracked notes such as CLAUDE.md.
+    generated_patterns = ("books_*.jsonl", "books_*.jsonl.zst", "lookUpTable_*.csv", "index.json")
+    for pattern in generated_patterns:
+        for f in publish_dir.glob(pattern):
+            if f.is_file():
+                f.unlink()
 
     for mode_name, mode_info in modes_info.items():
         if compression:
@@ -263,37 +408,64 @@ def copy_to_publish(modes_info: Dict[str, Dict[str, str]]) -> None:
     print(f"Copied files to {publish_dir}")
 
 
-def calculate_statistics(books: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
+def calculate_bonus_contribution(book: Dict[str, Any]) -> int:
+    """Return the incremental payout hundredths produced by bonusEnd events."""
+    current = 100
+    contribution = 0
+
+    for event in book["events"]:
+        event_type = event["type"]
+        if event_type == "pipe":
+            current = int(round(current * event.get("baseMult", 100) / 100))
+        elif event_type in ("fruitCollected", "fruitMissed"):
+            current = int(round(current * event.get("value", 100) / 100))
+        elif event_type == "bonusEnd":
+            before_bonus = current
+            current = int(round(current * event.get("value", 100) / 100))
+            contribution += current - before_bonus
+
+    return contribution
+
+
+def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Optional[List[int]] = None,
+                         optimization_summary: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     payouts = [book["payoutMultiplier"] for book in books]
-    total_payout = sum(payouts)
+    weights = weights or [1] * len(books)
+    total_weight = sum(weights)
+    total_payout = sum(payout * weight for payout, weight in zip(payouts, weights))
     num_sims = len(books)
+    bet_cost = _get_cost_for_mode(mode)
+    total_bet = total_weight * bet_cost
 
-    rtp = (total_payout / 100) / num_sims * 100
+    rtp = (total_payout / 100) / total_bet * 100
 
-    wins = [p for p in payouts if p > 0]
-    hit_rate = len(wins) / num_sims * 100
+    hit_weight = sum(weight for payout, weight in zip(payouts, weights) if payout > 0)
+    hit_rate = hit_weight / total_weight * 100
 
-    zero_wins = len([p for p in payouts if p == 0])
-    small_wins = len([p for p in payouts if 0 < p < 500])
-    medium_wins = len([p for p in payouts if 500 <= p < 2000])
-    big_wins = len([p for p in payouts if 2000 <= p < 10000])
-    mega_wins = len([p for p in payouts if p >= 10000])
+    zero_wins = sum(weight for payout, weight in zip(payouts, weights) if payout == 0)
+    small_wins = sum(weight for payout, weight in zip(payouts, weights) if 0 < payout < 500)
+    medium_wins = sum(weight for payout, weight in zip(payouts, weights) if 500 <= payout < 2000)
+    big_wins = sum(weight for payout, weight in zip(payouts, weights) if 2000 <= payout < 10000)
+    mega_wins = sum(weight for payout, weight in zip(payouts, weights) if payout >= 10000)
 
     max_payout = max(payouts)
-    avg_win = sum(wins) / len(wins) / 100 if wins else 0
+    avg_win = (
+        sum(payout * weight for payout, weight in zip(payouts, weights) if payout > 0) / hit_weight / 100
+        if hit_weight
+        else 0
+    )
 
-    # Base/Bonus RTP decomposition
-    total_bonus_payout = 0
-    for book in books:
-        for event in book["events"]:
-            if event["type"] == "bonusEnd":
-                total_bonus_payout += event["value"]
-    bonus_rtp = (total_bonus_payout / 100) / num_sims * 100
+    # Base/Bonus RTP decomposition uses the bonus multiplier's real incremental
+    # contribution at the point where it is applied.
+    total_bonus_payout = sum(calculate_bonus_contribution(book) * weight for book, weight in zip(books, weights))
+    bonus_rtp = (total_bonus_payout / 100) / total_bet * 100
     base_rtp = rtp - bonus_rtp
 
     stats = {
         "mode": mode,
         "num_simulations": num_sims,
+        "total_weight": total_weight,
+        "bet_cost_multiplier": round(bet_cost, 4),
         "rtp_percent": round(rtp, 2),
         "base_rtp_percent": round(base_rtp, 2),
         "bonus_rtp_percent": round(bonus_rtp, 2),
@@ -307,6 +479,7 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str) -> Dict[str, An
             "big_wins": big_wins,
             "mega_wins": mega_wins,
         },
+        "optimization": optimization_summary or {},
     }
 
     return stats
@@ -318,6 +491,9 @@ def print_statistics(stats: Dict[str, Any]) -> None:
     print(f"Flappy Multiplier Statistics - Mode: {stats['mode']}")
     print("=" * 60)
     print(f"Simulations: {stats['num_simulations']:,}")
+    if stats["total_weight"] != stats["num_simulations"]:
+        print(f"Lookup Weight: {stats['total_weight']:,}")
+    print(f"Bet Cost: {stats['bet_cost_multiplier']:.2f}x")
     print(f"Total RTP: {stats['rtp_percent']:.2f}%")
     print(f"  Base RTP:  {stats['base_rtp_percent']:.2f}%")
     print(f"  Bonus RTP: {stats['bonus_rtp_percent']:.2f}%")
@@ -327,7 +503,7 @@ def print_statistics(stats: Dict[str, Any]) -> None:
     print()
     print("Win Distribution:")
     dist = stats["distribution"]
-    total = stats["num_simulations"]
+    total = stats["total_weight"]
     print(f"  No Win:     {dist['zero_wins']:6d} ({dist['zero_wins']/total*100:.1f}%)")
     print(f"  Small (<5x):{dist['small_wins']:6d} ({dist['small_wins']/total*100:.1f}%)")
     print(f"  Medium:     {dist['medium_wins']:6d} ({dist['medium_wins']/total*100:.1f}%)")
@@ -342,13 +518,23 @@ def write_config_files() -> None:
         "gameId": config.game_id,
         "gameName": config.game_name,
         "rtp": config.rtp,
-        "modes": [
+        "difficultyModes": [
             {
                 "name": mode,
                 "maxWin": config.max_win_by_mode[mode],
                 "pipeRange": list(config.mode_configs[mode]["pipe_range"]),
             }
-            for mode in modes
+            for mode in config.mode_configs
+        ],
+        "buyModes": [
+            {
+                "name": mode_name,
+                "baseMode": data["base_mode"],
+                "feature": data["feature"],
+                "cost": config.buy_cost_multipliers[mode_name],
+                "maxWin": config.max_win_by_mode[data["base_mode"]],
+            }
+            for mode_name, data in config.buy_mode_configs.items()
         ],
     }
 
@@ -360,12 +546,12 @@ def write_config_files() -> None:
         "gameId": config.game_id,
         "betModes": [
             {
-                "name": mode,
-                "cost": 1.0,
-                "maxWin": config.max_win_by_mode[mode],
+                "name": _get_mode_name(mode),
+                "cost": _get_mode_cost(mode),
+                "maxWin": _get_mode_max_win(mode),
                 "targetRtp": config.rtp,
             }
-            for mode in modes
+            for mode in config.bet_modes
         ],
     }
 
@@ -405,6 +591,7 @@ def main():
 
     modes_info = {}
     all_stats = []
+    optimization_summaries = []
 
     if run_conditions["run_sims"]:
         for mode_name, num_sims in num_sim_args.items():
@@ -414,14 +601,15 @@ def main():
             books = create_books(mode_name, num_sims)
 
             events_file = write_books_file(books, mode_name)
-            weights_file = write_lookup_table(books, mode_name)
+            weights_file, lookup_weights, optimization_summary = write_lookup_table(books, mode_name)
+            optimization_summaries.append(optimization_summary)
 
             modes_info[mode_name] = {
                 "events": events_file,
                 "weights": weights_file,
             }
 
-            stats = calculate_statistics(books, mode_name)
+            stats = calculate_statistics(books, mode_name, lookup_weights, optimization_summary)
             all_stats.append(stats)
             print_statistics(stats)
 
@@ -431,9 +619,18 @@ def main():
 
     if run_conditions["run_optimization"]:
         print()
-        print("--- Running Optimization ---")
-        print("Note: Full optimization requires Rust/Cargo integration.")
-        print("Lookup table weights remain at 1 (pre-optimization).")
+        print("--- Lookup Table Optimization ---")
+        adjusted = [summary for summary in optimization_summaries if summary.get("applied")]
+        if adjusted:
+            for summary in adjusted:
+                print(
+                    f"Mode {summary['mode']}: {summary['initial_rtp_percent']:.2f}% -> "
+                    f"{summary['optimized_rtp_percent']:.2f}% RTP, "
+                    f"adjusted_books={summary['adjusted_books']}, "
+                    f"max_weight={summary['max_weight']}"
+                )
+        else:
+            print("All lookup tables were already within target tolerance.")
 
     if run_conditions["run_analysis"]:
         target = config.rtp * 100

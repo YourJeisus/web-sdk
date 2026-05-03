@@ -11,6 +11,8 @@ type ModalBetMenu = {
 
 type ModalBuyBonus = {
 	name: 'buyBonus';
+	buyKind?: string;
+	parentMode?: string;
 };
 
 type ModalBuyBonusConfirm = {

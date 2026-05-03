@@ -8,7 +8,8 @@ import { stateXstate, stateXstateDerived } from './stateXstate';
 import { stateLayout, stateLayoutDerived } from './stateLayout';
 import { stateApp } from './stateApp';
 
-import { stateBet } from 'state-shared';
+import { stateBet, stateSound } from 'state-shared';
+import { stateModal } from 'state-shared';
 import { BIRD_X } from './constants';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { i18nDerived } from '../i18n/i18nDerived';
@@ -42,6 +43,18 @@ export const setContext = () => {
 				});
 				eventEmitter.broadcast({ type: 'resultPanelFinal', amount });
 			},
+			openSettings: () => {
+				stateModal.modal = { name: 'settings' };
+			},
+			closeSettings: () => {
+				if (stateModal.modal?.name === 'settings') stateModal.modal = null;
+			},
+			openPayTable: () => {
+				stateModal.modal = { name: 'payTable' };
+			},
+			openRules: () => {
+				stateModal.modal = { name: 'gameRules' };
+			},
 		};
 
 		(window as any).render_game_to_text = () => {
@@ -56,9 +69,16 @@ export const setContext = () => {
 					center: { x: board.x, y: board.y },
 				},
 				mode: stateGame.mode,
+				activeBetModeKey: stateBet.activeBetModeKey,
 				speedProfile: stateGame.speedProfile,
 				turbo: stateBet.isTurbo,
 				winAmount: stateBet.winBookEventAmount / 100,
+				sound: {
+					master: stateSound.volumeValueMaster,
+					music: stateSound.volumeValueMusic,
+					effects: stateSound.volumeValueSoundEffect,
+					muted: stateSound.volumeValueMaster === 0,
+				},
 				round: {
 					isActive: stateGame.isRoundActive,
 					crashed: stateGame.crashed,
@@ -81,11 +101,18 @@ export const setContext = () => {
 					x: BIRD_X,
 					y: stateGame.birdY,
 				},
+				shield: {
+					available: stateGame.shieldAvailable,
+					armored: stateGame.shieldArmored,
+					recoveryActive: stateGame.shieldRecoveryActive,
+					glowAlpha: stateGame.shieldGlowAlpha,
+				},
 				pipe: {
 					activeX: stateGame.activePipeX,
 					count: stateGame.pipeCount,
 				},
 				ui,
+				modal: stateModal.modal,
 			});
 		};
 	}

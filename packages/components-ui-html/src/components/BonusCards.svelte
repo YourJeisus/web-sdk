@@ -16,6 +16,8 @@
 
 	const props: Props = $props();
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
+
+	const costMultiplierText = (costMultiplier: number) => `x${costMultiplier.toFixed(2)}`;
 </script>
 
 {#each props.list as betModeData}
@@ -37,7 +39,13 @@
 
 			{#snippet price()}
 				<div class="price">
-					{`${numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}`}
+					<div class="real-cost">
+						{numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}
+					</div>
+					<div class="cost-breakdown">
+						BET {numberToCurrencyString(stateBet.betAmount)} {costMultiplierText(betModeData.costMultiplier)}
+						= REAL COST
+					</div>
 				</div>
 			{/snippet}
 
@@ -82,9 +90,21 @@
 	}
 
 	.price {
-		font-size: 1rem;
-		line-height: 1rem;
 		text-align: center;
 		white-space: nowrap;
+	}
+
+	.real-cost {
+		font-size: 1rem;
+		font-weight: 800;
+		line-height: 1rem;
+	}
+
+	.cost-breakdown {
+		margin-top: 0.25rem;
+		font-size: 0.62rem;
+		font-weight: 700;
+		line-height: 0.8rem;
+		white-space: normal;
 	}
 </style>

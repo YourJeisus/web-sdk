@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal, stateSound } from 'state-shared';
+	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal, stateSound, stateUrlDerived } from 'state-shared';
 	import { numberToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
-	import { WIN_LEVELS } from '../game/constants';
+	import { assetUrl } from '../game/assetUrl';
+	import { GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { WinLevel } from '../game/typesEmitterEvent';
+	import type { Bet } from '../game/typesBookEvent';
 
 	import './flappyPrototype.css';
 
@@ -23,7 +25,7 @@
 	const context = getContext();
 	const modes = ['easy', 'medium', 'hard', 'expert'] as const;
 
-	const asset = (name: string) => `/assets/sprites/${name}`;
+	const asset = (name: string) => assetUrl(`sprites/${name}`);
 	const getTier = (w: number, h: number): Tier => {
 		if (w < 460 && h < 300) return 'xs';
 		if (w < 850 && h <= 470) return 'sm-land';
@@ -32,6 +34,8 @@
 	};
 
 	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const mainLayout = $derived(context.stateLayoutDerived.mainLayout());
+	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const tier = $derived(getTier(canvas.width, canvas.height));
 	const isCompact = $derived(tier === 'xs' || tier === 'sm-land' || tier === 'sm-port');
 	const isNarrowMobile = $derived(canvas.width < 360 && canvas.height > canvas.width);
@@ -40,13 +44,19 @@
 	const loadingReady = $derived(context.stateApp.loaded);
 
 	let loadingClicked = $state(false);
-	let stopDisabled = $state(false);
 	let resultVisible = $state(false);
 	let resultAmount = $state(0);
 	let resultDisplayAmount = $state(0);
 	let resultWinLevel = $state<WinLevel>(0);
 	let resultIsFinal = $state(false);
 	let revealedCards = $state<boolean[]>([]);
+	let replayStarted = $state(false);
+	let replayBetSnapshot = $state<Bet | null>(null);
+	let replayBonusPickQueued = $state(false);
+	let replayBonusContinueQueued = $state(false);
+	let stageElement = $state<HTMLDivElement | null>(null);
+	let spaceHeld = false;
+	let spaceHoldInterval: number | null = null;
 	let timers: number[] = [];
 
 	const activeMode = $derived(stateBetDerived.activeBetMode());
@@ -63,6 +73,7 @@
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
 	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
+	const isReplay = $derived(stateUrlDerived.replay());
 
 	const smallestBet = $derived(stateConfig.betAmountOptions[0]);
 	const biggestBet = $derived(stateConfig.betAmountOptions[stateConfig.betAmountOptions.length - 1]);
@@ -104,11 +115,76 @@
 	const groundHeight = $derived(
 		tier === 'xs' ? 32 : tier === 'sm-land' ? 52 : tier === 'sm-port' ? 76 : 92,
 	);
-	const bottomHudHeight = $derived(tier === 'xs' ? 44 : tier === 'sm-land' ? 82 : tier === 'sm-port' ? 92 : 110);
+	const bottomHudHeight = $derived(
+		tier === 'xs' ? 44 : tier === 'sm-land' ? 82 : tier === 'sm-port' ? 92 : isIdle ? 174 : 110,
+	);
+	const mainActionWidth = $derived(
+		tier === 'xs'
+			? Math.max(96, Math.min(106, Math.round(canvas.width * 0.26)))
+			: tier === 'sm-port'
+				? canvas.width < 360 ? 92 : 104
+				: tier === 'sm-land' ? 128 : 154,
+	);
+	const sideActionWidth = $derived(
+		tier === 'xs'
+			? Math.max(50, Math.min(58, Math.round(canvas.width * 0.14)))
+			: tier === 'sm-port'
+				? canvas.width < 360 ? 44 : 50
+				: tier === 'sm-land' ? 76 : 96,
+	);
+	const actionGap = $derived(tier === 'md' ? 12 : tier === 'sm-port' && canvas.width < 360 ? 4 : 6);
+	const actionNaturalWidth = $derived(sideActionWidth * 2 + mainActionWidth * 2 + actionGap * 3);
+	const actionScale = $derived(Math.min(1, Math.max(0.78, (canvas.width - 16) / actionNaturalWidth)));
+	const groundSurfaceScreenY = $derived.by(() => {
+		const designY = boardLayout.y + GROUND_SURFACE_Y * boardLayout.scale;
+		const pivotY = mainLayout.height * mainLayout.anchor;
+		return mainLayout.y + (designY - pivotY) * mainLayout.scale;
+	});
+	const topHudPadding = $derived(
+		tier === 'xs'
+			? 4
+			: tier === 'sm-port'
+				? canvas.height >= 640
+					? 0
+					: 10
+				: 10,
+	);
+	const topHudButtonSize = $derived(tier === 'xs' ? 22 : tier === 'sm-land' ? 30 : 42);
+	const bonusRailLeft = $derived(tier === 'xs' ? 8 : tier === 'sm-port' ? 10 : tier === 'sm-land' ? 24 : 28);
+	const bonusRailScale = $derived(tier === 'md' || tier === 'sm-land' ? 1.3 : 1);
+	const bonusRailStackHeight = $derived.by(() => {
+		const cardHeight = tier === 'xs' ? 68 : isCompact ? 86 : 106;
+		return (cardHeight * 2 + 10) * bonusRailScale;
+	});
+	const bonusRailTop = $derived.by(() => {
+		if (tier === 'md') return canvas.height * 0.5;
+		const topHudBottom = tier === 'xs' ? 34 : tier === 'sm-land' ? 40 : 54;
+		const minTop = topHudBottom + bonusRailStackHeight / 2 + 4;
+		const groundTop = canvas.height - groundHeight;
+		const groundGap = tier === 'xs'
+			? 8
+			: tier === 'sm-land'
+				? 2
+				: tier === 'sm-port'
+					? isNarrowMobile ? 89 : 74
+					: 4;
+		const targetTop = groundTop - bonusRailStackHeight / 2 - groundGap;
+		return Math.max(minTop, targetTop);
+	});
+	const difficultyFloatBottom = $derived(
+		tier === 'xs'
+			? groundHeight + 8
+			: tier === 'sm-land'
+				? groundHeight + 2
+				: tier === 'sm-port'
+					? Math.max(groundHeight + 10, canvas.height - groundSurfaceScreenY + 10)
+					: bottomHudHeight + 44,
+	);
 
 	function clearTimers() {
 		for (const timer of timers) window.clearTimeout(timer);
 		timers = [];
+		stopSpaceHold();
 	}
 
 	function addTimer(callback: () => void, delay: number) {
@@ -116,10 +192,19 @@
 		timers = [...timers, timer];
 	}
 
+	function focusGameSurface() {
+		stageElement?.focus({ preventScroll: true });
+		if (typeof window !== 'undefined') window.focus();
+	}
+
 	function handleLoadingClick() {
 		if (loadingClicked || !loadingReady) return;
+		focusGameSurface();
 		loadingClicked = true;
-		addTimer(() => props.onloaded(), 180);
+		addTimer(() => {
+			props.onloaded();
+			addTimer(focusGameSurface, 40);
+		}, 180);
 	}
 
 	function bet() {
@@ -127,23 +212,48 @@
 		context.eventEmitter.broadcast({ type: 'bet' });
 	}
 
-	function stopBet() {
-		if (stopDisabled) return;
-		if (stateBetDerived.hasAutoBetCounter()) stateBet.autoSpinsCounter = 0;
-		context.eventEmitter.broadcast({ type: 'stopButtonClick' });
+	function canFlapBird() {
+		return (
+			stateGame.isRoundActive &&
+			!stateGame.crashed &&
+			stateGame.bonus.phase === 'hidden' &&
+			!stateGame.worldPaused
+		);
+	}
+
+	function flapBird() {
+		context.eventEmitter.broadcast({ type: 'birdFlap' });
+	}
+
+	function startSpaceHold() {
+		spaceHeld = true;
+		if (spaceHoldInterval !== null) return;
+		spaceHoldInterval = window.setInterval(() => {
+			if (spaceHeld && canFlapBird()) flapBird();
+		}, 110);
+	}
+
+	function stopSpaceHold() {
+		spaceHeld = false;
+		if (spaceHoldInterval === null) return;
+		window.clearInterval(spaceHoldInterval);
+		spaceHoldInterval = null;
 	}
 
 	function onPressBet() {
-		context.eventEmitter.broadcast({ type: 'soundPressBet' });
-		if (isIdle) bet();
-		else stopBet();
+		if (isIdle) {
+			context.eventEmitter.broadcast({ type: 'soundPressBet' });
+			bet();
+			return;
+		}
+		if (canFlapBird()) {
+			flapBird();
+		}
 	}
 
 	const betDisabled = $derived.by(() => {
 		if (isIdle) return !stateBetDerived.isBetCostAvailable();
-		if (stopDisabled) return true;
-		if (stateBetDerived.hasAutoBetCounter()) return false;
-		return stateBet.isTurbo;
+		return !canFlapBird();
 	});
 
 	function decreaseBet() {
@@ -188,6 +298,38 @@
 		stateBet.activeBetModeKey = mode;
 	}
 
+	function cloneReplayBet(bet: typeof stateBet.betToResume): Bet | null {
+		if (!bet) return null;
+		return JSON.parse(JSON.stringify(bet)) as Bet;
+	}
+
+	function betModeKey(kind?: BuyKind) {
+		if (kind) return `${selectedDifficulty}_${kind}`;
+		if (isReplay && stateUrlDerived.mode()) return stateUrlDerived.mode();
+		return stateBet.activeBetModeKey || selectedDifficulty;
+	}
+
+	function modeCostMultiplier(kind?: BuyKind) {
+		const key = betModeKey(kind).toUpperCase();
+		const mode = stateMeta.betModeMeta?.[key];
+		return mode?.type === 'buy' ? mode.costMultiplier : 1;
+	}
+
+	function modeTitle(kind?: BuyKind) {
+		const key = betModeKey(kind).toUpperCase();
+		const mode = stateMeta.betModeMeta?.[key];
+		return mode?.text?.title || key;
+	}
+
+	function realCost(kind?: BuyKind) {
+		return stateBet.betAmount * modeCostMultiplier(kind);
+	}
+
+	function costSummary(kind?: BuyKind) {
+		const multiplier = modeCostMultiplier(kind);
+		return `${modeTitle(kind)} | BET ${betStr} x${multiplier.toFixed(2)} | REAL COST ${numberToCurrencyString(realCost(kind))}`;
+	}
+
 	function buyCost(kind: BuyKind) {
 		const key = `${selectedDifficulty}_${kind}`.toUpperCase();
 		const mode = stateMeta.betModeMeta?.[key];
@@ -225,6 +367,23 @@
 
 	function hideResult() {
 		context.eventEmitter.broadcast({ type: 'resultPanelHide' });
+	}
+
+	function startReplay(restart = false) {
+		if (!isReplay) return;
+		const source = restart ? replayBetSnapshot : stateBet.betToResume;
+		const nextBet = cloneReplayBet(source);
+		if (!nextBet?.state?.length) return;
+
+		replayBetSnapshot = cloneReplayBet(nextBet);
+		stateBet.betToResume = cloneReplayBet(nextBet);
+		context.eventEmitter.broadcast({ type: 'resultPanelHide' });
+		context.eventEmitter.broadcast({ type: 'resumeBet' });
+	}
+
+	function handleReplayAgain() {
+		context.eventEmitter.broadcast({ type: 'soundPressBet' });
+		startReplay(true);
 	}
 
 	function createDisplayValues(all: number[], serverPick: number, playerChoice: number): number[] {
@@ -282,10 +441,12 @@
 	}
 
 	function cardWidth() {
-		if (tier === 'xs') return 78;
-		if (tier === 'sm-port') return 96;
-		if (tier === 'sm-land') return 108;
-		return 158;
+		const count = Math.max(1, bonusPrizes.length || 3);
+		const gap = tier === 'xs' ? 8 : 16;
+		const maxByWidth = Math.floor((canvas.width - 24 - gap * Math.max(0, count - 1)) / count);
+		const ideal = tier === 'xs' ? 92 : tier === 'sm-port' ? 112 : tier === 'sm-land' ? 122 : 168;
+		const min = tier === 'xs' ? 70 : tier === 'sm-port' ? 84 : tier === 'sm-land' ? 92 : 118;
+		return Math.max(min, Math.min(ideal, maxByWidth));
 	}
 
 	function modalWidth() {
@@ -324,18 +485,40 @@
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.code !== 'Space' && event.key !== ' ') return;
 			if (shouldIgnoreKey(event)) return;
+			if (stateConfig.jurisdiction.disabledSpacebar) return;
 			event.preventDefault();
-			context.eventEmitter.broadcast({ type: 'birdFlap' });
+			event.stopPropagation();
+			if (!event.repeat && !spaceHeld) onPressBet();
+			startSpaceHold();
 		};
-		window.addEventListener('keydown', onKeyDown);
-		return () => window.removeEventListener('keydown', onKeyDown);
+		const onKeyUp = (event: KeyboardEvent) => {
+			if (event.code !== 'Space' && event.key !== ' ') return;
+			stopSpaceHold();
+		};
+		const onVisibilityChange = () => {
+			if (document.visibilityState !== 'visible') stopSpaceHold();
+		};
+		focusGameSurface();
+		window.addEventListener('keydown', onKeyDown, { capture: true });
+		document.addEventListener('keydown', onKeyDown, { capture: true });
+		window.addEventListener('keyup', onKeyUp, { capture: true });
+		document.addEventListener('keyup', onKeyUp, { capture: true });
+		window.addEventListener('blur', stopSpaceHold);
+		document.addEventListener('visibilitychange', onVisibilityChange);
+		return () => {
+			window.removeEventListener('keydown', onKeyDown, { capture: true });
+			document.removeEventListener('keydown', onKeyDown, { capture: true });
+			window.removeEventListener('keyup', onKeyUp, { capture: true });
+			document.removeEventListener('keyup', onKeyUp, { capture: true });
+			window.removeEventListener('blur', stopSpaceHold);
+			document.removeEventListener('visibilitychange', onVisibilityChange);
+			stopSpaceHold();
+		};
 	});
 
 	onDestroy(() => clearTimers());
 
 	context.eventEmitter.subscribeOnMount({
-		stopButtonClick: () => (stopDisabled = true),
-		stopButtonEnable: () => (stopDisabled = false),
 		resultPanelShow: () => {
 			resultVisible = true;
 			resultIsFinal = false;
@@ -387,11 +570,35 @@
 	});
 
 	$effect(() => {
+		if (showLoading || replayStarted || !isReplay || !stateBet.betToResume) return;
+		replayStarted = true;
+		addTimer(() => startReplay(false), 120);
+	});
+
+	$effect(() => {
+		if (!isReplay || !bonusVisible || bonusPhase === 'hidden') {
+			replayBonusPickQueued = false;
+			replayBonusContinueQueued = false;
+			return;
+		}
+
+		if (bonusPhase === 'picking' && !replayBonusPickQueued && stateGame.bonus.pickedIndex >= 0) {
+			replayBonusPickQueued = true;
+			addTimer(() => handleCardClick(stateGame.bonus.pickedIndex), 450);
+		}
+
+		if (bonusPhase === 'result' && !replayBonusContinueQueued) {
+			replayBonusContinueQueued = true;
+			addTimer(() => handleBonusContinue(), 900);
+		}
+	});
+
+	$effect(() => {
 		if (typeof window === 'undefined') return;
 		(window as any).__flappyUi = {
 			topHud: {
-				top: 10,
-				bottom: tier === 'xs' ? 34 : tier === 'sm-land' ? 40 : 54,
+				top: topHudPadding,
+				bottom: topHudPadding + topHudButtonSize,
 				left: 10,
 				right: canvas.width - 10,
 			},
@@ -425,12 +632,15 @@
 </script>
 
 <div
+	bind:this={stageElement}
 	class="flappy-prototype-ui stage"
 	class:loading={showLoading}
 	class:resulting={resultShouldShow}
 	data-tier={tier}
 	data-testid="flappy-prototype-ui"
-	style={`width:${canvas.width}px;height:${canvas.height}px;`}
+	tabindex="-1"
+	onpointerdown={focusGameSurface}
+	style={`width:${canvas.width}px;height:${canvas.height}px;--ground-image:url("${asset('ground.png')}");--pipe-part-image:url("${asset('pipe_part.png')}");--bird-image:url("${asset('bird.png')}");`}
 >
 	{#if showLoading}
 		<button class="loading-hit" type="button" aria-label="Continue" onclick={handleLoadingClick}></button>
@@ -471,7 +681,7 @@
 		<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
 	{:else}
 		{#if !bonusVisible && !resultShouldShow}
-			<div class="hud-top" style={tier === 'xs' ? 'padding:4px;' : undefined}>
+			<div class="hud-top" style={`padding:${topHudPadding}px;`}>
 				<div class="chip" class:sm={isCompact}>
 					<div class="chip-icon">$</div>
 					<div>
@@ -488,6 +698,12 @@
 								<div class="lbl">{i18nDerived.win()}</div>
 								<div class="val">{winStr}</div>
 							</div>
+						</div>
+					{/if}
+					{#if isReplay && canvas.width >= 520}
+						<div class="replay-cost-chip" class:sm={isCompact}>
+							<span>REPLAY</span>
+							<strong>{costSummary()}</strong>
 						</div>
 					{/if}
 					<button
@@ -524,17 +740,37 @@
 			{/if}
 
 			{#if isIdle}
-				{#if tier !== 'xs'}
+				{#if tier !== 'md'}
 					<div
-						class="bonus-rail"
-						style={tier === 'sm-port' ? 'left:8px;' : 'left:14px;'}
+						class="difficulty-float"
+						style={`--bottom-hud-height:${bottomHudHeight}px;--difficulty-float-bottom:${difficultyFloatBottom}px;`}
 					>
+						<div class={`diff-group ${isCompact ? 'sm' : ''}`}>
+							{#each modes as mode}
+								<button
+									type="button"
+									class={`diff-pill ${isCompact ? 'sm' : ''}`}
+									class:active={selectedDifficulty === mode}
+									onclick={() => selectDifficulty(mode)}
+								>
+									{mode.toUpperCase()}
+								</button>
+							{/each}
+						</div>
+					</div>
+				{/if}
+
+				<div
+					class="bonus-rail"
+					style={`left:${bonusRailLeft}px;--bonus-rail-top:${bonusRailTop}px;--bonus-rail-scale:${bonusRailScale};`}
+				>
 						<button
-							class={`bonus-btn ${isCompact ? 'sm' : ''}`}
+							class={`bonus-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
 							disabled={buyBonusDisabled}
 							onclick={() => openBuyBonus('star')}
-							aria-label="Buy star bonus"
+							aria-label={`Buy star bonus. ${costSummary('star')}`}
+							title={costSummary('star')}
 						>
 							<span class="bonus-card">
 								<span class="bonus-card-sparkle"></span>
@@ -547,11 +783,12 @@
 							<span class="bonus-cost">{buyCost('star')}</span>
 						</button>
 						<button
-							class={`bonus-btn has-armor ${isCompact ? 'sm' : ''}`}
+							class={`bonus-btn has-armor ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
 							disabled={buyBonusDisabled}
 							onclick={() => openBuyBonus('shield')}
-							aria-label="Buy shield bonus"
+							aria-label={`Buy shield bonus. ${costSummary('shield')}`}
+							title={costSummary('shield')}
 						>
 							<span class="bonus-card">
 								<span class="bonus-card-sparkle"></span>
@@ -563,8 +800,7 @@
 							></span>
 							<span class="bonus-cost">{buyCost('shield')}</span>
 						</button>
-					</div>
-				{/if}
+				</div>
 
 				<div class="tap-hint-wrap">
 					<div
@@ -578,30 +814,28 @@
 
 			<div
 				class="hud-bottom"
-				style={tier === 'xs'
-					? 'padding:4px;'
-					: `display:flex;flex-direction:column;gap:${tier === 'md' ? 10 : 8}px;align-items:${tier === 'sm-port' ? 'center' : 'stretch'};`}
+				style={`padding:${tier === 'xs' ? 4 : tier === 'md' ? 10 : 8}px;`}
 			>
-				{#if isIdle && tier !== 'xs'}
-					<div class="difficulty-row">
-						<div class={`diff-group ${isCompact ? 'sm' : ''}`}>
+				{#if isIdle && tier === 'md'}
+					<div class="bottom-difficulty">
+						<div class="diff-group">
 							{#each modes as mode}
 								<button
 									type="button"
-									class={`diff-pill ${isCompact ? 'sm' : ''}`}
+									class="diff-pill"
 									class:active={selectedDifficulty === mode}
 									onclick={() => selectDifficulty(mode)}
 								>
-									{tier === 'sm-port' || tier === 'sm-land'
-										? mode.slice(0, mode === 'expert' ? 2 : 1).toUpperCase()
-										: mode.toUpperCase()}
+									{mode.toUpperCase()}
 								</button>
 							{/each}
 						</div>
 					</div>
 				{/if}
-
-				<div class="action-row">
+				<div
+					class="action-row"
+					style={`--main-action-w:${mainActionWidth}px;--side-action-w:${sideActionWidth}px;--action-gap:${actionGap}px;--action-scale:${actionScale};`}
+				>
 					<button
 						class={`sec-btn ${isCompact ? 'sm' : ''}`}
 						type="button"
@@ -732,6 +966,9 @@
 					<div class="rb-title">{resultTitle}</div>
 					<div class="rb-amount">{resultAmountText}</div>
 					<div class="rb-sub">{resultSubText}</div>
+					{#if isReplay}
+						<div class="rb-cost">{costSummary()}</div>
+					{/if}
 					<div class="rb-actions">
 						<button class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`} type="button" onclick={hideResult}>
 							HOME
@@ -739,9 +976,13 @@
 						<button
 							class={`primary-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
-							onclick={hideResult}
+							onclick={isReplay ? handleReplayAgain : hideResult}
 						>
-							{resultIsCrash ? 'RETRY' : 'PLAY AGAIN'}
+							{#if isReplay}
+								REPLAY EVENT
+							{:else}
+								{resultIsCrash ? 'RETRY' : 'PLAY AGAIN'}
+							{/if}
 						</button>
 					</div>
 				</div>

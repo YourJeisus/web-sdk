@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Container, Sprite, Graphics, Text } from 'pixi-svelte';
+	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { onDestroy } from 'svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -25,11 +25,9 @@
 	const FLIP_MS = 450;
 	const RESULT_BOARD_W = 500;
 	const RESULT_BOARD_H = 315;
-	const RESULT_TITLE_W = 350;
-	const RESULT_TITLE_H = 87;
 
 	// Multiplier bitmap height on card
-	const CARD_MULT_H = 18;
+	const CARD_MULT_H = 34;
 
 	const cardAreaWidth = $derived(
 		Math.max(1, prizes.length * CARD_W + Math.max(0, prizes.length - 1) * CARD_GAP),
@@ -212,41 +210,117 @@
 			resolve();
 		}
 	}
+
+	const drawOverlay = (g: any) => {
+		g.clear();
+		g.rect(0, 0, canvas.width, canvas.height);
+		g.fill({ color: 0x0a0818, alpha: phase === 'result' ? 0.68 : 0.56 });
+	};
+
+	const drawResultBoard = (g: any) => {
+		g.clear();
+		const r = 24;
+		g.roundRect(-RESULT_BOARD_W / 2, -RESULT_BOARD_H / 2 + 8, RESULT_BOARD_W, RESULT_BOARD_H, r);
+		g.fill({ color: 0x000000, alpha: 0.34 });
+		g.roundRect(-RESULT_BOARD_W / 2, -RESULT_BOARD_H / 2, RESULT_BOARD_W, RESULT_BOARD_H, r);
+		g.fill({ color: 0x1d1464, alpha: 0.98 });
+		g.stroke({ color: 0x6b3d05, width: 6 });
+		g.roundRect(-RESULT_BOARD_W / 2 + 8, -RESULT_BOARD_H / 2 + 8, RESULT_BOARD_W - 16, RESULT_BOARD_H - 16, r - 6);
+		g.stroke({ color: 0xffd166, width: 3, alpha: 0.9 });
+		g.roundRect(-RESULT_BOARD_W / 2 + 14, -RESULT_BOARD_H / 2 + 14, RESULT_BOARD_W - 28, RESULT_BOARD_H * 0.3, r - 10);
+		g.fill({ color: 0xffffff, alpha: 0.1 });
+	};
+
+	const drawCardBack = (g: any, dimmed: boolean) => {
+		g.clear();
+		const r = 16;
+		g.roundRect(-CARD_W / 2, -CARD_H / 2 + 8, CARD_W, CARD_H, r);
+		g.fill({ color: 0x000000, alpha: dimmed ? 0.18 : 0.36 });
+		g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, r);
+		g.fill({ color: 0x2a0a6b, alpha: dimmed ? 0.55 : 1 });
+		g.stroke({ color: 0x6b3d05, width: 4, alpha: dimmed ? 0.55 : 1 });
+		g.roundRect(-CARD_W / 2 + 7, -CARD_H / 2 + 7, CARD_W - 14, CARD_H - 14, 10);
+		g.stroke({ color: 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.85 });
+		g.circle(0, -CARD_H * 0.02, CARD_W * 0.34);
+		g.fill({ color: 0xffd166, alpha: dimmed ? 0.08 : 0.16 });
+	};
+
+	const drawCardFront = (g: any, dimmed: boolean, picked: boolean) => {
+		g.clear();
+		const r = 16;
+		const glow = picked ? 1 : 0;
+		g.roundRect(-CARD_W / 2, -CARD_H / 2 + 8, CARD_W, CARD_H, r);
+		g.fill({ color: 0x000000, alpha: dimmed ? 0.18 : 0.36 });
+		g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, r);
+		g.fill({ color: picked ? 0x1a4a8a : 0x3a128f, alpha: dimmed ? 0.55 : 1 });
+		g.stroke({ color: 0x6b3d05, width: 4, alpha: dimmed ? 0.5 : 1 });
+		g.roundRect(-CARD_W / 2 + 7, -CARD_H / 2 + 7, CARD_W - 14, CARD_H - 14, 10);
+		g.stroke({ color: picked ? 0xd6f0ff : 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.9 });
+		for (let i = 0; i < 18; i++) {
+			const a0 = (i / 18) * Math.PI * 2 + pulseAngle;
+			const a1 = a0 + Math.PI / 64;
+			const radius = CARD_W * 0.75;
+			g.poly([
+				0, -CARD_H * 0.02,
+				Math.cos(a0) * radius, -CARD_H * 0.02 + Math.sin(a0) * radius,
+				Math.cos(a1) * radius, -CARD_H * 0.02 + Math.sin(a1) * radius,
+			]);
+			g.fill({ color: 0xffd166, alpha: dimmed ? 0.02 : 0.08 + glow * 0.04 });
+		}
+		g.roundRect(-CARD_W * 0.34, -CARD_H * 0.39, CARD_W * 0.68, CARD_H * 0.16, 5);
+		g.fill({ color: 0xd62a1f, alpha: dimmed ? 0.55 : 1 });
+		g.stroke({ color: 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.9 });
+	};
+
+	let pulseAngle = $state(0);
+	$effect(() => {
+		if (!visible) return;
+		let raf: number;
+		const tickPulse = () => {
+			pulseAngle = Date.now() / 2200;
+			raf = requestAnimationFrame(tickPulse);
+		};
+		raf = requestAnimationFrame(tickPulse);
+		return () => cancelAnimationFrame(raf);
+	});
 </script>
 
 {#if visible}
 	<Container>
-		<!-- Dark overlay (tappable in result phase) -->
 		<Graphics
-			alpha={0.7}
 			eventMode={phase === 'result' ? 'static' : 'none'}
 			cursor={phase === 'result' ? 'pointer' : 'default'}
 			onpointerdown={phase === 'result' ? handleContinue : undefined}
-			draw={(g) => {
-				g.clear();
-				g.rect(0, 0, canvas.width, canvas.height);
-				g.fill({ color: 0x0b1633 });
-			}}
+			draw={drawOverlay}
 		/>
 
 		{#if phase === 'result'}
-			<!-- Result board: BONUS! + multiplier + tap to continue -->
-			<Container
-				x={canvas.width / 2}
-				y={resultY}
+				<Container
+					x={canvas.width / 2}
+					y={resultY}
 				scale={resultScale}
 				eventMode="static"
-				cursor="pointer"
-				onpointerdown={handleContinue}
-			>
-				<!-- Gold table background (same as win panel) -->
-				<Sprite key="tableWin" width={RESULT_BOARD_W} height={RESULT_BOARD_H} anchor={0.5} />
-				<!-- Bonus title sprite -->
-				<Sprite key="bonusTitle" width={RESULT_TITLE_W} height={RESULT_TITLE_H} anchor={0.5} y={-210} />
-				<Container y={20 - 32}>
-					<BitmapNumber
-						text={`x${(resultAnimValue / 100).toFixed(2)}`}
-						height={resultNumberHeight}
+					cursor="pointer"
+					onpointerdown={handleContinue}
+				>
+					<Graphics draw={drawResultBoard} />
+					<Text
+						y={-RESULT_BOARD_H * 0.28}
+						anchor={{ x: 0.5, y: 0.5 }}
+						text="BONUS!"
+						style={{
+							fontFamily: 'Bungee',
+							fontSize: isPortraitMobile ? 28 : isShortLandscape ? 30 : 40,
+							fontWeight: '400',
+							letterSpacing: 4,
+							fill: 0xffd166,
+							stroke: { color: 0x6b3d05, width: 4 },
+						}}
+					/>
+					<Container y={8}>
+						<BitmapNumber
+							text={`x${(resultAnimValue / 100).toFixed(2)}`}
+							height={resultNumberHeight}
 					/>
 				</Container>
 				<Text
@@ -260,22 +334,21 @@
 						fill: 0x996633,
 					}}
 				/>
-			</Container>
-		{:else}
-			<!-- Picking / Reveal phases -->
-			<Container x={canvas.width / 2} y={cardsY} scale={cardsScale}>
-				<!-- Header -->
-				<Text
-					y={-CARD_H / 2 - 50}
+				</Container>
+			{:else}
+				<Container x={canvas.width / 2} y={cardsY} scale={cardsScale}>
+					<Text
+						y={-CARD_H / 2 - 50}
 					anchor={{ x: 0.5, y: 0.5 }}
 					text={phase === 'picking' ? i18nDerived.pickACard() : i18nDerived.yourPick()}
 					style={{
-						fontFamily: 'Bungee',
-						fontSize: headerFontSize,
-						fontWeight: '400',
-						fill: 0xffd166,
-					}}
-				/>
+							fontFamily: 'Bungee',
+							fontSize: headerFontSize,
+							fontWeight: '400',
+							fill: 0xffd166,
+							stroke: { color: 0x2a0a6b, width: 3 },
+						}}
+					/>
 
 				{#each prizes as _, index}
 					{@const cardX = (index - (prizes.length - 1) / 2) * (CARD_W + CARD_GAP)}
@@ -293,32 +366,74 @@
 						eventMode={phase === 'picking' ? 'static' : 'none'}
 						cursor={phase === 'picking' ? 'pointer' : 'default'}
 						onpointerdown={() => handleCardClick(index)}
-					>
-						{#if front && val != null}
-							<!-- Revealed face: card_back sprite (nameplate) + multiplier -->
-							<Sprite
-								key="cardBack"
-								width={CARD_W}
-								height={CARD_H}
-								anchor={0.5}
-								alpha={picked ? 1 : 0.55}
-							/>
-							<Container y={-CARD_MULT_H / 2} alpha={picked ? 1 : 0.55}>
-								<BitmapNumber
-									text={`${(val / 100).toFixed(2)}x`}
-									height={CARD_MULT_H}
+						>
+							{#if front && val != null}
+								<Graphics
+									alpha={picked ? 1 : 0.58}
+									draw={(g) => drawCardFront(g, !picked, picked)}
 								/>
-							</Container>
-						{:else if !front}
-							<!-- Unrevealed face: card_front sprite (SUPER GAME) -->
-							<Sprite
-								key="cardFront"
-								width={CARD_W}
-								height={CARD_H}
-								anchor={0.5}
-							/>
-						{/if}
-					</Container>
+								<Text
+									text="PRIZE"
+									y={-CARD_H * 0.31}
+									anchor={{ x: 0.5, y: 0.5 }}
+									alpha={picked ? 1 : 0.62}
+									style={{
+										fontFamily: 'Bungee',
+										fontSize: 11,
+										fontWeight: '400',
+										letterSpacing: 2,
+										fill: 0xfff8e8,
+										stroke: { color: 0x6b1208, width: 2 },
+									}}
+								/>
+								<Container y={-CARD_H * 0.02} alpha={picked ? 1 : 0.62}>
+									<BitmapNumber
+										text={`${(cardAnimValue(index, val) / 100).toFixed(2)}x`}
+										height={CARD_MULT_H}
+									/>
+								</Container>
+								<Text
+									text={`+$${(cardAnimValue(index, val) / 100).toFixed(2)}`}
+									y={CARD_H * 0.34}
+									anchor={{ x: 0.5, y: 0.5 }}
+									alpha={picked ? 1 : 0.62}
+									style={{
+										fontFamily: 'Bungee',
+										fontSize: 13,
+										fontWeight: '400',
+										fill: 0xffd166,
+										stroke: { color: 0x6b3d05, width: 2 },
+									}}
+								/>
+							{:else if !front}
+								<Graphics draw={(g) => drawCardBack(g, false)} />
+								<Text
+									text="F"
+									y={-CARD_H * 0.02}
+									anchor={{ x: 0.5, y: 0.5 }}
+									style={{
+										fontFamily: 'Bungee',
+										fontSize: CARD_W * 0.64,
+										fontWeight: '400',
+										fill: 0xffd166,
+										stroke: { color: 0x6b3d05, width: 5 },
+									}}
+								/>
+								<Text
+									text="FLAPPY"
+									y={CARD_H * 0.33}
+									anchor={{ x: 0.5, y: 0.5 }}
+									style={{
+										fontFamily: 'Bungee',
+										fontSize: 11,
+										fontWeight: '400',
+										letterSpacing: 4,
+										fill: 0xffd166,
+										stroke: { color: 0x2a0a6b, width: 2 },
+									}}
+								/>
+							{/if}
+						</Container>
 				{/each}
 			</Container>
 		{/if}

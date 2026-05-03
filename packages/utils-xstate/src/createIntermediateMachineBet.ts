@@ -7,8 +7,9 @@ import type { PrimaryMachines } from './types';
 
 const checkSpaceHold = fromPromise(async () => {
 	if (stateBet.isSpaceHold) {
-		if (stateBetDerived.activeBetMode()?.type === 'buy') {
-			stateBet.activeBetModeKey = 'BASE';
+		const activeMode = stateBetDerived.activeBetMode();
+		if (activeMode?.type === 'buy') {
+			stateBet.activeBetModeKey = activeMode.parent || 'BASE';
 			return;
 		}
 
