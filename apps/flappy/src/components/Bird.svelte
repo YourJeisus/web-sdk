@@ -239,6 +239,8 @@
 	let lastFlapTime = 0;
 	let lastAutoFlapTime = 0;
 	let rafId = 0;
+	let idleRafId = 0;
+	let idleLastTs = 0;
 	let crashModeLocal: 'body' | 'ground' | null = null;
 	let crashModeChosen = false;
 	let flapHistory: number[] = [];
@@ -246,6 +248,8 @@
 	const FLAP_PRESSURE_WINDOW_MS = 950;
 	const FLAP_PRESSURE_MAX_WEIGHT = 5;
 	const CRASH_TARGET_BODY_MARGIN = 24;
+	const IDLE_BOB_AMPLITUDE = 18;
+	const IDLE_BOB_PERIOD_MS = 1850;
 
 	const clamp = (value: number, min: number, max: number) =>
 		Math.min(max, Math.max(min, value));
@@ -611,9 +615,51 @@
 		postCrashActive = false;
 		shieldRecoveryActive = false;
 		if (rafId) cancelAnimationFrame(rafId);
+		if (idleRafId) cancelAnimationFrame(idleRafId);
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 		if (shieldRecoveryTimeout) { clearTimeout(shieldRecoveryTimeout); shieldRecoveryTimeout = null; }
 	});
+
+	const tickIdle = (ts: number) => {
+		const canIdle =
+			!stateGame.isRoundActive &&
+			!stateGame.crashed &&
+			!crashed &&
+			!postCrashActive &&
+			!shieldRecoveryActive &&
+			stateGame.bonus.phase === 'hidden';
+
+		if (!canIdle) {
+			idleLastTs = 0;
+			idleRafId = requestAnimationFrame(tickIdle);
+			return;
+		}
+
+		if (!idleLastTs) idleLastTs = ts;
+		const deltaMs = ts - idleLastTs;
+		idleLastTs = ts;
+
+		animTimer += deltaMs;
+		if (animTimer >= ANIM_FRAME_MS) {
+			animTimer %= ANIM_FRAME_MS;
+			animSeqIndex = (animSeqIndex + 1) % ANIM_SEQUENCE.length;
+			currentFrame = ANIM_SEQUENCE[animSeqIndex];
+		}
+
+		const phase = (ts % IDLE_BOB_PERIOD_MS) / IDLE_BOB_PERIOD_MS;
+		const bob = Math.sin(phase * Math.PI * 2) * IDLE_BOB_AMPLITUDE;
+		stateGame.birdBaseY = BIRD_BASE_Y;
+		stateGame.birdTargetY = BIRD_BASE_Y;
+		stateGame.birdOffsetY = bob;
+		stateGame.birdY = BIRD_BASE_Y + bob;
+		rotation = Math.sin(phase * Math.PI * 2 + Math.PI / 8) * 0.08;
+
+		idleRafId = requestAnimationFrame(tickIdle);
+	};
+
+	if (typeof window !== 'undefined') {
+		idleRafId = requestAnimationFrame(tickIdle);
+	}
 
 	const startAutopilot = () => {
 		autopilotActive = true;
@@ -902,6 +948,9 @@
 			}
 		},
 		birdReset: () => {
+			const resetY = stateGame.isRoundActive && !stateGame.crashed
+				? stateGame.birdY
+				: BIRD_BASE_Y;
 			crashed = false;
 			postCrashActive = false;
 			shieldRecoveryActive = false;
@@ -918,7 +967,7 @@
 			animSeqIndex = 0;
 			animTimer = 0;
 			currentFrame = 0;
-			stateGame.birdBaseY = BIRD_BASE_Y;
+			stateGame.birdBaseY = resetY;
 			stateGame.birdTargetY = BIRD_BASE_Y;
 			stateGame.birdOffsetY = 0;
 			stateGame.birdY = stateGame.birdBaseY;

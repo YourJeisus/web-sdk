@@ -7,7 +7,6 @@ import { delay } from './helpers';
 import {
 	BIRD_BASE_Y,
 	BIRD_RADIUS,
-	BIRD_X,
 	CRASH_GAP_MIN_DELTA,
 	CRASH_GAP_SHRINK,
 	GAME_HEIGHT,
@@ -103,6 +102,7 @@ const waitForCrashOrTimeout = async (timeoutMs: number) => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
+		const startingBirdY = stateGame.crashed ? BIRD_BASE_Y : stateGame.birdY;
 		const activeMode = stateBetDerived.activeBetMode();
 		if (activeMode?.type === 'buy') {
 			stateBet.activeBetModeKey = activeMode.parent || bookEvent.mode;
@@ -120,11 +120,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
 		stateGame.crashMode = null;
-		stateGame.roundSeed = Math.floor(Math.random() * 100000);
+		if (stateGame.roundSeed <= 0) {
+			stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
+		}
 		stateGame.speedMultiplier = 1;
 		const interval =
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		stateGame.activePipeX = BIRD_X + stateGameDerived.pipeSpacing();
+		stateGame.activePipeX = stateGameDerived.firstPipeStartX();
 		stateGame.pipes = bookEvents
 			? buildFieldPipes(bookEvents, bookEvent.pipeCount, bookEvent.pipeMultipliers)
 			: [];
@@ -145,7 +147,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.roundStartTime = Date.now();
 		stateGame.minRoundDurationMs = stateConfig.jurisdiction.minimumRoundDuration || 0;
 		stateBet.winBookEventAmount = 0;
-		stateGame.birdBaseY = BIRD_BASE_Y;
+		stateGame.birdBaseY = startingBirdY;
 		stateGame.birdTargetY = BIRD_BASE_Y;
 		stateGame.birdOffsetY = 0;
 		stateGame.birdY = stateGame.birdBaseY;

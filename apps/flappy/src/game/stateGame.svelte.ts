@@ -1,5 +1,17 @@
 import type { GameMode, SpeedProfile } from './typesBookEvent';
-import { BIRD_BASE_Y, GAME_HEIGHT, GAME_WIDTH, GROUND_SURFACE_Y, GROUND_TILE_HEIGHT, PIPE_GAP_START, PIPE_GAP_GROUND_MARGIN, PIPE_GAP_CEILING_MARGIN, PIPE_SPACING } from './constants';
+import {
+	BIRD_BASE_Y,
+	BIRD_X,
+	GAME_HEIGHT,
+	GAME_WIDTH,
+	GROUND_SURFACE_Y,
+	GROUND_TILE_HEIGHT,
+	PIPE_GAP_START,
+	PIPE_GAP_GROUND_MARGIN,
+	PIPE_GAP_CEILING_MARGIN,
+	PIPE_SPACING,
+	PIPE_WIDTH,
+} from './constants';
 import { stateLayoutDerived } from './stateLayout';
 import { seededFloat } from './helpers';
 
@@ -66,7 +78,7 @@ export const stateGame = $state({
 	shieldArmored: false,
 	shieldRecoveryActive: false,
 	shieldGlowAlpha: 0,
-	roundSeed: 0,
+	roundSeed: 1,
 	speedMultiplier: 1,
 });
 
@@ -78,6 +90,12 @@ export const stateGameDerived = {
 	pipeSpacing: (): number => {
 		const lt = stateLayoutDerived.layoutType();
 		return lt === 'portrait' ? PIPE_SPACING : PIPE_SPACING * DESKTOP_PIPE_SPACING_MULT;
+	},
+	firstPipeStartX: (): number => {
+		const spacing = stateGameDerived.pipeSpacing();
+		const defaultX = BIRD_X + spacing;
+		if (stateLayoutDerived.layoutType() !== 'portrait') return defaultX;
+		return Math.min(defaultX, GAME_WIDTH / 2 + PIPE_WIDTH * 0.4);
 	},
 	pipeGapForIndex: (index: number) => {
 		const seed = seededFloat(index * 97 + 13 + stateGame.roundSeed);

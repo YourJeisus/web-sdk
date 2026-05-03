@@ -6,6 +6,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 	import {
 		BIRD_X,
+		PIPE_GAP_START,
 		PIPE_INTERVAL_MS,
 		PIPE_INTERVAL_MS_FAST,
 		PIPE_WIDTH,
@@ -93,13 +94,39 @@
 		rafId = requestAnimationFrame(tick);
 	}
 
+	const firstPipeStartX = $derived(context.stateGameDerived.firstPipeStartX());
 	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
 
-	const visiblePipes = $derived(
-		stateGame.pipes
-			.map((pipe) => ({ ...pipe, x: pipeXForIndex(pipe.index) }))
-			.filter((pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH),
-	);
+	$effect(() => {
+		if (
+			!stateGame.isRoundActive &&
+			!stateGame.crashed &&
+			stateGame.pipes.length === 0 &&
+			stateGame.bonus.phase === 'hidden'
+		) {
+			stateGame.activePipeX = firstPipeStartX;
+		}
+	});
+
+	const idlePipes = $derived.by(() => {
+		return [{
+			index: 0,
+			baseMult: 0,
+			gapY: context.stateGameDerived.pipeGapForIndex(0),
+			gap: PIPE_GAP_START,
+			x: firstPipeStartX,
+			showLabel: false,
+		}];
+	});
+
+	const visiblePipes = $derived.by(() => {
+		const source = stateGame.pipes.length
+			? stateGame.pipes.map((pipe) => ({ ...pipe, x: pipeXForIndex(pipe.index), showLabel: true }))
+			: stateGame.crashed
+				? []
+				: idlePipes;
+		return source.filter((pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH);
+	});
 
 	// Ground tile X positions — derived from scroll offset and actual visible width
 	const groundTileXs = $derived.by(() => {
@@ -152,7 +179,7 @@
 		{@const passed = pipe.index < stateGame.pipesPassed}
 		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipe.x) / LABEL_FADE_PX) : 0}
 		{@const fadeT = easeOut(fadeRaw)}
-		{#if fadeT < 1}
+		{#if pipe.showLabel && fadeT < 1}
 			<Container
 				x={pipe.x}
 				y={pipe.gapY - fadeT * 100 - 35}

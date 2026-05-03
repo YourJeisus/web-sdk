@@ -744,3 +744,26 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
   - `output/playwright/prototype-dom-controls-landscape-final`
 - Portrait mobile matrix passed:
   - `output/playwright/prototype-dom-controls-portrait-final`
+
+## 2026-05-03 (Standalone first pipe and start screen polish)
+- Standalone/idle now renders exactly one pipe pair, keyed as the real first game pipe.
+- Added a shared `firstPipeStartX()` derived position:
+  - desktop/landscape keeps the previous first-pipe start,
+  - portrait starts the first pipe slightly visible on the right edge,
+  - `roundStart` uses the same X value, so idle -> play no longer swaps pipe positions.
+- Preserved the current idle bird Y when a round starts so the bobbing bird transitions into flight without a hard snap to center.
+- Synced idle `activePipeX` to the first-pipe start so the ground/pipe layer does not jump when the round begins.
+- Updated the post-DJI-loader start copy from `TAP TO START` to `TAP TO PLAY`, made it white, and added a soft pulse.
+- Tightened the `Multiplier` logo shadow so the shadow sits closer to the word.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- Web-game Playwright client capture:
+  - `output/web-game-flappy-idle-first-pipe-client-2`
+- Manual Playwright screenshots checked:
+  - `output/playwright/flappy-start-flow-2026-05-03-v2/popout-l-idle-one-pipe.png`
+  - `output/playwright/flappy-start-flow-2026-05-03-v2/popout-l-after-demo-play-90ms.png`
+  - `output/playwright/flappy-start-flow-2026-05-03-v2/mobile-port-idle-one-pipe.png`
+  - `output/playwright/flappy-start-flow-2026-05-03-v2/mobile-port-after-demo-play-90ms.png`
+- `pnpm --filter flappy smoke:demo` - passes.

@@ -5,7 +5,7 @@
 
 	import { getContext } from '../game/context';
 	import { assetUrl } from '../game/assetUrl';
-	import { GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
+	import { BIRD_BASE_Y, GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { WinLevel } from '../game/typesEmitterEvent';
@@ -39,6 +39,7 @@
 	const tier = $derived(getTier(canvas.width, canvas.height));
 	const isCompact = $derived(tier === 'xs' || tier === 'sm-land' || tier === 'sm-port');
 	const isNarrowMobile = $derived(canvas.width < 360 && canvas.height > canvas.width);
+	const isPopoutSmall = $derived(canvas.width <= 520 && canvas.height <= 300);
 	const showLoading = $derived(context.stateLayout.showLoadingScreen);
 	const loadingProgress = $derived(
 		Math.max(0, Math.min(100, context.stateApp.loadingProgress || context.stateApp.progress || 0))
@@ -76,6 +77,8 @@
 	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
 	const isReplay = $derived(stateUrlDerived.replay());
+	const isStandalone = $derived(stateUrlDerived.demo() || (!stateUrlDerived.sessionID() && !isReplay));
+	const showStandaloneWinChip = $derived(isStandalone && isIdle && tier !== 'xs' && canvas.width >= 320);
 	const dijiLogoUrl = $derived(
 		typeof document === 'undefined'
 			? './ui/diji_logo.png'
@@ -149,19 +152,29 @@
 	});
 	const topHudPadding = $derived(
 		tier === 'xs'
-			? 4
+			? 8
 			: tier === 'sm-port'
 				? canvas.height >= 640
-					? 0
-					: 10
-				: 10,
+					? 14
+					: 12
+				: 12,
+	);
+	const topHudSideInset = $derived(
+		tier === 'xs'
+			? 8
+			: tier === 'sm-port'
+				? canvas.width < 360 ? 14 : 18
+				: tier === 'sm-land'
+					? 14
+					: 12,
 	);
 	const topHudButtonSize = $derived(tier === 'xs' ? 22 : tier === 'sm-land' ? 30 : 42);
 	const bonusRailLeft = $derived(tier === 'xs' ? 8 : tier === 'sm-port' ? 10 : tier === 'sm-land' ? 24 : 28);
-	const bonusRailScale = $derived(tier === 'md' || tier === 'sm-land' ? 1.3 : 1);
+	const bonusRailScale = $derived(isPopoutSmall ? 1 : tier === 'md' || tier === 'sm-land' ? 1.3 : 1);
 	const bonusRailStackHeight = $derived.by(() => {
-		const cardHeight = tier === 'xs' ? 68 : isCompact ? 86 : 106;
-		return (cardHeight * 2 + 10) * bonusRailScale;
+		const cardHeight = isPopoutSmall ? (tier === 'xs' ? 45 : 57) : tier === 'xs' ? 68 : isCompact ? 86 : 106;
+		const stackGap = isPopoutSmall ? 6 : 10;
+		return (cardHeight * 2 + stackGap) * bonusRailScale;
 	});
 	const bonusRailTop = $derived.by(() => {
 		if (tier === 'md') return canvas.height * 0.5;
@@ -372,8 +385,53 @@
 		if (key === 'effects') stateSound.volumeValueSoundEffect = stateSound.volumeValueSoundEffect === 0 ? 50 : 0;
 	}
 
+	function resetToStandaloneHome() {
+		stateGame.isRoundActive = false;
+		stateGame.crashed = false;
+		stateGame.currentPipeIndex = -1;
+		stateGame.pipesPassed = 0;
+		stateGame.pipeCount = 0;
+		stateGame.pipes = [];
+		stateGame.currentMultiplier = 100;
+		stateGame.fruitCollected = 0;
+		stateGame.fruitMissed = 0;
+		stateGame.fruitDecor = 0;
+		stateGame.activePipeX = 0;
+		stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
+		stateGame.crashTargetY = null;
+		stateGame.crashStartTime = 0;
+		stateGame.crashDirection = 0;
+		stateGame.crashMode = null;
+		stateGame.worldPaused = false;
+		stateGame.shieldAvailable = false;
+		stateGame.shieldArmored = false;
+		stateGame.shieldRecoveryActive = false;
+		stateGame.shieldGlowAlpha = 0;
+		stateGame.birdBaseY = BIRD_BASE_Y;
+		stateGame.birdTargetY = BIRD_BASE_Y;
+		stateGame.birdOffsetY = 0;
+		stateGame.birdY = BIRD_BASE_Y;
+		stateGame.bonus = {
+			active: false,
+			bonusId: 0,
+			prizes: [],
+			pickedIndex: -1,
+			value: 0,
+			phase: 'hidden',
+			playerPick: -1,
+			displayValues: [],
+			pickResolve: null,
+			continueResolve: null,
+		};
+		stateBet.winBookEventAmount = 0;
+		context.eventEmitter.broadcast({ type: 'birdReset' });
+		context.eventEmitter.broadcast({ type: 'collisionFxClear' });
+	}
+
 	function hideResult() {
 		context.eventEmitter.broadcast({ type: 'resultPanelHide' });
+		resetToStandaloneHome();
+		addTimer(focusGameSurface, 40);
 	}
 
 	function startReplay(restart = false) {
@@ -606,8 +664,9 @@
 			topHud: {
 				top: topHudPadding,
 				bottom: topHudPadding + topHudButtonSize,
-				left: 10,
-				right: canvas.width - 10,
+				left: topHudSideInset,
+				right: canvas.width - topHudSideInset,
+				standaloneWinVisible: showStandaloneWinChip,
 			},
 			bottomHud: {
 				top: canvas.height - bottomHudHeight,
@@ -644,6 +703,7 @@
 	class:loading={showLoading}
 	class:resulting={resultShouldShow}
 	data-tier={tier}
+	data-popout-small={isPopoutSmall ? 'true' : 'false'}
 	data-testid="flappy-prototype-ui"
 	tabindex="-1"
 	onpointerdown={focusGameSurface}
@@ -683,24 +743,23 @@
 					</span>
 				</div>
 				<div class="loading-caption">
-					TAP TO START
+					TAP TO PLAY
 				</div>
 			</div>
 			<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
 		{/if}
 	{:else}
 		{#if !bonusVisible && !resultShouldShow}
-			<div class="hud-top" style={`padding:${topHudPadding}px;`}>
-				<div class="chip" class:sm={isCompact}>
-					<div class="chip-icon">$</div>
-					<div>
-						<div class="lbl">{i18nDerived.balance()}</div>
-						<div class="val">{balanceStr}</div>
+			<div class="hud-top" style={`padding:${topHudPadding}px ${topHudSideInset}px 0;`}>
+				<div class="top-left-actions">
+					<div class="chip" class:sm={isCompact}>
+						<div class="chip-icon">$</div>
+						<div>
+							<div class="lbl">{i18nDerived.balance()}</div>
+							<div class="val">{balanceStr}</div>
+						</div>
 					</div>
-				</div>
-
-				<div class="top-right-actions">
-					{#if canvas.width >= 390 && tier !== 'xs'}
+					{#if showStandaloneWinChip}
 						<div class="chip win-chip" class:sm={isCompact}>
 							<div class="chip-icon win">+</div>
 							<div>
@@ -709,6 +768,9 @@
 							</div>
 						</div>
 					{/if}
+				</div>
+
+				<div class="top-right-actions">
 					{#if isReplay && canvas.width >= 520}
 						<div class="replay-cost-chip" class:sm={isCompact}>
 							<span>REPLAY</span>
