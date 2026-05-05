@@ -252,10 +252,9 @@
 	const FLAP_PRESSURE_WINDOW_MS = 950;
 	const FLAP_PRESSURE_MAX_WEIGHT = 5;
 	const CRASH_EDGE_CONTACT_PAD = 2;
-	const CRASH_TARGET_BODY_MARGIN = 18;
+	const CRASH_TARGET_BODY_MARGIN = 24;
 	const IDLE_BOB_AMPLITUDE = 18;
 	const IDLE_BOB_PERIOD_MS = 1850;
-	const FIRST_PIPE_CRASH_FLOOR_MARGIN = 130;
 
 	const clamp = (value: number, min: number, max: number) =>
 		Math.min(max, Math.max(min, value));
@@ -345,13 +344,15 @@
 		if (!geometry) return;
 		stateGame.crashDirection = direction;
 		const baseMargin = CRASH_TARGET_BODY_MARGIN;
+		const pressureBoost = pressure * 48;
+		const birdY = stateGame.birdBaseY;
 
 		if (direction === -1) {
-			const pressureBoost = pressure * 42;
-			stateGame.crashTargetY = geometry.gapTop - baseMargin - pressureBoost;
+			const edgeY = geometry.gapTop - baseMargin - pressureBoost;
+			stateGame.crashTargetY = Math.min(edgeY, birdY - baseMargin);
 		} else {
-			const pressureBoost = Math.max(0, 0.35 - pressure) * 44;
-			stateGame.crashTargetY = geometry.gapBottom + baseMargin + pressureBoost;
+			const edgeY = geometry.gapBottom + baseMargin + pressureBoost;
+			stateGame.crashTargetY = Math.max(edgeY, birdY + baseMargin);
 		}
 	};
 
@@ -486,11 +487,11 @@
 		} else if (plan === 'bottomEdge') {
 			direction = 1;
 		} else {
-			const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-			const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
-			if (birdTop <= geometry.gapTop) direction = -1;
-			else if (birdBottom >= geometry.gapBottom) direction = 1;
-			else direction = stateGame.birdBaseY <= geometry.gapY ? -1 : 1;
+			const birdY = stateGame.birdBaseY;
+			if (birdY < geometry.gapTop) direction = -1;
+			else if (birdY > geometry.gapBottom) direction = 1;
+			else if (velocityY < -200) direction = -1;
+			else direction = 1;
 		}
 
 		setCrashDirection(direction, getFlapPressure());
@@ -513,29 +514,9 @@
 		return false;
 	};
 
-	const isFirstPipeCrashApproach = () =>
-		stateGame.pipesPassed === 0 &&
-		stateGame.crashTargetY !== null &&
-		stateGame.pipes.length > 0;
-
-	const hasFirstCrashPipeReachedBird = () => {
-		const geometry = getCrashPipeGeometry();
-		if (!geometry) return true;
-		return geometry.left <= BIRD_X + BIRD_RADIUS;
-	};
-
-	const keepFirstPipeApproachAirborne = () => {
-		if (!isFirstPipeCrashApproach() || hasFirstCrashPipeReachedBird()) return;
-		const floorY = GROUND_Y - FIRST_PIPE_CRASH_FLOOR_MARGIN;
-		if (stateGame.birdBaseY <= floorY) return;
-		stateGame.birdBaseY = floorY;
-		stateGame.birdY = floorY;
-		if (velocityY > 0) velocityY = Math.min(-120, velocityY * -0.25);
-	};
-
 	/**
-	 * Choose terminal crash plan based on current trajectory and recent input.
-	 * Called once when crashTargetY is first set.
+	 * Choose terminal crash plan using the d2da736 body/ground behavior.
+	 * Pipe mode keeps the bird visibly trying for the gap, then lets physics fail.
 	 */
 	const chooseCrashMode = (): CrashPlan => {
 		const geometry = getCrashPipeGeometry();
@@ -547,34 +528,21 @@
 		const pressure = getFlapPressure();
 		const tEstimate = estimateTimeToPipeSec();
 		const timeToGround = estimateTimeToGroundSec(0.95);
-		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
 
 		const groundCandidate =
-			pressure < 0.12 &&
-			stateGame.birdBaseY > CRASH_GROUND_Y_THRESHOLD * 0.75 &&
+			pressure < 0.16 &&
+			stateGame.birdBaseY > CRASH_GROUND_Y_THRESHOLD &&
 			velocityY > CRASH_GROUND_VELOCITY * 0.7 &&
 			timeToGround !== null &&
-			timeToGround < tEstimate * 1.05;
+			timeToGround < tEstimate * 0.95;
 
 		if (groundCandidate) {
 			setCrashPlan('ground');
 			return 'ground';
 		}
 
-		if (birdTop <= geometry.gapTop || birdBottom >= geometry.gapBottom) {
-			setCrashPlan('pipe');
-			return 'pipe';
-		}
-
-		if (pressure > 0.62 || velocityY < -260) {
-			setCrashPlan('topEdge');
-			return 'topEdge';
-		}
-
-		const plan = stateGame.birdBaseY <= geometry.gapY ? 'topEdge' : 'bottomEdge';
-		setCrashPlan(plan);
-		return plan;
+		setCrashPlan('pipe');
+		return 'pipe';
 	};
 
 	const triggerCrash = (hit: CrashHit) => {
@@ -857,8 +825,8 @@
 	};
 
 	// ─────────────────────────────────────────────
-	// Pipe terminal plan: preserve visible input, then commit to a real pipe edge
-	// or fall through into a ground crash if the bird passes cleanly through the gap.
+	// Pipe terminal plan restored from d2da736: the bird keeps trying for the
+	// gap, autopilot assistance fades, and physics carries it into pipe/ground.
 	// ─────────────────────────────────────────────
 	const tickPipeCrashMode = (dt: number) => {
 		const progress = getCrashProgress();
@@ -869,34 +837,17 @@
 			return;
 		}
 
-		const pressure = getFlapPressure();
-		if (progress < 0.68 && pressure > 0.68 && crashModeLocal !== 'topEdge') {
-			setCrashPlan('topEdge');
-		}
-
-		const planTarget = stateGame.crashTargetY ?? getTargetY();
-		const gapTarget = getTargetY();
-		const commit = clamp((progress - 0.26) / 0.58, 0, 1);
-		const targetY = gapTarget + (planTarget - gapTarget) * commit;
-		const error = targetY - stateGame.birdBaseY;
-
-		const autopilot = 0.24 + commit * 0.52;
-		const gravCancel =
-			crashModeLocal === 'topEdge'
-				? BIRD_GRAV_CANCEL * (0.7 - commit * 0.2)
-				: BIRD_GRAV_CANCEL * (0.34 - commit * 0.16);
-		const gravFraction = 1 - autopilot * Math.max(0.04, gravCancel);
+		const autopilot = Math.max(0.2, 0.55 - progress * 0.35);
+		const gravCancelFade = progress * 0.6;
+		const effectiveGravCancel = BIRD_GRAV_CANCEL * (1 - gravCancelFade);
+		const gravFraction = 1 - autopilot * effectiveGravCancel;
 		velocityY += BIRD_GRAVITY * gravFraction * dt;
 
-		const springScale = crashModeLocal === 'topEdge' ? 1.08 : 0.86;
-		velocityY += error * BIRD_SPRING_K * autopilot * springScale * dt;
-		velocityY *= 1 - BIRD_DAMPING_K * autopilot * 0.78 * dt;
-
-		if (commit > 0.55) {
-			const softPull = Math.min(0.08, (commit - 0.55) * 0.13);
-			stateGame.birdBaseY += (planTarget - stateGame.birdBaseY) * softPull;
-			velocityY += (planTarget - stateGame.birdBaseY) * 2.8 * dt;
-		}
+		const gapTarget = getTargetY();
+		const error = gapTarget - stateGame.birdBaseY;
+		const springFade = Math.max(0, 1 - progress * 1.5);
+		velocityY += error * BIRD_SPRING_K * autopilot * springFade * dt;
+		velocityY *= 1 - BIRD_DAMPING_K * autopilot * 0.62 * dt;
 
 		velocityY = clamp(velocityY, -BIRD_MAX_VELOCITY, BIRD_MAX_VELOCITY);
 		stateGame.birdBaseY += velocityY * dt;
@@ -907,26 +858,17 @@
 
 		stateGame.birdY = stateGame.birdBaseY;
 
-		keepFirstPipeApproachAirborne();
+		if (!crashed && stateGame.birdBaseY >= GROUND_Y) {
+			triggerGroundCrash();
+			return;
+		}
 
-		// Collision detection
 		const hit = checkCrashCollision();
 		if (!crashed && hit) {
 			triggerCrash(hit);
 			return;
 		}
 		if (!crashed && steerLateGapPassToGround(progress)) {
-			return;
-		}
-
-		// Ground collision — never let first-pipe terminal rounds die before
-		// the first pipe actually reaches the bird.
-		if (
-			!crashed &&
-			stateGame.birdBaseY >= GROUND_Y &&
-			(!isFirstPipeCrashApproach() || hasFirstCrashPipeReachedBird())
-		) {
-			triggerGroundCrash();
 			return;
 		}
 
@@ -991,12 +933,11 @@
 		lastFlapTime = now;
 		flapHistory.push(now);
 		pruneFlapHistory(now);
-		const pressure = getFlapPressure(now);
 
 		if (crashModeLocal === 'ground') {
 			// Weakened flaps — bird is exhausted (×0.4)
 			if (velocityY > 0) velocityY *= 0.4;
-			velocityY += BIRD_FLAP_IMPULSE * 0.36;
+			velocityY += BIRD_FLAP_IMPULSE * 0.4;
 			rotation = -0.4;
 			return;
 		}
@@ -1006,18 +947,8 @@
 			crashModeLocal === 'topEdge' ||
 			crashModeLocal === 'bottomEdge'
 		) {
-			const progress = getCrashProgress();
-			const upwardPlan =
-				crashModeLocal === 'topEdge' ||
-				(crashModeLocal === 'pipe' && stateGame.crashDirection === -1);
-			const terminalBudget = upwardPlan
-				? clamp(0.92 - progress * 0.12 + pressure * 0.16, 0.62, 1.08)
-				: clamp(0.58 - progress * 0.24 + pressure * 0.12, 0.28, 0.72);
-			if (progress < 0.68 && pressure > 0.68 && crashModeLocal !== 'topEdge') {
-				setCrashPlan('topEdge');
-			}
 			if (velocityY > 0) velocityY *= 0.4;
-			velocityY += BIRD_FLAP_IMPULSE * terminalBudget;
+			velocityY += BIRD_FLAP_IMPULSE;
 			rotation = -0.6;
 			return;
 		}

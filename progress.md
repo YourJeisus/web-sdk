@@ -1238,3 +1238,21 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-visual-contact-guard pnpm --filter flappy qa:terminal-crash` - passes, 24/24 pipe contacts valid under the stricter visual center-outside-gap rule; minimum pipe center margin was ~38px.
 - Web-game Playwright client checked `output/web-game-visual-contact-guard/shot-0.png`, `shot-1.png`, and `shot-2.png`.
 - `git diff --check` - passes.
+
+## 2026-05-05 (Autopilot behavior restored from d2da736)
+- Created safety commit `3caa08c` for the current terminal-crash visual-contact and replay reset state before changing autopilot again.
+- Restored the terminal bird behavior from the `d2da736` snapshot:
+  - Terminal pipe mode again uses the older body/ground decision model instead of the newer explicit `topEdge`/`bottomEdge` commit controller.
+  - Pipe terminal flight again fades autopilot assistance over the approach and springs toward the visible gap, so the bird appears to keep trying rather than being pulled directly to an edge.
+  - Terminal pipe flaps are full-strength again; ground-mode flaps use the older weak `0.4x` impulse.
+- Kept newer production contracts:
+  - `crashContact` and `crashValidContact` are still recorded for StakeEngine end-round flow.
+  - Pipe crash remains invalid while the bird center is visually inside the gap.
+  - Late gap passes still convert to ground crash instead of forced air death.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-d2-autopilot-final pnpm --filter flappy qa:terminal-crash` - passes, 24/24 valid contacts: 6 ground, 18 top pipe; minimum pipe center margin was ~249px.
+- Web-game Playwright client checked `output/web-game-d2-autopilot-final/shot-0.png`, `shot-1.png`, and `shot-2.png`.
