@@ -1199,3 +1199,42 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
   - `output/playwright/terminal-crash-qa-after-start-fix/report.json`
   - 24/24 valid terminal contacts: 9 bottom pipe, 15 top pipe.
 - `git diff --check -- apps/flappy/src/routes/+layout.svelte apps/flappy/src/components/FlappyPrototypeOverlay.svelte` - passes.
+
+## 2026-05-05 (Round-start bird height reset)
+- Fixed a replay/play-again launch issue where a new round could inherit the previous death Y after `onNewGameStart` cleared `stateGame.crashed`.
+- `roundStart` now starts idle/result-launched rounds from `BIRD_BASE_Y`, while active resumes still keep their current bird Y.
+- Production new-game start now resets the bird launch state immediately and broadcasts `birdReset`, so the bird is not left low/dead while waiting for StakeEngine book events.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning after rerunning post-build; an earlier parallel run failed because preview started before build output existed.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-roundstart-reset pnpm --filter flappy qa:terminal-crash` - passes, 24/24 valid pipe contacts: 9 bottom, 15 top.
+- Web-game Playwright client checked:
+  - `output/web-game-roundstart-reset/shot-0.png`
+  - `output/web-game-roundstart-reset/shot-1.png`
+  - `output/web-game-roundstart-reset/shot-2.png`
+- `git diff --check` - passes.
+
+## 2026-05-05 (Autopilot gap-death investigation)
+- Investigated why terminal-pipe deaths can still look like the bird dies in the visual gap.
+- Root cause found in `Bird.svelte`:
+  - `initCrashTarget` initially chooses a body-side target outside the gap.
+  - On the first autopilot tick, `chooseCrashMode -> setCrashPlan -> setCrashDirection` rewrites that target to a collision-radius edge target.
+  - For top-edge, the rewritten target is roughly `gapTop + 22px`; for bottom-edge, roughly `gapBottom - 7..22px`, so the bird center can remain inside the visual gap.
+  - `checkCrashCollision` still validates this because the collision circle overlaps the pipe edge by `BIRD_RADIUS`, but visually the large sprite can look like it is in the open hole.
+- The existing terminal QA validates geometric contact, but not "center/sprite visibly outside the gap at death". One existing QA report already showed a bottom contact where the bird center was still 5.9px inside the gap.
+- Implemented fix:
+  - Terminal pipe targets now use body-side visual contact (`gapTop - margin` / `gapBottom + margin`) instead of collision-radius center points.
+  - Pipe crash collision now only validates when the bird center is outside the visual gap on the body side of the pipe.
+  - Crash snap positions now land outside the visual gap (`gapTop - pad` / `gapBottom + pad`).
+  - Late pipe passes with the bird center still inside the visual gap now switch to ground crash instead of waiting for a pipe death timeout.
+  - Terminal QA now rejects pipe contacts whose recorded bird center remains inside the visual gap.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-visual-contact-guard pnpm --filter flappy qa:terminal-crash` - passes, 24/24 pipe contacts valid under the stricter visual center-outside-gap rule; minimum pipe center margin was ~38px.
+- Web-game Playwright client checked `output/web-game-visual-contact-guard/shot-0.png`, `shot-1.png`, and `shot-2.png`.
+- `git diff --check` - passes.

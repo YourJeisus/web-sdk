@@ -347,13 +347,11 @@
 		const baseMargin = CRASH_TARGET_BODY_MARGIN;
 
 		if (direction === -1) {
-			const edgeContactY = geometry.gapTop + BIRD_RADIUS - CRASH_EDGE_CONTACT_PAD;
 			const pressureBoost = pressure * 42;
-			stateGame.crashTargetY = edgeContactY - baseMargin - pressureBoost;
+			stateGame.crashTargetY = geometry.gapTop - baseMargin - pressureBoost;
 		} else {
-			const edgeContactY = geometry.gapBottom - BIRD_RADIUS + CRASH_EDGE_CONTACT_PAD;
 			const pressureBoost = Math.max(0, 0.35 - pressure) * 44;
-			stateGame.crashTargetY = edgeContactY + baseMargin + pressureBoost;
+			stateGame.crashTargetY = geometry.gapBottom + baseMargin + pressureBoost;
 		}
 	};
 
@@ -427,19 +425,14 @@
 		const overlapX = birdRight >= geometry.left && birdLeft <= geometry.right;
 		if (!overlapX) return null;
 
-		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
-
-		if (birdTop <= geometry.gapTop) return 'top';
-		if (birdBottom >= geometry.gapBottom) return 'bottom';
+		if (stateGame.birdBaseY <= geometry.gapTop - CRASH_EDGE_CONTACT_PAD) return 'top';
+		if (stateGame.birdBaseY >= geometry.gapBottom + CRASH_EDGE_CONTACT_PAD) return 'bottom';
 		return null;
 	};
 
-	const isBirdFullyInsideGap = (geometry: CrashPipeGeometry) => {
-		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
-		return birdTop > geometry.gapTop && birdBottom < geometry.gapBottom;
-	};
+	const isBirdCenterInsideGap = (geometry: CrashPipeGeometry) =>
+		stateGame.birdBaseY > geometry.gapTop - CRASH_EDGE_CONTACT_PAD &&
+		stateGame.birdBaseY < geometry.gapBottom + CRASH_EDGE_CONTACT_PAD;
 
 	const buildPipeContact = (
 		hit: CrashHit,
@@ -513,7 +506,7 @@
 		const overlapX = birdRight >= geometry.left && birdLeft <= geometry.right;
 		const passedPipe = geometry.right < birdLeft - 8;
 
-		if ((overlapX || passedPipe) && isBirdFullyInsideGap(geometry) && progress > 0.82) {
+		if ((overlapX || passedPipe) && isBirdCenterInsideGap(geometry) && progress > 0.82) {
 			setCrashPlan('ground');
 			return true;
 		}
@@ -597,12 +590,12 @@
 		if (hit === 'top') {
 			stateGame.birdBaseY = Math.min(
 				stateGame.birdBaseY,
-				geometry.gapTop + BIRD_RADIUS - CRASH_EDGE_CONTACT_PAD,
+				geometry.gapTop - CRASH_EDGE_CONTACT_PAD,
 			);
 		} else {
 			stateGame.birdBaseY = Math.max(
 				stateGame.birdBaseY,
-				geometry.gapBottom - BIRD_RADIUS + CRASH_EDGE_CONTACT_PAD,
+				geometry.gapBottom + CRASH_EDGE_CONTACT_PAD,
 			);
 		}
 		stateGame.birdY = stateGame.birdBaseY;

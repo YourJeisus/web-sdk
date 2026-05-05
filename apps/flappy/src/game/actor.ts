@@ -4,6 +4,8 @@ import { createPrimaryMachines, createIntermediateMachines, createGameActor } fr
 import type { Bet } from './typesBookEvent';
 import { playBet } from './utils';
 import { stateGame } from './stateGame.svelte';
+import { eventEmitter } from './eventEmitter';
+import { BIRD_BASE_Y } from './constants';
 
 const resetCrashState = () => {
 	stateGame.crashTargetY = null;
@@ -14,6 +16,14 @@ const resetCrashState = () => {
 	stateGame.crashContact = null;
 	stateGame.crashValidContact = false;
 	stateGame.crashPipeIndex = -1;
+};
+
+const resetBirdLaunchState = () => {
+	stateGame.birdBaseY = BIRD_BASE_Y;
+	stateGame.birdTargetY = BIRD_BASE_Y;
+	stateGame.birdOffsetY = 0;
+	stateGame.birdY = BIRD_BASE_Y;
+	eventEmitter.broadcast({ type: 'birdReset' });
 };
 
 const primaryMachines = createPrimaryMachines<Bet>({
@@ -37,6 +47,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.isRoundActive = false;
 		stateGame.crashed = false;
 		resetCrashState();
+		resetBirdLaunchState();
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
 		stateGame.currentMultiplier = 100;

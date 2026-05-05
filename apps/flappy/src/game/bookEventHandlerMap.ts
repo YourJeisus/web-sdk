@@ -48,6 +48,13 @@ const waitScaled = (ms: number) => {
 	return delay(scale > 0 ? ms / scale : ms);
 };
 
+const getRoundStartBirdY = () => {
+	// New rounds launched from idle/result state must not inherit the previous
+	// death position. Active resumes keep their current bird position.
+	if (!stateGame.isRoundActive || stateGame.crashed) return BIRD_BASE_Y;
+	return stateGame.birdY;
+};
+
 const hasStarBeforeCrash = (events: BookEvent[]) =>
 	events.some((event) => event.type === 'fruitCollected' && event.fruit === 'star');
 
@@ -205,7 +212,7 @@ const handleShieldUse = async () => {
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
-		const startingBirdY = stateGame.crashed ? BIRD_BASE_Y : stateGame.birdY;
+		const startingBirdY = getRoundStartBirdY();
 		const activeMode = stateBetDerived.activeBetMode();
 		if (activeMode?.type === 'buy') {
 			stateBet.activeBetModeKey = activeMode.parent || bookEvent.mode;

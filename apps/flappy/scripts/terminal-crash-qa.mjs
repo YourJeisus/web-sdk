@@ -23,6 +23,7 @@ const rounds = [
 ];
 
 const inputPatterns = ['none', 'spam', 'hold', 'random'];
+const visualContactMargin = 1.5;
 
 async function getState(page) {
 	const raw = await page.evaluate(() => window.render_game_to_text?.());
@@ -100,18 +101,18 @@ function assertValidCrashContact(state, label) {
 		throw new Error(`${label}: pipe contact without X overlap`);
 	}
 
-	const radius = state.bird.radius;
 	if (contact.side === 'top') {
-		const birdTop = contact.birdY - radius;
-		if (birdTop > contact.gapTop + 1.5) {
-			throw new Error(`${label}: top pipe contact is inside gap; birdTop=${birdTop}, gapTop=${contact.gapTop}`);
+		if (contact.birdY > contact.gapTop - visualContactMargin) {
+			throw new Error(`${label}: top pipe contact center is inside gap; birdY=${contact.birdY}, gapTop=${contact.gapTop}`);
 		}
 		return;
 	}
 
-	const birdBottom = contact.birdY + radius;
-	if (birdBottom < contact.gapBottom - 1.5) {
-		throw new Error(`${label}: bottom pipe contact is inside gap; birdBottom=${birdBottom}, gapBottom=${contact.gapBottom}`);
+	if (contact.side !== 'bottom') {
+		throw new Error(`${label}: unexpected pipe contact side ${contact.side}`);
+	}
+	if (contact.birdY < contact.gapBottom + visualContactMargin) {
+		throw new Error(`${label}: bottom pipe contact center is inside gap; birdY=${contact.birdY}, gapBottom=${contact.gapBottom}`);
 	}
 }
 
