@@ -1271,3 +1271,13 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-multiplier-retry-fix/shot-0.png`, `shot-1.png`, and `shot-2.png`.
 - Direct retry capture saved to `output/playwright-multiplier-retry-fix`; after Play Again, `activePipeX` reset from the old `-4593` stream to the new round start at `1280`.
 - `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-multiplier-retry-fix pnpm --filter flappy qa:terminal-crash` - passes, 24/24 valid contacts: 6 ground, 18 pipe.
+
+## 2026-05-05 (Empty pipe stream investigation)
+- Investigated a report where the game could reach a clear field with no pipes while the round still behaved incorrectly.
+- Math books in `math-examples/flappy_multiplier/library/books/*.jsonl` do not contain pipe-event counts greater than `roundStart.pipeCount`; the issue is more likely frontend robustness around terminal/lookahead pipes.
+- Implemented a frontend guard:
+  - `buildFieldPipes` now infers the minimum visual pipe stream from pipe events plus terminal boundaries (`endRound`, `shieldUsed`, `shieldCrash`), so full-pipe wins get a visual terminal pipe instead of ending the stream.
+  - Runtime terminal/crash pipe creation now goes through one `ensurePipeAtIndex` helper instead of ad hoc array indexing.
+  - `roundStart` normalizes `pipeCount` from book metadata, multiplier list, and pipe events before writing it to `stateGame`.
+  - `PipeManager` renders from `stateGame.pipes.length` during active rounds, not from `pipeCount > 0`, so valid visual pipes are not hidden if book metadata is partial.
+- Reproduced a custom full-pipe round (`pipeCount=3`, three pipe events, then `endRound`) before the fix path; screenshots saved under `output/empty-pipe-custom-full-win`.

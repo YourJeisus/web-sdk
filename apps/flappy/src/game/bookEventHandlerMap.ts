@@ -141,6 +141,22 @@ const initCrashTarget = (crashPipe: { gapY: number; gap: number }, birdY: number
 	stateGame.crashPipeIndex = stateGame.pipesPassed;
 };
 
+const ensurePipeAtIndex = (pipeIndex: number) => {
+	const targetIndex = Math.max(0, pipeIndex);
+	while (stateGame.pipes.length <= targetIndex) {
+		const index = stateGame.pipes.length;
+		const reportedTotal = Number.isFinite(stateGame.pipeCount) ? stateGame.pipeCount : 0;
+		const visualTotal = Math.max(reportedTotal, targetIndex + 1, index + 1);
+		stateGame.pipes.push({
+			index,
+			baseMult: 100,
+			gapY: stateGameDerived.pipeGapForIndex(index),
+			gap: gapForPipe(index, visualTotal),
+		});
+	}
+	return stateGame.pipes[targetIndex] ?? null;
+};
+
 const waitForValidCrashOrTimeout = async (timeoutMs: number) => {
 	const started = Date.now();
 	while (!stateGame.crashValidContact && Date.now() - started < timeoutMs) {
@@ -152,18 +168,7 @@ const handleShieldUse = async () => {
 	// Crash target should already be set by the preceding pipe handler.
 	// Fallback: set it now if not yet configured.
 	if (stateGame.crashTargetY === null) {
-		let crashPipe = stateGame.pipes[stateGame.pipesPassed];
-		if (!crashPipe) {
-			const virtualIndex = stateGame.pipesPassed;
-			const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-			stateGame.pipes.push({
-				index: virtualIndex,
-				baseMult: 100,
-				gapY,
-				gap: gapForPipe(virtualIndex, stateGame.pipeCount),
-			});
-			crashPipe = stateGame.pipes[virtualIndex];
-		}
+		const crashPipe = ensurePipeAtIndex(stateGame.pipesPassed);
 		if (crashPipe) {
 			initCrashTarget(crashPipe, stateGame.birdY);
 		}
@@ -213,13 +218,19 @@ const handleShieldUse = async () => {
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	roundStart: async (bookEvent: BookEventOfType<'roundStart'>, { bookEvents }) => {
 		const startingBirdY = getRoundStartBirdY();
+		const roundPipeCount = Math.max(
+			0,
+			bookEvent.pipeCount ?? 0,
+			bookEvent.pipeMultipliers?.length ?? 0,
+			bookEvents?.filter((e) => e.type === 'pipe').length ?? 0,
+		);
 		const activeMode = stateBetDerived.activeBetMode();
 		if (activeMode?.type === 'buy') {
 			stateBet.activeBetModeKey = activeMode.parent || bookEvent.mode;
 		}
 		stateGame.mode = bookEvent.mode;
 		stateGame.speedProfile = bookEvent.speedProfile;
-		stateGame.pipeCount = bookEvent.pipeCount;
+		stateGame.pipeCount = roundPipeCount;
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
 		stateGame.currentMultiplier = 100;
@@ -243,7 +254,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		stateGame.activePipeX = stateGameDerived.firstPipeStartX();
 		stateGame.pipes = bookEvents
-			? buildFieldPipes(bookEvents, bookEvent.pipeCount, bookEvent.pipeMultipliers)
+			? buildFieldPipes(bookEvents, roundPipeCount, bookEvent.pipeMultipliers)
 			: [];
 		stateGame.bonus = {
 			active: false,
@@ -272,18 +283,18 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'birdReset' });
 
 		eventEmitter.broadcast({
-			type: 'roundStart',
-			mode: bookEvent.mode,
-			pipeCount: bookEvent.pipeCount,
-			speedProfile: bookEvent.speedProfile,
-		});
+				type: 'roundStart',
+				mode: bookEvent.mode,
+				pipeCount: roundPipeCount,
+				speedProfile: bookEvent.speedProfile,
+			});
 
 		eventEmitter.broadcast({
-			type: 'hudUpdate',
-			mode: bookEvent.mode,
-			pipesPassed: 0,
-			totalPipes: bookEvent.pipeCount,
-			fruitCollected: 0,
+				type: 'hudUpdate',
+				mode: bookEvent.mode,
+				pipesPassed: 0,
+				totalPipes: roundPipeCount,
+				fruitCollected: 0,
 			fruitMissed: 0,
 			cumulative: 0,
 		});
@@ -294,7 +305,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			? bookEvents.filter((e) => e.type === 'pipe').length
 			: -1;
 		if (pipeEventCount === 0) {
-			const crashPipe = stateGame.pipes[0];
+			const crashPipe = ensurePipeAtIndex(0);
 			if (crashPipe) {
 				initCrashTarget(crashPipe, stateGame.birdBaseY);
 			}
@@ -365,14 +376,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				remainingPipesBeforeCrash.length === 0 && hasStarBeforeCrash(eventsBeforeCrash);
 			if (remainingPipesBeforeCrash.length === 0) {
 				if (!deferCrashUntilAfterStar) {
-					let crashPipe = stateGame.pipes[stateGame.pipesPassed];
-					// Fallback: if all pipes passed (server allows full wins), add virtual crash pipe
-					if (!crashPipe) {
-						const virtualIndex = stateGame.pipesPassed;
-							const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-							stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
-							crashPipe = stateGame.pipes[virtualIndex];
-						}
+					const crashPipe = ensurePipeAtIndex(stateGame.pipesPassed);
 					if (crashPipe) {
 						initCrashTarget(crashPipe, stateGame.birdY);
 					}
@@ -499,14 +503,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// Bird ALWAYS crashes on the predetermined terminal segment.
 		// We only tune trajectory visuals and wait for a natural impact.
 		if (stateGame.crashTargetY === null) {
-			let crashPipe = stateGame.pipes[stateGame.pipesPassed];
-			// Fallback: if all pipes passed, add virtual crash pipe
-			if (!crashPipe) {
-				const virtualIndex = stateGame.pipesPassed;
-				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
-				crashPipe = stateGame.pipes[virtualIndex];
-			}
+			const crashPipe = ensurePipeAtIndex(stateGame.pipesPassed);
 			if (crashPipe) {
 				initCrashTarget(crashPipe, stateGame.birdY);
 			}

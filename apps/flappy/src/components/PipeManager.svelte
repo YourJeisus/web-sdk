@@ -132,7 +132,7 @@
 
 	const visiblePipes = $derived.by(() => {
 		const source =
-			stateGame.isRoundActive && stateGame.pipeCount > 0 && stateGame.pipes.length
+			stateGame.isRoundActive && stateGame.pipes.length
 				? stateGame.pipes.map((pipe) => ({
 						...pipe,
 						x: pipeXForIndex(pipe.index),

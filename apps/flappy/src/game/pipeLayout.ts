@@ -3,13 +3,37 @@ import type { PipeState } from './stateGame.svelte';
 import { stateGameDerived } from './stateGame.svelte';
 import { gapForPipe } from './constants';
 
+const isTerminalBoundary = (event: BookEvent) =>
+	event.type === 'endRound' || event.type === 'shieldUsed' || event.type === 'shieldCrash';
+
+const inferRequiredVisualPipeCount = (bookEvents: BookEvent[]) => {
+	let passedPipes = 0;
+	let required = 0;
+
+	for (const event of bookEvents) {
+		if (event.type === 'pipe') {
+			passedPipes += 1;
+			required = Math.max(required, passedPipes);
+		}
+
+		if (isTerminalBoundary(event)) {
+			required = Math.max(required, passedPipes + 1);
+		}
+	}
+
+	return required;
+};
+
 export const buildFieldPipes = (
 	bookEvents: BookEvent[],
 	pipeCount?: number,
 	pipeMultipliers?: number[],
 ): PipeState[] => {
+	const requestedPipeCount = Math.max(0, pipeCount ?? 0);
+	const requiredVisualPipeCount = inferRequiredVisualPipeCount(bookEvents);
+
 	if (pipeMultipliers && pipeMultipliers.length > 0) {
-		const total = pipeCount ?? pipeMultipliers.length;
+		const total = Math.max(requestedPipeCount, pipeMultipliers.length, requiredVisualPipeCount);
 		return Array.from({ length: total }, (_, i) => ({
 			index: i,
 			baseMult: pipeMultipliers[i] ?? 100,
@@ -26,7 +50,7 @@ export const buildFieldPipes = (
 		pipes.push({ index, baseMult: event.baseMult, gapY, gap: 0 });
 		index += 1;
 	}
-	const totalPipes = pipeCount ?? pipes.length;
+	const totalPipes = Math.max(requestedPipeCount, pipes.length, requiredVisualPipeCount);
 	while (pipes.length < totalPipes) {
 		const idx = pipes.length;
 		pipes.push({ index: idx, baseMult: 100, gapY: stateGameDerived.pipeGapForIndex(idx), gap: 0 });
