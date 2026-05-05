@@ -108,6 +108,7 @@
 
 		// Freeze world scrolling during recovery
 		stateGame.worldPaused = true;
+		stateGame.terminalWorldPaused = false;
 
 		// Reset crash state so event handler can continue (restore gap, etc.)
 		// Keep armored = true — bird rises in armor
@@ -202,6 +203,7 @@
 				armorFadeAlpha = 0;
 				armored = false;
 				stateGame.worldPaused = false;
+				stateGame.terminalWorldPaused = false;
 				rotation = -0.3;
 				velocityY = 0;
 				startAutopilot();
@@ -361,6 +363,53 @@
 		}
 	};
 
+	const choosePipeSidePlan = (geometry: CrashPipeGeometry, pressure: number): CrashPlan => {
+		const birdY = stateGame.birdBaseY;
+		const upwardIntent = clamp(-velocityY / 700, 0, 1);
+		const downwardIntent = clamp(velocityY / 700, 0, 1);
+		const topTargetY = geometry.gapTop - CRASH_TARGET_BODY_MARGIN - pressure * 36;
+		const bottomTargetY = geometry.gapBottom + CRASH_TARGET_BODY_MARGIN + (1 - pressure) * 18;
+		const topDistance = Math.abs(birdY - topTargetY);
+		const bottomDistance = Math.abs(birdY - bottomTargetY);
+		const topBias =
+			pressure * 260 +
+			upwardIntent * 150 +
+			(birdY <= geometry.gapY ? 45 : 0);
+		const bottomBias =
+			(1 - pressure) * 115 +
+			downwardIntent * 115 +
+			(birdY >= geometry.gapY ? 45 : 0);
+
+		return topDistance - topBias <= bottomDistance - bottomBias ? 'topEdge' : 'bottomEdge';
+	};
+
+	const chooseTerminalCrashPlan = (allowGround: boolean): CrashPlan => {
+		const geometry = getCrashPipeGeometry();
+		if (!geometry) return 'ground';
+
+		const pressure = getFlapPressure();
+		const tEstimate = estimateTimeToPipeSec();
+		const timeToGround = estimateTimeToGroundSec(0.95);
+		const nearGround = stateGame.birdBaseY > Math.max(CRASH_GROUND_Y_THRESHOLD, geometry.gapBottom + 60);
+		const groundCandidate =
+			allowGround &&
+			pressure < 0.2 &&
+			velocityY > CRASH_GROUND_VELOCITY * 0.55 &&
+			timeToGround !== null &&
+			(timeToGround < tEstimate * 1.05 || nearGround);
+
+		if (groundCandidate) return 'ground';
+		return choosePipeSidePlan(geometry, pressure);
+	};
+
+	const retargetTerminalPipePlan = (progress: number) => {
+		if (progress > 0.6) return;
+		const nextPlan = chooseTerminalCrashPlan(false);
+		if (nextPlan === 'ground' || nextPlan === crashModeLocal) return;
+		setCrashPlan(nextPlan);
+		crashModeLocal = nextPlan;
+	};
+
 	const getPipeContext = () => {
 		if (!stateGame.pipes.length) {
 			return {
@@ -513,41 +562,17 @@
 		const passedPipe = geometry.right < birdLeft - 8;
 
 		if ((overlapX || passedPipe) && isBirdCenterInsideGap(geometry) && progress > 0.82) {
+			stateGame.terminalWorldPaused = true;
 			setCrashPlan('ground');
 			return true;
 		}
 		return false;
 	};
 
-	/**
-	 * Choose terminal crash plan using the d2da736 body/ground behavior.
-	 * Pipe mode keeps the bird visibly trying for the gap, then lets physics fail.
-	 */
 	const chooseCrashMode = (): CrashPlan => {
-		const geometry = getCrashPipeGeometry();
-		if (!geometry) {
-			setCrashPlan('ground');
-			return 'ground';
-		}
-
-		const pressure = getFlapPressure();
-		const tEstimate = estimateTimeToPipeSec();
-		const timeToGround = estimateTimeToGroundSec(0.95);
-
-		const groundCandidate =
-			pressure < 0.16 &&
-			stateGame.birdBaseY > CRASH_GROUND_Y_THRESHOLD &&
-			velocityY > CRASH_GROUND_VELOCITY * 0.7 &&
-			timeToGround !== null &&
-			timeToGround < tEstimate * 0.95;
-
-		if (groundCandidate) {
-			setCrashPlan('ground');
-			return 'ground';
-		}
-
-		setCrashPlan('pipe');
-		return 'pipe';
+		const plan = chooseTerminalCrashPlan(true);
+		setCrashPlan(plan);
+		return plan;
 	};
 
 	const triggerCrash = (hit: CrashHit) => {
@@ -830,8 +855,8 @@
 	};
 
 	// ─────────────────────────────────────────────
-	// Pipe terminal plan restored from d2da736: the bird keeps trying for the
-	// gap, autopilot assistance fades, and physics carries it into pipe/ground.
+	// Terminal pipe plan: keep visible player input, then bias to the nearest
+	// valid non-gap target so the final contact is pipe body or ground.
 	// ─────────────────────────────────────────────
 	const tickPipeCrashMode = (dt: number) => {
 		const progress = getCrashProgress();
@@ -841,6 +866,7 @@
 			tickGroundMode(dt);
 			return;
 		}
+		retargetTerminalPipePlan(progress);
 
 		const autopilot = Math.max(0.2, 0.55 - progress * 0.35);
 		const gravCancelFade = progress * 0.6;
@@ -868,7 +894,7 @@
 		velocityY = clamp(velocityY, -BIRD_MAX_VELOCITY, BIRD_MAX_VELOCITY);
 		stateGame.birdBaseY += velocityY * dt;
 		if (terminalBlend > 0 && isBirdCenterInsideGap(geometry)) {
-			const correction = clamp(terminalBlend * terminalBlend * 0.055, 0, 0.055);
+			const correction = clamp(terminalBlend * terminalBlend * 0.038, 0, 0.038);
 			stateGame.birdBaseY += (bodyTarget - stateGame.birdBaseY) * correction;
 		}
 
@@ -955,9 +981,10 @@
 		pruneFlapHistory(now);
 
 		if (crashModeLocal === 'ground') {
-			// Weakened flaps — bird is exhausted (×0.4)
-			if (velocityY > 0) velocityY *= 0.4;
-			velocityY += BIRD_FLAP_IMPULSE * 0.4;
+			const terminalFreeze = stateGame.terminalWorldPaused;
+			const impulseScale = terminalFreeze ? 0.08 : 0.22;
+			if (velocityY > 0 && !terminalFreeze) velocityY *= 0.55;
+			velocityY += BIRD_FLAP_IMPULSE * impulseScale;
 			rotation = -0.4;
 			return;
 		}
@@ -971,13 +998,13 @@
 			const terminalBlend = smoothstep(0.35, 0.82, progress);
 			const direction = stateGame.crashDirection;
 			const impulseScale = direction === 1
-				? 0.55 - terminalBlend * 0.42
+				? 0.58 - terminalBlend * 0.26
 				: direction === -1
-					? 0.65 + terminalBlend * 0.25
+					? 0.72 + terminalBlend * 0.34
 					: 0.45;
 			if (velocityY > 0) {
 				const downwardDamping = direction === 1
-					? 0.55 + terminalBlend * 0.45
+					? 0.65 + terminalBlend * 0.28
 					: 0.4;
 				velocityY *= downwardDamping;
 			}
@@ -1044,6 +1071,7 @@
 			shieldGlowRotation = 0;
 			armorFadeAlpha = 0;
 			stateGame.worldPaused = false;
+			stateGame.terminalWorldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
 			shieldAvailable = false;
@@ -1078,6 +1106,7 @@
 			shieldGlowRotation = 0;
 			armorFadeAlpha = 0;
 			stateGame.worldPaused = false;
+			stateGame.terminalWorldPaused = false;
 			crashModeLocal = null;
 			crashModeChosen = false;
 			shieldAvailable = false;
@@ -1101,6 +1130,7 @@
 		},
 		roundEnd: () => {
 			autopilotActive = false;
+			stateGame.terminalWorldPaused = false;
 		},
 	});
 </script>

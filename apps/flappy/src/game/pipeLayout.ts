@@ -6,6 +6,8 @@ import { gapForPipe } from './constants';
 const isTerminalBoundary = (event: BookEvent) =>
 	event.type === 'endRound' || event.type === 'shieldUsed' || event.type === 'shieldCrash';
 
+const TERMINAL_LOOKAHEAD_PIPES = 2;
+
 const inferRequiredVisualPipeCount = (bookEvents: BookEvent[]) => {
 	let passedPipes = 0;
 	let required = 0;
@@ -17,7 +19,7 @@ const inferRequiredVisualPipeCount = (bookEvents: BookEvent[]) => {
 		}
 
 		if (isTerminalBoundary(event)) {
-			required = Math.max(required, passedPipes + 1);
+			required = Math.max(required, passedPipes + 1 + TERMINAL_LOOKAHEAD_PIPES);
 		}
 	}
 

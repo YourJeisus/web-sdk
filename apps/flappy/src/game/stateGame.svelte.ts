@@ -102,6 +102,7 @@ export const stateGame = $state({
 	crashValidContact: false,
 	crashPipeIndex: -1,
 	worldPaused: false,
+	terminalWorldPaused: false,
 	shieldAvailable: false,
 	shieldArmored: false,
 	shieldRecoveryActive: false,

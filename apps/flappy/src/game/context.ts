@@ -105,6 +105,7 @@ export const setContext = () => {
 						crashContact: stateGame.crashContact,
 						validContact: stateGame.crashValidContact,
 						crashPipeIndex: stateGame.crashPipeIndex,
+						terminalWorldPaused: stateGame.terminalWorldPaused,
 						pipeIndex: stateGame.currentPipeIndex,
 						totalPipes: stateGame.pipeCount,
 					multiplier: stateGame.currentMultiplier / 100,

@@ -139,14 +139,16 @@ const initCrashTarget = (crashPipe: { gapY: number; gap: number }, birdY: number
 	stateGame.crashContact = null;
 	stateGame.crashValidContact = false;
 	stateGame.crashPipeIndex = stateGame.pipesPassed;
+	stateGame.terminalWorldPaused = false;
 };
 
 const ensurePipeAtIndex = (pipeIndex: number) => {
 	const targetIndex = Math.max(0, pipeIndex);
-	while (stateGame.pipes.length <= targetIndex) {
+	const lookaheadIndex = targetIndex + 2;
+	while (stateGame.pipes.length <= lookaheadIndex) {
 		const index = stateGame.pipes.length;
 		const reportedTotal = Number.isFinite(stateGame.pipeCount) ? stateGame.pipeCount : 0;
-		const visualTotal = Math.max(reportedTotal, targetIndex + 1, index + 1);
+		const visualTotal = Math.max(reportedTotal, lookaheadIndex + 1, index + 1);
 		stateGame.pipes.push({
 			index,
 			baseMult: 100,
@@ -208,6 +210,7 @@ const handleShieldUse = async () => {
 	stateGame.crashContact = null;
 	stateGame.crashValidContact = false;
 	stateGame.crashPipeIndex = -1;
+	stateGame.terminalWorldPaused = false;
 
 	// Wait one pipe interval for bird to stabilize and fly through restored gap
 	const pipeInterval =
@@ -245,6 +248,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.crashContact = null;
 		stateGame.crashValidContact = false;
 		stateGame.crashPipeIndex = -1;
+		stateGame.terminalWorldPaused = false;
 		if (stateGame.roundSeed <= 0) {
 			stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
 		}

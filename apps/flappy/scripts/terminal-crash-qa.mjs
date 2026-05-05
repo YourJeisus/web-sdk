@@ -82,19 +82,26 @@ async function driveInputs(page, pattern) {
 }
 
 async function monitorTerminalPipePass(page, label) {
-	while (true) {
-		const state = await getState(page);
-		if (!state?.round?.isActive || state.round.validContact) return null;
+	try {
+		while (true) {
+			const state = await getState(page);
+			if (!state?.round?.isActive || state.round.validContact) return null;
 
-		const crashPipe = state.pipe?.crash;
-		if (state.round.crashPlan && crashPipe) {
-			const birdLeft = state.bird.x - state.bird.radius;
-			if (crashPipe.right < birdLeft - 8) {
-				return `${label}: terminal pipe passed bird before valid contact; birdY=${state.bird.y}, gapTop=${crashPipe.gapTop}, gapBottom=${crashPipe.gapBottom}`;
+			const crashPipe = state.pipe?.crash;
+			if (state.round.crashPlan && crashPipe) {
+				const birdLeft = state.bird.x - state.bird.radius;
+				if (crashPipe.right < birdLeft - 8) {
+					return `${label}: terminal pipe passed bird before valid contact; birdY=${state.bird.y}, gapTop=${crashPipe.gapTop}, gapBottom=${crashPipe.gapBottom}`;
+				}
 			}
-		}
 
-		await page.waitForTimeout(40);
+			await page.waitForTimeout(40);
+		}
+	} catch (error) {
+		if (String(error).includes('Target page, context or browser has been closed')) {
+			return null;
+		}
+		throw error;
 	}
 }
 

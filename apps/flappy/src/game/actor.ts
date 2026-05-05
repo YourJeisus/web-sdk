@@ -16,6 +16,7 @@ const resetCrashState = () => {
 	stateGame.crashContact = null;
 	stateGame.crashValidContact = false;
 	stateGame.crashPipeIndex = -1;
+	stateGame.terminalWorldPaused = false;
 };
 
 const resetBirdLaunchState = () => {

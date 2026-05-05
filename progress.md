@@ -1298,3 +1298,27 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-terminal-autopilot-fix/shot-2.png`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-autopilot-fix pnpm --filter flappy qa:terminal-crash` - passes, 24/24 terminal scenarios with 24 pipe contacts and no terminal-pass-before-contact failures.
+
+## 2026-05-05 (Terminal autopilot retune and lookahead pipes)
+- Created checkpoint commit `c54765f` before changing the current working version.
+- Retuned terminal autopilot so it no longer pulls linearly to the lower gap edge:
+  - terminal crash plan now scores top edge, bottom edge, and ground from current bird Y, vertical velocity, and recent Space pressure,
+  - high pressure/upward intent can route to the top pipe/ceiling side; weak or falling input can route to bottom pipe or ground,
+  - terminal Space still animates as a flap, but bottom/ground physics can no longer be held in place by rapid spam.
+- Fixed another empty-field path:
+  - terminal boundary pipe layout now keeps two visual lookahead pipes after the terminal pipe,
+  - runtime `ensurePipeAtIndex` also creates two trailing pipes,
+  - lookahead pipes are visual only and do not show fake multiplier labels beyond `pipeCount`.
+- Added `terminalWorldPaused` for late ground fallback:
+  - if the bird is still visually inside the terminal gap in the commit window, pipes stop scrolling while bird physics continues,
+  - this prevents the fatal pipe from moving behind the bird and avoids several-pipe pass-through before ground/pipe contact.
+- Hardened `terminal-crash-qa.mjs` so its pass-through monitor does not race against page shutdown and mask real assertions.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-autopilot-retune-final pnpm --filter flappy qa:terminal-crash` - passes, 24/24 terminal scenarios: 6 bottom pipe, 15 top pipe, 3 ground contacts.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo VIEWPORT_FILTER=desktop-1200x675,mobile-s-320x568 OUTPUT_SUBDIR=terminal-autopilot-retune-postreset pnpm --filter flappy qa:terminal-crash` - passes after reset-flag and QA monitor hardening.
+- Custom hostile controller stress passed for desktop/mobile `terminal-0 gap-chase`, `terminal-1 hard-spam`, and `terminal-3 burst`; no terminal pipe passed before valid contact.
+- Web-game Playwright client checked `output/web-game-autopilot-retune/shot-4.png`.

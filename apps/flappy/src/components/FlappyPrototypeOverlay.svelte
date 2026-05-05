@@ -444,6 +444,7 @@
 		stateGame.crashValidContact = false;
 		stateGame.crashPipeIndex = -1;
 		stateGame.worldPaused = false;
+		stateGame.terminalWorldPaused = false;
 		stateGame.shieldAvailable = false;
 		stateGame.shieldArmored = false;
 		stateGame.shieldRecoveryActive = false;

@@ -72,7 +72,12 @@
 		const delta = ts - lastTs;
 		lastTs = ts;
 
-		if (stateGame.isRoundActive && !stateGame.crashed && !stateGame.worldPaused) {
+		if (
+			stateGame.isRoundActive
+			&& !stateGame.crashed
+			&& !stateGame.worldPaused
+			&& !stateGame.terminalWorldPaused
+		) {
 			const speed = getScrollSpeed();
 			stateGame.activePipeX -= speed * delta;
 		}
@@ -136,7 +141,7 @@
 				? stateGame.pipes.map((pipe) => ({
 						...pipe,
 						x: pipeXForIndex(pipe.index),
-						showLabel: true,
+						showLabel: pipe.index < stateGame.pipeCount,
 					}))
 				: stateGame.crashed
 					? []
