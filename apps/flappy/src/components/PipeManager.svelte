@@ -43,9 +43,11 @@
 	const getEndX = () => -(visibleHalfW + PIPE_WIDTH);
 
 	const getScrollSpeed = () => {
-		const interval =
-			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		return (pipeSpacing * stateGame.speedMultiplier * stateBetDerived.timeScale()) / Math.max(1, interval);
+		const interval = stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
+		return (
+			(pipeSpacing * stateGame.speedMultiplier * stateBetDerived.timeScale()) /
+			Math.max(1, interval)
+		);
 	};
 
 	// Label fade distance: how many px of scrolling to fully fade the label after passing
@@ -116,29 +118,39 @@
 	});
 
 	const idlePipes = $derived.by(() => {
-		return [{
-			index: 0,
-			baseMult: 0,
-			gapY: context.stateGameDerived.pipeGapForIndex(0),
-			gap: PIPE_GAP_START,
-			x: firstPipeStartX,
-			showLabel: false,
-		}];
+		return [
+			{
+				index: 0,
+				baseMult: 0,
+				gapY: context.stateGameDerived.pipeGapForIndex(0),
+				gap: PIPE_GAP_START,
+				x: firstPipeStartX,
+				showLabel: false,
+			},
+		];
 	});
 
 	const visiblePipes = $derived.by(() => {
-		const source = stateGame.pipeCount > 0 && stateGame.pipes.length
-			? stateGame.pipes.map((pipe) => ({ ...pipe, x: pipeXForIndex(pipe.index), showLabel: true }))
-			: stateGame.crashed
-				? []
-				: idlePipes;
-		return source.filter((pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH);
+		const source =
+			stateGame.isRoundActive && stateGame.pipeCount > 0 && stateGame.pipes.length
+				? stateGame.pipes.map((pipe) => ({
+						...pipe,
+						x: pipeXForIndex(pipe.index),
+						showLabel: true,
+					}))
+				: stateGame.crashed
+					? []
+					: idlePipes;
+		return source.filter(
+			(pipe) => pipe.x > getEndX() - PIPE_WIDTH && pipe.x < getStartX() + PIPE_WIDTH,
+		);
 	});
 
 	// Ground tile X positions — derived from scroll offset and actual visible width
 	const groundTileXs = $derived.by(() => {
 		const halfVisible = visibleHalfW;
-		const scrollOffset = ((stateGame.activePipeX % GROUND_TILE_GU_W) + GROUND_TILE_GU_W) % GROUND_TILE_GU_W;
+		const scrollOffset =
+			((stateGame.activePipeX % GROUND_TILE_GU_W) + GROUND_TILE_GU_W) % GROUND_TILE_GU_W;
 		const tileCount = Math.ceil((halfVisible * 2) / GROUND_TILE_GU_W) + 3;
 		const xs: number[] = [];
 		for (let i = -1; i < tileCount; i++) {
@@ -187,7 +199,7 @@
 		{@const labelMultiplier = pipeDisplayMultipliers[pipe.index] ?? pipe.baseMult}
 		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipe.x) / LABEL_FADE_PX) : 0}
 		{@const fadeT = easeOut(fadeRaw)}
-		{#if pipe.showLabel && fadeT < 1}
+		{#if pipe.showLabel && stateGame.isRoundActive && !stateGame.crashed && fadeT < 1}
 			<Container
 				x={pipe.x}
 				y={pipe.gapY - fadeT * 100 - 35}
@@ -195,11 +207,7 @@
 				scale={1 + fadeT * 0.3}
 				zIndex={6}
 			>
-				<BitmapNumber
-					text={`${(labelMultiplier / 100).toFixed(2)}x`}
-					height={70}
-					anchor={0.5}
-				/>
+				<BitmapNumber text={`${(labelMultiplier / 100).toFixed(2)}x`} height={70} anchor={0.5} />
 			</Container>
 		{/if}
 	{/each}

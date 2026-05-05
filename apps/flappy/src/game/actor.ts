@@ -48,6 +48,8 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.crashed = false;
 		resetCrashState();
 		resetBirdLaunchState();
+		stateGame.pipeCount = 0;
+		stateGame.pipes = [];
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
 		stateGame.currentMultiplier = 100;

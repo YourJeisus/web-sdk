@@ -1256,3 +1256,18 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-d2-autopilot-final pnpm --filter flappy qa:terminal-crash` - passes, 24/24 valid contacts: 6 ground, 18 top pipe; minimum pipe center margin was ~249px.
 - Web-game Playwright client checked `output/web-game-d2-autopilot-final/shot-0.png`, `shot-1.png`, and `shot-2.png`.
+
+## 2026-05-05 (Retry pipe multiplier flicker fix)
+- Committed the restored d2 autopilot state as `732dd3c` before starting the next bug fix.
+- Fixed a retry/play-again flicker where a multiplier label from the previous passed pipe could briefly reappear:
+  - `onNewGameStart` now clears the old pipe stream before the next book events arrive,
+  - `PipeManager` only renders active round pipes while `stateGame.isRoundActive` is true,
+  - pipe multiplier labels are gated off once the bird is crashed or the round is inactive.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright client checked `output/web-game-multiplier-retry-fix/shot-0.png`, `shot-1.png`, and `shot-2.png`.
+- Direct retry capture saved to `output/playwright-multiplier-retry-fix`; after Play Again, `activePipeX` reset from the old `-4593` stream to the new round start at `1280`.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-qa-multiplier-retry-fix pnpm --filter flappy qa:terminal-crash` - passes, 24/24 valid contacts: 6 ground, 18 pipe.
