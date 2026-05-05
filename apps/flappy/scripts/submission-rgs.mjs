@@ -165,6 +165,12 @@ async function waitForRecord(records, key, count, label, timeoutMs = 8_000) {
 	throw new Error(`Timed out waiting for ${label}`);
 }
 
+function assertPlayMode(payload, expected, label) {
+	if (payload?.mode !== expected) {
+		throw new Error(`${label} sent mode ${JSON.stringify(payload?.mode)}, expected ${expected}`);
+	}
+}
+
 async function openGamePage(
 	browser,
 	records,
@@ -194,8 +200,8 @@ async function openGamePage(
 		}),
 		{ timeout: 15_000 },
 	);
-	await page.getByText('CLICK TO CONTINUE').waitFor({ state: 'visible', timeout: 15_000 });
-	await page.mouse.click(Math.round(viewport.width / 2), Math.round(viewport.height / 2));
+	await page.getByText(/TAP TO PLAY|CLICK TO CONTINUE/i).waitFor({ state: 'visible', timeout: 15_000 });
+	await page.locator('.loading-hit').click({ timeout: 8_000 });
 	await page.locator('.loading-hit').waitFor({ state: 'detached', timeout: 12_000 });
 	if (options.waitForIdleControls) {
 		await page.locator('button.primary-btn').filter({ hasText: 'FLAP' }).waitFor({
@@ -238,10 +244,28 @@ async function run() {
 			const playBefore = records.play.length;
 			await page.locator('button.primary-btn').filter({ hasText: 'FLAP' }).click();
 			const playPayload = await waitForRecord(records, 'play', playBefore + 1, 'click FLAP play');
+			assertPlayMode(playPayload, 'easy', 'click FLAP');
 			results.auth_calls_click_flap = authCount;
 			results.play_calls_click_flap = records.play.length - playBefore;
 			results.click_flap_payload = playPayload;
 			results.click_flap_screenshot = await screenshot(page, 'rgs-click-flap');
+			await page.close();
+		}
+
+		{
+			const page = await openGamePage(browser, records, {
+				sessionID: 'sess-demo-launch',
+				rgs_url: mockRgsHost,
+				lang: 'en',
+				demo: 'true',
+			});
+			const playBefore = records.play.length;
+			await page.locator('button.primary-btn').filter({ hasText: 'FLAP' }).click();
+			const playPayload = await waitForRecord(records, 'play', playBefore + 1, 'demo launch FLAP play');
+			assertPlayMode(playPayload, 'easy', 'demo launch FLAP');
+			results.demo_launch_play_calls = records.play.length - playBefore;
+			results.demo_launch_payload = playPayload;
+			results.demo_launch_screenshot = await screenshot(page, 'rgs-demo-launch-flap');
 			await page.close();
 		}
 
@@ -254,6 +278,7 @@ async function run() {
 			const playBefore = records.play.length;
 			await page.keyboard.press('Space');
 			const playPayload = await waitForRecord(records, 'play', playBefore + 1, 'Space play');
+			assertPlayMode(playPayload, 'easy', 'Space play');
 			results.spacebar_play_calls = records.play.length - playBefore;
 			results.spacebar_payload = playPayload;
 			results.spacebar_screenshot = await screenshot(page, 'spacebar-play');
@@ -268,13 +293,13 @@ async function run() {
 			});
 			const playBefore = records.play.length;
 			await page.locator('button[aria-label^="Buy star bonus"]').click();
-			await page.getByRole('button', { name: /^BUY$/i }).click();
 			await page.getByText(/REAL COST/i).waitFor({ state: 'visible', timeout: 8_000 });
 			await page.waitForTimeout(1_000);
 			results.buy_play_before_confirm = records.play.length - playBefore;
 			results.buy_modal_screenshot = await screenshot(page, 'buy-star-confirm-real-cost');
-			await page.locator('[data-test="confirm-button"]').click();
+			await page.locator('[data-test="buy-bonus-easy_star"]').click();
 			const playPayload = await waitForRecord(records, 'play', playBefore + 1, 'buy confirm play');
+			assertPlayMode(playPayload, 'easy_star', 'buy star');
 			results.buy_play_after_confirm = records.play.length - playBefore;
 			results.buy_payload = playPayload;
 			results.buy_confirm_screenshot = await screenshot(page, 'buy-star-after-confirm');

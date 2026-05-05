@@ -9,7 +9,6 @@
 
 	type Props = {
 		maxListLength: number;
-		betAmount: Snippet;
 		bonusCardsActivate: Snippet;
 		bonusCardsBuy: Snippet;
 	};
@@ -22,7 +21,7 @@
 
 	const verticalScale = $derived(stateLayoutDerived.canvasSizes().height / (270 * 2)); // 2 rows, 270 is the height benchmark
 	const horizontalScale = $derived(
-		(stateLayoutDerived.canvasSizes().width - 250) / (contentRect?.width || 0),
+		stateLayoutDerived.canvasSizes().width / (contentRect?.width || 0),
 	);
 	const scale = $derived(Math.min(verticalScale, horizontalScale));
 </script>
@@ -39,10 +38,6 @@
 			</BaseScrollable>
 		</div>
 	</div>
-
-	<div class="badge-amount-wrap">
-		{@render props.betAmount()}
-	</div>
 </BaseContent>
 
 <style lang="scss">
@@ -50,7 +45,7 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		transform: translate(calc(-50% - 7rem), -50%);
+		transform: translate(-50%, -50%);
 	}
 
 	.bonuses {
@@ -61,10 +56,4 @@
 		transform-origin: center center;
 	}
 
-	.badge-amount-wrap {
-		position: fixed;
-		top: calc(50% + 1.2rem);
-		right: 1rem;
-		transform: translateY(-50%);
-	}
 </style>

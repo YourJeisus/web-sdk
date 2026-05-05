@@ -2,7 +2,7 @@
 	import { Sprite, Container, Graphics } from 'pixi-svelte';
 	import { stateBetDerived } from 'state-shared';
 	import { getContext } from '../game/context';
-	import { stateGame, stateGameDerived } from '../game/stateGame.svelte';
+	import { stateGame, stateGameDerived, type CrashContact, type CrashPlan } from '../game/stateGame.svelte';
 	import {
 		BIRD_AUTO_FLAP_THRESHOLD,
 		BIRD_BASE_Y,
@@ -119,6 +119,10 @@
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
 		stateGame.crashMode = null;
+		stateGame.crashPlan = null;
+		stateGame.crashContact = null;
+		stateGame.crashValidContact = false;
+		stateGame.crashPipeIndex = -1;
 
 		const startY = stateGame.birdBaseY;
 		// Rise to the normal gap level of the crash pipe
@@ -241,15 +245,17 @@
 	let rafId = 0;
 	let idleRafId = 0;
 	let idleLastTs = 0;
-	let crashModeLocal: 'body' | 'ground' | null = null;
+	let crashModeLocal: CrashPlan | null = null;
 	let crashModeChosen = false;
 	let flapHistory: number[] = [];
 
 	const FLAP_PRESSURE_WINDOW_MS = 950;
 	const FLAP_PRESSURE_MAX_WEIGHT = 5;
-	const CRASH_TARGET_BODY_MARGIN = 24;
+	const CRASH_EDGE_CONTACT_PAD = 2;
+	const CRASH_TARGET_BODY_MARGIN = 18;
 	const IDLE_BOB_AMPLITUDE = 18;
 	const IDLE_BOB_PERIOD_MS = 1850;
+	const FIRST_PIPE_CRASH_FLOOR_MARGIN = 130;
 
 	const clamp = (value: number, min: number, max: number) =>
 		Math.min(max, Math.max(min, value));
@@ -334,25 +340,20 @@
 		return Math.min(...roots);
 	};
 
-	const setCrashDirection = (direction: -1 | 1, _mode: 'body', pressure = 0) => {
-		const crashPipe = stateGame.pipes[stateGame.pipesPassed];
-		if (!crashPipe) return;
+	const setCrashDirection = (direction: -1 | 1, pressure = 0) => {
+		const geometry = getCrashPipeGeometry();
+		if (!geometry) return;
 		stateGame.crashDirection = direction;
-		const gapHalf = crashPipe.gap / 2;
 		const baseMargin = CRASH_TARGET_BODY_MARGIN;
-		const pressureBoost = pressure * 48;
-		const birdY = stateGame.birdBaseY;
 
 		if (direction === -1) {
-			// Crash into TOP pipe — target = nearest point on top pipe body
-			const edgeY = crashPipe.gapY - gapHalf - baseMargin - pressureBoost;
-			// If bird is already above the edge, keep target near bird (body hit)
-			stateGame.crashTargetY = Math.min(edgeY, birdY - baseMargin);
+			const edgeContactY = geometry.gapTop + BIRD_RADIUS - CRASH_EDGE_CONTACT_PAD;
+			const pressureBoost = pressure * 42;
+			stateGame.crashTargetY = edgeContactY - baseMargin - pressureBoost;
 		} else {
-			// Crash into BOTTOM pipe — target = nearest point on bottom pipe body
-			const edgeY = crashPipe.gapY + gapHalf + baseMargin + pressureBoost;
-			// If bird is already below the edge, keep target near bird (body hit)
-			stateGame.crashTargetY = Math.max(edgeY, birdY + baseMargin);
+			const edgeContactY = geometry.gapBottom - BIRD_RADIUS + CRASH_EDGE_CONTACT_PAD;
+			const pressureBoost = Math.max(0, 0.35 - pressure) * 44;
+			stateGame.crashTargetY = edgeContactY + baseMargin + pressureBoost;
 		}
 	};
 
@@ -434,96 +435,178 @@
 		return null;
 	};
 
-	const forceLatePipeCollision = (progress: number) => {
+	const isBirdFullyInsideGap = (geometry: CrashPipeGeometry) => {
+		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
+		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
+		return birdTop > geometry.gapTop && birdBottom < geometry.gapBottom;
+	};
+
+	const buildPipeContact = (
+		hit: CrashHit,
+		geometry: CrashPipeGeometry,
+	): CrashContact => ({
+		type: 'pipe',
+		side: hit,
+		pipeIndex: stateGame.pipesPassed,
+		birdY: stateGame.birdBaseY,
+		gapTop: geometry.gapTop,
+		gapBottom: geometry.gapBottom,
+		pipeLeft: geometry.left,
+		pipeRight: geometry.right,
+		overlapX: true,
+		valid: true,
+	});
+
+	const recordPipeContact = (hit: CrashHit, geometry: CrashPipeGeometry) => {
+		stateGame.crashContact = buildPipeContact(hit, geometry);
+		stateGame.crashValidContact = true;
+		stateGame.crashPipeIndex = stateGame.pipesPassed;
+	};
+
+	const recordGroundContact = () => {
+		stateGame.crashContact = {
+			type: 'ground',
+			birdY: GROUND_Y,
+			groundY: GROUND_Y,
+			valid: true,
+		};
+		stateGame.crashValidContact = true;
+		stateGame.crashPipeIndex = stateGame.pipesPassed;
+	};
+
+	const setCrashPlan = (plan: CrashPlan) => {
+		crashModeLocal = plan;
+		stateGame.crashPlan = plan;
+		stateGame.crashMode = plan;
+
+		const geometry = getCrashPipeGeometry();
+		if (plan === 'ground' || !geometry) {
+			stateGame.crashDirection = 1;
+			stateGame.crashTargetY = GROUND_Y;
+			if (stateGame.crashStartTime === 0) stateGame.crashStartTime = Date.now();
+			return;
+		}
+
+		let direction: -1 | 1;
+		if (plan === 'topEdge') {
+			direction = -1;
+		} else if (plan === 'bottomEdge') {
+			direction = 1;
+		} else {
+			const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
+			const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
+			if (birdTop <= geometry.gapTop) direction = -1;
+			else if (birdBottom >= geometry.gapBottom) direction = 1;
+			else direction = stateGame.birdBaseY <= geometry.gapY ? -1 : 1;
+		}
+
+		setCrashDirection(direction, getFlapPressure());
+		if (stateGame.crashStartTime === 0) stateGame.crashStartTime = Date.now();
+	};
+
+	const steerLateGapPassToGround = (progress: number) => {
 		const geometry = getCrashPipeGeometry();
 		if (!geometry) return false;
 
 		const birdLeft = BIRD_X - BIRD_RADIUS;
 		const birdRight = BIRD_X + BIRD_RADIUS;
 		const overlapX = birdRight >= geometry.left && birdLeft <= geometry.right;
-		if (!overlapX) return false;
+		const passedPipe = geometry.right < birdLeft - 8;
 
-		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
-		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
-		const stillInsideGap = birdTop > geometry.gapTop && birdBottom < geometry.gapBottom;
-		if (!stillInsideGap) return false;
-
-		// Force impact at latest while pipe is still visually intersecting bird zone.
-		const nearTrailingExit =
-			geometry.right <= birdLeft + 6 && geometry.right >= birdLeft - 24;
-		if (progress > 0.88 || nearTrailingExit) {
-			triggerCrash('forced');
+		if ((overlapX || passedPipe) && isBirdFullyInsideGap(geometry) && progress > 0.82) {
+			setCrashPlan('ground');
 			return true;
 		}
 		return false;
 	};
 
+	const isFirstPipeCrashApproach = () =>
+		stateGame.pipesPassed === 0 &&
+		stateGame.crashTargetY !== null &&
+		stateGame.pipes.length > 0;
+
+	const hasFirstCrashPipeReachedBird = () => {
+		const geometry = getCrashPipeGeometry();
+		if (!geometry) return true;
+		return geometry.left <= BIRD_X + BIRD_RADIUS;
+	};
+
+	const keepFirstPipeApproachAirborne = () => {
+		if (!isFirstPipeCrashApproach() || hasFirstCrashPipeReachedBird()) return;
+		const floorY = GROUND_Y - FIRST_PIPE_CRASH_FLOOR_MARGIN;
+		if (stateGame.birdBaseY <= floorY) return;
+		stateGame.birdBaseY = floorY;
+		stateGame.birdY = floorY;
+		if (velocityY > 0) velocityY = Math.min(-120, velocityY * -0.25);
+	};
+
 	/**
-	 * Choose crash mode based on bird trajectory prediction.
+	 * Choose terminal crash plan based on current trajectory and recent input.
 	 * Called once when crashTargetY is first set.
 	 */
-	const chooseCrashMode = (): 'body' | 'ground' => {
+	const chooseCrashMode = (): CrashPlan => {
 		const geometry = getCrashPipeGeometry();
-		if (!geometry) return 'body';
+		if (!geometry) {
+			setCrashPlan('ground');
+			return 'ground';
+		}
 
 		const pressure = getFlapPressure();
 		const tEstimate = estimateTimeToPipeSec();
 		const timeToGround = estimateTimeToGroundSec(0.95);
+		const birdTop = stateGame.birdBaseY - BIRD_RADIUS;
+		const birdBottom = stateGame.birdBaseY + BIRD_RADIUS;
 
 		const groundCandidate =
-			pressure < 0.16 &&
-			stateGame.birdBaseY > CRASH_GROUND_Y_THRESHOLD &&
+			pressure < 0.12 &&
+			stateGame.birdBaseY > CRASH_GROUND_Y_THRESHOLD * 0.75 &&
 			velocityY > CRASH_GROUND_VELOCITY * 0.7 &&
 			timeToGround !== null &&
-			timeToGround < tEstimate * 0.95;
+			timeToGround < tEstimate * 1.05;
 
 		if (groundCandidate) {
-			stateGame.crashDirection = 1;
+			setCrashPlan('ground');
 			return 'ground';
 		}
 
-		// Direction based on bird position relative to unreachable gap
-		const birdY = stateGame.birdBaseY;
-		let direction: -1 | 1;
-		if (birdY < geometry.gapTop) {
-			direction = -1;
-		} else if (birdY > geometry.gapBottom) {
-			direction = 1;
-		} else if (velocityY < -200) {
-			direction = -1;
-		} else {
-			direction = 1;
+		if (birdTop <= geometry.gapTop || birdBottom >= geometry.gapBottom) {
+			setCrashPlan('pipe');
+			return 'pipe';
 		}
 
-		setCrashDirection(direction, 'body', pressure);
-		return 'body';
+		if (pressure > 0.62 || velocityY < -260) {
+			setCrashPlan('topEdge');
+			return 'topEdge';
+		}
+
+		const plan = stateGame.birdBaseY <= geometry.gapY ? 'topEdge' : 'bottomEdge';
+		setCrashPlan(plan);
+		return plan;
 	};
 
-	const triggerCrash = (hit: CrashHit | 'forced' = 'forced') => {
+	const triggerCrash = (hit: CrashHit) => {
 		// Cancel pending shield timeouts — prevent armor activating on dead bird
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 
-		// Position snap — bird visually hits the pipe wall
 		const geometry = getCrashPipeGeometry();
-		if (geometry) {
-			if (hit === 'top') {
-				stateGame.birdBaseY = Math.min(
-					stateGame.birdBaseY,
-					geometry.gapTop - BIRD_RADIUS + 1,
-				);
-			} else if (hit === 'bottom') {
-				stateGame.birdBaseY = Math.max(
-					stateGame.birdBaseY,
-					geometry.gapBottom + BIRD_RADIUS - 1,
-				);
-			} else if (stateGame.crashDirection !== 0) {
-				const pipeGap = stateGame.pipes[stateGame.pipesPassed]?.gap ?? PIPE_GAP;
-				const edgeY =
-					geometry.gapY + (pipeGap / 2 + BIRD_RADIUS + 2) * stateGame.crashDirection;
-				stateGame.birdBaseY = edgeY;
-			}
-			stateGame.birdY = stateGame.birdBaseY;
+		if (!geometry) {
+			setCrashPlan('ground');
+			return;
 		}
+
+		if (hit === 'top') {
+			stateGame.birdBaseY = Math.min(
+				stateGame.birdBaseY,
+				geometry.gapTop + BIRD_RADIUS - CRASH_EDGE_CONTACT_PAD,
+			);
+		} else {
+			stateGame.birdBaseY = Math.max(
+				stateGame.birdBaseY,
+				geometry.gapBottom - BIRD_RADIUS + CRASH_EDGE_CONTACT_PAD,
+			);
+		}
+		stateGame.birdY = stateGame.birdBaseY;
+		recordPipeContact(hit, geometry);
 
 		// Shield absorbs — crash visually, then recover
 		if ((shieldAvailable || armored) && !crashed) {
@@ -547,6 +630,7 @@
 		// Snap to ground
 		stateGame.birdBaseY = GROUND_Y;
 		stateGame.birdY = GROUND_Y;
+		recordGroundContact();
 
 		// Cancel pending shield timeouts — prevent armor activating on dead bird
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
@@ -670,7 +754,7 @@
 		const tick = (ts: number) => {
 			if (!autopilotActive) return;
 			// Pause physics during bonus overlay
-			if (stateGame.bonus.phase !== 'hidden') {
+			if (stateGame.bonus.phase !== 'hidden' || stateGame.worldPaused) {
 				lastTs = 0;
 				rafId = requestAnimationFrame(tick);
 				return;
@@ -692,14 +776,21 @@
 			if (stateGame.crashTargetY !== null && !crashModeChosen) {
 				crashModeLocal = chooseCrashMode();
 				crashModeChosen = true;
-				stateGame.crashMode = crashModeLocal;
+			}
+			if (stateGame.crashPlan && stateGame.crashPlan !== crashModeLocal) {
+				setCrashPlan(stateGame.crashPlan);
+				crashModeChosen = true;
 			}
 
 			// --- Phase C: Pre-crash physics (varies by mode) ---
-			if (crashModeLocal === 'body') {
-				tickBodyMode(dt, ts);
+			if (
+				crashModeLocal === 'pipe' ||
+				crashModeLocal === 'topEdge' ||
+				crashModeLocal === 'bottomEdge'
+			) {
+				tickPipeCrashMode(dt);
 			} else if (crashModeLocal === 'ground') {
-				tickGroundMode(dt, ts);
+				tickGroundMode(dt);
 			} else {
 				tickNormal(dt, ts);
 			}
@@ -773,27 +864,46 @@
 	};
 
 	// ─────────────────────────────────────────────
-	// Body mode: bird tries to reach unreachable gap
-	// Weakened autopilot + physics = bird can't make it → natural crash
+	// Pipe terminal plan: preserve visible input, then commit to a real pipe edge
+	// or fall through into a ground crash if the bird passes cleanly through the gap.
 	// ─────────────────────────────────────────────
-	const tickBodyMode = (dt: number, _ts: number) => {
+	const tickPipeCrashMode = (dt: number) => {
 		const progress = getCrashProgress();
+		const geometry = getCrashPipeGeometry();
+		if (!geometry) {
+			setCrashPlan('ground');
+			tickGroundMode(dt);
+			return;
+		}
 
-		// Autopilot fades: 0.55 → 0.2 — bird "tries" but gradually loses control
-		const autopilot = Math.max(0.2, 0.55 - progress * 0.35);
+		const pressure = getFlapPressure();
+		if (progress < 0.68 && pressure > 0.68 && crashModeLocal !== 'topEdge') {
+			setCrashPlan('topEdge');
+		}
 
-		// Gravity cancel degrades — gravity increasingly dominates
-		const gravCancelFade = progress * 0.6;
-		const effectiveGravCancel = BIRD_GRAV_CANCEL * (1 - gravCancelFade);
-		const gravFraction = 1 - autopilot * effectiveGravCancel;
+		const planTarget = stateGame.crashTargetY ?? getTargetY();
+		const gapTarget = getTargetY();
+		const commit = clamp((progress - 0.26) / 0.58, 0, 1);
+		const targetY = gapTarget + (planTarget - gapTarget) * commit;
+		const error = targetY - stateGame.birdBaseY;
+
+		const autopilot = 0.24 + commit * 0.52;
+		const gravCancel =
+			crashModeLocal === 'topEdge'
+				? BIRD_GRAV_CANCEL * (0.7 - commit * 0.2)
+				: BIRD_GRAV_CANCEL * (0.34 - commit * 0.16);
+		const gravFraction = 1 - autopilot * Math.max(0.04, gravCancel);
 		velocityY += BIRD_GRAVITY * gravFraction * dt;
 
-		// Spring toward gap target (fading) — bird appears to try reaching the gap
-		const gapTarget = getTargetY();
-		const error = gapTarget - stateGame.birdBaseY;
-		const springFade = Math.max(0, 1 - progress * 1.5);
-		velocityY += error * BIRD_SPRING_K * autopilot * springFade * dt;
-		velocityY *= 1 - BIRD_DAMPING_K * autopilot * 0.62 * dt;
+		const springScale = crashModeLocal === 'topEdge' ? 1.08 : 0.86;
+		velocityY += error * BIRD_SPRING_K * autopilot * springScale * dt;
+		velocityY *= 1 - BIRD_DAMPING_K * autopilot * 0.78 * dt;
+
+		if (commit > 0.55) {
+			const softPull = Math.min(0.08, (commit - 0.55) * 0.13);
+			stateGame.birdBaseY += (planTarget - stateGame.birdBaseY) * softPull;
+			velocityY += (planTarget - stateGame.birdBaseY) * 2.8 * dt;
+		}
 
 		velocityY = clamp(velocityY, -BIRD_MAX_VELOCITY, BIRD_MAX_VELOCITY);
 		stateGame.birdBaseY += velocityY * dt;
@@ -804,11 +914,7 @@
 
 		stateGame.birdY = stateGame.birdBaseY;
 
-		// Ground collision — bird hit the ground before reaching the pipe
-		if (!crashed && stateGame.birdBaseY >= GROUND_Y) {
-			triggerGroundCrash();
-			return;
-		}
+		keepFirstPipeApproachAirborne();
 
 		// Collision detection
 		const hit = checkCrashCollision();
@@ -816,7 +922,18 @@
 			triggerCrash(hit);
 			return;
 		}
-		if (!crashed && forceLatePipeCollision(progress)) {
+		if (!crashed && steerLateGapPassToGround(progress)) {
+			return;
+		}
+
+		// Ground collision — never let first-pipe terminal rounds die before
+		// the first pipe actually reaches the bird.
+		if (
+			!crashed &&
+			stateGame.birdBaseY >= GROUND_Y &&
+			(!isFirstPipeCrashApproach() || hasFirstCrashPipeReachedBird())
+		) {
+			triggerGroundCrash();
 			return;
 		}
 
@@ -832,7 +949,7 @@
 	// Ground mode: bird falls to ground (player can
 	// weakly flap but can't save)
 	// ─────────────────────────────────────────────
-	const tickGroundMode = (dt: number, _ts: number) => {
+	const tickGroundMode = (dt: number) => {
 		// Almost no autopilot — bird is "exhausted"
 		const autopilot = 0.15;
 		const effectiveGravCancel = 0.05; // nearly no gravity compensation
@@ -862,7 +979,7 @@
 			triggerCrash(hit);
 			return;
 		}
-		if (!crashed && forceLatePipeCollision(getCrashProgress())) {
+		if (!crashed && steerLateGapPassToGround(getCrashProgress())) {
 			return;
 		}
 
@@ -886,15 +1003,28 @@
 		if (crashModeLocal === 'ground') {
 			// Weakened flaps — bird is exhausted (×0.4)
 			if (velocityY > 0) velocityY *= 0.4;
-			velocityY += BIRD_FLAP_IMPULSE * 0.4;
+			velocityY += BIRD_FLAP_IMPULSE * 0.36;
 			rotation = -0.4;
 			return;
 		}
 
-		if (crashModeLocal === 'body') {
-			// Full-strength flaps — bird genuinely tries to reach the unreachable gap
+		if (
+			crashModeLocal === 'pipe' ||
+			crashModeLocal === 'topEdge' ||
+			crashModeLocal === 'bottomEdge'
+		) {
+			const progress = getCrashProgress();
+			const upwardPlan =
+				crashModeLocal === 'topEdge' ||
+				(crashModeLocal === 'pipe' && stateGame.crashDirection === -1);
+			const terminalBudget = upwardPlan
+				? clamp(0.92 - progress * 0.12 + pressure * 0.16, 0.62, 1.08)
+				: clamp(0.58 - progress * 0.24 + pressure * 0.12, 0.28, 0.72);
+			if (progress < 0.68 && pressure > 0.68 && crashModeLocal !== 'topEdge') {
+				setCrashPlan('topEdge');
+			}
 			if (velocityY > 0) velocityY *= 0.4;
-			velocityY += BIRD_FLAP_IMPULSE;
+			velocityY += BIRD_FLAP_IMPULSE * terminalBudget;
 			rotation = -0.6;
 			return;
 		}
@@ -919,20 +1049,19 @@
 		birdFlap: () => animateFlap(),
 		birdCrash: () => {
 			if (crashed) return;
-			// Cancel pending shield timeouts — prevent armor activating on dead bird
-			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
-			// Shield absorbs external crash signal (safety fallback)
-			if (shieldAvailable || armored) {
-				shieldCrashAndRecover();
+			const hit = checkCrashCollision();
+			if (hit) {
+				triggerCrash(hit);
 				return;
 			}
-			crashed = true;
-			autopilotActive = false;
-			stateGame.crashed = true;
-			if (!postCrashActive) {
-				postCrashActive = true;
-				startPostCrashFall();
+			if (stateGame.birdBaseY >= GROUND_Y) {
+				triggerGroundCrash();
+				return;
 			}
+			setCrashPlan('ground');
+			crashModeChosen = true;
+			// Cancel pending shield timeouts — prevent armor activating on dead bird
+			if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 		},
 		fruitCollected: (event) => {
 			if (event.fruit === 'shield') {
@@ -974,6 +1103,10 @@
 			stateGame.crashStartTime = 0;
 			stateGame.crashDirection = 0;
 			stateGame.crashMode = null;
+			stateGame.crashPlan = null;
+			stateGame.crashContact = null;
+			stateGame.crashValidContact = false;
+			stateGame.crashPipeIndex = -1;
 			velocityY = 0;
 			lastFlapTime = 0;
 			lastAutoFlapTime = 0;
@@ -998,6 +1131,10 @@
 			animTimer = 0;
 			currentFrame = 0;
 			stateGame.crashMode = null;
+			stateGame.crashPlan = null;
+			stateGame.crashContact = null;
+			stateGame.crashValidContact = false;
+			stateGame.crashPipeIndex = -1;
 			rotation = 0;
 			velocityY = 0;
 			lastFlapTime = 0;

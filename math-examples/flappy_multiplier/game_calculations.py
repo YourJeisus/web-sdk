@@ -1,10 +1,10 @@
 """
 Flappy Multiplier Calculations
-Deterministic helpers for pipe/fruit/bonus generation
+Deterministic helpers for payout-book driven event generation.
 """
 
 import random
-from typing import List
+from typing import List, Optional
 from game_config import config
 
 
@@ -19,12 +19,8 @@ def select_pipe_count(mode: str) -> int:
 
 def sample_pipe_multipliers(pipe_count: int, mode: str) -> List[int]:
     factors = list(config.mode_configs[mode]["pipe_factors"])
-    random_range = config.mode_configs[mode].get("pipe_random_range")
     while len(factors) < pipe_count:
-        if random_range:
-            factors.append(random.randint(random_range[0], random_range[1]))
-        else:
-            factors.append(factors[-1])
+        factors.append(factors[-1])
     return factors[:pipe_count]
 
 
@@ -52,8 +48,31 @@ def sample_decor_fruit_name(mode: str) -> str:
     return random.choices(names, weights=weights, k=1)[0]
 
 
-def sample_bonus_prizes(mode: str, count: int = 3) -> List[int]:
-    prize_pool = config.bonus_prize_pool.get(mode, [50, 100, 150])
-    return random.choices(prize_pool, k=count)
+def sample_star_card(mode: str, max_value: Optional[int] = None) -> int:
+    deck = config.star_decks[mode]
+    if max_value is not None:
+        filtered = [(value, weight) for value, weight in deck if value <= max_value]
+        if filtered:
+            deck = filtered
+    values = [value for value, _ in deck]
+    weights = [weight for _, weight in deck]
+    return random.choices(values, weights=weights, k=1)[0]
 
 
+def sample_star_cards(mode: str, selected_value: int, count: int = 3) -> tuple[List[int], int]:
+    """Return a committed three-card set and selected index.
+
+    The selected value is inserted once, then decoys are sampled from the same
+    deck. The frontend treats this as a reveal, not as fake player-influenced
+    randomness.
+    """
+    cards = [selected_value]
+    while len(cards) < count:
+        decoy = sample_star_card(mode)
+        if len(cards) == count - 1 and all(card == selected_value for card in cards) and decoy == selected_value:
+            alternatives = [value for value, _ in config.star_decks[mode] if value != selected_value]
+            if alternatives:
+                decoy = random.choice(alternatives)
+        cards.append(decoy)
+    random.shuffle(cards)
+    return cards, cards.index(selected_value)

@@ -9,8 +9,9 @@ import { stateLayout, stateLayoutDerived } from './stateLayout';
 import { stateApp } from './stateApp';
 
 import { stateBet, stateSound } from 'state-shared';
+import { bookEventAmountToNormalisedAmount } from 'utils-shared/amount';
 import { stateModal } from 'state-shared';
-import { BIRD_X } from './constants';
+import { BIRD_RADIUS, BIRD_X, GROUND_Y, PIPE_WIDTH } from './constants';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { i18nDerived } from '../i18n/i18nDerived';
 
@@ -59,6 +60,23 @@ export const setContext = () => {
 
 		(window as any).render_game_to_text = () => {
 			const board = stateGameDerived.boardLayout();
+			const pipeSpacing = stateGameDerived.pipeSpacing();
+			const crashPipe = stateGame.pipes[stateGame.pipesPassed] ?? null;
+			const crashPipeX = crashPipe
+				? stateGame.activePipeX + crashPipe.index * pipeSpacing
+				: null;
+			const crashPipeGeometry = crashPipe && crashPipeX !== null
+				? {
+						index: crashPipe.index,
+						x: crashPipeX,
+						left: crashPipeX - PIPE_WIDTH / 2,
+						right: crashPipeX + PIPE_WIDTH / 2,
+						gapY: crashPipe.gapY,
+						gapTop: crashPipe.gapY - crashPipe.gap / 2,
+						gapBottom: crashPipe.gapY + crashPipe.gap / 2,
+						gap: crashPipe.gap,
+					}
+				: null;
 			const ui = (window as any).__flappyUi ?? null;
 			return JSON.stringify({
 				coords: { origin: 'center', x: 'right', y: 'down' },
@@ -72,18 +90,23 @@ export const setContext = () => {
 				activeBetModeKey: stateBet.activeBetModeKey,
 				speedProfile: stateGame.speedProfile,
 				turbo: stateBet.isTurbo,
-				winAmount: stateBet.winBookEventAmount / 100,
+				winAmount: bookEventAmountToNormalisedAmount(stateBet.winBookEventAmount),
+				winMultiplier: stateBet.winBookEventAmount / 100,
 				sound: {
 					master: stateSound.volumeValueMaster,
 					music: stateSound.volumeValueMusic,
 					effects: stateSound.volumeValueSoundEffect,
 					muted: stateSound.volumeValueMaster === 0,
 				},
-				round: {
-					isActive: stateGame.isRoundActive,
-					crashed: stateGame.crashed,
-					pipeIndex: stateGame.currentPipeIndex,
-					totalPipes: stateGame.pipeCount,
+					round: {
+						isActive: stateGame.isRoundActive,
+						crashed: stateGame.crashed,
+						crashPlan: stateGame.crashPlan,
+						crashContact: stateGame.crashContact,
+						validContact: stateGame.crashValidContact,
+						crashPipeIndex: stateGame.crashPipeIndex,
+						pipeIndex: stateGame.currentPipeIndex,
+						totalPipes: stateGame.pipeCount,
 					multiplier: stateGame.currentMultiplier / 100,
 					fruit: {
 						collected: stateGame.fruitCollected,
@@ -95,11 +118,14 @@ export const setContext = () => {
 						prizes: stateGame.bonus.prizes,
 						pickedIndex: stateGame.bonus.pickedIndex,
 						value: stateGame.bonus.value,
+						playerPick: stateGame.bonus.playerPick,
+						continueRequested: stateGame.bonus.continueRequested,
 					},
 				},
 				bird: {
 					x: BIRD_X,
 					y: stateGame.birdY,
+					radius: BIRD_RADIUS,
 				},
 				shield: {
 					available: stateGame.shieldAvailable,
@@ -110,6 +136,11 @@ export const setContext = () => {
 				pipe: {
 					activeX: stateGame.activePipeX,
 					count: stateGame.pipeCount,
+					spacing: pipeSpacing,
+					crash: crashPipeGeometry,
+				},
+				ground: {
+					y: GROUND_Y,
 				},
 				ui,
 				modal: stateModal.modal,

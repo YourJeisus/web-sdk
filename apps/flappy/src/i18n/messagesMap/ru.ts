@@ -25,8 +25,8 @@ export default {
 	YOU_WON: 'ВЫ ВЫИГРАЛИ',
 	// Bonus
 	BONUS: 'БОНУС!',
-	PICK_A_CARD: 'ВЫБЕРИ КАРТУ',
-	YOUR_PICK: 'ТВОЙ ВЫБОР',
+	PICK_A_CARD: 'ОТКРЫТЬ БОНУС',
+	YOUR_PICK: 'БОНУС ОТКРЫТ',
 	TAP_TO_CONTINUE: 'НАЖМИ ДЛЯ ПРОДОЛЖЕНИЯ',
 	BONUS_LABEL: 'БОНУС',
 	// UI Controls

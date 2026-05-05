@@ -123,6 +123,47 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Consider a later performance pass for the large client bundle warning (`_app/immutable/bundle.*.js` > 500 kB after minification).
 - Decide whether to relax or update the repo-wide Node engine floor (`>=22.16.0`) if 22.12.x should remain supported locally.
 
+## 2026-05-04 (terminal crash autopilot pass)
+- Started replacing invisible-air terminal deaths with explicit `crashPlan` / `crashContact` state.
+- Added crash diagnostics to `render_game_to_text`: terminal plan, validated contact, crash pipe geometry, bird radius, and ground Y.
+- Removed final/shield crash reliance on moving or shrinking the visual crash pipe gap; book handlers now wait for a valid pipe/ground contact and request a ground fallback instead of forcing `birdCrash` in the gap.
+- Added `pnpm --filter flappy qa:terminal-crash` covering CRASH/PARTIAL with no input, spam Space, held Space, and random Space bursts across desktop, popout, and small mobile.
+- Validation: lint/build/smoke passed; terminal-crash QA passed 24/24 with valid pipe contacts only; web-game client capture saved under `output/web-game-terminal-crash-client-pass`.
+
+## 2026-05-04 (payout-book math update)
+- Replaced Flappy math source with payout-book-first generation:
+  - base mode payout tables now enumerate the supplied 97.00% RTP distributions,
+  - pipe factors/caps updated to Easy 75x, Medium 500x, Hard 5000x, Expert 50000x,
+  - generated lookup CSV weights now carry exact payout-book probabilities.
+- Split paid features into separate books/config:
+  - shield uses `shieldActivated` + `shieldUsed` events, min pre/post pipe constraints, and 96.5% feature RTP pricing,
+  - star uses server-side deck tables and feature lookup outcomes at ~96.5% RTP after total cost multipliers.
+- Removed shield/star from ordinary fruit RNG; shield no longer increments fruit multiplier state as an x1.00 fruit.
+- Updated frontend event types/handlers for `shieldActivated` and `shieldUsed`.
+- Changed Star card UI from fake “pick affects outcome” swapping to a server-side reveal animation; copy now says open/reveal bonus.
+- Regenerated math books, compressed books, lookup tables, publish files, configs, and demo books from the new generator.
+
+### Validation runs
+- `python3 math-examples/flappy_multiplier/run.py` — passes; base modes report 97.00% RTP, shield/star feature modes report ~96.3–96.9% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 medium` — exact lookup RTP 97.00%.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 expert_star` — exact lookup RTP 96.87%.
+- `python3 math-examples/flappy_multiplier/game_executables.py validate 1` — passes.
+
+## 2026-05-04 (star fall pacing)
+- Removed the Star-specific `worldPaused` behavior: Star collection no longer freezes bird/pipe movement while the visual falls.
+- Added a `fruitIncoming` emitter event so Star can be visually released ahead of the math `fruitCollected` event, keeping the same 650ms collected-fruit fall speed while landing on the moving bird.
+- `fruitCollected` now waits for a pre-released Star to arrive before showing the bonus card overlay, preventing the overlay from cutting off the Star hit.
+- Added a fallback lane guard so non-pre-released Star drops do not start while a pipe center is too close to the bird lane.
+- Guarded scheduled Star releases by `roundStartTime` so a delayed visual release from a previous round cannot leak into the next round.
+- Synced the updated built frontend to `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`.
+
+### Validation runs
+- `pnpm --filter flappy lint` — passes.
+- `pnpm --filter flappy build` — passes; existing Vite large bundle warning remains.
+- `pnpm --filter flappy smoke:demo` — passes (the concurrent preview restart reported a port-in-use message, but smoke completed successfully against the running preview).
+- Web-game client run: `output/web-game-star-drop-window/shot-0.png` confirmed the bonus overlay appears after Star arrival and no console errors were written.
+- Direct Playwright capture: `output/playwright-star-realtime/shot-00..02.png`; observed Star falling at normal speed while pipes continue moving (`activePipeX` changed from about -3991 to -5195 before bonus overlay).
+
 ## 2026-03-10 (bottom bar composition pass)
 - Rebuilt the bottom HUD into a centered composition:
   - desktop/tablet: `Turbo | - | Bet | + | Auto`,
@@ -767,3 +808,394 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
   - `output/playwright/flappy-start-flow-2026-05-03-v2/mobile-port-idle-one-pipe.png`
   - `output/playwright/flappy-start-flow-2026-05-03-v2/mobile-port-after-demo-play-90ms.png`
 - `pnpm --filter flappy smoke:demo` - passes.
+
+## 2026-05-04 (Synchronized round start)
+- Fixed the idle -> play start timing so ground and pipes start moving together:
+  - `onNewGameStart` no longer marks the round active before the book `roundStart` event,
+  - pipe construction now happens only from `roundStart`, not during the pending play request,
+  - preloaded/pending pipe arrays are not rendered until `pipeCount > 0`,
+  - the first pipe is not crash-gap-repositioned, preventing a vertical jump on immediate-crash books.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Manual Playwright start-sync screenshots checked:
+  - `output/playwright/flappy-start-sync-2026-05-04/popout-l-crash-idle.png`
+  - `output/playwright/flappy-start-sync-2026-05-04/popout-l-crash-after-35ms.png`
+  - `output/playwright/flappy-start-sync-2026-05-04/mobile-port-crash-idle.png`
+  - `output/playwright/flappy-start-sync-2026-05-04/mobile-port-crash-after-35ms.png`
+
+## 2026-05-04 (Play Again starts next round)
+- Changed the result overlay primary action:
+  - `HOME` still hides the result and returns to standalone,
+  - `RETRY` / `PLAY AGAIN` now hides the result, waits until the game actor is idle, and sends a fresh `BET`,
+  - replay mode still uses `REPLAY EVENT`.
+- Added stable test ids for the result buttons:
+  - `result-home`
+  - `result-play-again`
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted Playwright run with `/wallet/play` interception:
+  - clicked demo crash result `RETRY`,
+  - verified exactly 1 play request,
+  - verified `round.isActive === true` and `totalPipes === 6`.
+- Manual screenshots checked:
+  - `output/playwright/flappy-play-again-2026-05-04/result-before-play-again.png`
+  - `output/playwright/flappy-play-again-2026-05-04/after-play-again-active.png`
+
+## 2026-05-04 (Portrait standalone pipe visibility)
+- Moved the standalone/first-game pipe inward on portrait layouts by deriving `firstPipeStartX()` from the actual visible field edge instead of a fixed `GAME_WIDTH` offset.
+- Because `roundStart` uses the same `firstPipeStartX()`, standalone -> play remains synchronized and the first pipe does not jump back to the edge when the round starts.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Manual Playwright portrait screenshots checked:
+  - `output/playwright/flappy-portrait-standalone-pipe-2026-05-04/mobile-s-idle.png`
+  - `output/playwright/flappy-portrait-standalone-pipe-2026-05-04/mobile-s-after-start-80ms.png`
+  - `output/playwright/flappy-portrait-standalone-pipe-2026-05-04/mobile-m-idle.png`
+  - `output/playwright/flappy-portrait-standalone-pipe-2026-05-04/mobile-m-after-start-80ms.png`
+
+## 2026-05-04 (Play Again first-pipe crash pacing)
+- Fixed immediate first-pipe crash pacing after `RETRY` / `PLAY AGAIN`:
+  - portrait first-pipe approach now uses a slower initial scroll multiplier,
+  - first-pipe terminal rounds keep the bird airborne until the pipe reaches the collision zone,
+  - the round still crashes at the first pipe, but no longer dies on the ground before reaching it.
+- Kept the portrait standalone pipe visible while moving it far enough right to give the first approach room.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted Playwright run with `/wallet/play` interception:
+  - verified 2 play requests after initial play + `RETRY`,
+  - verified `round.isActive === true` and `round.crashed === false` at 400ms and 1100ms after `RETRY`,
+  - verified the crash happens at the first pipe by ~1600ms instead of instantly on the ground.
+- Manual screenshots checked:
+  - `output/playwright/flappy-play-again-first-crash-2026-05-04/00-standalone.png`
+  - `output/playwright/flappy-play-again-first-crash-2026-05-04/02-after-retry-400ms.png`
+  - `output/playwright/flappy-play-again-first-crash-2026-05-04/03-after-retry-1100ms.png`
+  - `output/playwright/flappy-play-again-first-crash-2026-05-04/04-after-retry-1600ms.png`
+
+## 2026-05-04 (Shield recovery pipe gap smoothing)
+- Fixed the visible pipe-height jump during shield recovery:
+  - shield crash pipe gap now restores to its normal reachable gap with a short eased interpolation,
+  - the restore happens while shield recovery lift is playing, so the pipe no longer snaps vertically,
+  - the round still continues after shield recovery and the next pipe event remains deterministic.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted Playwright shield-book run with `/wallet/play` and `/wallet/end-round` interception:
+  - verified shield recovery starts,
+  - verified the round remains active and not crashed after recovery,
+  - verified no console errors.
+- Manual screenshots checked:
+  - `output/playwright/flappy-shield-gap-restore-2026-05-04/02-recovery-start.png`
+  - `output/playwright/flappy-shield-gap-restore-2026-05-04/03-recovery-220ms.png`
+  - `output/playwright/flappy-shield-gap-restore-2026-05-04/04-recovery-520ms.png`
+  - `output/playwright/flappy-shield-gap-restore-2026-05-04/05-recovery-970ms.png`
+  - `output/playwright/flappy-shield-gap-restore-2026-05-04/06-recovery-complete.png`
+
+## 2026-05-04 (Bonus buy cards and confirmation UI)
+- Restyled the side buy-bonus cards and shared buy-bonus popup in Flappy style:
+  - purple/gold card surface instead of the old dark/gray mixed card,
+  - larger title, description, price, and cost-breakdown typography,
+  - cost breakdown now renders as short chips (`BET`, multiplier, `REAL COST`) for readability on portrait screens,
+  - buy and confirm buttons use the same orange/gold Flappy treatment.
+- Fixed portrait buy-bonus popup layout so the card and bet stepper stay inside one centered modal panel.
+- Added stable selectors for targeted visual checks:
+  - `bonus-buy-star`
+  - `bonus-buy-shield`
+  - `buy-bonus-*`
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted Playwright buy-bonus UI run:
+  - checked `320x568`, `390x844`, and `1200x675`,
+  - opened side buy-bonus card, buy popup, and confirm popup,
+  - verified no console/page/request errors.
+- Manual screenshots checked:
+  - `output/playwright/flappy-bonus-buy-ui-2026-05-04/mobile-s-buy-popup.png`
+  - `output/playwright/flappy-bonus-buy-ui-2026-05-04/mobile-m-buy-popup.png`
+  - `output/playwright/flappy-bonus-buy-ui-2026-05-04/desktop-buy-popup.png`
+  - `output/playwright/flappy-bonus-buy-ui-2026-05-04/mobile-s-confirm-popup.png`
+
+## 2026-05-04 (Bonus pick manual continue)
+- Changed the star bonus pick flow so the game does not continue automatically after a card is selected:
+  - selected card reveals the prize,
+  - all cards reveal after the short card animation,
+  - `Tap to continue` appears only after reveal is ready,
+  - the selected card gets a glow pulse while waiting,
+  - book-event processing resumes only after the player taps continue.
+- Kept replay support deterministic by auto-picking and auto-continuing only in replay mode.
+- Added bonus continuation state to `render_game_to_text()` so tests can verify the pause:
+  - `round.bonus.playerPick`
+  - `round.bonus.continueRequested`
+  - `ui.bonus.revealReady`
+- Adjusted the pulse CSS so clickable controls do not animate their bounding boxes; Playwright and real clicks remain stable.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes.
+- `pnpm --filter flappy build` - passes with the existing Node engine warning and large client bundle warning.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Targeted Playwright bonus-pick run:
+  - clicked demo `BIG WIN`,
+  - verified bonus enters `picking`,
+  - clicked a card with a normal browser click,
+  - verified `reveal` stays active for 1.5s without auto-continuing,
+  - verified visible `Tap to continue`,
+  - clicked `Tap to continue` and verified bonus hides and the round resumes.
+- Manual screenshots checked:
+  - `output/playwright/flappy-bonus-manual-continue-2026-05-04/01-picking.png`
+  - `output/playwright/flappy-bonus-manual-continue-2026-05-04/02-reveal-ready.png`
+  - `output/playwright/flappy-bonus-manual-continue-2026-05-04/03-after-continue.png`
+
+## 2026-05-04 (Star buy pacing + multiplier display)
+- Math generator now reserves the first passed pipe for guaranteed `*_star` buy modes; the star/bonus sequence no longer resolves before gameplay starts, and each generated Star buy book has at least one pipe before the star.
+- CSV lookup generation now uses LF line endings, avoiding `git diff --check` trailing-whitespace noise from CRLF rows.
+- Regenerated production math publish files in `math-examples/flappy_multiplier/library/publish_files` and synced them to `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/math`.
+- Pipe labels now show cumulative pipe-only payout after that pipe, and the pipe-passed floating label uses the same cumulative value as the HUD/WIN multiplier.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- Star buy generated-book scan found 0 bad books across `easy_star`, `medium_star`, `hard_star`, and `expert_star`.
+- `python run.py --production` - all 12 modes OK at target 96% RTP ±0.5%.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Web-game Playwright capture checked:
+  - `output/web-game-multiplier-labels-2026-05-04/shot-0.png`
+  - `output/web-game-multiplier-labels-2026-05-04/shot-1.png`
+
+## 2026-05-04 (One-step bonus purchase confirmation)
+- Changed buy-bonus confirmation flow to a single confirmation:
+  - clicking the side bonus card opens the buy-bonus card with description and final real cost,
+  - the popup button now says `CONFIRM`,
+  - confirming immediately selects the buy mode and starts the purchase bet,
+  - the intermediate `buyBonusConfirm` modal is no longer opened by Flappy.
+- Removed the bet amount plus/minus stepper from the buy-bonus popup; stake is still shown in the cost breakdown, but it is adjusted only from the main bet controls.
+- Fixed the portrait buy-bonus scale calculation for single-card purchase popups so the visible card is not shrunk because of unrelated hidden mode rows.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Browser check on local production preview:
+  - opened Star buy card on desktop and portrait mobile,
+  - verified the buy popup has one card, description, final real cost, and no plus/minus stake buttons inside,
+  - clicked `CONFIRM` and verified the second confirmation popup does not appear.
+- Local preview confirmation reaches `Failed to fetch` after closing the buy popup, which is expected without a live Stake/RGS endpoint.
+
+## 2026-05-04 (Star visual before bonus cards)
+- Fixed the star collection visual sequence so the star still spawns even if the bird has already entered the crash state.
+- `fruitCollected star` now waits for the actual falling-star animation before allowing `bonusStart` to show the bonus card overlay.
+- Replaced the fixed star-only post-event delay with a short settle delay; the visual component now owns the animation wait.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes.
+- `git diff --check` - passes.
+- Web-game client capture:
+  - `output/web-game-star-visual-2026-05-04/base/shot-0.png`
+- Targeted Playwright star sequence:
+  - selected Star in demo fruit injection,
+  - started a turbo partial round,
+  - verified `bonus.active=false` while the star is falling,
+  - verified the bonus card overlay appears only after the star reaches the bird.
+- Manual screenshots checked:
+  - `output/playwright/flappy-star-fall-2026-05-04/star-falling.png`
+  - `output/playwright/flappy-star-fall-2026-05-04/star-near-bird.png`
+  - `output/playwright/flappy-star-fall-2026-05-04/bonus-visible.png`
+
+## 2026-05-04 (Star before planned crash)
+- Changed terminal Star buy sequencing so the bird does not enter the crash path before the star lands.
+- If the next terminal boundary has `fruitCollected star`, the crash target is deferred until after the star visual and bonus card flow complete.
+- Paused world scrolling and bird physics while the falling-star animation is running, keeping the current pipe section stable until the bonus overlay appears.
+- After the player taps `Tap to continue`, the round resumes from the same section and the planned crash can happen at the end of that section.
+- Exposed a demo-only `window.__flappyDemoPlayBook` hook for deterministic local browser validation; production game routes are unaffected.
+- Synced the rebuilt frontend into:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `git diff --check` - passes.
+- Web-game client capture:
+  - `output/web-game-star-before-crash-2026-05-04/final-basic/shot-0.png`
+- Targeted deterministic Playwright sequence:
+  - verified no crash before the star event,
+  - verified star appears before the bonus overlay,
+  - verified world pause while the star falls,
+  - verified bonus card flow waits for `Tap to continue`,
+  - verified crash starts only after the bonus flow completes,
+  - verified the result screen appears after the planned crash.
+- Manual screenshots checked:
+  - `output/playwright/flappy-star-before-crash-2026-05-04/02-star-start.png`
+  - `output/playwright/flappy-star-before-crash-2026-05-04/04-bonus-picking.png`
+  - `output/playwright/flappy-star-before-crash-2026-05-04/06-after-bonus-crash-approach.png`
+  - `output/playwright/flappy-star-before-crash-2026-05-04/07-result-after-crash.png`
+
+## 2026-05-04 (Star buy longer gameplay segment)
+- Tuned Star buy math so purchased Star rounds no longer resolve as "star then immediate death".
+- Star buy books now guarantee:
+  - at least 2 passed pipes before the guaranteed Star,
+  - at least 3 passed pipes after the Star before the terminal crash/end,
+  - no random Shield fruit inside `*_star` buy books.
+- Star buy total passed-pipe pacing:
+  - `easy_star`: exactly 5 passed pipes, Star after pipe 2, then 3 pipes after Star,
+  - `medium_star`, `hard_star`, `expert_star`: weighted 5/6/7 passed pipes with roughly 75% / 20% / 5% distribution.
+- Repriced Star buy modes from the new expected payout:
+  - `easy_star`: 5.99x,
+  - `medium_star`: 13.72x,
+  - `hard_star`: 34.15x,
+  - `expert_star`: 83.56x.
+- Updated frontend buy-bonus display costs in `apps/flappy/src/game/meta.ts`.
+- Regenerated production math publish files and synced them to:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/math`
+- Rebuilt frontend and synced it to:
+  - `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`
+
+### Validation runs
+- 100k expected-cost estimate for Star buy modes:
+  - `easy_star`: 5.99x,
+  - `medium_star`: 13.72x,
+  - `hard_star`: 34.15x,
+  - `expert_star`: 83.56x.
+- `python run.py --production` - all 12 modes OK at target 96% RTP ±0.5%:
+  - `easy` 96.43%, `medium` 96.14%, `hard` 95.65%, `expert` 95.93%,
+  - `easy_star` 95.98%, `medium_star` 96.01%, `hard_star` 95.99%, `expert_star` 96.00%,
+  - shield modes remain OK.
+- Star book structural scan across 400k Star buy books:
+  - `bad_before=0`,
+  - `bad_after=0`,
+  - `shield_events=0`.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright capture checked:
+  - `output/web-game-star-buy-pacing-2026-05-04/standalone/shot-0.png`
+- Playwright Space/play request still reaches local `Failed to fetch`, expected without live RGS in local preview.
+
+## 2026-05-04 (Product-exact payout books)
+- Fixed the payout mismatch between visible pipe/fruit/star multipliers and the final result:
+  - `endRound`, `setWin`, and `finalWin` now settle to `visible_payout_from_events(events)`,
+  - `run.py` rejects any generated book where visible multiplier events do not reproduce `payoutMultiplier`,
+  - `game_executables.py` validates product equality and cap bounds.
+- Changed published math generation from exact target payout rows to event-product books with optimized lookup weights:
+  - the supplied payout tables now shape volatility targets,
+  - published lookup tables select pre-generated product-exact event paths,
+  - no visible gold/star/path product is allowed to imply a payout above cap.
+- Added future-pipe cap awareness for fruits and star cards, including a fallback to a lower star card when the requested card would cap-truncate.
+- Updated pipe rendering so labels use `pipe.cumulative` from the actual book event when available, not a separate pipe-only frontend calculation.
+- Updated prototype paytable copy for fruit ranges and RTP.
+- Raised `easy_shield` total cost from `1.55x` to `1.56x`; at `1.55x`, the 96.5% feature target is mathematically unreachable because the minimum reproducible shield payout is `1.50x`.
+- Regenerated production books, compressed books, lookup tables, publish files, configs, and demo books.
+
+### Validation runs
+- `python3 math-examples/flappy_multiplier/run.py --production` - all 12 modes OK:
+  - base modes at `97.00%`,
+  - star/shield feature modes at `96.50%`.
+- Independent generated-book scan across all 1.2M books:
+  - 0 product mismatches,
+  - 0 cap violations,
+  - lookup RTP matches target for every mode.
+- `python3 math-examples/flappy_multiplier/game_executables.py validate 1` - passes.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 medium` - 97.00% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 expert_star` - 96.50% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 easy_shield` - 96.50% RTP.
+- `python3 -m py_compile ...` for modified math files - passes.
+- `pnpm --filter flappy lint` - passes with existing Node engine warning.
+- `pnpm --filter flappy build` - passes with existing Node engine and large bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes when run after build; an earlier parallel run failed because preview started before build output existed.
+- Web-game Playwright client checked:
+  - `output/web-game-product-exact-smoke/shot-0.png`
+  - `output/web-game-product-exact-smoke/shot-1.png`
+- `git diff --check` - passes.
+
+## 2026-05-04 (Next-pipe payout label)
+- Updated `PipeManager.svelte` so the nearest unpassed pipe label is calculated from the current live multiplier and that pipe's base factor.
+- This makes the next visible pipe label mean "payout after passing this pipe"; labels on already-passed pipes still show their historical cumulative payout and fade out.
+- Synced the rebuilt frontend to `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`.
+- Created `frontend-flappy-multiplier-next-pipe-payout-label-2026-05-04.zip`; math books were unchanged from the product-exact release.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright client checked:
+  - `output/web-game-next-pipe-payout-label/shot-0.png`
+  - `output/web-game-next-pipe-payout-label/shot-1.png`
+- `git diff --check` - passes.
+- SHA256:
+  - frontend zip: `c2da60124a583a33a20ed1b08a459c9330da0cd338698a82c97c27beada4862e`
+  - math zip: `3a778a89d5b0ee56024fe0fdee699809bb3040a6700d458fef618a04c1ee9c05`
+
+## 2026-05-04 (Pipe checkpoint labels + currency result)
+- Corrected the previous label interpretation: pipe labels now show pipe-only cumulative checkpoints, not live payout after fruits.
+- Removed `displayMult` from pipe state/layout so fruit effects cannot be baked into pipe labels.
+- Result panel now shows the final win as currency; the multiplier remains in the subtitle for auditability.
+- Top win chips now convert book event amounts through the wagered bet instead of rendering raw book amount as currency.
+- `render_game_to_text` now exposes both `winAmount` in currency and `winMultiplier`.
+- Synced the rebuilt frontend to `output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend`.
+- Created `frontend-flappy-multiplier-pipe-checkpoint-currency-result-2026-05-04.zip`; math books were unchanged.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright client checked:
+  - `output/web-game-pipe-only-currency-result/shot-0.png`
+  - `output/web-game-pipe-only-currency-result/shot-2.png`
+- `git diff --check` - passes.
+- SHA256:
+  - frontend zip: `7501ee84bcf46772f2393173d7a049451bd4a5548dd7a0faaa3a2eb9ad33f9fa`
+  - math zip: `3a778a89d5b0ee56024fe0fdee699809bb3040a6700d458fef618a04c1ee9c05`
+
+## 2026-05-05 (Standalone start-flow regression fix)
+- Found why the game appeared stuck on the `Flappy Multiplier / TAP TO PLAY` screen: root `/` without StakeEngine launch params still rendered the production `Authenticate` branch, which tried to fetch RGS with empty `rgs_url`, opened an error modal, and let the external DIJI loader/modal intercept clicks above `.loading-hit`.
+- Restored the intended boundary:
+  - production/replay launches with `sessionID`, `rgs_url`, or `replay=true` still use `Authenticate` and StakeEngine API calls,
+  - local no-session standalone skips `Authenticate`, skips the external route DIJI loader, starts from the click-to-play screen, and uses local demo books for the `FLAP` button.
+- Cross-checked the boundary against StakeEngine docs/code: their web SDK expects query-string values for RGS, and the request layer posts to `/wallet/authenticate`, `/wallet/play`, and `/wallet/end-round` using `sessionID`/`rgs_url`.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright start-flow checks:
+  - `output/start-flow-fixed/shot-4.png` shows the game scene after `.loading-hit`; `modal=null`.
+  - `output/start-flow-flap-fixed/shot-0.png` shows a standalone round started by `FLAP`; no `errors-*.json` files were produced.
+- Terminal crash QA after the start-flow fix:
+  - `output/playwright/terminal-crash-qa-after-start-fix/report.json`
+  - 24/24 valid terminal contacts: 9 bottom pipe, 15 top pipe.
+- `git diff --check -- apps/flappy/src/routes/+layout.svelte apps/flappy/src/components/FlappyPrototypeOverlay.svelte` - passes.

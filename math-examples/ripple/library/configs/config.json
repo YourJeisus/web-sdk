@@ -1,0 +1,11 @@
+{
+  "gameId": "ripple",
+  "betModes": [
+    {
+      "name": "base",
+      "cost": 1.0,
+      "maxWin": 5000,
+      "targetRtp": 0.96
+    }
+  ]
+}

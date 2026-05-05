@@ -2,10 +2,10 @@
 	import { Container, Sprite } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
-	import { BIRD_X, GAME_HEIGHT, GAME_WIDTH } from '../game/constants';
+	import { BIRD_X, GAME_HEIGHT, GAME_WIDTH, PIPE_WIDTH } from '../game/constants';
 	import BitmapNumber from './BitmapNumber.svelte';
 	import type { FruitType } from '../game/typesBookEvent';
-	import { seededFloat } from '../game/helpers';
+	import { delay, seededFloat } from '../game/helpers';
 
 	// ── FruitType → sprite asset key ─────────────────
 	const FRUIT_KEY: Record<FruitType, string> = {
@@ -49,11 +49,11 @@
 
 	// ── FruitType → display multiplier value (hundredths) ──
 	const FRUIT_VALUE: Record<FruitType, number> = {
-		apple: 115,
-		banana: 130,
-		cherry: 160,
-		strawberry: 200,
-		blueberry: 300,
+		apple: 105,
+		banana: 110,
+		cherry: 125,
+		strawberry: 150,
+		blueberry: 220,
 		golden_apple: 500,
 		shield: 100,
 		star: 100,
@@ -93,23 +93,36 @@
 		duration: number;
 	};
 
+	type PendingCollected = {
+		id: number;
+		fruit: FruitType;
+		value: number;
+		arrived: boolean;
+		arrival: Promise<void>;
+		resolveArrival: () => void;
+	};
+
 	const FALL_DURATION_COLLECTED = 650;
 	const FALL_DURATION_MISSED = 850;
 	const FALL_DURATION_DECOR = 1200;
 	const FLOAT_DURATION_COLLECTED = 1500;
 	const FLOAT_DURATION_MISSED = 1000;
 	const FLOAT_DURATION_PIPE = 1400;
+	const STAR_DROP_PIPE_CLEARANCE = PIPE_WIDTH * 0.55;
+	const STAR_DROP_WINDOW_TIMEOUT_MS = 900;
 
 	const FRUIT_SIZE = 110; // game units for collected/missed
 	const FRUIT_SIZE_DECOR = 78;
 
 	const context = getContext();
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
+	const pipeSpacing = $derived(context.stateGameDerived.pipeSpacing());
 
 	let fallingFruits = $state<FallingFruit[]>([]);
 	let floatLabels = $state<FloatLabel[]>([]);
 	let nextId = 0;
 	let animating = false;
+	let preReleasedStar: PendingCollected | null = null;
 
 	/** Short badge label for inline display: "x1.5", "x2" */
 	const badgeLabel = (value: number) => {
@@ -123,6 +136,26 @@
 		if (!animating) {
 			animating = true;
 			requestAnimationFrame(tick);
+		}
+	};
+
+	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
+
+	const isPipeInStarDropLane = () =>
+		stateGame.pipes.some((pipe) =>
+			Math.abs(pipeXForIndex(pipe.index) - BIRD_X) < STAR_DROP_PIPE_CLEARANCE,
+		);
+
+	const waitForStarDropWindow = async () => {
+		const started = Date.now();
+		while (
+			stateGame.isRoundActive
+			&& !stateGame.crashed
+			&& stateGame.bonus.phase === 'hidden'
+			&& isPipeInStarDropLane()
+			&& Date.now() - started < STAR_DROP_WINDOW_TIMEOUT_MS
+		) {
+			await delay(16);
 		}
 	};
 
@@ -148,6 +181,24 @@
 			},
 		];
 		ensureAnimating();
+		return id;
+	};
+
+	const preReleaseStar = (value: number) => {
+		if (preReleasedStar || stateGame.crashed) return;
+		let resolveArrival = () => {};
+		const arrival = new Promise<void>((resolve) => {
+			resolveArrival = resolve;
+		});
+		const id = spawnCollected('star', value);
+		preReleasedStar = {
+			id,
+			fruit: 'star',
+			value,
+			arrived: false,
+			arrival,
+			resolveArrival,
+		};
 	};
 
 	/** Missed fruit: falls straight down, offset to the side of the bird — full brightness */
@@ -258,6 +309,10 @@
 		// Spawn float labels for collected fruits that arrived
 		for (const f of completedCollected) {
 			spawnFloatLabel(f.value, 'collected', f.x, f.endY);
+			if (preReleasedStar?.id === f.id) {
+				preReleasedStar.arrived = true;
+				preReleasedStar.resolveArrival();
+			}
 		}
 
 		// Animate float labels
@@ -312,14 +367,32 @@
 	};
 
 	context.eventEmitter.subscribeOnMount({
+		roundStart: () => {
+			preReleasedStar = null;
+		},
 		pipePassed: (event) => {
 			if (stateGame.crashed) return;
-			spawnFloatLabel(event.baseMult, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
+			spawnFloatLabel(event.cumulative, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
 			ensureAnimating();
 		},
-		fruitCollected: (event) => {
-			if (stateGame.crashed) return;
+		fruitIncoming: (event) => {
+			if (event.fruit !== 'star') return;
+			preReleaseStar(event.value);
+		},
+		fruitCollected: async (event) => {
+			if (stateGame.crashed && event.fruit !== 'star') return;
+			if (event.fruit === 'star') {
+				if (preReleasedStar?.fruit === 'star' && preReleasedStar.value === event.value) {
+					await preReleasedStar.arrival;
+					preReleasedStar = null;
+					return delay(120);
+				}
+				await waitForStarDropWindow();
+			}
 			spawnCollected(event.fruit, event.value);
+			if (event.fruit === 'star') {
+				return delay(FALL_DURATION_COLLECTED + 120);
+			}
 		},
 		fruitMissed: (event) => {
 			if (stateGame.crashed) return;

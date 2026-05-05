@@ -46,9 +46,9 @@
 				<div class="real-cost-confirm">
 					<div>{selectedBetModeData.text.title}</div>
 					<strong>
-						BET {numberToCurrencyString(stateBet.betAmount)}
-						x{selectedCostMultiplier.toFixed(2)}
-						= {numberToCurrencyString(realCost)} REAL COST
+						<span>BET {numberToCurrencyString(stateBet.betAmount)}</span>
+						<span>x{selectedCostMultiplier.toFixed(2)}</span>
+						<span>{numberToCurrencyString(realCost)} REAL COST</span>
 					</strong>
 				</div>
 			</BaseScrollable>

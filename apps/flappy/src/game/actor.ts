@@ -5,11 +5,23 @@ import type { Bet } from './typesBookEvent';
 import { playBet } from './utils';
 import { stateGame } from './stateGame.svelte';
 
+const resetCrashState = () => {
+	stateGame.crashTargetY = null;
+	stateGame.crashStartTime = 0;
+	stateGame.crashDirection = 0;
+	stateGame.crashMode = null;
+	stateGame.crashPlan = null;
+	stateGame.crashContact = null;
+	stateGame.crashValidContact = false;
+	stateGame.crashPipeIndex = -1;
+};
+
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => betToResume,
 	onResumeGameInactive: () => {
 		stateGame.isRoundActive = false;
 		stateGame.crashed = false;
+		resetCrashState();
 		stateGame.pipeCount = 0;
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
@@ -22,8 +34,9 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.birdTargetY = 0;
 	},
 	onNewGameStart: async () => {
-		stateGame.isRoundActive = true;
+		stateGame.isRoundActive = false;
 		stateGame.crashed = false;
+		resetCrashState();
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
 		stateGame.currentMultiplier = 100;

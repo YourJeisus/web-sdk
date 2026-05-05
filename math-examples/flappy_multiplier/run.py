@@ -21,7 +21,8 @@ except ImportError:
     print("Install with: pip install zstandard")
 
 from game_config import config
-from gamestate import GameState, WEIGHTS_FILE
+from game_events import visible_payout_from_events
+from gamestate import GameState
 
 
 DEV_CONFIG = {
@@ -91,6 +92,22 @@ def _get_cost_for_mode(mode: str) -> float:
     return 1.0
 
 
+def _apply_factor(current: int, factor: int) -> int:
+    return max(0, int(round(current * factor / 100)))
+
+
+def _target_rtp_for_mode(mode: str) -> float:
+    return config.get_feature_target_rtp(mode)
+
+
+def _exact_lookup_outcomes(mode: str) -> List[Dict[str, Any]]:
+    # The supplied payout tables are volatility targets, not directly
+    # publishable outcome rows. With fixed pipe/fruit factors, many table
+    # entries are not exactly decomposable. Published books are therefore
+    # generated as full visible-event outcomes and weighted afterward.
+    return []
+
+
 modes = [_get_mode_name(mode) for mode in config.bet_modes]
 DEV_CONFIG["num_sim_args"] = {mode: 100 for mode in modes}
 PROD_CONFIG["num_sim_args"] = {mode: 100000 for mode in modes}
@@ -108,9 +125,26 @@ num_sim_args = CURRENT_CONFIG["num_sim_args"]
 run_conditions = CURRENT_CONFIG["run_conditions"]
 
 
-def run_single_simulation(simulation_id: int, mode: str) -> Dict[str, Any]:
+def run_single_simulation(
+    simulation_id: int,
+    mode: str,
+    forced_payout_hundredths: Optional[int] = None,
+    forced_star_card: Optional[int] = None,
+) -> Dict[str, Any]:
     game = GameState()
-    result = game.run_spin(simulation_id, forced_mode=mode)
+    result = game.run_spin(
+        simulation_id,
+        forced_mode=mode,
+        forced_payout_hundredths=forced_payout_hundredths,
+        forced_star_card=forced_star_card,
+    )
+
+    visible_payout = visible_payout_from_events(result["events"])
+    if visible_payout != result["payoutMultiplier"]:
+        raise ValueError(
+            f"Book {simulation_id} in {mode} has payout {result['payoutMultiplier']} "
+            f"but visible events imply {visible_payout}"
+        )
 
     book = {
         "id": simulation_id,
@@ -148,7 +182,19 @@ def create_books(mode: str, num_sims: int) -> List[Dict[str, Any]]:
     print(f"Generating {num_sims} simulations for mode '{mode}'...")
     start_time = time.time()
 
-    if num_threads == 1:
+    exact_outcomes = _exact_lookup_outcomes(mode)
+    if exact_outcomes:
+        books = []
+        for i, outcome in enumerate(exact_outcomes, start=1):
+            book = run_single_simulation(
+                i,
+                mode,
+                forced_payout_hundredths=outcome["payout"],
+                forced_star_card=outcome.get("star_card"),
+            )
+            book["lookupWeight"] = outcome["weight"]
+            books.append(book)
+    elif num_threads == 1:
         books = run_batch_simulations(1, num_sims, mode, 0)
     else:
         batch_size = num_sims // num_threads
@@ -190,7 +236,8 @@ def write_books_file(books: List[Dict[str, Any]], mode: str) -> str:
     uncompressed_filepath = LIBRARY_DIR / "books" / f"books_{mode}.jsonl"
     with open(uncompressed_filepath, "w") as f:
         for book in books:
-            f.write(json.dumps(book, separators=(",", ":")) + "\n")
+            output_book = {key: value for key, value in book.items() if key != "lookupWeight"}
+            f.write(json.dumps(output_book, separators=(",", ":")) + "\n")
     print(f"Wrote uncompressed books to {uncompressed_filepath}")
 
     # Write compressed for Stake Engine publishing
@@ -202,7 +249,8 @@ def write_books_file(books: List[Dict[str, Any]], mode: str) -> str:
         with open(filepath, "wb") as f:
             with cctx.stream_writer(f) as compressor:
                 for book in books:
-                    line = json.dumps(book, separators=(",", ":")) + "\n"
+                    output_book = {key: value for key, value in book.items() if key != "lookupWeight"}
+                    line = json.dumps(output_book, separators=(",", ":")) + "\n"
                     compressor.write(line.encode("utf-8"))
 
         print(f"Wrote compressed books to {filepath}")
@@ -225,9 +273,10 @@ def _rtp_from_average_payout(avg_payout: float, mode: str) -> float:
 def optimize_lookup_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
     payouts = [book["payoutMultiplier"] for book in books]
     book_count = len(payouts)
-    weights = [1] * book_count
+    weights = [int(book.get("lookupWeight", 1)) for book in books]
     bet_cost = _get_cost_for_mode(mode)
-    target_avg = config.rtp * bet_cost * 100
+    target_rtp = _target_rtp_for_mode(mode)
+    target_avg = target_rtp * bet_cost * 100
     initial_avg = _weighted_average_payout(payouts, weights)
     initial_rtp = _rtp_from_average_payout(initial_avg, mode)
 
@@ -236,13 +285,20 @@ def optimize_lookup_weights(books: List[Dict[str, Any]], mode: str) -> tuple[Lis
         "applied": False,
         "initial_rtp_percent": round(initial_rtp * 100, 2),
         "optimized_rtp_percent": round(initial_rtp * 100, 2),
-        "target_rtp_percent": round(config.rtp * 100, 2),
-        "total_weight": book_count,
+        "target_rtp_percent": round(target_rtp * 100, 2),
+        "total_weight": sum(weights),
         "adjusted_books": 0,
-        "max_weight": 1,
+        "max_weight": max(weights) if weights else 0,
     }
 
-    if abs(initial_rtp - config.rtp) <= 0.005:
+    if any("lookupWeight" in book for book in books):
+        return weights, summary
+
+    weights = [1] * book_count
+    initial_avg = _weighted_average_payout(payouts, weights)
+    initial_rtp = _rtp_from_average_payout(initial_avg, mode)
+
+    if abs(initial_rtp - target_rtp) <= 0.005:
         return weights, summary
 
     needs_raise = initial_avg < target_avg
@@ -317,9 +373,9 @@ def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> tuple[str, Lis
     filepath = LIBRARY_DIR / "lookup_tables" / filename
 
     with open(filepath, "w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         for book in books:
-            writer.writerow([book["id"], 1, book["payoutMultiplier"]])
+            writer.writerow([book["id"], int(book.get("lookupWeight", 1)), book["payoutMultiplier"]])
 
     print(f"Wrote lookup table to {filepath}")
 
@@ -328,22 +384,23 @@ def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> tuple[str, Lis
     if run_conditions["run_optimization"]:
         weights, optimization_summary = optimize_lookup_weights(books, mode)
     else:
-        weights = [1] * len(books)
+        weights = [int(book.get("lookupWeight", 1)) for book in books]
         avg_payout = _weighted_average_payout([book["payoutMultiplier"] for book in books], weights)
         rtp = _rtp_from_average_payout(avg_payout, mode)
+        target_rtp = _target_rtp_for_mode(mode)
         optimization_summary = {
             "mode": mode,
             "applied": False,
             "initial_rtp_percent": round(rtp * 100, 2),
             "optimized_rtp_percent": round(rtp * 100, 2),
-            "target_rtp_percent": round(config.rtp * 100, 2),
-            "total_weight": len(books),
+            "target_rtp_percent": round(target_rtp * 100, 2),
+            "total_weight": sum(weights),
             "adjusted_books": 0,
-            "max_weight": 1,
+            "max_weight": max(weights) if weights else 0,
         }
 
     with open(opt_filepath, "w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         for book, weight in zip(books, weights):
             writer.writerow([book["id"], weight, book["payoutMultiplier"]])
 
@@ -455,11 +512,13 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Option
         else 0
     )
 
-    # Base/Bonus RTP decomposition uses the bonus multiplier's real incremental
-    # contribution at the point where it is applied.
-    total_bonus_payout = sum(calculate_bonus_contribution(book) * weight for book, weight in zip(books, weights))
-    bonus_rtp = (total_bonus_payout / 100) / total_bet * 100
-    base_rtp = rtp - bonus_rtp
+    _, feature, _ = config.resolve_bet_mode(mode)
+    if feature == "star":
+        base_rtp = 0
+        bonus_rtp = rtp
+    else:
+        base_rtp = rtp
+        bonus_rtp = 0
 
     stats = {
         "mode": mode,
@@ -549,7 +608,7 @@ def write_config_files() -> None:
                 "name": _get_mode_name(mode),
                 "cost": _get_mode_cost(mode),
                 "maxWin": _get_mode_max_win(mode),
-                "targetRtp": config.rtp,
+                "targetRtp": _target_rtp_for_mode(_get_mode_name(mode)),
             }
             for mode in config.bet_modes
         ],
@@ -563,14 +622,8 @@ def write_config_files() -> None:
 
 
 def run_calibration():
-    """Run RTP calibration to generate crash_weights.json if missing or forced."""
-    from rtp_calibrator import calibrate_all_modes
-    if not WEIGHTS_FILE.exists():
-        print("\n--- Running RTP Calibration (crash_weights.json not found) ---")
-        calibrate_all_modes(samples=5000)
-    else:
-        print(f"\nUsing existing crash weights from {WEIGHTS_FILE}")
-        print("  (Delete crash_weights.json to force re-calibration)")
+    """Payout-book math does not need crash-position calibration."""
+    print("\nPayout books are the source of truth; crash-weight calibration skipped.")
 
 
 def main():
@@ -580,12 +633,8 @@ def main():
     print("Stake Engine Math SDK Simulation Runner")
     print("=" * 60)
 
-    # Calibration phase: ensure crash_weights.json exists
     if "--calibrate" in sys.argv:
-        from rtp_calibrator import calibrate_all_modes
-        samples = 10000 if "--production" in sys.argv or "-p" in sys.argv else 5000
-        print(f"\n--- Forced RTP Calibration ({samples} samples) ---")
-        calibrate_all_modes(samples=samples)
+        print("\n--calibrate ignored: payout books are enumerated directly.")
     else:
         run_calibration()
 
@@ -633,11 +682,11 @@ def main():
             print("All lookup tables were already within target tolerance.")
 
     if run_conditions["run_analysis"]:
-        target = config.rtp * 100
         print()
         print("--- Analysis Summary ---")
-        print(f"Target RTP: {target:.1f}% (±0.5%)")
+        print(f"Base RTP target: {config.rtp * 100:.1f}%, feature RTP target: {config.feature_rtp * 100:.1f}%")
         for stats in all_stats:
+            target = _target_rtp_for_mode(stats["mode"]) * 100
             rtp_status = "OK" if target - 0.5 <= stats["rtp_percent"] <= target + 0.5 else "NEEDS ADJUSTMENT"
             hit_status = "OK" if stats["hit_rate_percent"] >= 5 else "NEEDS ADJUSTMENT"
             print(

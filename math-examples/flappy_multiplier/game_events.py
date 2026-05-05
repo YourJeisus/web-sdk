@@ -1,6 +1,6 @@
 """
 Flappy Multiplier Event Helpers
-New pipe/fruit/bonus event schema
+Pipe/fruit/feature event schema for payout-book driven rounds.
 """
 
 from typing import Dict, List
@@ -13,6 +13,38 @@ def multiplier_to_hundredths(multiplier: float) -> int:
 
 def hundredths_to_multiplier(amount: int) -> float:
     return amount / 100.0
+
+
+def apply_factor(current: int, factor: int) -> int:
+    return max(0, int(round(current * factor / 100)))
+
+
+def visible_payout_from_events(events: List[Dict]) -> int:
+    """Return the payout implied by visible multiplier events.
+
+    The book payout must match this value. `endRound`, `setWin`, and
+    `finalWin` are settlement events and must not alter the multiplier.
+    """
+    current = 100
+    has_multiplier_event = False
+
+    for event in events:
+        event_type = event.get("type")
+        factor = None
+        if event_type == "pipe":
+            factor = event.get("baseMult")
+        elif event_type in ("fruitCollected", "fruitMissed"):
+            factor = event.get("value")
+        elif event_type == "bonusEnd":
+            factor = event.get("value")
+
+        if factor is None:
+            continue
+
+        current = apply_factor(current, int(factor))
+        has_multiplier_event = True
+
+    return current if has_multiplier_event else 0
 
 
 def get_win_level(amount: int) -> int:
@@ -41,12 +73,17 @@ def round_start_event(index: int, mode: str, pipe_count: int, speed_profile: str
     return event
 
 
-def pipe_event(index: int, base_mult: int) -> Dict:
-    return {
+def pipe_event(index: int, base_mult: int, pipe_index: int = None, cumulative: int = None) -> Dict:
+    event = {
         "index": index,
         "type": "pipe",
         "baseMult": base_mult,
     }
+    if pipe_index is not None:
+        event["pipeIndex"] = pipe_index
+    if cumulative is not None:
+        event["cumulative"] = cumulative
+    return event
 
 
 def fruit_collected_event(index: int, fruit: str, value: int, bonus_id: int = None) -> Dict:
@@ -94,6 +131,22 @@ def bonus_end_event(index: int, bonus_id: int, value: int) -> Dict:
         "type": "bonusEnd",
         "bonusId": bonus_id,
         "value": value,
+    }
+
+
+def shield_activated_event(index: int) -> Dict:
+    return {
+        "index": index,
+        "type": "shieldActivated",
+    }
+
+
+def shield_used_event(index: int, pipe_index: int, base_mult: int) -> Dict:
+    return {
+        "index": index,
+        "type": "shieldUsed",
+        "pipeIndex": pipe_index,
+        "baseMult": base_mult,
     }
 
 

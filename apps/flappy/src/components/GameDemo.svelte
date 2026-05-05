@@ -57,6 +57,15 @@
 		setTimeout(() => {
 			stateLayout.showLoadingScreen = false;
 		}, 0);
+
+		const win = window as typeof window & {
+			__flappyDemoPlayBook?: typeof playBookEvents;
+		};
+		win.__flappyDemoPlayBook = playBookEvents;
+
+		return () => {
+			delete win.__flappyDemoPlayBook;
+		};
 	});
 
 	context.eventEmitter.subscribeOnMount({

@@ -17,6 +17,7 @@ export type EmitterEventPipe = {
 };
 
 export type EmitterEventFruit =
+	| { type: 'fruitIncoming'; fruit: FruitType; value: number }
 	| { type: 'fruitCollected'; fruit: FruitType; value: number }
 	| { type: 'fruitMissed'; fruit: FruitType; value: number }
 	| { type: 'fruitDecor'; fruit: FruitType };

@@ -165,30 +165,20 @@
 		return (flipProgress[i] ?? 0) >= 0.5;
 	}
 
-	// ── Swap logic (illusion of choice) ──────────────
-	function createDisplayValues(all: number[], serverPick: number, playerChoice: number): number[] {
-		const d = [...all];
-		if (playerChoice !== serverPick) {
-			[d[playerChoice], d[serverPick]] = [d[serverPick], d[playerChoice]];
-		}
-		return d;
-	}
-
-	function handleCardClick(index: number) {
+	function handleCardClick() {
 		if (phase !== 'picking') return;
 
-		const display = createDisplayValues(prizes, stateGame.bonus.pickedIndex, index);
-		stateGame.bonus.playerPick = index;
-		stateGame.bonus.displayValues = display;
+		const serverPick = stateGame.bonus.pickedIndex;
+		stateGame.bonus.playerPick = serverPick;
+		stateGame.bonus.displayValues = [...prizes];
 		stateGame.bonus.phase = 'reveal';
 
-		// 1. Flip picked card immediately
-		startFlip(index);
+		// Reveal animation only: the server-side card set already determines the result.
+		startFlip(serverPick);
 
-		// 2. Flip other cards after picked card is done + small gap
 		setTimeout(() => {
 			for (let i = 0; i < prizes.length; i++) {
-				if (i !== index) startFlip(i);
+				if (i !== serverPick) startFlip(i);
 			}
 		}, 800);
 
@@ -365,7 +355,7 @@
 						scale={{ x: sx, y: sy }}
 						eventMode={phase === 'picking' ? 'static' : 'none'}
 						cursor={phase === 'picking' ? 'pointer' : 'default'}
-						onpointerdown={() => handleCardClick(index)}
+						onpointerdown={handleCardClick}
 						>
 							{#if front && val != null}
 								<Graphics

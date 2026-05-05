@@ -25,8 +25,8 @@ export default {
 	YOU_WON: '恭喜获胜',
 	// Bonus
 	BONUS: 'BONUS!',
-	PICK_A_CARD: 'PICK A CARD',
-	YOUR_PICK: 'YOUR PICK',
+	PICK_A_CARD: 'OPEN BONUS',
+	YOUR_PICK: 'BONUS REVEAL',
 	TAP_TO_CONTINUE: 'TAP TO CONTINUE',
 	BONUS_LABEL: 'BONUS',
 	// UI Controls

@@ -25,8 +25,8 @@ export default {
 	YOU_WON: 'KAZANDINIZ',
 	// Bonus
 	BONUS: 'BONUS!',
-	PICK_A_CARD: 'BİR KART SEÇ',
-	YOUR_PICK: 'SEÇİMİN',
+	PICK_A_CARD: 'BONUSU AÇ',
+	YOUR_PICK: 'BONUS AÇILDI',
 	TAP_TO_CONTINUE: 'DEVAM ETMEK İÇİN DOKUN',
 	BONUS_LABEL: 'BONUS',
 	// UI Controls

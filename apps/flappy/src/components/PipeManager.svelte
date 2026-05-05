@@ -96,6 +96,13 @@
 
 	const firstPipeStartX = $derived(context.stateGameDerived.firstPipeStartX());
 	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
+	const pipeDisplayMultipliers = $derived.by(() => {
+		let current = 100;
+		return stateGame.pipes.map((pipe) => {
+			current = Math.max(0, Math.round((current * pipe.baseMult) / 100));
+			return current;
+		});
+	});
 
 	$effect(() => {
 		if (
@@ -120,7 +127,7 @@
 	});
 
 	const visiblePipes = $derived.by(() => {
-		const source = stateGame.pipes.length
+		const source = stateGame.pipeCount > 0 && stateGame.pipes.length
 			? stateGame.pipes.map((pipe) => ({ ...pipe, x: pipeXForIndex(pipe.index), showLabel: true }))
 			: stateGame.crashed
 				? []
@@ -177,6 +184,7 @@
 
 		<!-- Multiplier label — fades out as pipe scrolls past bird -->
 		{@const passed = pipe.index < stateGame.pipesPassed}
+		{@const labelMultiplier = pipeDisplayMultipliers[pipe.index] ?? pipe.baseMult}
 		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipe.x) / LABEL_FADE_PX) : 0}
 		{@const fadeT = easeOut(fadeRaw)}
 		{#if pipe.showLabel && fadeT < 1}
@@ -188,7 +196,7 @@
 				zIndex={6}
 			>
 				<BitmapNumber
-					text={`${(pipe.baseMult / 100).toFixed(2)}x`}
+					text={`${(labelMultiplier / 100).toFixed(2)}x`}
 					height={70}
 					anchor={0.5}
 				/>

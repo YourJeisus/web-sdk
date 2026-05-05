@@ -17,6 +17,12 @@
 
 	// Check if we're on demo page - skip authentication for demo mode
 	const isDemo = $derived($page.url.pathname.startsWith('/demo'));
+	const hasStakeEngineLaunchParams = $derived(
+		$page.url.searchParams.has('sessionID') ||
+		$page.url.searchParams.has('rgs_url') ||
+		$page.url.searchParams.get('replay') === 'true',
+	);
+	const isStandalone = $derived(!isDemo && !hasStakeEngineLaunchParams);
 
 	const dijiLogoUrl = './ui/diji_logo.png';
 
@@ -24,10 +30,26 @@
 	stateMeta.betModeMeta = flappyBetModeMeta;
 	stateMeta.gameRuleMeta = flappyGameRuleMeta;
 	stateBet.activeBetModeKey = 'EASY';
+
+	$effect(() => {
+		if (!isStandalone) return;
+		if (stateBet.balanceAmount <= 0) stateBet.balanceAmount = 1000;
+		if (stateBet.betAmount <= 0) stateBet.betAmount = 1;
+		if (stateBet.wageredBetAmount <= 0) stateBet.wageredBetAmount = stateBet.betAmount;
+	});
 </script>
 
 {#if isDemo}
 	<!-- Demo mode: render children directly without Authenticate -->
+	{@render props.children()}
+{:else if isStandalone}
+	<!-- Standalone local mode: no StakeEngine params, no RGS authentication -->
+	<GlobalStyle>
+		<LoadI18n {messagesMap}>
+			<Game />
+		</LoadI18n>
+	</GlobalStyle>
+
 	{@render props.children()}
 {:else}
 	<!-- Production mode: use full authentication flow -->

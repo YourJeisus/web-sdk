@@ -7,7 +7,7 @@ const modeCopy = {
 		button: 'EASY',
 		tickerIdle: 'EASY MODE',
 		tickerSpin: 'FLY SAFE',
-		maxWin: 50,
+		maxWin: 75,
 	},
 	medium: {
 		title: 'MEDIUM',
@@ -15,7 +15,7 @@ const modeCopy = {
 		button: 'MEDIUM',
 		tickerIdle: 'MEDIUM MODE',
 		tickerSpin: 'GOOD LUCK',
-		maxWin: 250,
+		maxWin: 500,
 	},
 	hard: {
 		title: 'HARD',
@@ -23,7 +23,7 @@ const modeCopy = {
 		button: 'HARD',
 		tickerIdle: 'HARD MODE',
 		tickerSpin: 'HOLD ON',
-		maxWin: 2500,
+		maxWin: 5000,
 	},
 	expert: {
 		title: 'EXPERT',
@@ -44,14 +44,14 @@ const emptyAssets = {
 };
 
 const buyCosts = {
-	easy_star: 2.86,
-	easy_shield: 2.29,
-	medium_star: 3.23,
-	medium_shield: 4.01,
-	hard_star: 3.84,
-	hard_shield: 5.35,
-	expert_star: 3.86,
-	expert_shield: 6.15,
+	easy_star: 3.50,
+	easy_shield: 1.56,
+	medium_star: 6.25,
+	medium_shield: 2.00,
+	hard_star: 13.00,
+	hard_shield: 3.25,
+	expert_star: 23.50,
+	expert_shield: 6.00,
 } as const;
 
 const defaultMode = (mode: keyof typeof modeCopy) => {
@@ -85,9 +85,9 @@ const buyMode = (
 		text: {
 			title,
 			dialog: isStar
-				? `Guarantees the Star bonus game in ${modeCopy[mode].title} difficulty.`
-				: `Guarantees a Shield in ${modeCopy[mode].title} difficulty; the first crash is absorbed and flight resumes.`,
-			description: isStar ? 'Guaranteed Star bonus mini-game.' : 'Guaranteed Shield extra life.',
+				? `Buys the Star feature in ${modeCopy[mode].title} difficulty with a server-side card reveal.`
+				: `Buys a Shield in ${modeCopy[mode].title} difficulty; one pipe crash is absorbed and flight resumes.`,
+			description: isStar ? 'Paid Star card reveal.' : 'Paid Shield extra life.',
 			button: 'BUY',
 			tickerIdle: 'PLACE YOUR BET',
 			tickerSpin: isStar ? 'STAR BUY ACTIVE' : 'SHIELD BUY ACTIVE',
@@ -121,7 +121,7 @@ const gameRules: GameRuleData[] = [
 			{
 				title: 'FLIGHT',
 				text:
-					'The flight path is pre-determined. Each pipe multiplies the current multiplier. Fruits and bonuses multiply (or reduce) the total.',
+					'The final payout is selected from the server payout book first. The client visualizes the pre-generated pipe, fruit, shield, and star events.',
 				image: '',
 				imagePosition: 'left',
 				row: 0,
@@ -130,7 +130,7 @@ const gameRules: GameRuleData[] = [
 			{
 				title: 'MULTIPLIERS',
 				text:
-					'Pipes and fruits are multiplicative. Total win equals play amount × (product of pipe factors and fruit/bonus multipliers).',
+					'Pipes provide the base flight curve. Fruits and feature events are generated cap-aware so visible bonuses do not imply impossible payouts.',
 				image: '',
 				imagePosition: 'left',
 				row: 1,
@@ -138,7 +138,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'RTP',
-				text: 'The theoretical RTP target for all modes and buy features is 96%.',
+				text: 'The theoretical RTP target is 97.00% for base modes and 96.50% for paid feature modes.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -153,7 +153,7 @@ const gameRules: GameRuleData[] = [
 		containers: [
 			{
 				title: 'EASY',
-				text: 'Gentle pipes, safer fruit bonuses. Max win 50x.',
+				text: 'Low volatility. 6 pipes. Max win 75x.',
 				image: '',
 				imagePosition: 'left',
 				row: 0,
@@ -161,7 +161,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'MEDIUM',
-				text: 'Balanced risk and reward. Max win 250x.',
+				text: 'Medium volatility. 8 pipes. Max win 500x.',
 				image: '',
 				imagePosition: 'left',
 				row: 1,
@@ -169,7 +169,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'HARD',
-				text: 'Tighter pipes, bigger rewards. Max win 2500x.',
+				text: 'High volatility. 10 pipes. Max win 5000x.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -243,7 +243,7 @@ const payTable: GameRuleData[] = [
 			{
 				title: 'PIPE + FRUIT VALUES',
 				text:
-					'PIPES: x1.10–x10.00 by difficulty and pipe index. FRUITS: Apple x1.15, Banana x1.30, Cherry x1.60, Strawberry x2.00, Blueberry x3.00, Golden Apple x5.00, Rotten x0.80, Poison x0.50. Shield is x1.00 plus one absorbed crash; Star is x1.00 plus a picked bonus prize.',
+					'PIPES: Easy x1.05–x1.35, Medium x1.07–x1.78, Hard x1.10–x2.40, Expert x1.15–x3.00. FRUITS: Apple x1.04–x1.05, Banana x1.08–x1.10, Cherry x1.15–x1.25, Strawberry x1.30–x1.50, Blueberry x1.60–x2.20, Golden Fruit up to x50, Rotten x0.90–x0.80, Poison x0.60–x0.50. Shield is an extra life feature; Star is a paid card-reveal feature.',
 				image: '',
 				imagePosition: 'top',
 				row: 0,

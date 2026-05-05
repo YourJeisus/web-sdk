@@ -3,23 +3,21 @@ import type { BookEvent, BookEventContext, BookEventOfType } from './typesBookEv
 import type { BookEventHandlerMap } from 'utils-book';
 import { eventEmitter } from './eventEmitter';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { stateLayoutDerived } from './stateLayout';
 import { delay } from './helpers';
 import {
 	BIRD_BASE_Y,
-	BIRD_RADIUS,
-	CRASH_GAP_MIN_DELTA,
-	CRASH_GAP_SHRINK,
-	GAME_HEIGHT,
-	GROUND_SURFACE_Y,
-	PIPE_GAP_GROUND_MARGIN,
-	PIPE_GAP_CEILING_MARGIN,
 	gapForPipe,
+	GROUND_Y,
 	PIPE_INTERVAL_MS,
 	PIPE_INTERVAL_MS_FAST,
 	PIPE_SPEED_INCREMENT,
 	WIN_LEVEL_THRESHOLDS,
 } from './constants';
 import { buildFieldPipes } from './pipeLayout';
+
+const PORTRAIT_FIRST_PIPE_SPEED_MULT = 0.58;
+const STAR_FALL_DURATION_MS = 650;
 
 const ensureMinimumRoundDuration = async () => {
 	const minMs = Math.max(0, stateConfig.jurisdiction.minimumRoundDuration || 0);
@@ -42,32 +40,71 @@ const applyFactor = (current: number, factor: number) => {
 	return Math.max(0, next);
 };
 
+const clamp = (value: number, min: number, max: number) =>
+	Math.max(min, Math.min(max, value));
+
 const waitScaled = (ms: number) => {
 	const scale = stateBetDerived.timeScale();
 	return delay(scale > 0 ? ms / scale : ms);
 };
 
-/** Reposition crash pipe gap to unreachable extreme — bird physically can't reach in time */
-const positionCrashPipeGap = (crashPipeIndex: number) => {
-	const crashPipe = stateGame.pipes[crashPipeIndex];
-	if (!crashPipe) return;
-	const prevPipe = crashPipeIndex > 0 ? stateGame.pipes[crashPipeIndex - 1] : null;
-	const prevGapY = prevPipe ? prevPipe.gapY : 0;
-	const halfGap = crashPipe.gap / 2;
-	const fieldTop = -GAME_HEIGHT / 2 + PIPE_GAP_CEILING_MARGIN + halfGap;
-	const fieldBottom = GROUND_SURFACE_Y - PIPE_GAP_GROUND_MARGIN - halfGap;
-	// Place gap at opposite extreme from previous pipe
-	let newGapY = prevGapY >= 0
-		? fieldTop + Math.random() * 50
-		: fieldBottom - Math.random() * 50;
-	// Ensure minimum distance
-	if (Math.abs(newGapY - prevGapY) < CRASH_GAP_MIN_DELTA) {
-		const sign = newGapY > prevGapY ? 1 : -1;
-		newGapY = prevGapY + CRASH_GAP_MIN_DELTA * sign;
-	}
-	newGapY = Math.max(fieldTop, Math.min(fieldBottom, newGapY));
-	crashPipe.gapY = newGapY;
-	crashPipe.gap = Math.round(crashPipe.gap * CRASH_GAP_SHRINK);
+const hasStarBeforeCrash = (events: BookEvent[]) =>
+	events.some((event) => event.type === 'fruitCollected' && event.fruit === 'star');
+
+const eventsBeforeNextPipeOrBoundary = (events: BookEvent[]) => {
+	const boundaryIndex = events.findIndex(
+		(event) =>
+			event.type === 'pipe'
+			|| event.type === 'shieldUsed'
+			|| event.type === 'shieldCrash'
+			|| event.type === 'endRound',
+	);
+	return boundaryIndex >= 0 ? events.slice(0, boundaryIndex) : events;
+};
+
+const getStarDropDelay = (pipeInterval: number) =>
+	clamp(pipeInterval * 0.42, 220, 720);
+
+const findStarAfterNextPipe = (events: BookEvent[]) => {
+	const nextPipeIndex = events.findIndex((event) => event.type === 'pipe');
+	if (nextPipeIndex < 0) return null;
+	const afterNextPipe = events.slice(nextPipeIndex + 1);
+	const nextPipeWindow = eventsBeforeNextPipeOrBoundary(afterNextPipe);
+	return nextPipeWindow.find(
+		(event): event is BookEventOfType<'fruitCollected'> =>
+			event.type === 'fruitCollected' && event.fruit === 'star',
+	) ?? null;
+};
+
+const scheduleIncomingStarBeforeNextPipe = (
+	events: BookEvent[],
+	delayToNextPipeMs: number,
+	nextPipeSpeedMultiplier: number,
+) => {
+	const star = findStarAfterNextPipe(events);
+	if (!star) return;
+
+	const interval =
+		stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
+	const postNextPipeDelay = getStarDropDelay(interval / nextPipeSpeedMultiplier);
+	const releaseDelay = Math.max(
+		0,
+		delayToNextPipeMs + postNextPipeDelay - STAR_FALL_DURATION_MS,
+	);
+	const timeScale = stateBetDerived.timeScale();
+	const scheduledRoundStartTime = stateGame.roundStartTime;
+	setTimeout(() => {
+		if (
+			!stateGame.isRoundActive
+			|| stateGame.crashed
+			|| stateGame.roundStartTime !== scheduledRoundStartTime
+		) return;
+		eventEmitter.broadcast({
+			type: 'fruitIncoming',
+			fruit: 'star',
+			value: star.value,
+		});
+	}, timeScale > 0 ? releaseDelay / timeScale : releaseDelay);
 };
 
 /** Set crash target to nearest point on pipe body based on bird position */
@@ -91,13 +128,79 @@ const initCrashTarget = (crashPipe: { gapY: number; gap: number }, birdY: number
 		stateGame.crashTargetY = crashPipe.gapY + (gapHalf + margin) * direction;
 	}
 	stateGame.crashStartTime = Date.now();
+	stateGame.crashPlan = null;
+	stateGame.crashContact = null;
+	stateGame.crashValidContact = false;
+	stateGame.crashPipeIndex = stateGame.pipesPassed;
 };
 
-const waitForCrashOrTimeout = async (timeoutMs: number) => {
+const waitForValidCrashOrTimeout = async (timeoutMs: number) => {
 	const started = Date.now();
-	while (!stateGame.crashed && Date.now() - started < timeoutMs) {
+	while (!stateGame.crashValidContact && Date.now() - started < timeoutMs) {
 		await delay(16);
 	}
+};
+
+const handleShieldUse = async () => {
+	// Crash target should already be set by the preceding pipe handler.
+	// Fallback: set it now if not yet configured.
+	if (stateGame.crashTargetY === null) {
+		let crashPipe = stateGame.pipes[stateGame.pipesPassed];
+		if (!crashPipe) {
+			const virtualIndex = stateGame.pipesPassed;
+			const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
+			stateGame.pipes.push({
+				index: virtualIndex,
+				baseMult: 100,
+				gapY,
+				gap: gapForPipe(virtualIndex, stateGame.pipeCount),
+			});
+			crashPipe = stateGame.pipes[virtualIndex];
+		}
+		if (crashPipe) {
+			initCrashTarget(crashPipe, stateGame.birdY);
+		}
+	}
+
+	// Wait for bird to crash (shield absorbs via shieldCrashAndRecover in Bird.svelte)
+	await waitForValidCrashOrTimeout(2200);
+
+	// Safety fallback requests a ground route; it no longer kills the bird in the gap.
+	if (!stateGame.crashValidContact) {
+		stateGame.crashPlan = 'ground';
+		eventEmitter.broadcast({ type: 'birdCrash' });
+		await waitForValidCrashOrTimeout(2600);
+	}
+	if (!stateGame.crashValidContact) {
+		stateGame.birdBaseY = GROUND_Y;
+		stateGame.birdY = GROUND_Y;
+		eventEmitter.broadcast({ type: 'birdCrash' });
+		await waitForValidCrashOrTimeout(300);
+	}
+
+	// Wait for shield recovery to complete (crashed goes back to false)
+	const recoveryStart = Date.now();
+	while (stateGame.crashed && Date.now() - recoveryStart < 3000) {
+		await delay(16);
+	}
+
+	// If recovery didn't happen (bird died without armor), skip restoration
+	if (stateGame.crashed) return;
+
+	// Reset crash targeting for the next phase
+	stateGame.crashTargetY = null;
+	stateGame.crashStartTime = 0;
+	stateGame.crashDirection = 0;
+	stateGame.crashMode = null;
+	stateGame.crashPlan = null;
+	stateGame.crashContact = null;
+	stateGame.crashValidContact = false;
+	stateGame.crashPipeIndex = -1;
+
+	// Wait one pipe interval for bird to stabilize and fly through restored gap
+	const pipeInterval =
+		stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
+	await waitScaled(pipeInterval);
 };
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
@@ -120,10 +223,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
 		stateGame.crashMode = null;
+		stateGame.crashPlan = null;
+		stateGame.crashContact = null;
+		stateGame.crashValidContact = false;
+		stateGame.crashPipeIndex = -1;
 		if (stateGame.roundSeed <= 0) {
 			stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
 		}
-		stateGame.speedMultiplier = 1;
+		stateGame.speedMultiplier =
+			stateLayoutDerived.layoutType() === 'portrait' ? PORTRAIT_FIRST_PIPE_SPEED_MULT : 1;
 		const interval =
 			bookEvent.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
 		stateGame.activePipeX = stateGameDerived.firstPipeStartX();
@@ -141,6 +249,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			displayValues: [],
 			pickResolve: null,
 			continueResolve: null,
+			continueRequested: false,
 		};
 		stateGame.isRoundActive = true;
 		stateGame.crashed = false;
@@ -177,20 +286,19 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const pipeEventCount = bookEvents
 			? bookEvents.filter((e) => e.type === 'pipe').length
 			: -1;
-		// Position crash pipe gaps at unreachable extremes
-		// Shield crash pipe first (if shield gives extra life this round)
-		if (bookEvent.shieldCrashPipe !== undefined && bookEvent.shieldCrashPipe < stateGame.pipes.length) {
-			positionCrashPipeGap(bookEvent.shieldCrashPipe);
-		}
-		// Final crash pipe (endRound)
-		if (pipeEventCount >= 0 && pipeEventCount < stateGame.pipes.length) {
-			positionCrashPipeGap(pipeEventCount);
-		}
 		if (pipeEventCount === 0) {
 			const crashPipe = stateGame.pipes[0];
 			if (crashPipe) {
 				initCrashTarget(crashPipe, stateGame.birdBaseY);
 			}
+		}
+
+		if (bookEvents) {
+			scheduleIncomingStarBeforeNextPipe(
+				bookEvents.slice(bookEvent.index + 1),
+				interval,
+				1 + (stateGame.pipesPassed + 1) * PIPE_SPEED_INCREMENT,
+			);
 		}
 
 		await waitScaled(interval);
@@ -221,37 +329,56 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			cumulative: stateGame.currentMultiplier,
 		});
 
-		// After last pipe event before a crash boundary (shieldCrash or endRound),
-		// redirect bird toward crash pipe body BEFORE the wait
+		const pipeInterval =
+			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
+		const baseDelay = pipeInterval / stateGame.speedMultiplier;
+
+		// After last pipe event before a crash boundary (shieldUsed/shieldCrash or endRound),
+		// redirect bird toward crash pipe body BEFORE the wait. Star bonus is
+		// the exception: the visible star/bonus must resolve before death starts.
+		let deferCrashUntilAfterStar = false;
+		let starBeforeNextPipe = false;
 		if (bookEvents) {
 			const upcoming = bookEvents.slice(bookEvent.index + 1);
+			scheduleIncomingStarBeforeNextPipe(
+				upcoming,
+				baseDelay,
+				1 + (stateGame.pipesPassed + 1) * PIPE_SPEED_INCREMENT,
+			);
+			starBeforeNextPipe = hasStarBeforeCrash(eventsBeforeNextPipeOrBoundary(upcoming));
 			const nextCrashIdx = upcoming.findIndex(
-				(e) => e.type === 'shieldCrash' || e.type === 'endRound',
+				(e) => e.type === 'shieldUsed' || e.type === 'shieldCrash' || e.type === 'endRound',
 			);
 			const eventsBeforeCrash =
 				nextCrashIdx >= 0 ? upcoming.slice(0, nextCrashIdx) : upcoming;
 			const remainingPipesBeforeCrash = eventsBeforeCrash.filter(
 				(e) => e.type === 'pipe',
 			);
+			deferCrashUntilAfterStar =
+				remainingPipesBeforeCrash.length === 0 && hasStarBeforeCrash(eventsBeforeCrash);
 			if (remainingPipesBeforeCrash.length === 0) {
-				let crashPipe = stateGame.pipes[stateGame.pipesPassed];
-				// Fallback: if all pipes passed (server allows full wins), add virtual crash pipe
-				if (!crashPipe) {
-					const virtualIndex = stateGame.pipesPassed;
-					const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-					stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
-					crashPipe = stateGame.pipes[virtualIndex];
-					positionCrashPipeGap(virtualIndex);
-				}
-				if (crashPipe) {
-					initCrashTarget(crashPipe, stateGame.birdY);
+				if (!deferCrashUntilAfterStar) {
+					let crashPipe = stateGame.pipes[stateGame.pipesPassed];
+					// Fallback: if all pipes passed (server allows full wins), add virtual crash pipe
+					if (!crashPipe) {
+						const virtualIndex = stateGame.pipesPassed;
+							const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
+							stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
+							crashPipe = stateGame.pipes[virtualIndex];
+						}
+					if (crashPipe) {
+						initCrashTarget(crashPipe, stateGame.birdY);
+					}
 				}
 			}
 		}
 
-		const pipeInterval =
-			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		await waitScaled(pipeInterval / stateGame.speedMultiplier);
+		const eventDelay = starBeforeNextPipe
+			? getStarDropDelay(baseDelay)
+			: deferCrashUntilAfterStar
+				? stateGame.speedProfile === 'fast' ? 90 : 120
+				: baseDelay;
+		await waitScaled(eventDelay);
 	},
 	fruitCollected: async (bookEvent: BookEventOfType<'fruitCollected'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
@@ -270,9 +397,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			fruitMissed: stateGame.fruitMissed,
 			cumulative: stateGame.currentMultiplier,
 		});
-		// Star triggers bonus next — wait for fall animation (650ms) before overlay appears
 		if (bookEvent.fruit === 'star') {
-			await waitScaled(700);
+			await waitScaled(80);
 		} else {
 			await waitScaled(stateGame.speedProfile === 'fast' ? 40 : 60);
 		}
@@ -304,6 +430,14 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		});
 		await waitScaled(stateGame.speedProfile === 'fast' ? 30 : 40);
 	},
+	shieldActivated: async (_bookEvent: BookEventOfType<'shieldActivated'>) => {
+		await eventEmitter.broadcastAsync({
+			type: 'fruitCollected',
+			fruit: 'shield',
+			value: 100,
+		});
+		await waitScaled(80);
+	},
 	bonusStart: async (bookEvent: BookEventOfType<'bonusStart'>) => {
 		stateGame.bonus = {
 			active: true,
@@ -315,6 +449,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			playerPick: -1,
 			displayValues: [],
 			pickResolve: null,
+			continueResolve: null,
+			continueRequested: false,
 		};
 		eventEmitter.broadcast({
 			type: 'bonusStart',
@@ -330,12 +466,18 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	bonusEnd: async (bookEvent: BookEventOfType<'bonusEnd'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
 		stateGame.bonus.value = bookEvent.value;
-		stateGame.bonus.phase = 'result';
 		eventEmitter.broadcast({
 			type: 'bonusEnd',
 			bonusId: bookEvent.bonusId,
 			value: bookEvent.value,
 		});
+		if (stateGame.bonus.continueRequested) {
+			stateGame.bonus.active = false;
+			stateGame.bonus.phase = 'hidden';
+			stateGame.bonus.continueRequested = false;
+			return;
+		}
+		stateGame.bonus.phase = 'result';
 		// Wait for player to tap "continue" on the result screen
 		await new Promise<void>((resolve) => {
 			stateGame.bonus.continueResolve = resolve;
@@ -343,74 +485,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.bonus.active = false;
 		stateGame.bonus.phase = 'hidden';
 	},
-	shieldCrash: async (_bookEvent: BookEventOfType<'shieldCrash'>) => {
-		// Crash target should already be set by the preceding pipe handler.
-		// Fallback: set it now if not yet configured.
-		if (stateGame.crashTargetY === null) {
-			let crashPipe = stateGame.pipes[stateGame.pipesPassed];
-			if (!crashPipe) {
-				const virtualIndex = stateGame.pipesPassed;
-				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
-				stateGame.pipes.push({
-					index: virtualIndex,
-					baseMult: 100,
-					gapY,
-					gap: gapForPipe(virtualIndex, stateGame.pipeCount),
-				});
-				crashPipe = stateGame.pipes[virtualIndex];
-				positionCrashPipeGap(virtualIndex);
-			}
-			if (crashPipe) {
-				initCrashTarget(crashPipe, stateGame.birdY);
-			}
-		}
-
-		// Wait for bird to crash (shield absorbs via shieldCrashAndRecover in Bird.svelte)
-		await waitForCrashOrTimeout(1800);
-
-		// Safety fallback: force crash if bird didn't hit pipe naturally
-		if (!stateGame.crashed) {
-			const cp = stateGame.pipes[stateGame.pipesPassed];
-			if (cp && stateGame.crashDirection !== 0) {
-				const edgeY = cp.gapY + (cp.gap / 2 + 28) * stateGame.crashDirection;
-				stateGame.birdBaseY = edgeY;
-				stateGame.birdY = edgeY;
-			}
-			eventEmitter.broadcast({ type: 'birdCrash' });
-			eventEmitter.broadcast({ type: 'collisionFx' });
-			await delay(50);
-		}
-
-		// Wait for shield recovery to complete (crashed goes back to false)
-		const recoveryStart = Date.now();
-		while (stateGame.crashed && Date.now() - recoveryStart < 3000) {
-			await delay(16);
-		}
-
-		// If recovery didn't happen (bird died without armor), skip restoration
-		if (stateGame.crashed) return;
-
-		// Restore crash pipe gap to normal (reachable) — bird will fly through it
-		// on the next pipe event
-		{
-			const cp = stateGame.pipes[stateGame.pipesPassed];
-			if (cp) {
-				cp.gapY = stateGameDerived.pipeGapForIndex(stateGame.pipesPassed);
-				cp.gap = gapForPipe(stateGame.pipesPassed, stateGame.pipeCount);
-			}
-		}
-
-		// Reset crash targeting for the next phase
-		stateGame.crashTargetY = null;
-		stateGame.crashStartTime = 0;
-		stateGame.crashDirection = 0;
-		stateGame.crashMode = null;
-
-		// Wait one pipe interval for bird to stabilize and fly through restored gap
-		const pipeInterval =
-			stateGame.speedProfile === 'fast' ? PIPE_INTERVAL_MS_FAST : PIPE_INTERVAL_MS;
-		await waitScaled(pipeInterval);
-	},
+	shieldUsed: async (_bookEvent: BookEventOfType<'shieldUsed'>) => handleShieldUse(),
+	shieldCrash: async (_bookEvent: BookEventOfType<'shieldCrash'>) => handleShieldUse(),
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;
 		// Bird ALWAYS crashes on the predetermined terminal segment.
@@ -423,26 +499,24 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				const gapY = stateGameDerived.pipeGapForIndex(virtualIndex);
 				stateGame.pipes.push({ index: virtualIndex, baseMult: 100, gapY, gap: gapForPipe(virtualIndex, stateGame.pipeCount) });
 				crashPipe = stateGame.pipes[virtualIndex];
-				positionCrashPipeGap(virtualIndex);
 			}
 			if (crashPipe) {
 				initCrashTarget(crashPipe, stateGame.birdY);
 			}
 		}
-		await waitForCrashOrTimeout(1800);
+		await waitForValidCrashOrTimeout(2400);
 
 		// Safety fallback to preserve deterministic round completion.
-		if (!stateGame.crashed) {
-			const crashPipe = stateGame.pipes[stateGame.pipesPassed];
-			if (crashPipe && stateGame.crashDirection !== 0) {
-				const edgeY =
-					crashPipe.gapY + (crashPipe.gap / 2 + 28) * stateGame.crashDirection;
-				stateGame.birdBaseY = edgeY;
-				stateGame.birdY = edgeY;
-			}
-			stateGame.crashed = true;
+		if (!stateGame.crashValidContact) {
+			stateGame.crashPlan = 'ground';
 			eventEmitter.broadcast({ type: 'birdCrash' });
-			eventEmitter.broadcast({ type: 'collisionFx' });
+			await waitForValidCrashOrTimeout(2600);
+		}
+		if (!stateGame.crashValidContact) {
+			stateGame.birdBaseY = GROUND_Y;
+			stateGame.birdY = GROUND_Y;
+			eventEmitter.broadcast({ type: 'birdCrash' });
+			await waitForValidCrashOrTimeout(300);
 		}
 		// Wait for post-crash fall animation (bird falls to ground, bounces)
 		await waitScaled(800);

@@ -5,7 +5,6 @@
 	import { stateModal, stateMetaDerived } from 'state-shared';
 
 	import BonusCards from './BonusCards.svelte';
-	import BetMenuAmountToggle from './BetMenuAmountToggle.svelte';
 	import BonusContentWrapLarge from './BonusContentWrapLarge.svelte';
 	import BonusContentWrapPortrait from './BonusContentWrapPortrait.svelte';
 	import BonusContentWrapLandscape from './BonusContentWrapLandscape.svelte';
@@ -14,7 +13,11 @@
 	const { stateLayoutDerived } = getContextLayout();
 
 	const activateList = $derived(
-		stateMetaDerived.betModeMetaList().filter((item) => item.type === 'activate'),
+		stateMetaDerived.betModeMetaList().filter((item) => {
+			if (item.type !== 'activate') return false;
+			if (stateModal.modal?.name === 'buyBonus' && stateModal.modal.buyKind) return false;
+			return true;
+		}),
 	);
 
 	const buyList = $derived(
@@ -47,10 +50,6 @@
 {#if stateModal.modal?.name === 'buyBonus'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<BonusContentWrap maxListLength={Math.max(activateList.length, buyList.length)}>
-			{#snippet betAmount()}
-				<BetMenuAmountToggle />
-			{/snippet}
-
 			{#snippet bonusCardsActivate()}
 				<BonusCards list={activateList} />
 			{/snippet}

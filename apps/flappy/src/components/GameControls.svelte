@@ -2,7 +2,7 @@
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { onMount } from 'svelte';
 	import { stateBet, stateModal, stateSound } from 'state-shared';
-	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { bookEventAmountToCurrencyString, numberToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -23,7 +23,7 @@
 	const iconY = $derived(pad + iconSize / 2);
 	const showWinChip = $derived(canvasSizes.width >= 390 && !isUltraShort);
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
-	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
+	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const menuDisabled = $derived(stateGame.isRoundActive);
 
 	const isMuted = $derived(stateSound.volumeValueMaster === 0);

@@ -1,0 +1,65 @@
+{
+  "gameId": "ripple",
+  "gameName": "RIPPLE",
+  "symbols": [
+    "COIN",
+    "GOLD",
+    "DIAMOND",
+    "STAR",
+    "CHEST",
+    "ANCHOR"
+  ],
+  "grid": {
+    "width": 800,
+    "height": 600
+  },
+  "islandTypes": {
+    "COIN": {
+      "weight": 40,
+      "valueRange": [
+        0.4,
+        1.2
+      ]
+    },
+    "GOLD": {
+      "weight": 30,
+      "valueRange": [
+        1.2,
+        4.02
+      ]
+    },
+    "DIAMOND": {
+      "weight": 15,
+      "valueRange": [
+        4.02,
+        20.1
+      ]
+    },
+    "STAR": {
+      "weight": 8,
+      "valueRange": [
+        2.0,
+        2.0
+      ]
+    },
+    "CHEST": {
+      "weight": 5,
+      "valueRange": [
+        9.6,
+        80.2
+      ]
+    },
+    "ANCHOR": {
+      "weight": 2,
+      "valueRange": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "difficultyModes": [
+    "calm",
+    "storm",
+    "tsunami"
+  ]
+}

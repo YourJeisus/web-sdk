@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { stateBet, stateModal, type BetModeData } from 'state-shared';
+	import { INFINITY_MARK, stateBet, stateModal, stateUi, type BetModeData } from 'state-shared';
 	import { Button } from 'components-shared';
 	import { getContextEventEmitter } from 'utils-event-emitter';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -7,7 +7,8 @@
 	import BaseIcon from './BaseIcon.svelte';
 	import BonusCard from './BonusCard.svelte';
 	import BaseButtonContent from './BaseButtonContent.svelte';
-	import { stateBonus } from '../stateBonus.svelte';
+	import { stateBonus, stateBonusDerived } from '../stateBonus.svelte';
+	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { EmitterEventModal } from '../types';
 
 	type Props = {
@@ -18,6 +19,23 @@
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
 	const costMultiplierText = (costMultiplier: number) => `x${costMultiplier.toFixed(2)}`;
+
+	const confirmBonus = (betModeData: BetModeData) => {
+		stateBonus.selectedBetModeKey = betModeData.mode;
+		stateBet.activeBetModeKey = stateBonus.selectedBetModeKey;
+
+		if (stateBonusDerived.selectedBetModeData().type === 'buy') {
+			eventEmitter.broadcast({ type: 'bet' });
+		}
+
+		if (stateBonusDerived.selectedBetModeData().type === 'activate') {
+			stateUi.autoSpinsLossLimitText = INFINITY_MARK;
+			stateUi.autoSpinsSingleWinLimitText = INFINITY_MARK;
+		}
+
+		eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		stateModal.modal = null;
+	};
 </script>
 
 {#each props.list as betModeData}
@@ -43,25 +61,23 @@
 						{numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}
 					</div>
 					<div class="cost-breakdown">
-						BET {numberToCurrencyString(stateBet.betAmount)} {costMultiplierText(betModeData.costMultiplier)}
-						= REAL COST
+						<span>BET {numberToCurrencyString(stateBet.betAmount)}</span>
+						<span>{costMultiplierText(betModeData.costMultiplier)}</span>
+						<span>REAL COST</span>
 					</div>
 				</div>
 			{/snippet}
 
 			{#snippet button()}
 				<Button
-					onclick={() => {
-						stateBonus.selectedBetModeKey = betModeData.mode;
-						eventEmitter.broadcast({ type: 'buyBonusConfirm' });
-						eventEmitter.broadcast({ type: 'soundPressGeneral' });
-					}}
+					data-test={`buy-bonus-${betModeData.mode}`}
+					onclick={() => confirmBonus(betModeData)}
 					disabled={stateBet.betAmount <= 0 ||
 						stateBet.balanceAmount < stateBet.betAmount * betModeData.costMultiplier}
 				>
 					<BaseIcon width="100%" height="2rem" border="2px solid white;" />
 					<BaseButtonContent>
-						<span style="font-size: 1rem;">{betModeData.text.button}</span>
+						<span style="font-size: 1rem;">{i18nDerived.confirm()}</span>
 					</BaseButtonContent>
 				</Button>
 			{/snippet}

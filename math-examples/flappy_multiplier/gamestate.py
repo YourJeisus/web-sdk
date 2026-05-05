@@ -1,29 +1,24 @@
 """
 Flappy Multiplier Game State
-Core game logic and simulation engine
+Core payout-book driven simulation engine.
 """
 
-import json
 import random
-from pathlib import Path
-from typing import Dict, Any, Optional, List, Tuple, Set
+from typing import Dict, Any, Optional, List, Tuple
 
-from game_config import config
-
-WEIGHTS_FILE = Path(__file__).parent / "crash_weights.json"
-_crash_weights_cache: Dict[str, Any] = {}
-
+from game_config import config, PayoutBookEntry
 from game_calculations import (
     init_random_seed,
     select_pipe_count,
     sample_pipe_multipliers,
-    select_fruit_count,
-    sample_fruit_name,
     select_decor_fruit_count,
     sample_decor_fruit_name,
-    sample_bonus_prizes,
+    sample_fruit_name,
+    sample_star_card,
+    sample_star_cards,
 )
 from game_events import (
+    apply_factor,
     round_start_event,
     pipe_event,
     fruit_collected_event,
@@ -31,18 +26,22 @@ from game_events import (
     fruit_decor_event,
     bonus_start_event,
     bonus_end_event,
-    shield_crash_event,
+    shield_activated_event,
+    shield_used_event,
     end_round_event,
     set_win_event,
     final_win_event,
+    visible_payout_from_events,
 )
 
 
 class GameState:
     """
-    Main game state class that handles round simulation.
+    Main game state class that handles one complete round simulation.
 
-    The run_spin() method simulates one complete game round.
+    A payout-book target is sampled first to shape volatility. The published
+    payout is then settled from the visible pipe, fruit, shield, and star
+    events so replayed events always reproduce the win amount.
     """
 
     def __init__(self, game_config=None):
@@ -51,9 +50,10 @@ class GameState:
         self.mode = self.config.default_mode
         self.bet_mode = self.config.default_mode
         self.buy_feature = None
-        self.pipe_multipliers = []
+        self.pipe_multipliers: List[int] = []
         self.pipe_count = 0
         self.payout_hundredths = 0
+        self.passed_pipe_count = 0
 
     def select_mode(self, forced_mode: Optional[str] = None) -> str:
         if forced_mode is not None:
@@ -61,222 +61,366 @@ class GameState:
         modes = list(self.config.mode_configs.keys())
         return random.choice(modes)
 
-    def _select_crash_position(self, max_pipe_count: int) -> int:
-        global _crash_weights_cache
-        if not _crash_weights_cache and WEIGHTS_FILE.exists():
-            with open(WEIGHTS_FILE) as f:
-                _crash_weights_cache = json.load(f)
+    def _sample_base_payout(self) -> int:
+        entries = self.config.get_base_payout_book(self.mode)
+        return self._weighted_entry_choice(entries).payout
 
-        mode_data = _crash_weights_cache.get(self.mode)
-        if mode_data and "weights" in mode_data:
-            weights = mode_data["weights"][:max_pipe_count]
-            if len(weights) == max_pipe_count:
-                return random.choices(range(max_pipe_count), weights=weights, k=1)[0]
+    def _sample_shield_payout(self) -> int:
+        base = self._sample_base_payout()
+        if base > 0:
+            return base
+        return self.config.shield_configs[self.mode]["floor"]
 
-        return random.randint(0, max_pipe_count - 1)
+    def _sample_star_path(self) -> int:
+        base = self._sample_base_payout()
+        if base > 0:
+            return base
+        return self.config.star_configs[self.mode]["path_floor"]
 
-    def _generate_fruit_schedule(self, pipe_range: range, exclude: Optional[Set[str]] = None) -> Tuple[Dict, Dict]:
-        """Generate fruit and decor schedules for a range of pipes."""
-        excluded = exclude or set()
-        count = len(pipe_range)
-        fruit_schedule: Dict[int, List[str]] = {}
-        decor_schedule: Dict[int, List[str]] = {}
-        if count <= 0:
-            return fruit_schedule, decor_schedule
-
-        fruit_total = min(select_fruit_count(self.mode), count)
-        pipe_indices = list(pipe_range)
-        random.shuffle(pipe_indices)
-        for pi in pipe_indices[:fruit_total]:
-            fname = sample_fruit_name(self.mode)
-            if excluded:
-                while fname in excluded:
-                    fname = sample_fruit_name(self.mode)
-            fruit_schedule[pi] = [fname]
-
-        decor_total = min(select_decor_fruit_count(self.mode), count)
-        empty_pipes = [i for i in pipe_range if not fruit_schedule.get(i)]
-        random.shuffle(empty_pipes)
-        for pi in empty_pipes[:decor_total]:
-            decor_schedule[pi] = [sample_decor_fruit_name(self.mode)]
-
-        return fruit_schedule, decor_schedule
-
-    def _process_fruit(self, fruit: str, events: list, index: int, current: int, cap: int, bonus_id: int) -> Tuple[int, int, int]:
-        """Process a single fruit — append events, update multiplier. Returns (index, current, bonus_id)."""
-        if fruit == "shield":
-            events.append(fruit_collected_event(index, fruit, 100))
-            return index + 1, current, bonus_id
-
-        if fruit == "star":
-            bonus_id += 1
-            events.append(fruit_collected_event(index, fruit, 100, bonus_id))
-            index += 1
-            prizes = sample_bonus_prizes(self.mode, count=3)
-            picked_index = random.randrange(len(prizes))
-            events.append(bonus_start_event(index, bonus_id, prizes, picked_index))
-            index += 1
-            bonus_value = prizes[picked_index]
-            bonus_value, current = self._apply_bounds(bonus_value, current, cap)
-            events.append(bonus_end_event(index, bonus_id, bonus_value))
-            return index + 1, current, bonus_id
-
-        if fruit == "golden_apple":
-            value = 500
-        elif fruit == "poison":
-            value = 50
-        else:
-            value = self.config.fruit_defs[fruit]["value"]
-
-        value, current = self._apply_bounds(value, current, cap)
-
-        if fruit in ("rotten", "poison"):
-            events.append(fruit_missed_event(index, fruit, value))
-        else:
-            events.append(fruit_collected_event(index, fruit, value))
-        return index + 1, current, bonus_id
-
-    def _emit_pipe_segment(self, events: list, index: int, current: int, cap: int, bonus_id: int,
-                           pipe_range: range, fruit_schedule: Dict, decor_schedule: Dict) -> Tuple[int, int, int]:
-        """Emit pipe + fruit/decor events for a range of pipes. Returns (index, current, bonus_id)."""
-        for pipe_index in pipe_range:
-            base_mult = self.pipe_multipliers[pipe_index]
-            base_mult, current = self._apply_bounds(base_mult, current, cap)
-            events.append(pipe_event(index, base_mult))
-            index += 1
-
-            for decor_fruit in decor_schedule.get(pipe_index, []):
-                events.append(fruit_decor_event(index, decor_fruit))
-                index += 1
-
-            for fruit in fruit_schedule.get(pipe_index, []):
-                index, current, bonus_id = self._process_fruit(fruit, events, index, current, cap, bonus_id)
-
-        return index, current, bonus_id
-
-    def run_spin(self, simulation_id: int, forced_mode: Optional[str] = None, forced_crash_at: Optional[int] = None) -> Dict[str, Any]:
-        init_random_seed(simulation_id)
-
-        self.bet_mode = self.select_mode(forced_mode)
-        self.mode, self.buy_feature, _ = self.config.resolve_bet_mode(self.bet_mode)
-        mode_config = self.config.mode_configs[self.mode]
-
-        max_pipe_count = select_pipe_count(self.mode)
-        self.pipe_count = max_pipe_count
-        self.pipe_multipliers = sample_pipe_multipliers(max_pipe_count, self.mode)
-
-        # Always consume the random draw for crash position to keep PRNG aligned
-        natural_crash = self._select_crash_position(max_pipe_count)
-        if forced_crash_at is not None:
-            crash1 = min(forced_crash_at, max_pipe_count - 1)
-        else:
-            crash1 = natural_crash
-
+    def _sample_target_payout(self) -> Tuple[int, Optional[int]]:
         cap = self.config.get_mode_max_win(self.mode) * 100
+        if self.buy_feature == "shield":
+            return min(cap, self._sample_shield_payout()), None
+        if self.buy_feature == "star":
+            path = self._sample_star_path()
+            card = sample_star_card(self.mode)
+            return min(cap, apply_factor(path, card)), card
+        return min(cap, self._sample_base_payout()), None
 
-        exclude_fruits: Set[str] = set()
-        if self.buy_feature in ("shield", "star"):
-            exclude_fruits.add(self.buy_feature)
+    @staticmethod
+    def _weighted_entry_choice(entries: List[PayoutBookEntry]) -> PayoutBookEntry:
+        weights = [entry.weight for entry in entries]
+        return random.choices(entries, weights=weights, k=1)[0]
 
-        if self.buy_feature == "shield" and max_pipe_count > 1:
-            crash1 = min(crash1, max_pipe_count - 2)
+    def _pipe_product_after(self, count: int) -> int:
+        current = 100
+        for factor in self.pipe_multipliers[:count]:
+            current = apply_factor(current, factor)
+        return current
 
-        # --- Phase 1 fruit schedule (pipes 0..crash1-1) ---
-        fruit_schedule_1, decor_schedule_1 = self._generate_fruit_schedule(
-            range(crash1),
-            exclude=exclude_fruits,
-        )
+    def _apply_pipe_slice(self, current: int, start_index: int, end_index: int) -> int:
+        for factor in self.pipe_multipliers[start_index:end_index]:
+            current = apply_factor(current, factor)
+        return current
 
-        # Check if shield was collected before crash
-        shield_collected = self.buy_feature == "shield" or any(
-            f == "shield" for fruits in fruit_schedule_1.values() for f in fruits
-        )
-
-        # --- Determine second crash if shield gives extra life ---
-        shield_crash_pipe = None
-        crash2 = None
-        fruit_schedule_2: Dict[int, List[str]] = {}
-        decor_schedule_2: Dict[int, List[str]] = {}
-
-        if shield_collected and crash1 < max_pipe_count - 1:
-            shield_crash_pipe = crash1
-            remaining = max_pipe_count - crash1 - 1
-            if remaining > 0:
-                crash2 = crash1 + 1 + self._select_crash_position(remaining)
-                crash2 = min(crash2, max_pipe_count)
+    def _pipe_count_for_target(self, target: int) -> int:
+        if target <= 0:
+            return 0
+        max_passable = max(1, self.pipe_count - 1)
+        passed = 1
+        current = 100
+        for i, factor in enumerate(self.pipe_multipliers[:max_passable], start=1):
+            next_current = apply_factor(current, factor)
+            if next_current <= max(target, 100) or i <= 1:
+                passed = i
+                current = next_current
             else:
-                crash2 = max_pipe_count
+                break
+        if target >= self._pipe_product_after(max_passable):
+            passed = max_passable
+        return max(1, min(max_passable, passed))
 
-            # Extended section fruits (no shield — already used)
-            ext_range = range(crash1, crash2)
-            fruit_schedule_2, decor_schedule_2 = self._generate_fruit_schedule(
-                ext_range,
-                exclude=exclude_fruits | {"shield"},
-            )
+    def _shield_use_pipe(self, passed: int) -> int:
+        sc = self.config.shield_configs[self.mode]
+        min_pre = sc["min_pre"]
+        min_post = sc["min_post"]
+        win_start, win_end = sc["window"]
+        min_passed = min(self.pipe_count - 1, min_pre + min_post)
+        passed = max(passed, min_passed)
+        last_allowed = min(win_end, passed - min_post + 1, self.pipe_count - min_post)
+        first_allowed = max(win_start, min_pre + 1)
+        if last_allowed < first_allowed:
+            first_allowed = max(1, min(passed, first_allowed))
+            last_allowed = first_allowed
+        # Return zero-based pipe index that absorbs the crash.
+        return random.randint(first_allowed, last_allowed) - 1
 
-        actual_passed = crash2 if crash2 is not None else crash1
-        self.passed_pipe_count = actual_passed
+    def _star_pipe(self, passed: int) -> int:
+        sc = self.config.star_configs[self.mode]
+        win_start, win_end = sc["window"]
+        min_post = sc["min_post"]
+        last_allowed = min(win_end, passed - min_post)
+        first_allowed = win_start
+        if last_allowed < first_allowed:
+            first_allowed = max(1, min(passed, first_allowed))
+            last_allowed = first_allowed
+        # Return one-based "after pipe N" position for placing the star event.
+        return random.randint(first_allowed, last_allowed)
 
-        # --- Build event list ---
-        events = []
+    def _forced_pipe_minimum(self) -> int:
+        if self.buy_feature == "shield":
+            sc = self.config.shield_configs[self.mode]
+            return min(self.pipe_count - 1, sc["min_pre"] + sc["min_post"])
+        if self.buy_feature == "star":
+            sc = self.config.star_configs[self.mode]
+            return min(self.pipe_count - 1, sc["window"][0] + sc["min_post"])
+        return 0
+
+    def _decorate_pipe(self, events: list, index: int, pipe_index: int, occupied: bool) -> int:
+        if occupied:
+            return index
+        if select_decor_fruit_count(self.mode) <= 0:
+            return index
+        if random.random() < 0.22:
+            events.append(fruit_decor_event(index, sample_decor_fruit_name(self.mode)))
+            return index + 1
+        return index
+
+    def _candidate_fruit(
+        self,
+        current: int,
+        target: int,
+        cap: int,
+        forbidden_negative: bool,
+        gold_used: bool,
+        future_pipe_start: int,
+        future_pipe_end: int,
+    ) -> Optional[Tuple[str, int]]:
+        values = self.config.fruit_values_by_mode[self.mode]
+        candidates: List[Tuple[str, int]] = []
+
+        def fits_cap_after_future(value: int) -> bool:
+            next_value = apply_factor(current, value)
+            return self._apply_pipe_slice(next_value, future_pipe_start, future_pipe_end) <= cap
+
+        if target < current and forbidden_negative:
+            return None
+
+        if target < current:
+            for fruit in ("poison", "rotten"):
+                value = values.get(fruit)
+                if isinstance(value, int):
+                    candidates.append((fruit, value))
+        else:
+            for fruit in ("apple", "banana", "cherry", "strawberry", "blueberry"):
+                value = values.get(fruit)
+                if isinstance(value, int):
+                    next_value = apply_factor(current, value)
+                    if (
+                        next_value <= cap
+                        and next_value <= max(target, current * 2)
+                        and fits_cap_after_future(value)
+                    ):
+                        candidates.append((fruit, value))
+
+            gold_values = values.get("golden_apple")
+            if isinstance(gold_values, tuple) and not gold_used:
+                for value in gold_values:
+                    next_value = apply_factor(current, value)
+                    # Cap-aware: never show a gold value that would be visibly truncated.
+                    if next_value <= cap and next_value <= max(target, current) and fits_cap_after_future(value):
+                        candidates.append(("golden_apple", value))
+
+        if not candidates:
+            return None
+
+        if target >= current:
+            candidates.sort(key=lambda item: abs(target - apply_factor(current, item[1])))
+        else:
+            candidates.sort(key=lambda item: apply_factor(current, item[1]))
+        best = candidates[: min(3, len(candidates))]
+        return random.choice(best)
+
+    def _emit_fruit_if_useful(
+        self,
+        events: list,
+        index: int,
+        current: int,
+        target: int,
+        cap: int,
+        pipe_index: int,
+        shield_use_pipe: Optional[int],
+        star_after_pipe: Optional[int] = None,
+        gold_used: bool = False,
+        future_pipe_start: int = 0,
+        future_pipe_end: int = 0,
+    ) -> Tuple[int, int, bool, bool]:
+        if target <= 0:
+            return index, current, False, gold_used
+        if random.random() > 0.45 and abs(target - current) < max(20, current * 0.25):
+            return index, current, False, gold_used
+
+        forbidden_negative = (
+            shield_use_pipe is not None
+            and pipe_index >= shield_use_pipe
+            and pipe_index < shield_use_pipe + 2
+        ) or (
+            star_after_pipe is not None
+            and pipe_index + 1 >= star_after_pipe
+            and pipe_index + 1 <= star_after_pipe + 2
+        )
+        fruit = self._candidate_fruit(
+            current,
+            target,
+            cap,
+            forbidden_negative,
+            gold_used,
+            future_pipe_start,
+            future_pipe_end,
+        )
+        if fruit is None:
+            return index, current, False, gold_used
+
+        fruit_name, value = fruit
+        current = apply_factor(current, value)
+        if fruit_name in ("rotten", "poison"):
+            events.append(fruit_missed_event(index, fruit_name, value))
+        else:
+            events.append(fruit_collected_event(index, fruit_name, value))
+        return index + 1, current, True, gold_used or fruit_name == "golden_apple"
+
+    def _emit_pipes_and_features(
+        self,
+        target: int,
+        selected_star_card: Optional[int],
+    ) -> Tuple[List[Dict[str, Any]], int]:
+        mode_config = self.config.mode_configs[self.mode]
+        cap = self.config.get_mode_max_win(self.mode) * 100
+        passed = max(self._pipe_count_for_target(target), self._forced_pipe_minimum())
+        passed = min(max(0, passed), self.pipe_count - 1)
+
+        shield_use_pipe = self._shield_use_pipe(passed) if self.buy_feature == "shield" and passed > 0 else None
+        if shield_use_pipe is not None:
+            passed = max(passed, shield_use_pipe + self.config.shield_configs[self.mode]["min_post"])
+            passed = min(passed, self.pipe_count - 1)
+        star_after_pipe = self._star_pipe(passed) if self.buy_feature == "star" and passed > 0 else None
+
+        events: List[Dict[str, Any]] = []
         index = 0
-
-        rs_event = round_start_event(index, self.mode, self.pipe_count, mode_config["speed_profile"], pipe_multipliers=self.pipe_multipliers)
-        if shield_crash_pipe is not None:
-            rs_event["shieldCrashPipe"] = shield_crash_pipe
+        rs_event = round_start_event(
+            index,
+            self.mode,
+            self.pipe_count,
+            mode_config["speed_profile"],
+            pipe_multipliers=self.pipe_multipliers,
+        )
+        if shield_use_pipe is not None:
+            rs_event["shieldUsePipe"] = shield_use_pipe
+            rs_event["shieldCrashPipe"] = shield_use_pipe
+        if star_after_pipe is not None:
+            rs_event["starPipe"] = star_after_pipe
         events.append(rs_event)
         index += 1
 
         current = 100
         bonus_id = 0
-
         if self.buy_feature == "shield":
-            events.append(fruit_collected_event(index, "shield", 100))
+            events.append(shield_activated_event(index))
             index += 1
-        elif self.buy_feature == "star":
-            index, current, bonus_id = self._process_fruit(
-                "star",
+
+        gold_used = False
+        for pipe_index in range(passed):
+            if shield_use_pipe is not None and pipe_index == shield_use_pipe:
+                events.append(shield_used_event(index, pipe_index, self.pipe_multipliers[pipe_index]))
+                index += 1
+
+            factor = self.pipe_multipliers[pipe_index]
+            if apply_factor(current, factor) > cap:
+                break
+            current = apply_factor(current, factor)
+            events.append(pipe_event(index, factor, pipe_index=pipe_index + 1, cumulative=current))
+            index += 1
+
+            occupied = False
+            if star_after_pipe is not None and pipe_index + 1 == star_after_pipe:
+                bonus_id += 1
+                card_value = selected_star_card if selected_star_card is not None else sample_star_card(self.mode)
+                future_pipe_start = pipe_index + 1
+                future_pipe_end = passed
+                allowed_cards = [
+                    value
+                    for value, _ in self.config.star_decks[self.mode]
+                    if self._apply_pipe_slice(apply_factor(current, value), future_pipe_start, future_pipe_end) <= cap
+                ]
+                if not allowed_cards:
+                    allowed_cards = [
+                        value
+                        for value, _ in self.config.star_decks[self.mode]
+                        if apply_factor(current, value) <= cap
+                    ]
+                if allowed_cards and card_value not in allowed_cards:
+                    card_value = sample_star_card(self.mode, max_value=max(allowed_cards))
+                cards, picked_index = sample_star_cards(self.mode, card_value)
+                events.append(fruit_collected_event(index, "star", 100, bonus_id))
+                index += 1
+                events.append(bonus_start_event(index, bonus_id, cards, picked_index))
+                index += 1
+                current = apply_factor(current, card_value)
+                events.append(bonus_end_event(index, bonus_id, card_value))
+                index += 1
+                occupied = True
+
+            fruit_target = target
+            if (
+                star_after_pipe is not None
+                and selected_star_card
+                and pipe_index + 1 <= star_after_pipe
+            ):
+                fruit_target = max(1, int(round(target * 100 / selected_star_card)))
+
+            index, current, did_fruit, gold_used = self._emit_fruit_if_useful(
                 events,
                 index,
                 current,
+                fruit_target,
                 cap,
-                bonus_id,
+                pipe_index,
+                shield_use_pipe,
+                star_after_pipe,
+                gold_used,
+                pipe_index + 1,
+                passed,
             )
+            occupied = occupied or did_fruit
+            index = self._decorate_pipe(events, index, pipe_index, occupied)
 
-        # Phase 1: pipes 0..crash1-1
-        index, current, bonus_id = self._emit_pipe_segment(
-            events, index, current, cap, bonus_id,
-            range(crash1), fruit_schedule_1, decor_schedule_1,
-        )
+        return events, index
 
-        # Shield crash: bird crashes at pipe crash1, shield absorbs
-        if shield_crash_pipe is not None:
-            crash_pipe_mult = self.pipe_multipliers[crash1]
-            events.append(shield_crash_event(index, crash_pipe_mult))
-            index += 1
+    def run_spin(
+        self,
+        simulation_id: int,
+        forced_mode: Optional[str] = None,
+        forced_payout_hundredths: Optional[int] = None,
+        forced_star_card: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        init_random_seed(simulation_id)
 
-            # Phase 2: pass the restored crash pipe, then continue until the second crash.
-            index, current, bonus_id = self._emit_pipe_segment(
-                events, index, current, cap, bonus_id,
-                range(crash1, crash2), fruit_schedule_2, decor_schedule_2,
-            )
+        self.bet_mode = self.select_mode(forced_mode)
+        self.mode, self.buy_feature, _ = self.config.resolve_bet_mode(self.bet_mode)
 
-        payout = current if actual_passed > 0 or self.buy_feature == "star" else 0
-        events.append(end_round_event(index, payout))
+        self.pipe_count = select_pipe_count(self.mode)
+        self.pipe_multipliers = sample_pipe_multipliers(self.pipe_count, self.mode)
+
+        if forced_payout_hundredths is None:
+            target_payout, selected_star_card = self._sample_target_payout()
+        else:
+            target_payout = forced_payout_hundredths
+            selected_star_card = forced_star_card
+
+        cap = self.config.get_mode_max_win(self.mode) * 100
+        target_payout = min(cap, max(0, int(target_payout)))
+
+        events, index = self._emit_pipes_and_features(target_payout, selected_star_card)
+        visible_payout = min(cap, visible_payout_from_events(events))
+
+        events.append(end_round_event(index, visible_payout))
         index += 1
-        events.append(set_win_event(index, payout))
+        events.append(set_win_event(index, visible_payout))
         index += 1
-        events.append(final_win_event(index, payout))
+        events.append(final_win_event(index, visible_payout))
 
         self.events = events
-        self.payout_hundredths = payout
+        self.payout_hundredths = visible_payout
+        self.passed_pipe_count = len([event for event in events if event["type"] == "pipe"])
 
         self._record_analytics()
 
-        return {"events": events, "payoutMultiplier": payout}
+        return {"events": events, "payoutMultiplier": visible_payout}
 
     def _record_analytics(self):
         self.record(f"mode_{self.mode}", 1)
+        if self.buy_feature:
+            self.record(f"feature_{self.buy_feature}", 1)
         if self.payout_hundredths > 0:
             self.record("win_round", 1)
         else:
@@ -296,20 +440,6 @@ class GameState:
             "payout_hundredths": self.payout_hundredths,
         }
 
-    @staticmethod
-    def _apply_bounds(value: int, current: int, cap: int) -> (int, int):
-        next_total = int(round(current * value / 100))
-        if next_total > cap:
-            value = max(0, int(cap * 100 / max(1, current)))
-            next_total = int(round(current * value / 100))
-            while next_total > cap and value > 0:
-                value -= 1
-                next_total = int(round(current * value / 100))
-        if next_total < 1:
-            value = max(0, value)
-            next_total = max(1, next_total)
-        return value, next_total
-
 
 def run_test_simulation(simulation_id: int = 12345, mode: str = None) -> Dict[str, Any]:
     game = GameState()
@@ -322,6 +452,8 @@ def run_test_simulation(simulation_id: int = 12345, mode: str = None) -> Dict[st
 
     summary = game.get_state_summary()
     print(f"Mode: {summary['mode']}")
+    print(f"Bet Mode: {summary['bet_mode']}")
+    print(f"Feature: {summary['buy_feature'] or 'none'}")
     print(f"Pipe Count: {summary['pipe_count']}")
     print(f"Payout: {summary['payout_multiplier']:.2f}x ({summary['payout_hundredths']} hundredths)")
     print(f"Event Count: {len(result['events'])}")

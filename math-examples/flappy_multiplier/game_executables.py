@@ -5,6 +5,7 @@ Entry points for Stake Engine Math SDK integration
 
 from typing import Dict, Any, List
 from game_config import config
+from game_events import visible_payout_from_events
 from gamestate import GameState
 
 
@@ -30,6 +31,12 @@ def _get_mode_rtp(mode_obj) -> float:
     if hasattr(mode_obj, "get_rtp"):
         return mode_obj.get_rtp()
     return getattr(mode_obj, "rtp", getattr(mode_obj, "target_rtp", config.rtp))
+
+
+def _valid_payout_for_mode(mode: str, payout: int) -> bool:
+    base_mode, _, _ = config.resolve_bet_mode(mode)
+    cap = config.max_win_by_mode[base_mode] * 100
+    return 0 <= payout <= cap
 
 
 def get_config() -> Dict[str, Any]:
@@ -117,23 +124,19 @@ def validate_simulation(result: Dict[str, Any]) -> bool:
             return False
 
     payout_multiplier = end_round_events[0].get("payoutMultiplier")
+    if payout_multiplier != result["payoutMultiplier"]:
+        return False
 
-    # Payout 0 → must have 0 pipe events (immediate crash)
-    if payout_multiplier == 0:
-        if len(pipe_events) != 0:
-            return False
-        return True
+    if events[-2].get("amount") != payout_multiplier:
+        return False
+    if events[-1].get("amount") != payout_multiplier:
+        return False
 
-    # Payout > 0 → verify accumulated mult matches declared payout
-    payout_from_events = 100
-    for event in events:
-        if event.get("type") == "pipe":
-            payout_from_events = int(round(payout_from_events * event.get("baseMult", 100) / 100))
-        elif event.get("type") in ("fruitCollected", "fruitMissed"):
-            payout_from_events = int(round(payout_from_events * event.get("value", 100) / 100))
-        elif event.get("type") == "bonusEnd":
-            payout_from_events = int(round(payout_from_events * event.get("value", 100) / 100))
-    if payout_multiplier != payout_from_events:
+    if visible_payout_from_events(events) != payout_multiplier:
+        return False
+
+    bet_mode = result.get("criteria") or mode
+    if not _valid_payout_for_mode(bet_mode, payout_multiplier):
         return False
 
     return True

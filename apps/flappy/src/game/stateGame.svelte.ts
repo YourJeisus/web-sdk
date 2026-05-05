@@ -35,7 +35,30 @@ export type BonusState = {
 	displayValues: number[];
 	pickResolve: (() => void) | null;
 	continueResolve: (() => void) | null;
+	continueRequested: boolean;
 };
+
+export type CrashPlan = 'pipe' | 'ground' | 'topEdge' | 'bottomEdge';
+
+export type CrashContact =
+	| {
+			type: 'pipe';
+			side: 'top' | 'bottom';
+			pipeIndex: number;
+			birdY: number;
+			gapTop: number;
+			gapBottom: number;
+			pipeLeft: number;
+			pipeRight: number;
+			overlapX: boolean;
+			valid: true;
+	  }
+	| {
+			type: 'ground';
+			birdY: number;
+			groundY: number;
+			valid: true;
+	  };
 
 export const stateGame = $state({
 	mode: 'easy' as GameMode,
@@ -60,6 +83,7 @@ export const stateGame = $state({
 		displayValues: [],
 		pickResolve: null,
 		continueResolve: null,
+		continueRequested: false,
 	} as BonusState,
 	isRoundActive: false,
 	crashed: false,
@@ -72,7 +96,11 @@ export const stateGame = $state({
 	crashTargetY: null as number | null,
 	crashStartTime: 0,
 	crashDirection: 0 as -1 | 0 | 1,
-	crashMode: null as 'body' | 'ground' | null,
+	crashMode: null as CrashPlan | null,
+	crashPlan: null as CrashPlan | null,
+	crashContact: null as CrashContact | null,
+	crashValidContact: false,
+	crashPipeIndex: -1,
 	worldPaused: false,
 	shieldAvailable: false,
 	shieldArmored: false,
@@ -95,7 +123,10 @@ export const stateGameDerived = {
 		const spacing = stateGameDerived.pipeSpacing();
 		const defaultX = BIRD_X + spacing;
 		if (stateLayoutDerived.layoutType() !== 'portrait') return defaultX;
-		return Math.min(defaultX, GAME_WIDTH / 2 + PIPE_WIDTH * 0.4);
+		const mainLayout = stateLayoutDerived.mainLayout();
+		const boardLayout = stateGameDerived.boardLayout();
+		const visibleHalfW = mainLayout.width / (2 * boardLayout.scale);
+		return Math.min(defaultX, visibleHalfW - PIPE_WIDTH * 0.15);
 	},
 	pipeGapForIndex: (index: number) => {
 		const seed = seededFloat(index * 97 + 13 + stateGame.roundSeed);

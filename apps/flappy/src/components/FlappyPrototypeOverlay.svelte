@@ -1,15 +1,17 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal, stateSound, stateUrlDerived } from 'state-shared';
-	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { bookEventAmountToCurrencyString, numberToCurrencyString } from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
 	import { assetUrl } from '../game/assetUrl';
 	import { BIRD_BASE_Y, GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
+	import { getRandomDemoBook } from '../game/mockData';
 	import { stateGame } from '../game/stateGame.svelte';
+	import { playBookEvents } from '../game/utils';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { WinLevel } from '../game/typesEmitterEvent';
-	import type { Bet } from '../game/typesBookEvent';
+	import type { Bet, BookEvent } from '../game/typesBookEvent';
 
 	import './flappyPrototype.css';
 
@@ -53,10 +55,12 @@
 	let resultWinLevel = $state<WinLevel>(0);
 	let resultIsFinal = $state(false);
 	let revealedCards = $state<boolean[]>([]);
+	let bonusRevealReady = $state(false);
 	let replayStarted = $state(false);
 	let replayBetSnapshot = $state<Bet | null>(null);
 	let replayBonusPickQueued = $state(false);
 	let replayBonusContinueQueued = $state(false);
+	let standaloneRoundRunning = $state(false);
 	let stageElement = $state<HTMLDivElement | null>(null);
 	let spaceHeld = false;
 	let spaceHoldInterval: number | null = null;
@@ -74,10 +78,13 @@
 	const selectedDifficultyLabel = $derived(selectedDifficulty.toUpperCase());
 	const betStr = $derived(numberToCurrencyString(stateBet.betAmount));
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
-	const winStr = $derived(numberToCurrencyString(stateBet.winBookEventAmount));
+	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
 	const isReplay = $derived(stateUrlDerived.replay());
-	const isStandalone = $derived(stateUrlDerived.demo() || (!stateUrlDerived.sessionID() && !isReplay));
+	const hasStakeEngineLaunchParams = $derived(
+		Boolean(stateUrlDerived.sessionID() || stateUrlDerived.rgsUrl() || isReplay),
+	);
+	const isStandalone = $derived(!hasStakeEngineLaunchParams);
 	const showStandaloneWinChip = $derived(isStandalone && isIdle && tier !== 'xs' && canvas.width >= 320);
 	const dijiLogoUrl = $derived(
 		typeof document === 'undefined'
@@ -112,8 +119,16 @@
 		}
 		return 'CASHED OUT';
 	});
-	const resultAmountText = $derived(resultIsCrash ? 'x0.00' : `x${resultDisplayAmount.toFixed(2)}`);
-	const resultSubText = $derived(`BET ${betStr}  |  ${Math.max(0, stateGame.pipesPassed)} PIPES`);
+	const resultMultiplierText = $derived(`x${resultDisplayAmount.toFixed(2)}`);
+	const resultAmountText = $derived(
+		numberToCurrencyString(resultIsCrash ? 0 : stateBet.wageredBetAmount * resultDisplayAmount),
+	);
+	const resultAmountSize = $derived.by(() => {
+		if (resultAmountText.length >= 14) return 'xxs';
+		if (resultAmountText.length >= 11) return 'tight';
+		return '';
+	});
+	const resultSubText = $derived(`BET ${betStr}  |  ${resultMultiplierText}  |  ${Math.max(0, stateGame.pipesPassed)} PIPES`);
 
 	const bonusVisible = $derived(stateGame.bonus.active);
 	const bonusPhase = $derived(stateGame.bonus.phase);
@@ -227,7 +242,29 @@
 		}, 180);
 	}
 
+	async function playStandaloneRound() {
+		if (standaloneRoundRunning || !isIdle) return;
+		standaloneRoundRunning = true;
+		stateBet.wageredBetAmount = stateBet.betAmount;
+		stateBet.balanceAmount = Math.max(0, stateBet.balanceAmount - stateBet.betAmount);
+
+		const book: BookEvent[] = getRandomDemoBook().map((event) => ({ ...event }));
+		try {
+			await playBookEvents(book);
+			const finalWin = book.find((event) => event.type === 'finalWin');
+			if (finalWin?.type === 'finalWin' && finalWin.amount > 0) {
+				stateBet.balanceAmount += stateBet.wageredBetAmount * (finalWin.amount / 100);
+			}
+		} finally {
+			standaloneRoundRunning = false;
+		}
+	}
+
 	function bet() {
+		if (isStandalone) {
+			void playStandaloneRound();
+			return;
+		}
 		if (activeMode?.type === 'buy') stateBet.activeBetModeKey = activeMode.parent || 'easy';
 		context.eventEmitter.broadcast({ type: 'bet' });
 	}
@@ -402,6 +439,10 @@
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
 		stateGame.crashMode = null;
+		stateGame.crashPlan = null;
+		stateGame.crashContact = null;
+		stateGame.crashValidContact = false;
+		stateGame.crashPipeIndex = -1;
 		stateGame.worldPaused = false;
 		stateGame.shieldAvailable = false;
 		stateGame.shieldArmored = false;
@@ -422,6 +463,7 @@
 			displayValues: [],
 			pickResolve: null,
 			continueResolve: null,
+			continueRequested: false,
 		};
 		stateBet.winBookEventAmount = 0;
 		context.eventEmitter.broadcast({ type: 'birdReset' });
@@ -451,6 +493,28 @@
 		startReplay(true);
 	}
 
+	function handlePlayAgain() {
+		if (isReplay) {
+			handleReplayAgain();
+			return;
+		}
+		if (!stateBetDerived.isBetCostAvailable()) return;
+
+		context.eventEmitter.broadcast({ type: 'soundPressBet' });
+		context.eventEmitter.broadcast({ type: 'resultPanelHide' });
+
+		const sendBetWhenReady = (attempt = 0) => {
+			if (context.stateXstateDerived.isIdle()) {
+				bet();
+				addTimer(focusGameSurface, 40);
+				return;
+			}
+			if (attempt < 30) addTimer(() => sendBetWhenReady(attempt + 1), 100);
+		};
+
+		addTimer(() => sendBetWhenReady(), 40);
+	}
+
 	function createDisplayValues(all: number[], serverPick: number, playerChoice: number): number[] {
 		const display = [...all];
 		if (playerChoice !== serverPick) {
@@ -462,6 +526,7 @@
 	function handleCardClick(index: number) {
 		if (bonusPhase !== 'picking') return;
 		const display = createDisplayValues(bonusPrizes, stateGame.bonus.pickedIndex, index);
+		bonusRevealReady = false;
 		stateGame.bonus.playerPick = index;
 		stateGame.bonus.displayValues = display;
 		stateGame.bonus.phase = 'reveal';
@@ -472,12 +537,20 @@
 		}, 780);
 
 		addTimer(() => {
-			const resolve = stateGame.bonus.pickResolve;
-			if (resolve) {
-				stateGame.bonus.pickResolve = null;
-				resolve();
-			}
-		}, 2600);
+			if (bonusPhase !== 'reveal') return;
+			bonusRevealReady = true;
+			if (isReplay) addTimer(() => handleBonusRevealContinue(), 650);
+		}, 1700);
+	}
+
+	function handleBonusRevealContinue() {
+		if (bonusPhase !== 'reveal' || !bonusRevealReady) return;
+		const resolve = stateGame.bonus.pickResolve;
+		if (resolve) {
+			stateGame.bonus.continueRequested = true;
+			stateGame.bonus.pickResolve = null;
+			resolve();
+		}
 	}
 
 	function handleBonusContinue() {
@@ -529,14 +602,14 @@
 	}
 
 	const paytableItems = [
-		{ icon: asset('fruit_apple.png'), name: 'APPLE', mult: 'x1.15' },
-		{ icon: asset('fruit_banana.png'), name: 'BANANA', mult: 'x1.30' },
-		{ icon: asset('fruit_strawberry.png'), name: 'BERRY', mult: 'x2' },
+		{ icon: asset('fruit_apple.png'), name: 'APPLE', mult: 'x1.04-1.05' },
+		{ icon: asset('fruit_banana.png'), name: 'BANANA', mult: 'x1.08-1.10' },
+		{ icon: asset('fruit_strawberry.png'), name: 'BERRY', mult: 'x1.30-2.20' },
 		{ icon: asset('fruit_star.png'), name: 'STAR', mult: 'BONUS' },
-		{ icon: asset('fruit_golden_apple.png'), name: 'GOLDEN', mult: 'x5' },
+		{ icon: asset('fruit_golden_apple.png'), name: 'GOLDEN', mult: 'x3-x50' },
 		{ icon: asset('bird_armor.png'), name: 'SHIELD', mult: 'PROTECT' },
-		{ icon: asset('fruit_rotten.png'), name: 'ROTTEN', mult: 'x0.8' },
-		{ icon: asset('fruit_poison.png'), name: 'POISON', mult: 'x0.5' },
+		{ icon: asset('fruit_rotten.png'), name: 'ROTTEN', mult: 'x0.80-0.90' },
+		{ icon: asset('fruit_poison.png'), name: 'POISON', mult: 'x0.50-0.60' },
 	];
 
 	const ruleRows = [
@@ -626,10 +699,12 @@
 	$effect(() => {
 		if (bonusPhase === 'picking') {
 			clearTimers();
+			bonusRevealReady = false;
 			revealedCards = bonusPrizes.map(() => false);
 		}
 		if (bonusPhase === 'hidden') {
 			clearTimers();
+			bonusRevealReady = false;
 			revealedCards = [];
 		}
 	});
@@ -650,6 +725,11 @@
 		if (bonusPhase === 'picking' && !replayBonusPickQueued && stateGame.bonus.pickedIndex >= 0) {
 			replayBonusPickQueued = true;
 			addTimer(() => handleCardClick(stateGame.bonus.pickedIndex), 450);
+		}
+
+		if (bonusPhase === 'reveal' && bonusRevealReady && !replayBonusContinueQueued) {
+			replayBonusContinueQueued = true;
+			addTimer(() => handleBonusRevealContinue(), 650);
 		}
 
 		if (bonusPhase === 'result' && !replayBonusContinueQueued) {
@@ -692,6 +772,8 @@
 				visible: bonusVisible,
 				phase: bonusPhase,
 				playerPick: stateGame.bonus.playerPick,
+				revealReady: bonusRevealReady,
+				continueRequested: stateGame.bonus.continueRequested,
 			},
 		};
 	});
@@ -838,6 +920,7 @@
 						<button
 							class={`bonus-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
+							data-testid="bonus-buy-star"
 							disabled={buyBonusDisabled}
 							onclick={() => openBuyBonus('star')}
 							aria-label={`Buy star bonus. ${costSummary('star')}`}
@@ -856,6 +939,7 @@
 						<button
 							class={`bonus-btn has-armor ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
+							data-testid="bonus-buy-shield"
 							disabled={buyBonusDisabled}
 							onclick={() => openBuyBonus('shield')}
 							aria-label={`Buy shield bonus. ${costSummary('shield')}`}
@@ -972,7 +1056,7 @@
 			{:else}
 				{@const cw = cardWidth()}
 				{@const ch = cw * 1.45}
-				<div class="overlay-card bonus-pick-card">
+				<div class="overlay-card bonus-pick-card" data-testid="bonus-pick-card">
 					<div
 						class="tap-hint"
 						style={`font-size:${tier === 'xs' ? 13 : tier === 'sm-port' ? 20 : 26}px;margin-bottom:${tier === 'xs' ? 10 : 18}px;`}
@@ -989,10 +1073,11 @@
 								type="button"
 								class="pick-card"
 								class:revealed={revealedCards[index]}
+								class:picked-ready={bonusPhase === 'reveal' && bonusRevealReady && stateGame.bonus.playerPick === index}
 								class:dimmed={bonusPhase !== 'picking' && stateGame.bonus.playerPick !== index}
 								style={`width:${cw}px;height:${ch}px;--pcw:${cw}px;`}
-								disabled={bonusPhase !== 'picking'}
-								onclick={() => handleCardClick(index)}
+								disabled={bonusPhase !== 'picking' && !(bonusPhase === 'reveal' && bonusRevealReady)}
+								onclick={() => (bonusPhase === 'picking' ? handleCardClick(index) : handleBonusRevealContinue())}
 								aria-label={`Pick card ${index + 1}`}
 							>
 								<span class="pick-card-inner">
@@ -1016,6 +1101,18 @@
 							</button>
 						{/each}
 					</div>
+					{#if bonusPhase === 'reveal'}
+						<button
+							class="bonus-continue-hint"
+							class:visible={bonusRevealReady}
+							type="button"
+							data-testid="bonus-tap-continue"
+							disabled={!bonusRevealReady}
+							onclick={handleBonusRevealContinue}
+						>
+							Tap to continue
+						</button>
+					{/if}
 				</div>
 			{/if}
 		{/if}
@@ -1035,19 +1132,25 @@
 						<div class="crown">★★★</div>
 					{/if}
 					<div class="rb-title">{resultTitle}</div>
-					<div class="rb-amount">{resultAmountText}</div>
+					<div class={`rb-amount ${resultAmountSize}`}>{resultAmountText}</div>
 					<div class="rb-sub">{resultSubText}</div>
 					{#if isReplay}
 						<div class="rb-cost">{costSummary()}</div>
 					{/if}
 					<div class="rb-actions">
-						<button class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`} type="button" onclick={hideResult}>
+						<button
+							class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`}
+							type="button"
+							data-testid="result-home"
+							onclick={hideResult}
+						>
 							HOME
 						</button>
 						<button
 							class={`primary-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
 							type="button"
-							onclick={isReplay ? handleReplayAgain : hideResult}
+							data-testid="result-play-again"
+							onclick={handlePlayAgain}
 						>
 							{#if isReplay}
 								REPLAY EVENT
@@ -1104,7 +1207,7 @@
 			<div class="modal" style={`width:${modalWidth()}px;padding:${tier === 'xs' ? 10 : 18}px;`}>
 				<button class="icon-btn sm modal-close" type="button" onclick={closeModal}>×</button>
 				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>Paytable</div>
-				<div class="paytable-caption">RTP 96.0%</div>
+				<div class="paytable-caption">BASE RTP 97.0% | FEATURES 96.5%</div>
 				<div
 					class="paytable-grid"
 					style={`grid-template-columns:repeat(4, minmax(0, 1fr));gap:${isNarrowMobile ? 4 : 8}px;`}

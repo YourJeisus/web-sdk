@@ -5,7 +5,6 @@
 	import BaseScrollable from './BaseScrollable.svelte';
 
 	type Props = {
-		betAmount: Snippet;
 		bonusCardsActivate: Snippet;
 		bonusCardsBuy: Snippet;
 	};
@@ -14,8 +13,6 @@
 </script>
 
 <BaseContent maxWidth="100%">
-	{@render props.betAmount()}
-
 	<BaseScrollable type="column">
 		<div class="bonuses-wrap">
 			{@render props.bonusCardsActivate()}

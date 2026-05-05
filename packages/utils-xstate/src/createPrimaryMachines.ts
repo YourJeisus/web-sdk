@@ -1,18 +1,19 @@
 import { fromPromise } from 'xstate';
 
 import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
-import { stateBet, stateUrlDerived, stateModal } from 'state-shared';
+import { stateBet, stateBetDerived, stateUrlDerived, stateModal } from 'state-shared';
 import { requestBet, requestEndRound } from 'rgs-requests';
 
 import type { BaseBet } from './types';
 
 const normalizeBetModeForApi = (mode: string) => {
-	const upper = (mode ?? '').toString().toUpperCase();
+	const normalized = (mode ?? '').toString();
+	const upper = normalized.toUpperCase();
 	if (upper === 'BASE') return 'base';
 	if (upper === 'BONUS') return 'bonus';
 	if (upper === 'ANTE') return 'ante';
 	if (upper === 'SUPER') return 'super';
-	return mode;
+	return normalized;
 };
 
 const handleRequestBet = async ({ onError }: { onError: () => void }) => {
@@ -21,7 +22,9 @@ const handleRequestBet = async ({ onError }: { onError: () => void }) => {
 			rgsUrl: stateUrlDerived.rgsUrl(),
 			sessionID: stateUrlDerived.sessionID(),
 			currency: stateBet.currency,
-			mode: normalizeBetModeForApi(stateBet.activeBetModeKey),
+			mode: normalizeBetModeForApi(
+				stateBetDerived.activeBetMode()?.mode ?? stateBet.activeBetModeKey,
+			),
 			amount: stateBet.betAmount,
 		});
 
