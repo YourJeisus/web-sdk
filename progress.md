@@ -1281,3 +1281,20 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
   - `roundStart` normalizes `pipeCount` from book metadata, multiplier list, and pipe events before writing it to `stateGame`.
   - `PipeManager` renders from `stateGame.pipes.length` during active rounds, not from `pipeCount > 0`, so valid visual pipes are not hidden if book metadata is partial.
 - Reproduced a custom full-pipe round (`pipeCount=3`, three pipe events, then `endRound`) before the fix path; screenshots saved under `output/empty-pipe-custom-full-win`.
+
+## 2026-05-05 (Terminal autopilot pass-through fix)
+- Reproduced the player-control bug with a custom controller in `output/autopilot-terminal-pass-repro-controller`: the terminal pipe could move behind the bird while the bird stayed inside the visual gap, then the round fell back to a late ground crash.
+- Root cause: terminal `crashTargetY` was set outside the gap, but `tickPipeCrashMode` kept steering toward `getTargetY()` (gap center) while Space still applied a near-full flap impulse.
+- Fixed `Bird.svelte` terminal pipe mode:
+  - late terminal approach now blends from gap center toward the chosen pipe body/edge,
+  - a small hidden correction pulls the bird out of the visual gap before pipe overlap,
+  - Space remains a visible flap but its actual impulse is scaled by crash direction and approach progress.
+- Strengthened `qa:terminal-crash` with a monitor that fails if the terminal crash pipe passes behind the bird before a valid contact.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Custom fixed repro saved to `output/autopilot-terminal-pass-fixed-controller`: `passedTerminalBeforeContact=false`, valid `pipe/bottom` contact.
+- Web-game Playwright client checked `output/web-game-terminal-autopilot-fix/shot-2.png`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-autopilot-fix pnpm --filter flappy qa:terminal-crash` - passes, 24/24 terminal scenarios with 24 pipe contacts and no terminal-pass-before-contact failures.

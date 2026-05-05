@@ -81,6 +81,23 @@ async function driveInputs(page, pattern) {
 	}
 }
 
+async function monitorTerminalPipePass(page, label) {
+	while (true) {
+		const state = await getState(page);
+		if (!state?.round?.isActive || state.round.validContact) return null;
+
+		const crashPipe = state.pipe?.crash;
+		if (state.round.crashPlan && crashPipe) {
+			const birdLeft = state.bird.x - state.bird.radius;
+			if (crashPipe.right < birdLeft - 8) {
+				return `${label}: terminal pipe passed bird before valid contact; birdY=${state.bird.y}, gapTop=${crashPipe.gapTop}, gapBottom=${crashPipe.gapBottom}`;
+			}
+		}
+
+		await page.waitForTimeout(40);
+	}
+}
+
 function assertValidCrashContact(state, label) {
 	const contact = state?.round?.crashContact;
 	if (!state?.round?.validContact || !contact) {
@@ -127,6 +144,7 @@ async function runScenario(browser, viewport, round, pattern, report) {
 		await waitForState(page, (state) => state.round?.isActive, 12000);
 
 		const inputTask = driveInputs(page, pattern);
+		const monitorTask = monitorTerminalPipePass(page, label);
 		const finalState = await waitForState(
 			page,
 			(state) => !state.round?.isActive && state.round?.crashed,
@@ -134,6 +152,8 @@ async function runScenario(browser, viewport, round, pattern, report) {
 		);
 		if (pattern === 'hold') await page.keyboard.up('Space');
 		await inputTask;
+		const monitorError = await monitorTask;
+		if (monitorError) throw new Error(monitorError);
 
 		assertValidCrashContact(finalState, label);
 
