@@ -715,12 +715,15 @@
 	}
 
 	function bonusCardMultiplier(value: number) {
-		return (value / 100).toFixed(value % 100 === 0 ? 0 : 2);
+		return `x${(value / 100).toFixed(value % 100 === 0 ? 0 : 2)}`;
 	}
 
 	function bonusCardFontSize(cardWidth: number, multiplier: string) {
-		const innerWidthLimited = (cardWidth * 1.08) / Math.max(1, multiplier.length);
-		return Math.max(cardWidth * 0.18, Math.min(cardWidth * 0.54, innerWidthLimited));
+		const glyphCount = Math.max(1, multiplier.length);
+		const innerWidth = cardWidth * 0.68;
+		const estimatedGlyphWidth = 0.68;
+		const widthLimited = innerWidth / (glyphCount * estimatedGlyphWidth);
+		return Math.max(cardWidth * 0.07, Math.min(cardWidth * 0.54, widthLimited));
 	}
 
 	function cardWidth() {

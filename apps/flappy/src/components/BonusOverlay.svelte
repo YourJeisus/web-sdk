@@ -41,6 +41,7 @@
 		'8': 109 / 129,
 		'9': 106 / 129,
 		'.': 61 / 56,
+		'x': (349 / 327) * 0.75,
 	};
 
 	const cardAreaWidth = $derived(
@@ -236,7 +237,7 @@
 	};
 
 	function cardMultiplierText(value: number) {
-		return (value / 100).toFixed(value % 100 === 0 ? 0 : 2);
+		return `x${(value / 100).toFixed(value % 100 === 0 ? 0 : 2)}`;
 	}
 
 	function bitmapWidthAtHeight(text: string, height: number) {

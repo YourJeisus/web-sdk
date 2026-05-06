@@ -1484,3 +1484,20 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-currency-default-smoke/shot-0.png`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-currency-bet-defaults-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Bonus card multiplier x prefix)
+- Bonus pick card fronts now show the multiplier with an `x` prefix, matching the rest of the game multiplier UI.
+- Updated the inactive Pixi `BonusOverlay` card text helper as well, including the bitmap width estimate for `x`.
+- Tightened DOM card text sizing so very long multiplier labels shrink further and stay inside the framed inner card field.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-bonus-card-x/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-bonus-card-x/frontend-flappy-multiplier-bonus-card-x-2026-05-06.zip`
+  - SHA-256: `bb390ca5d6ce327cde9cc764d0364fc22029982cf7633a9adff48d79e3d49c01`
+
+### Validation runs
+- Targeted Playwright card-fit check saved to `output/playwright/bonus-card-x-fit`; desktop and mobile confirmed `x` prefix and full fit for `x1`, `x50000`, and `x12345678901.23`.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client checked `output/web-game-bonus-card-x-smoke/shot-0.png`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-bonus-card-x-2026-05-06.zip` - passes.
