@@ -892,6 +892,37 @@ html, body {
   background: linear-gradient(180deg, #6b1208 0%, #2a0a05 100%);
 }
 .result-banner.crash::before { background: linear-gradient(180deg, var(--red-1), var(--red-deep)); }
+.result-banner.auto-summary {
+  min-width: min(86vw, 430px);
+}
+.result-banner.auto-summary.win {
+  background: linear-gradient(180deg, #155823 0%, #0b354e 100%);
+}
+.result-banner.auto-summary.win::before {
+  background: linear-gradient(180deg, #c4f78b 0%, var(--gold-1) 44%, #1d8b1f 100%);
+}
+.result-banner.auto-summary.win .rb-amount {
+  color: #f0fff3;
+  text-shadow:
+    0 0 12px rgba(196, 247, 139, 0.8),
+    0 3px 0 #1d8b1f,
+    0 6px 0 #0a4a10,
+    0 8px 16px rgba(0,0,0,0.5);
+}
+.result-banner.auto-summary.loss {
+  background: linear-gradient(180deg, #6b1208 0%, #2a0a05 100%);
+}
+.result-banner.auto-summary.loss::before {
+  background: linear-gradient(180deg, #ff9188 0%, var(--red-1) 46%, var(--red-deep) 100%);
+}
+.result-banner.auto-summary.loss .rb-amount {
+  color: #fff1e8;
+  text-shadow:
+    0 0 12px rgba(255, 145, 136, 0.75),
+    0 3px 0 var(--red-1),
+    0 6px 0 var(--red-deep),
+    0 8px 16px rgba(0,0,0,0.5);
+}
 
 /* compact */
 .result-banner.sm { padding: 12px 22px 16px; border-width: 4px; }
@@ -908,6 +939,13 @@ html, body {
 .result-banner.xs .rb-amount.tight,
 .result-banner.xs .rb-amount.xxs { font-size: 18px; }
 .result-banner.xs .rb-sub { font-size: 7px; }
+.result-banner.xs.auto-summary {
+  min-width: min(92vw, 280px);
+}
+.result-banner.xs .rb-cost {
+  padding: 3px 6px;
+  font-size: 6px;
+}
 
 /* === BIG WIN PREMIUM === */
 .scrim.bigwin {

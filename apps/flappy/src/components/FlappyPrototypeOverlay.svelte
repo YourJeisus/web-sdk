@@ -56,6 +56,17 @@
 	let resultDisplayAmount = $state(0);
 	let resultWinLevel = $state<WinLevel>(0);
 	let resultIsFinal = $state(false);
+	let autoSessionActive = $state(false);
+	let autoSessionMachineStarted = $state(false);
+	let autoSessionStartBalance = $state(0);
+	let autoSessionBetAmount = $state(0);
+	let autoSessionRoundsPlayed = $state(0);
+	let autoSummaryVisible = $state(false);
+	let autoSummaryNetAmount = $state(0);
+	let autoSummaryStartBalance = $state(0);
+	let autoSummaryEndBalance = $state(0);
+	let autoSummaryRoundsPlayed = $state(0);
+	let autoSummaryBetAmount = $state(0);
 	let revealedCards = $state<boolean[]>([]);
 	let bonusRevealReady = $state(false);
 	let replayStarted = $state(false);
@@ -147,6 +158,25 @@
 		return '';
 	});
 	const resultSubText = $derived(`BET ${betStr}  |  ${resultMultiplierText}  |  ${Math.max(0, stateGame.pipesPassed)} PIPES`);
+	const autoSummaryIsLoss = $derived(autoSummaryNetAmount < -0.005);
+	const autoSummaryIsWin = $derived(autoSummaryNetAmount > 0.005);
+	const autoSummaryTitle = $derived(
+		autoSummaryIsLoss ? 'TOTAL LOSS' : autoSummaryIsWin ? 'TOTAL WIN' : 'BREAK EVEN',
+	);
+	const autoSummaryAmountText = $derived(
+		`${autoSummaryIsLoss ? '-' : autoSummaryIsWin ? '+' : ''}${numberToCurrencyString(Math.abs(autoSummaryNetAmount))}`,
+	);
+	const autoSummaryAmountSize = $derived.by(() => {
+		if (autoSummaryAmountText.length >= 14) return 'xxs';
+		if (autoSummaryAmountText.length >= 11) return 'tight';
+		return '';
+	});
+	const autoSummaryRoundsText = $derived(
+		`${autoSummaryRoundsPlayed} ROUND${autoSummaryRoundsPlayed === 1 ? '' : 'S'} COMPLETE`,
+	);
+	const autoSummaryBalanceText = $derived(
+		`BET ${numberToCurrencyString(autoSummaryBetAmount)} | START ${numberToCurrencyString(autoSummaryStartBalance)} | END ${numberToCurrencyString(autoSummaryEndBalance)}`,
+	);
 
 	const bonusVisible = $derived(stateGame.bonus.active);
 	const bonusPhase = $derived(stateGame.bonus.phase);
@@ -302,6 +332,43 @@
 		context.eventEmitter.broadcast({ type: 'birdFlap' });
 	}
 
+	function roundCurrency(value: number) {
+		return Math.round(value * 100) / 100;
+	}
+
+	function beginAutoSummarySession() {
+		if (autoSessionActive) return;
+		autoSessionActive = true;
+		autoSessionMachineStarted = false;
+		autoSessionStartBalance = stateBet.balanceAmount;
+		autoSessionBetAmount = stateBet.betAmount;
+		autoSessionRoundsPlayed = 0;
+		autoSummaryVisible = false;
+	}
+
+	function finishAutoSummarySession() {
+		const netAmount = roundCurrency(stateBet.balanceAmount - autoSessionStartBalance);
+		autoSummaryNetAmount = netAmount;
+		autoSummaryStartBalance = autoSessionStartBalance;
+		autoSummaryEndBalance = stateBet.balanceAmount;
+		autoSummaryRoundsPlayed = autoSessionRoundsPlayed;
+		autoSummaryBetAmount = autoSessionBetAmount;
+		autoSessionActive = false;
+		autoSessionMachineStarted = false;
+		resultVisible = false;
+		autoSummaryVisible = autoSummaryRoundsPlayed > 0 || Math.abs(netAmount) > 0.005;
+	}
+
+	function hideAutoSummary() {
+		autoSummaryVisible = false;
+		addTimer(focusGameSurface, 40);
+	}
+
+	function openAutoAgain() {
+		autoSummaryVisible = false;
+		openAutoSpin();
+	}
+
 	function stopAutoplay() {
 		if (!stateBetDerived.hasAutoBetCounter()) return;
 		context.eventEmitter.broadcast({ type: 'soundPressBet' });
@@ -351,6 +418,24 @@
 		}
 		if (spaceHeld && spaceHoldTurboReady) {
 			setSpaceHoldTurboActive(true);
+		}
+	});
+
+	$effect(() => {
+		if (stateBet.autoSpinsCounter > 0) beginAutoSummarySession();
+		const isAutoBetting = context.stateXstateDerived.isAutoBetting();
+		if (autoSessionActive && (isAutoBetting || stateGame.isRoundActive)) {
+			autoSessionMachineStarted = true;
+		}
+		if (
+			autoSessionActive
+			&& autoSessionMachineStarted
+			&& !isAutoBetting
+			&& !stateGame.isRoundActive
+			&& stateBet.autoSpinsCounter === 0
+			&& bonusPhase === 'hidden'
+		) {
+			finishAutoSummarySession();
 		}
 	});
 
@@ -717,6 +802,13 @@
 	onDestroy(() => clearTimers());
 
 	context.eventEmitter.subscribeOnMount({
+		autoBet: () => beginAutoSummarySession(),
+		roundEnd: () => {
+			if (autoSessionActive || context.stateXstateDerived.isAutoBetting()) {
+				autoSessionMachineStarted = true;
+				autoSessionRoundsPlayed += 1;
+			}
+		},
 		resultPanelShow: () => {
 			resultVisible = true;
 			resultIsFinal = false;
@@ -828,6 +920,14 @@
 				amount: resultAmount,
 				winLevel: resultWinLevel,
 			},
+			autoSummary: {
+				visible: autoSummaryVisible,
+				title: autoSummaryTitle,
+				netAmount: autoSummaryNetAmount,
+				roundsPlayed: autoSummaryRoundsPlayed,
+				startBalance: autoSummaryStartBalance,
+				endBalance: autoSummaryEndBalance,
+			},
 			autoplay: {
 				visible: showAutoCounter,
 				played: autoSpinsPlayedText,
@@ -856,7 +956,7 @@
 	bind:this={stageElement}
 	class="flappy-prototype-ui stage"
 	class:loading={showLoading}
-	class:resulting={resultShouldShow}
+	class:resulting={resultShouldShow || autoSummaryVisible}
 	data-tier={tier}
 	data-popout-small={isPopoutSmall ? 'true' : 'false'}
 	data-testid="flappy-prototype-ui"
@@ -904,7 +1004,7 @@
 			<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
 		{/if}
 	{:else}
-		{#if !bonusVisible && !resultShouldShow}
+		{#if !bonusVisible && !resultShouldShow && !autoSummaryVisible}
 			<div class="hud-top" style={`padding:${topHudPadding}px ${topHudSideInset}px 0;`}>
 				<div class="top-left-actions">
 					<div class="chip" class:sm={isCompact}>
@@ -1244,6 +1344,40 @@
 							{:else}
 								{resultIsCrash ? 'RETRY' : 'PLAY AGAIN'}
 							{/if}
+						</button>
+					</div>
+				</div>
+			</div>
+		{/if}
+
+		{#if autoSummaryVisible}
+			<div class={`scrim ${autoSummaryIsLoss ? 'dark' : ''}`}></div>
+			<div class="overlay-card">
+				<div
+					class={`result-banner auto-summary ${autoSummaryIsLoss ? 'loss' : autoSummaryIsWin ? 'win' : ''} ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
+					data-testid="autoplay-summary"
+				>
+					<div class="rb-title">{autoSummaryTitle}</div>
+					<div class={`rb-amount ${autoSummaryAmountSize}`}>{autoSummaryAmountText}</div>
+					<div class="rb-sub">{autoSummaryRoundsText}</div>
+					<div class="rb-cost">{autoSummaryBalanceText}</div>
+					<div class="rb-actions">
+						<button
+							class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`}
+							type="button"
+							data-testid="autoplay-summary-done"
+							onclick={hideAutoSummary}
+						>
+							DONE
+						</button>
+						<button
+							class={`primary-btn green ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
+							type="button"
+							data-testid="autoplay-summary-auto-again"
+							disabled={autoSpinDisabled}
+							onclick={openAutoAgain}
+						>
+							AUTO AGAIN
 						</button>
 					</div>
 				</div>

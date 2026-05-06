@@ -1422,3 +1422,25 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-autoplay-stop-button/shot-0.png` and `shot-1.png`; no errors file was produced.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-autoplay-stop-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Autoplay total summary board)
+- Added an autoplay session summary board that appears after autoplay fully ends, including after `STOP` once the active round has actually resolved.
+- The board shows net result by balance delta:
+  - `TOTAL WIN` with a positive amount when the autoplay session finished ahead,
+  - `TOTAL LOSS` with a negative amount when the session finished down,
+  - `BREAK EVEN` when net is zero.
+- The summary also shows rounds completed, bet amount, start balance, and end balance, with `DONE` and `AUTO AGAIN` actions.
+- Added `window.__flappyUi.autoSummary` telemetry for QA assertions.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-autoplay-summary/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-autoplay-summary/frontend-flappy-multiplier-autoplay-summary-2026-05-06.zip`
+  - SHA-256: `b6ef5396796ed3aed6b4d73570cf5c0cbd8fa9092d05e6c0ed5bdedca312f663`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Targeted Playwright win check saved to `output/playwright/autoplay-total-summary`; mocked 10 autoplay rounds and confirmed `TOTAL WIN`, `+$0.50`, `10 ROUNDS COMPLETE`, start/end balances, no console warnings/errors.
+- Targeted Playwright loss check saved to `output/playwright/autoplay-total-summary-loss`; clicked `STOP` during a losing autoplay round and confirmed the summary appears only after the round resolves with `TOTAL LOSS`, `-$1.00`, `1 ROUND COMPLETE`, no console warnings/errors.
+- Web-game Playwright client checked `output/web-game-autoplay-summary-smoke/shot-0.png` and `shot-1.png`; no errors file was produced.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-autoplay-summary-2026-05-06.zip` - passes.
