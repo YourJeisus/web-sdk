@@ -4,6 +4,7 @@ import type { BookEventHandlerMap } from 'utils-book';
 import { eventEmitter } from './eventEmitter';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { stateLayoutDerived } from './stateLayout';
+import { stateXstateDerived } from './stateXstate';
 import { delay } from './helpers';
 import {
 	BIRD_BASE_Y,
@@ -47,6 +48,9 @@ const waitScaled = (ms: number) => {
 	const scale = stateBetDerived.timeScale();
 	return delay(scale > 0 ? ms / scale : ms);
 };
+
+const suppressResultPanelForAutoBet = () =>
+	stateXstateDerived.isAutoBetting() || stateBet.autoSpinsCounter > 0;
 
 const getRoundStartBirdY = () => {
 	// New rounds launched from idle/result state must not inherit the previous
@@ -539,6 +543,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (winLevel >= 3) {
 			eventEmitter.broadcast({ type: 'soundOnce', name: 'big_win' });
 		}
+		if (suppressResultPanelForAutoBet()) return;
 		if (bookEvent.amount > 0) {
 			eventEmitter.broadcast({ type: 'resultPanelShow' });
 			eventEmitter.broadcast({
@@ -561,6 +566,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	finalWin: async (bookEvent: BookEventOfType<'finalWin'>) => {
 		stateBet.winBookEventAmount = bookEvent.amount;
+		if (suppressResultPanelForAutoBet()) return;
 		if (bookEvent.amount > 0) {
 			eventEmitter.broadcast({
 				type: 'resultPanelFinal',

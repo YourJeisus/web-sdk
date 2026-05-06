@@ -123,6 +123,20 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Consider a later performance pass for the large client bundle warning (`_app/immutable/bundle.*.js` > 500 kB after minification).
 - Decide whether to relax or update the repo-wide Node engine floor (`>=22.16.0`) if 22.12.x should remain supported locally.
 
+## 2026-05-06 (autoplay flow/UI pass)
+- Suppressed `resultPanelShow` / update / final events while xstate is in `autoBet` or an auto-spins counter is active, so autoplay rounds continue without the HOME / RETRY / PLAY AGAIN result overlay between rounds.
+- Removed the Advanced section from the auto-spins modal; autoplay now only exposes the number-of-rounds picker.
+- Start Autoplay and selected round-count buttons now use bright fill + gold outline instead of black pressed/selected feedback.
+- Added `autoSpinsInitialCounter` in shared bet state and surfaced an AUTO-adjacent HUD counter (`done` / `left`) during autoplay.
+- Added autoplay counter data to `render_game_to_text()` through `__flappyUi.autoplay`.
+
+### Validation runs
+- `pnpm --filter flappy lint` — passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` — passes. Existing large Vite chunk warning remains.
+- Web-game client run: `output/web-game-autoplay-ui-pass/shot-0.png` / `state-0.json` confirmed the custom HUD loads without console errors.
+- Direct Playwright modal check: `output/playwright/flappy-autoplay-ui-2026-05-06/autoplay-menu-demo.png`; Advanced/Loss/Single Win options absent, selected option/start button have gold outlines.
+- Direct Playwright mocked-RGS autoplay check: `output/playwright/flappy-autoplay-ui-2026-05-06/result.json`; 2 `/wallet/play` calls observed, counter moved `0/10` to `1/9`, and `ui.result.visible` stayed `false`.
+
 ## 2026-05-04 (terminal crash autopilot pass)
 - Started replacing invisible-air terminal deaths with explicit `crashPlan` / `crashContact` state.
 - Added crash diagnostics to `render_game_to_text`: terminal plan, validated contact, crash pipe geometry, bird radius, and ground Y.
@@ -1322,3 +1336,72 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `FLAPPY_URL=http://127.0.0.1:4175/demo VIEWPORT_FILTER=desktop-1200x675,mobile-s-320x568 OUTPUT_SUBDIR=terminal-autopilot-retune-postreset pnpm --filter flappy qa:terminal-crash` - passes after reset-flag and QA monitor hardening.
 - Custom hostile controller stress passed for desktop/mobile `terminal-0 gap-chase`, `terminal-1 hard-spam`, and `terminal-3 burst`; no terminal pipe passed before valid contact.
 - Web-game Playwright client checked `output/web-game-autopilot-retune/shot-4.png`.
+
+## 2026-05-06 (Space hold turbo control)
+- Changed Space handling so a single press still sends one visible `birdFlap`, but keyboard auto-repeat no longer generates repeated flaps.
+- Holding Space for 180ms during an active round now enables temporary turbo via `stateBetDerived.updateIsTurbo(..., { persistent: false })`; releasing Space, losing focus, ending the round, or disabling turbo turns it back off.
+- Added `stateGame.spaceHoldTurboActive` and `render_game_to_text.spaceHoldTurbo` for QA visibility.
+- Guarded the legacy `GameControls.svelte` Space handler against key repeat and `disabledSpacebar`.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Direct Playwright check saved to `output/playwright/space-hold-turbo`: tap kept `turbo=false/spaceHoldTurbo=false`, hold enabled both while held, release disabled both.
+- Web-game Playwright client checked `output/web-game-space-hold-turbo-client/shot-0.png` and `shot-1.png`; no errors file was produced.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo VIEWPORT_FILTER=desktop-1200x675 OUTPUT_SUBDIR=space-hold-turbo-terminal pnpm --filter flappy qa:terminal-crash` - passes 8/8 desktop terminal scenarios with valid pipe/ground contacts.
+
+## 2026-05-06 (No-input gap-death visual fix)
+- Reproduced the no-input visual gap-death issue in `output/playwright/no-input-gap-contact-investigation`: one random demo round recorded a bottom pipe contact only ~24.5px outside the gap while the bird radius is 42px.
+- Tightened pipe crash geometry:
+  - `CRASH_EDGE_CONTACT_PAD` now requires the bird center to be outside the gap by `BIRD_RADIUS + 12`,
+  - `CRASH_TARGET_BODY_MARGIN` now aims deeper into the pipe body (`BIRD_RADIUS + 24`) so the terminal autopilot has a safer visual target.
+- Strengthened `terminal-crash-qa.mjs` so pipe contacts must be at least bird-radius outside the visual gap, instead of only 1.5px.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- No-input stress after fix saved to `output/playwright/no-input-gap-contact-final`: 14 pipe contacts, minimum margin was ~12.8px beyond bird radius.
+- Web-game Playwright client checked `output/web-game-no-input-gap-final/shot-0.png` and `shot-1.png`; no errors file was produced.
+- `FLAPPY_URL=http://127.0.0.1:4175/demo OUTPUT_SUBDIR=terminal-crash-radius-contact-final pnpm --filter flappy qa:terminal-crash` - passes 24/24; contacts: 13 bottom pipe, 8 top pipe, 3 ground; minimum pipe margin was ~16.1px beyond bird radius.
+
+## 2026-05-06 (Bonus card art swap)
+- Replaced Flappy bonus card back/front sprite assets with `img/card/back_trim.png` and `img/card/front_trim.png`.
+- Active DOM bonus cards now render those images directly, remove the old `PRIZE`, `F/FLAPPY`, and cash amount elements, and show only the multiplier number on the front face.
+- Added multiplier font sizing from card width and text length so the number stays inside the framed inner card field; the inactive Pixi `BonusOverlay` was updated to the same art/text behavior.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client checked `output/web-game-card-assets/shot-0.png` and `shot-1.png`; no errors file was produced.
+- Targeted Playwright screenshots saved to `output/playwright/flappy-card-assets-targeted`; desktop and mobile reveal checks confirmed `hasPrizeText=false` and every multiplier fit inside the measured inner card field.
+- Note: `qa:viewport-matrix` still times out in its `bonus-result` scenario because the script expects immediate result after card click, while the current UI pauses on reveal and requires the continue button first.
+
+## 2026-05-06 (Console cleanup and stronger terminal steering)
+- Removed Lingui "Uncompiled message detected" console spam by changing `stateI18nDerived.translate()` to read the raw message map directly while still loading/activating Lingui for locale-sensitive utilities.
+- Hardened Flappy asset URLs:
+  - runtime asset base now prefers the loaded SvelteKit bundle path before falling back to `document.baseURI`,
+  - this keeps `assets/sprites/...` and `assets/audio/...` relative to the actual uploaded frontend folder.
+- Silenced Pixi startup console noise in `pixi-svelte` by disabling `hello` and preferring WebGL over WebGPU for this 2D game.
+- Retuned terminal bird steering more aggressively:
+  - pipe contact now requires `BIRD_RADIUS + 24` outside the gap,
+  - pipe body targets aim `BIRD_RADIUS + 56` into the pipe body,
+  - terminal steering starts earlier and adds a commit-phase forced target toward the chosen top/bottom pipe side,
+  - bottom-route Space input is damped much harder so held/spammed flaps cannot visually keep the bird inside the gap.
+- Strengthened `terminal-crash-qa.mjs` to require pipe contacts at least `bird.radius + 18px` outside the visual gap.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-console-terminal-fix/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-console-terminal-fix/frontend-flappy-multiplier-console-terminal-fix-2026-05-06.zip`
+  - SHA-256: `21b4601076c5dc8d2dcab0cb6c9904d81668ad284121666f62764578e8e570c3`
+- Note: `/api/teams/diji/approvals/flappymultiplier` is not called by the game code; local search only found it in historical logs/output, so that 404 appears to be from the Stake Engine shell/approval layer.
+
+### Validation runs
+- `pnpm --filter pixi-svelte build` - passes with the existing Node engine warning.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Local Playwright console check on `http://localhost:3003/demo`: `uncompiledCount=0`, no bad responses, no request failures, no warning/error messages.
+- Static production artifact check on `http://localhost:4174/`: `uncompiledCount=0`, no bad responses, no request failures, no warning/error messages.
+- Web-game Playwright client checked `output/web-game-terminal-steer-console-clean/shot-0.png` and `shot-1.png`; no errors file was produced.
+- `FLAPPY_URL=http://localhost:3003/demo OUTPUT_SUBDIR=terminal-steer-radical pnpm --filter flappy qa:terminal-crash` - passes 24/24; contacts: 15 bottom pipe, 6 top pipe, 3 ground; minimum pipe contact distance outside the gap was ~69.2px.
+- `unzip -tq frontend-flappy-multiplier-console-terminal-fix-2026-05-06.zip` - passes.

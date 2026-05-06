@@ -90,6 +90,7 @@ export const setContext = () => {
 				activeBetModeKey: stateBet.activeBetModeKey,
 				speedProfile: stateGame.speedProfile,
 				turbo: stateBet.isTurbo,
+				spaceHoldTurbo: stateGame.spaceHoldTurboActive,
 				winAmount: bookEventAmountToNormalisedAmount(stateBet.winBookEventAmount),
 				winMultiplier: stateBet.winBookEventAmount / 100,
 				sound: {

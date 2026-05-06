@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Container, Graphics, Text } from 'pixi-svelte';
+	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
 	import { onDestroy } from 'svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
@@ -18,16 +18,30 @@
 	const isPortraitMobile = $derived(canvas.width < 500 && canvas.height > canvas.width);
 	const isShortLandscape = $derived(canvas.height < 380 && canvas.width > canvas.height);
 
-	// Card sprite dimensions (images are 469x681)
+	// Card sprite dimensions are scaled from the trimmed card art.
 	const CARD_W = 120;
-	const CARD_H = Math.round(CARD_W * (681 / 469)); // ≈ 174
+	const CARD_H = Math.round(CARD_W * (1421 / 971));
 	const CARD_GAP = 18;
 	const FLIP_MS = 450;
 	const RESULT_BOARD_W = 500;
 	const RESULT_BOARD_H = 315;
 
-	// Multiplier bitmap height on card
-	const CARD_MULT_H = 34;
+	const CARD_MULT_MAX_H = CARD_H * 0.3;
+	const CARD_MULT_BOX_W = CARD_W * 0.72;
+	const CARD_BITMAP_SPACING = 2;
+	const CARD_BITMAP_ASPECT: Record<string, number> = {
+		'0': 108 / 130,
+		'1': 76 / 128,
+		'2': 99 / 126,
+		'3': 103 / 129,
+		'4': 104 / 126,
+		'5': 96 / 128,
+		'6': 107 / 129,
+		'7': 96 / 128,
+		'8': 109 / 129,
+		'9': 106 / 129,
+		'.': 61 / 56,
+	};
 
 	const cardAreaWidth = $derived(
 		Math.max(1, prizes.length * CARD_W + Math.max(0, prizes.length - 1) * CARD_GAP),
@@ -221,58 +235,29 @@
 		g.fill({ color: 0xffffff, alpha: 0.1 });
 	};
 
-	const drawCardBack = (g: any, dimmed: boolean) => {
-		g.clear();
-		const r = 16;
-		g.roundRect(-CARD_W / 2, -CARD_H / 2 + 8, CARD_W, CARD_H, r);
-		g.fill({ color: 0x000000, alpha: dimmed ? 0.18 : 0.36 });
-		g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, r);
-		g.fill({ color: 0x2a0a6b, alpha: dimmed ? 0.55 : 1 });
-		g.stroke({ color: 0x6b3d05, width: 4, alpha: dimmed ? 0.55 : 1 });
-		g.roundRect(-CARD_W / 2 + 7, -CARD_H / 2 + 7, CARD_W - 14, CARD_H - 14, 10);
-		g.stroke({ color: 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.85 });
-		g.circle(0, -CARD_H * 0.02, CARD_W * 0.34);
-		g.fill({ color: 0xffd166, alpha: dimmed ? 0.08 : 0.16 });
-	};
+	function cardMultiplierText(value: number) {
+		return (value / 100).toFixed(value % 100 === 0 ? 0 : 2);
+	}
 
-	const drawCardFront = (g: any, dimmed: boolean, picked: boolean) => {
-		g.clear();
-		const r = 16;
-		const glow = picked ? 1 : 0;
-		g.roundRect(-CARD_W / 2, -CARD_H / 2 + 8, CARD_W, CARD_H, r);
-		g.fill({ color: 0x000000, alpha: dimmed ? 0.18 : 0.36 });
-		g.roundRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, r);
-		g.fill({ color: picked ? 0x1a4a8a : 0x3a128f, alpha: dimmed ? 0.55 : 1 });
-		g.stroke({ color: 0x6b3d05, width: 4, alpha: dimmed ? 0.5 : 1 });
-		g.roundRect(-CARD_W / 2 + 7, -CARD_H / 2 + 7, CARD_W - 14, CARD_H - 14, 10);
-		g.stroke({ color: picked ? 0xd6f0ff : 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.9 });
-		for (let i = 0; i < 18; i++) {
-			const a0 = (i / 18) * Math.PI * 2 + pulseAngle;
-			const a1 = a0 + Math.PI / 64;
-			const radius = CARD_W * 0.75;
-			g.poly([
-				0, -CARD_H * 0.02,
-				Math.cos(a0) * radius, -CARD_H * 0.02 + Math.sin(a0) * radius,
-				Math.cos(a1) * radius, -CARD_H * 0.02 + Math.sin(a1) * radius,
-			]);
-			g.fill({ color: 0xffd166, alpha: dimmed ? 0.02 : 0.08 + glow * 0.04 });
+	function bitmapWidthAtHeight(text: string, height: number) {
+		let width = 0;
+		let visibleChars = 0;
+
+		for (const ch of text) {
+			const aspect = CARD_BITMAP_ASPECT[ch];
+			if (!aspect) continue;
+			width += aspect * height;
+			visibleChars += 1;
 		}
-		g.roundRect(-CARD_W * 0.34, -CARD_H * 0.39, CARD_W * 0.68, CARD_H * 0.16, 5);
-		g.fill({ color: 0xd62a1f, alpha: dimmed ? 0.55 : 1 });
-		g.stroke({ color: 0xffd166, width: 2, alpha: dimmed ? 0.45 : 0.9 });
-	};
 
-	let pulseAngle = $state(0);
-	$effect(() => {
-		if (!visible) return;
-		let raf: number;
-		const tickPulse = () => {
-			pulseAngle = Date.now() / 2200;
-			raf = requestAnimationFrame(tickPulse);
-		};
-		raf = requestAnimationFrame(tickPulse);
-		return () => cancelAnimationFrame(raf);
-	});
+		return width + Math.max(0, visibleChars - 1) * CARD_BITMAP_SPACING;
+	}
+
+	function cardMultiplierHeight(text: string) {
+		const widthAtMax = bitmapWidthAtHeight(text, CARD_MULT_MAX_H);
+		if (widthAtMax <= CARD_MULT_BOX_W) return CARD_MULT_MAX_H;
+		return Math.max(CARD_MULT_MAX_H * 0.42, CARD_MULT_MAX_H * (CARD_MULT_BOX_W / widthAtMax));
+	}
 </script>
 
 {#if visible}
@@ -348,6 +333,7 @@
 					{@const sy = cardScaleY(index)}
 					{@const by = cardBounceY(index)}
 					{@const val = displayValues[index]}
+					{@const multiplier = val != null ? cardMultiplierText(cardAnimValue(index, val)) : ''}
 
 					<Container
 						x={cardX}
@@ -358,70 +344,21 @@
 						onpointerdown={handleCardClick}
 						>
 							{#if front && val != null}
-								<Graphics
+								<Sprite
+									key="cardFront"
+									width={CARD_W}
+									height={CARD_H}
+									anchor={0.5}
 									alpha={picked ? 1 : 0.58}
-									draw={(g) => drawCardFront(g, !picked, picked)}
 								/>
-								<Text
-									text="PRIZE"
-									y={-CARD_H * 0.31}
-									anchor={{ x: 0.5, y: 0.5 }}
-									alpha={picked ? 1 : 0.62}
-									style={{
-										fontFamily: 'Bungee',
-										fontSize: 11,
-										fontWeight: '400',
-										letterSpacing: 2,
-										fill: 0xfff8e8,
-										stroke: { color: 0x6b1208, width: 2 },
-									}}
-								/>
-								<Container y={-CARD_H * 0.02} alpha={picked ? 1 : 0.62}>
+								<Container alpha={picked ? 1 : 0.62}>
 									<BitmapNumber
-										text={`${(cardAnimValue(index, val) / 100).toFixed(2)}x`}
-										height={CARD_MULT_H}
+										text={multiplier}
+										height={cardMultiplierHeight(multiplier)}
 									/>
 								</Container>
-								<Text
-									text={`+$${(cardAnimValue(index, val) / 100).toFixed(2)}`}
-									y={CARD_H * 0.34}
-									anchor={{ x: 0.5, y: 0.5 }}
-									alpha={picked ? 1 : 0.62}
-									style={{
-										fontFamily: 'Bungee',
-										fontSize: 13,
-										fontWeight: '400',
-										fill: 0xffd166,
-										stroke: { color: 0x6b3d05, width: 2 },
-									}}
-								/>
 							{:else if !front}
-								<Graphics draw={(g) => drawCardBack(g, false)} />
-								<Text
-									text="F"
-									y={-CARD_H * 0.02}
-									anchor={{ x: 0.5, y: 0.5 }}
-									style={{
-										fontFamily: 'Bungee',
-										fontSize: CARD_W * 0.64,
-										fontWeight: '400',
-										fill: 0xffd166,
-										stroke: { color: 0x6b3d05, width: 5 },
-									}}
-								/>
-								<Text
-									text="FLAPPY"
-									y={CARD_H * 0.33}
-									anchor={{ x: 0.5, y: 0.5 }}
-									style={{
-										fontFamily: 'Bungee',
-										fontSize: 11,
-										fontWeight: '400',
-										letterSpacing: 4,
-										fill: 0xffd166,
-										stroke: { color: 0x2a0a6b, width: 2 },
-									}}
-								/>
+								<Sprite key="cardBack" width={CARD_W} height={CARD_H} anchor={0.5} />
 							{/if}
 						</Container>
 				{/each}

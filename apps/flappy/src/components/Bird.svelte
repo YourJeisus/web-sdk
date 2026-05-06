@@ -253,8 +253,8 @@
 
 	const FLAP_PRESSURE_WINDOW_MS = 950;
 	const FLAP_PRESSURE_MAX_WEIGHT = 5;
-	const CRASH_EDGE_CONTACT_PAD = 2;
-	const CRASH_TARGET_BODY_MARGIN = 24;
+	const CRASH_EDGE_CONTACT_PAD = BIRD_RADIUS + 24;
+	const CRASH_TARGET_BODY_MARGIN = BIRD_RADIUS + 56;
 	const IDLE_BOB_AMPLITUDE = 18;
 	const IDLE_BOB_PERIOD_MS = 1850;
 
@@ -351,14 +351,15 @@
 		if (!geometry) return;
 		stateGame.crashDirection = direction;
 		const baseMargin = CRASH_TARGET_BODY_MARGIN;
-		const pressureBoost = pressure * 48;
+		const pressureBoost = pressure * 72;
+		const bottomDriftBoost = (1 - pressure) * 36;
 		const birdY = stateGame.birdBaseY;
 
 		if (direction === -1) {
 			const edgeY = geometry.gapTop - baseMargin - pressureBoost;
 			stateGame.crashTargetY = Math.min(edgeY, birdY - baseMargin);
 		} else {
-			const edgeY = geometry.gapBottom + baseMargin + pressureBoost;
+			const edgeY = geometry.gapBottom + baseMargin + pressureBoost * 0.35 + bottomDriftBoost;
 			stateGame.crashTargetY = Math.max(edgeY, birdY + baseMargin);
 		}
 	};
@@ -367,18 +368,18 @@
 		const birdY = stateGame.birdBaseY;
 		const upwardIntent = clamp(-velocityY / 700, 0, 1);
 		const downwardIntent = clamp(velocityY / 700, 0, 1);
-		const topTargetY = geometry.gapTop - CRASH_TARGET_BODY_MARGIN - pressure * 36;
-		const bottomTargetY = geometry.gapBottom + CRASH_TARGET_BODY_MARGIN + (1 - pressure) * 18;
+		const topTargetY = geometry.gapTop - CRASH_TARGET_BODY_MARGIN - pressure * 64;
+		const bottomTargetY = geometry.gapBottom + CRASH_TARGET_BODY_MARGIN + (1 - pressure) * 42;
 		const topDistance = Math.abs(birdY - topTargetY);
 		const bottomDistance = Math.abs(birdY - bottomTargetY);
 		const topBias =
-			pressure * 260 +
-			upwardIntent * 150 +
-			(birdY <= geometry.gapY ? 45 : 0);
+			pressure * 340 +
+			upwardIntent * 220 +
+			(birdY <= geometry.gapY ? 75 : 0);
 		const bottomBias =
-			(1 - pressure) * 115 +
-			downwardIntent * 115 +
-			(birdY >= geometry.gapY ? 45 : 0);
+			(1 - pressure) * 170 +
+			downwardIntent * 180 +
+			(birdY >= geometry.gapY ? 75 : 0);
 
 		return topDistance - topBias <= bottomDistance - bottomBias ? 'topEdge' : 'bottomEdge';
 	};
@@ -881,21 +882,28 @@
 				? geometry.gapTop - CRASH_TARGET_BODY_MARGIN
 				: geometry.gapBottom + CRASH_TARGET_BODY_MARGIN
 		);
-		const terminalBlend = smoothstep(0.38, 0.82, progress);
-		const targetY = gapTarget + (bodyTarget - gapTarget) * terminalBlend;
+		const terminalBlend = smoothstep(0.2, 0.66, progress);
+		const commitBlend = smoothstep(0.52, 0.78, progress);
+		const targetBlend = Math.max(terminalBlend, commitBlend);
+		const targetY = gapTarget + (bodyTarget - gapTarget) * targetBlend;
 		const gapError = gapTarget - stateGame.birdBaseY;
 		const bodyError = targetY - stateGame.birdBaseY;
-		const gapSpring = Math.max(0, 1 - terminalBlend);
-		const bodySpring = 0.18 + terminalBlend * 1.45;
+		const gapSpring = Math.max(0, 1 - targetBlend);
+		const bodySpring = 0.28 + terminalBlend * 1.75 + commitBlend * 1.1;
 		velocityY += gapError * BIRD_SPRING_K * autopilot * gapSpring * dt;
 		velocityY += bodyError * BIRD_SPRING_K * bodySpring * dt;
-		velocityY *= 1 - BIRD_DAMPING_K * (autopilot * 0.45 + terminalBlend * 0.28) * dt;
+		velocityY *= 1 - BIRD_DAMPING_K * (autopilot * 0.38 + terminalBlend * 0.34 + commitBlend * 0.22) * dt;
 
 		velocityY = clamp(velocityY, -BIRD_MAX_VELOCITY, BIRD_MAX_VELOCITY);
 		stateGame.birdBaseY += velocityY * dt;
-		if (terminalBlend > 0 && isBirdCenterInsideGap(geometry)) {
-			const correction = clamp(terminalBlend * terminalBlend * 0.038, 0, 0.038);
-			stateGame.birdBaseY += (bodyTarget - stateGame.birdBaseY) * correction;
+		if (commitBlend > 0 && isBirdCenterInsideGap(geometry)) {
+			const forcedTarget = direction === -1
+				? geometry.gapTop - CRASH_EDGE_CONTACT_PAD
+				: geometry.gapBottom + CRASH_EDGE_CONTACT_PAD;
+			const forcedError = forcedTarget - stateGame.birdBaseY;
+			const correction = clamp(commitBlend * commitBlend * 0.12, 0, 0.16);
+			stateGame.birdBaseY += forcedError * correction;
+			velocityY += forcedError * BIRD_SPRING_K * 0.32 * commitBlend * dt;
 		}
 
 		// Bounds (asymmetric: ceiling vs ground)
@@ -995,18 +1003,20 @@
 			crashModeLocal === 'bottomEdge'
 		) {
 			const progress = getCrashProgress();
-			const terminalBlend = smoothstep(0.35, 0.82, progress);
+			const terminalBlend = smoothstep(0.25, 0.72, progress);
 			const direction = stateGame.crashDirection;
 			const impulseScale = direction === 1
-				? 0.58 - terminalBlend * 0.26
+				? Math.max(0.06, 0.36 - terminalBlend * 0.28)
 				: direction === -1
-					? 0.72 + terminalBlend * 0.34
+					? 0.78 + terminalBlend * 0.42
 					: 0.45;
 			if (velocityY > 0) {
 				const downwardDamping = direction === 1
 					? 0.65 + terminalBlend * 0.28
-					: 0.4;
+					: 0.25;
 				velocityY *= downwardDamping;
+			} else if (direction === 1) {
+				velocityY *= 1 - terminalBlend * 0.45;
 			}
 			velocityY += BIRD_FLAP_IMPULSE * impulseScale;
 			rotation = -0.6;

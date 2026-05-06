@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { onMount } from 'svelte';
-	import { stateBet, stateModal, stateSound } from 'state-shared';
+	import { stateBet, stateConfig, stateModal, stateSound } from 'state-shared';
 	import { bookEventAmountToCurrencyString, numberToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { i18nDerived } from '../i18n/i18nDerived';
@@ -51,6 +51,8 @@
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.code !== 'Space' && event.key !== ' ') return;
 			if (shouldIgnoreKey(event)) return;
+			if (event.repeat) return;
+			if (stateConfig.jurisdiction.disabledSpacebar) return;
 			event.preventDefault();
 			context.eventEmitter.broadcast({ type: 'birdFlap' });
 		};

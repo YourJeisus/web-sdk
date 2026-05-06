@@ -26,6 +26,8 @@
 	const props: Props = $props();
 	const context = getContext();
 	const modes = ['easy', 'medium', 'hard', 'expert'] as const;
+	const SPACE_HOLD_TURBO_DELAY_MS = 180;
+	const CARD_IMAGE_RATIO = 1421 / 971;
 
 	const asset = (name: string) => assetUrl(`sprites/${name}`);
 	const getTier = (w: number, h: number): Tier => {
@@ -63,7 +65,9 @@
 	let standaloneRoundRunning = $state(false);
 	let stageElement = $state<HTMLDivElement | null>(null);
 	let spaceHeld = false;
-	let spaceHoldInterval: number | null = null;
+	let spaceHoldTurboReady = false;
+	let spaceHoldTurboTimer: number | null = null;
+	let spaceHoldTurboActive = false;
 	let timers: number[] = [];
 
 	const activeMode = $derived(stateBetDerived.activeBetMode());
@@ -80,6 +84,18 @@
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
 	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
+	const showAutoCounter = $derived(stateBet.autoSpinsCounter > 0);
+	const autoCounterWidth = $derived(
+		showAutoCounter ? tier === 'xs' ? 48 : isCompact ? 58 : 70 : 0,
+	);
+	const autoCounterGap = $derived(showAutoCounter ? 4 : 0);
+	const autoSpinsRemainingText = $derived(
+		Number.isFinite(stateBet.autoSpinsCounter) ? String(stateBet.autoSpinsCounter) : '∞',
+	);
+	const autoSpinsPlayedText = $derived.by(() => {
+		if (!Number.isFinite(stateBet.autoSpinsInitialCounter)) return '0';
+		return String(Math.max(0, stateBet.autoSpinsInitialCounter - stateBet.autoSpinsCounter));
+	});
 	const isReplay = $derived(stateUrlDerived.replay());
 	const hasStakeEngineLaunchParams = $derived(
 		Boolean(stateUrlDerived.sessionID() || stateUrlDerived.rgsUrl() || isReplay),
@@ -158,7 +174,9 @@
 				: tier === 'sm-land' ? 76 : 96,
 	);
 	const actionGap = $derived(tier === 'md' ? 12 : tier === 'sm-port' && canvas.width < 360 ? 4 : 6);
-	const actionNaturalWidth = $derived(sideActionWidth * 2 + mainActionWidth * 2 + actionGap * 3);
+	const actionNaturalWidth = $derived(
+		sideActionWidth * 2 + autoCounterWidth + autoCounterGap + mainActionWidth * 2 + actionGap * 3,
+	);
 	const actionScale = $derived(Math.min(1, Math.max(0.78, (canvas.width - 16) / actionNaturalWidth)));
 	const groundSurfaceScreenY = $derived.by(() => {
 		const designY = boardLayout.y + GROUND_SURFACE_Y * boardLayout.scale;
@@ -282,20 +300,48 @@
 		context.eventEmitter.broadcast({ type: 'birdFlap' });
 	}
 
+	function clearSpaceHoldTurboTimer() {
+		if (spaceHoldTurboTimer === null) return;
+		window.clearTimeout(spaceHoldTurboTimer);
+		spaceHoldTurboTimer = null;
+	}
+
+	function setSpaceHoldTurboActive(active: boolean) {
+		if (spaceHoldTurboActive === active) return;
+		spaceHoldTurboActive = active;
+		stateGame.spaceHoldTurboActive = active;
+		stateBetDerived.updateIsTurbo(active, { persistent: false });
+	}
+
 	function startSpaceHold() {
+		if (spaceHeld) return;
 		spaceHeld = true;
-		if (spaceHoldInterval !== null) return;
-		spaceHoldInterval = window.setInterval(() => {
-			if (spaceHeld && canFlapBird()) flapBird();
-		}, 110);
+		clearSpaceHoldTurboTimer();
+		if (turboDisabled) return;
+		spaceHoldTurboTimer = window.setTimeout(() => {
+			spaceHoldTurboTimer = null;
+			spaceHoldTurboReady = true;
+			if (!spaceHeld || !stateGame.isRoundActive) return;
+			setSpaceHoldTurboActive(true);
+		}, SPACE_HOLD_TURBO_DELAY_MS);
 	}
 
 	function stopSpaceHold() {
 		spaceHeld = false;
-		if (spaceHoldInterval === null) return;
-		window.clearInterval(spaceHoldInterval);
-		spaceHoldInterval = null;
+		spaceHoldTurboReady = false;
+		clearSpaceHoldTurboTimer();
+		setSpaceHoldTurboActive(false);
 	}
+
+	$effect(() => {
+		if (turboDisabled || !stateGame.isRoundActive) {
+			setSpaceHoldTurboActive(false);
+			return;
+		}
+		if (spaceHeld && spaceHoldTurboReady) {
+			setSpaceHoldTurboActive(true);
+		}
+	});
 
 	function onPressBet() {
 		if (isIdle) {
@@ -563,20 +609,17 @@
 		}
 	}
 
-	function bonusTier(value: number) {
-		if (value >= 1000) return 'diamond';
-		if (value >= 500) return 'ruby';
-		if (value >= 300) return 'gold';
-		if (value >= 200) return 'silver';
-		return 'bronze';
-	}
-
 	function bonusMult(value: number) {
 		return `x${(value / 100).toFixed(value % 100 === 0 ? 0 : 2)}`;
 	}
 
-	function bonusAmount(value: number) {
-		return numberToCurrencyString(stateBet.betAmount * (value / 100));
+	function bonusCardMultiplier(value: number) {
+		return (value / 100).toFixed(value % 100 === 0 ? 0 : 2);
+	}
+
+	function bonusCardFontSize(cardWidth: number, multiplier: string) {
+		const innerWidthLimited = (cardWidth * 1.08) / Math.max(1, multiplier.length);
+		return Math.max(cardWidth * 0.18, Math.min(cardWidth * 0.54, innerWidthLimited));
 	}
 
 	function cardWidth() {
@@ -768,6 +811,14 @@
 				visible: resultShouldShow,
 				amount: resultAmount,
 				winLevel: resultWinLevel,
+			},
+			autoplay: {
+				visible: showAutoCounter,
+				played: autoSpinsPlayedText,
+				remaining: autoSpinsRemainingText,
+				initial: Number.isFinite(stateBet.autoSpinsInitialCounter)
+					? String(stateBet.autoSpinsInitialCounter)
+					: '∞',
 			},
 			bonus: {
 				visible: bonusVisible,
@@ -990,16 +1041,25 @@
 				{/if}
 				<div
 					class="action-row"
-					style={`--main-action-w:${mainActionWidth}px;--side-action-w:${sideActionWidth}px;--action-gap:${actionGap}px;--action-scale:${actionScale};`}
+					style={`--main-action-w:${mainActionWidth}px;--side-action-w:${sideActionWidth}px;--auto-counter-w:${autoCounterWidth}px;--auto-counter-gap:${autoCounterGap}px;--action-gap:${actionGap}px;--action-scale:${actionScale};`}
 				>
-					<button
-						class={`sec-btn ${isCompact ? 'sm' : ''}`}
-						type="button"
-						disabled={autoSpinDisabled}
-						onclick={openAutoSpin}
-					>
-						AUTO
-					</button>
+					<div class="auto-control" class:with-counter={showAutoCounter}>
+						<button
+							class={`sec-btn auto-btn ${isCompact ? 'sm' : ''}`}
+							class:active={showAutoCounter}
+							type="button"
+							disabled={autoSpinDisabled}
+							onclick={openAutoSpin}
+						>
+							AUTO
+						</button>
+						{#if showAutoCounter}
+							<div class={`auto-counter ${isCompact ? 'sm' : ''}`}>
+								<span><strong>{autoSpinsPlayedText}</strong> done</span>
+								<span><strong>{autoSpinsRemainingText}</strong> left</span>
+							</div>
+						{/if}
+					</div>
 					<div class="center-cluster">
 						<div class={`bet-stepper ${isCompact ? 'sm' : ''}`}>
 							<button class="step" type="button" disabled={decDisabled} onclick={decreaseBet}>
@@ -1056,7 +1116,7 @@
 				</div>
 			{:else}
 				{@const cw = cardWidth()}
-				{@const ch = cw * 1.45}
+				{@const ch = cw * CARD_IMAGE_RATIO}
 				<div class="overlay-card bonus-pick-card" data-testid="bonus-pick-card">
 					<div
 						class="tap-hint"
@@ -1070,6 +1130,7 @@
 					>
 						{#each bonusPrizes as prize, index}
 							{@const value = bonusValues[index] ?? prize}
+							{@const multiplier = bonusCardMultiplier(value)}
 							<button
 								type="button"
 								class="pick-card"
@@ -1082,20 +1143,20 @@
 								aria-label={`Pick card ${index + 1}`}
 							>
 								<span class="pick-card-inner">
-									<span class="pick-card-face pick-card-back">
-										<span class="pick-card-back-crest">
-											<span class="pcb-f">F</span>
-										</span>
+									<span
+										class="pick-card-face pick-card-back"
+										style={`background-image:url(${asset('card_back.png')});`}
+									>
 									</span>
-									<span class={`pick-card-face pick-card-front tier-${bonusTier(value)}`}>
-										<span class="pick-card-front-sparkle"></span>
-										<span class="pick-card-prize">
-											<span class="pcp-ribbon">PRIZE</span>
-											<span class="pcp-mult">{bonusMult(value)}</span>
-											<span class="pcp-amount-chip">
-												<span class="pcp-coin">$</span>
-												<span class="pcp-amount">{bonusAmount(value)}</span>
-											</span>
+									<span
+										class="pick-card-face pick-card-front"
+										style={`background-image:url(${asset('card_front.png')});`}
+									>
+										<span
+											class="pick-card-prize"
+											style={`--mult-font:${bonusCardFontSize(cw, multiplier)}px;`}
+										>
+											<span class="pcp-mult">{multiplier}</span>
 										</span>
 									</span>
 								</span>

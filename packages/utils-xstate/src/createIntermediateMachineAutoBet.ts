@@ -17,6 +17,7 @@ const checkInsufficientFunds = fromPromise(async () => {
 	if (stateBetDerived.isBetCostAvailable()) return 'continue';
 
 	stateBet.autoSpinsCounter = 0;
+	stateBet.autoSpinsInitialCounter = 0;
 	stateModal.modal = { name: 'autoSpinMessage', message: 'insufficientFunds' };
 	throw Error('End auto bet with insufficientFunds');
 });
@@ -30,6 +31,7 @@ const checkLossLimit = fromPromise(async () => {
 	if (stateBet.autoSpinsLossLimitAmount > loss) return 'continue';
 
 	stateBet.autoSpinsCounter = 0;
+	stateBet.autoSpinsInitialCounter = 0;
 	stateModal.modal = { name: 'autoSpinMessage', message: 'lossLimitReached' };
 	throw Error('End auto bet with lossLimitReached');
 });
@@ -42,6 +44,7 @@ const checkIfSingleWinLimit = fromPromise(async () => {
 	)
 		return 'continue';
 	stateBet.autoSpinsCounter = 0;
+	stateBet.autoSpinsInitialCounter = 0;
 	stateModal.modal = { name: 'autoSpinMessage', message: 'singleWinLimitReached' };
 	throw Error('End auto bet with singleWinLimitReached');
 });
@@ -55,6 +58,9 @@ const checkAutoSpinsCounter = fromPromise(async () => {
 const updateAutoSpinsCounter = fromPromise(async () => {
 	const newValue = stateBet.autoSpinsCounter - 1;
 	stateBet.autoSpinsCounter = newValue > 0 ? newValue : 0;
+	if (stateBet.autoSpinsCounter === 0) {
+		stateBet.autoSpinsInitialCounter = 0;
+	}
 });
 
 export const createIntermediateMachineAutoBet = ({ bet }: { bet: IntermediateMachineBet }) => {

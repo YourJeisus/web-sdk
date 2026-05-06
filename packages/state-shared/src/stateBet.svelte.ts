@@ -15,6 +15,7 @@ export const stateBet = $state({
 	winBookEventAmount: 0,
 	autoSpinsLoss: 0,
 	autoSpinsCounter: 0,
+	autoSpinsInitialCounter: 0,
 	autoSpinsLossLimitAmount: Infinity,
 	autoSpinsSingleWinLimitAmount: Infinity,
 	isSpaceHold: false,

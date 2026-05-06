@@ -107,6 +107,7 @@ export const stateGame = $state({
 	shieldArmored: false,
 	shieldRecoveryActive: false,
 	shieldGlowAlpha: 0,
+	spaceHoldTurboActive: false,
 	roundSeed: 1,
 	speedMultiplier: 1,
 });
