@@ -3,7 +3,7 @@
 
 	import { requestAuthenticate, requestReplay } from 'rgs-requests';
 	import { stateUrlDerived, stateBet, stateConfig, stateModal, stateUi } from 'state-shared';
-	import { API_AMOUNT_MULTIPLIER, MOST_USED_BET_INDEXES } from 'constants-shared/bet';
+	import { API_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 
 	type Props = { children: Snippet };
 
@@ -60,13 +60,13 @@
 				// 	}
 				// }
 				stateConfig.jurisdiction = authenticateData?.config?.jurisdiction;
-				if (authenticateData.config?.minBet) {
+				if (authenticateData.config?.minBet !== undefined) {
 					stateConfig.minBet = authenticateData.config.minBet / API_AMOUNT_MULTIPLIER;
 				}
-				if (authenticateData.config?.maxBet) {
+				if (authenticateData.config?.maxBet !== undefined) {
 					stateConfig.maxBet = authenticateData.config.maxBet / API_AMOUNT_MULTIPLIER;
 				}
-				if (authenticateData.config?.stepBet) {
+				if (authenticateData.config?.stepBet !== undefined) {
 					stateConfig.stepBet = authenticateData.config.stepBet / API_AMOUNT_MULTIPLIER;
 				}
 
@@ -82,9 +82,7 @@
 					}
 					return true;
 				});
-				stateConfig.betMenuOptions = stateConfig.betAmountOptions.filter((_, index) =>
-					MOST_USED_BET_INDEXES.includes(index),
-				);
+				stateConfig.betMenuOptions = [...stateConfig.betAmountOptions];
 
 				let defaultBet = authenticateData.config?.defaultBetLevel
 					? authenticateData.config.defaultBetLevel / API_AMOUNT_MULTIPLIER

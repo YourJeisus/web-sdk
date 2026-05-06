@@ -1465,3 +1465,22 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-error-handling-smoke/shot-0.png`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-error-handling-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Currency-specific bet defaults)
+- Rechecked Crystal Mine's currency/bet setup:
+  - RGS `minBet`, `maxBet`, `stepBet`, `defaultBetLevel`, and `betLevels` are scaled per authenticated currency.
+  - The initial bet is always rebuilt from `defaultBetLevel`, or the first valid bet level, or `minBet`.
+  - The bet menu uses all valid RGS bet levels instead of a fixed "most used" index slice.
+- Matched Flappy to that behavior by keeping the per-currency RGS `betLevels` list intact for the bet menu and preserving the min/default fallback path for currencies such as RUB where the minimum is RUB 100.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-currency-bet-defaults/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-currency-bet-defaults/frontend-flappy-multiplier-currency-bet-defaults-2026-05-06.zip`
+  - SHA-256: `f6039ada6064b90d8b6ec690eafe078f7e305d8fe1d37e59f44423c4d2654140`
+
+### Validation runs
+- Targeted Playwright currency check saved to `output/playwright/currency-default-bet`; confirmed USD default remains `$1.00`, RUB with invalid `defaultBetLevel=1` clamps to `RUB 100.00`, and RUB without `defaultBetLevel` uses the first valid RGS level.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client checked `output/web-game-currency-default-smoke/shot-0.png`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-currency-bet-defaults-2026-05-06.zip` - passes.
