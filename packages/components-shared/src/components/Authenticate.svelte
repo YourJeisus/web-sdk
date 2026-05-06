@@ -60,12 +60,44 @@
 				// 	}
 				// }
 				stateConfig.jurisdiction = authenticateData?.config?.jurisdiction;
-				stateConfig.betAmountOptions = (authenticateData.config?.betLevels || []).map(
-					(level) => level / API_AMOUNT_MULTIPLIER,
+				if (authenticateData.config?.minBet) {
+					stateConfig.minBet = authenticateData.config.minBet / API_AMOUNT_MULTIPLIER;
+				}
+				if (authenticateData.config?.maxBet) {
+					stateConfig.maxBet = authenticateData.config.maxBet / API_AMOUNT_MULTIPLIER;
+				}
+				if (authenticateData.config?.stepBet) {
+					stateConfig.stepBet = authenticateData.config.stepBet / API_AMOUNT_MULTIPLIER;
+				}
+
+				const rawBetLevels = (authenticateData.config?.betLevels || []).map(
+					(level: number) => level / API_AMOUNT_MULTIPLIER,
 				);
+
+				stateConfig.betAmountOptions = rawBetLevels.filter((level: number) => {
+					if (level < stateConfig.minBet || level > stateConfig.maxBet) return false;
+					if (stateConfig.stepBet > 0) {
+						const remainder = level % stateConfig.stepBet;
+						if (remainder > 0.0001 && remainder < stateConfig.stepBet - 0.0001) return false;
+					}
+					return true;
+				});
 				stateConfig.betMenuOptions = stateConfig.betAmountOptions.filter((_, index) =>
 					MOST_USED_BET_INDEXES.includes(index),
 				);
+
+				let defaultBet = authenticateData.config?.defaultBetLevel
+					? authenticateData.config.defaultBetLevel / API_AMOUNT_MULTIPLIER
+					: stateConfig.betAmountOptions[0] || stateConfig.minBet;
+
+				if (defaultBet < stateConfig.minBet) defaultBet = stateConfig.minBet;
+				if (defaultBet > stateConfig.maxBet) defaultBet = stateConfig.maxBet;
+				if (stateConfig.stepBet > 0) {
+					defaultBet = Math.round(defaultBet / stateConfig.stepBet) * stateConfig.stepBet;
+				}
+
+				stateBet.betAmount = defaultBet;
+				stateBet.wageredBetAmount = defaultBet;
 			}
 
 			// round

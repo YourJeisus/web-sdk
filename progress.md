@@ -1444,3 +1444,24 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-autoplay-summary-smoke/shot-0.png` and `shot-1.png`; no errors file was produced.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-autoplay-summary-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Friendly RGS error handling)
+- Checked the target Crystal Mine implementation at `/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/CRYSTAL MINE` before changing Flappy:
+  - Crystal only checks whether the next spin is affordable before starting/continuing autoplay; it does not block a selected autoplay series by total cost upfront.
+  - Crystal stops autoplay on the next insufficient-funds check with the shared `autoSpinMessage` modal.
+- Kept the same behavior in Flappy: 25 x RUB 100 can start with RUB 1,000 balance, then stops cleanly when the next spin can no longer be funded.
+- Replaced raw RGS error payload rendering with friendly player-facing messages for insufficient funds, invalid bet amount, bet limits, disabled game, network, session, and empty-round failures.
+- Added RGS config bet constraints (`minBet`, `maxBet`, `stepBet`, `defaultBetLevel`, filtered `betLevels`) during authentication so the client default bet matches the operator config and avoids preventable `ERR_VAL invalid amount` starts.
+- Added shared bet validation helpers for min/max/step/balance and guarded active bet mode access.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-error-handling/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-error-handling/frontend-flappy-multiplier-error-handling-2026-05-06.zip`
+  - SHA-256: `6f777beaedc3bd5927f17015b8ea4ca1bbad96151c6b549beda53a0240808465`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Targeted Playwright error-handling check saved to `output/playwright/error-handling`; confirmed `ERR_VAL` and `ERR_IPB` do not leak raw codes/messages into the player modal, authenticated default bet is RUB 100, and autoplay starts one spin before stopping on insufficient funds.
+- Web-game Playwright client checked `output/web-game-error-handling-smoke/shot-0.png`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-error-handling-2026-05-06.zip` - passes.
