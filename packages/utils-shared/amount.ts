@@ -43,6 +43,52 @@ export const numberToCurrencyString = (value: number) => {
 	});
 };
 
+const trimCompactZeros = (value: string) => value.replace(/\.0+$|(\.\d*[1-9])0+$/, '$1');
+
+export const numberToCompactString = (value: number) => {
+	const sign = value < 0 ? '-' : '';
+	const abs = Math.abs(value);
+
+	const formatScaled = (scaled: number) => {
+		if (scaled >= 100) return Math.round(scaled).toString();
+		if (scaled >= 10) return trimCompactZeros(scaled.toFixed(1));
+		return trimCompactZeros(scaled.toFixed(2));
+	};
+
+	if (abs >= 1_000_000) return `${sign}${formatScaled(abs / 1_000_000)}M`;
+	if (abs >= 1_000) return `${sign}${formatScaled(abs / 1_000)}K`;
+	return numberToFloat(value).toFixed(2);
+};
+
+export const numberToCompactCurrencyString = (value: number) => {
+	const compactValue = numberToCompactString(value);
+
+	if (stateBet.currency in NO_LOCALISATION_CURRENCY_MAP) {
+		return `${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]} ${compactValue}`;
+	}
+
+	try {
+		const parts = new Intl.NumberFormat(stateI18n.i18n.locale || 'en', {
+			style: 'currency',
+			currency: stateBet.currency,
+			currencyDisplay: 'narrowSymbol',
+			minimumFractionDigits: 0,
+			maximumFractionDigits: 0,
+		}).formatToParts(0);
+		const currencyIndex = parts.findIndex((part) => part.type === 'currency');
+		const numberIndex = parts.findIndex((part) => part.type === 'integer');
+		const currencyPart = parts[currencyIndex]?.value || stateBet.currency;
+
+		if (currencyIndex >= 0 && numberIndex >= 0 && currencyIndex < numberIndex) {
+			return `${currencyPart}${compactValue}`;
+		}
+
+		return `${compactValue} ${currencyPart}`;
+	} catch {
+		return `${compactValue} ${stateBet.currency}`;
+	}
+};
+
 export const bookEventAmountToCurrencyString = (bookEventAmount: number) => {
 	const normalisedAmount = bookEventAmountToNormalisedAmount(bookEventAmount);
 	return numberToCurrencyString(normalisedAmount);

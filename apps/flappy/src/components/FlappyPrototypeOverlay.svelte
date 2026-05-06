@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal, stateSound, stateUrlDerived } from 'state-shared';
-	import { bookEventAmountToCurrencyString, numberToCurrencyString } from 'utils-shared/amount';
+	import {
+		bookEventAmountToCurrencyString,
+		numberToCompactCurrencyString,
+		numberToCurrencyString,
+	} from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
 	import { assetUrl } from '../game/assetUrl';
@@ -92,6 +96,7 @@
 	});
 	const selectedDifficultyLabel = $derived(selectedDifficulty.toUpperCase());
 	const betStr = $derived(numberToCurrencyString(stateBet.betAmount));
+	const betCompactStr = $derived(numberToCompactCurrencyString(stateBet.betAmount));
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
 	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
@@ -198,6 +203,13 @@
 				? canvas.width < 360 ? 92 : 104
 				: tier === 'sm-land' ? 128 : 154,
 	);
+	const betStepperWidth = $derived(
+		tier === 'xs'
+			? mainActionWidth + 14
+			: tier === 'sm-port'
+				? mainActionWidth + 20
+				: tier === 'sm-land' ? mainActionWidth + 26 : mainActionWidth + 42,
+	);
 	const sideActionWidth = $derived(
 		tier === 'xs'
 			? Math.max(50, Math.min(58, Math.round(canvas.width * 0.14)))
@@ -207,7 +219,7 @@
 	);
 	const actionGap = $derived(tier === 'md' ? 12 : tier === 'sm-port' && canvas.width < 360 ? 4 : 6);
 	const actionNaturalWidth = $derived(
-		sideActionWidth * 2 + autoCounterWidth + autoCounterGap + mainActionWidth * 2 + actionGap * 3,
+		sideActionWidth * 2 + autoCounterWidth + autoCounterGap + betStepperWidth + mainActionWidth + actionGap * 3,
 	);
 	const actionScale = $derived(Math.min(1, Math.max(0.78, (canvas.width - 16) / actionNaturalWidth)));
 	const groundSurfaceScreenY = $derived.by(() => {
@@ -537,7 +549,7 @@
 	function buyCost(kind: BuyKind) {
 		const key = `${selectedDifficulty}_${kind}`.toUpperCase();
 		const mode = stateMeta.betModeMeta?.[key];
-		return numberToCurrencyString(stateBet.betAmount * (mode?.costMultiplier ?? 1));
+		return numberToCompactCurrencyString(stateBet.betAmount * (mode?.costMultiplier ?? 1));
 	}
 
 	function openBuyBonus(kind: BuyKind) {
@@ -1165,7 +1177,7 @@
 				{/if}
 				<div
 					class="action-row"
-					style={`--main-action-w:${mainActionWidth}px;--side-action-w:${sideActionWidth}px;--auto-counter-w:${autoCounterWidth}px;--auto-counter-gap:${autoCounterGap}px;--action-gap:${actionGap}px;--action-scale:${actionScale};`}
+					style={`--main-action-w:${mainActionWidth}px;--bet-stepper-w:${betStepperWidth}px;--side-action-w:${sideActionWidth}px;--auto-counter-w:${autoCounterWidth}px;--auto-counter-gap:${autoCounterGap}px;--action-gap:${actionGap}px;--action-scale:${actionScale};`}
 				>
 					<div class="auto-control" class:with-counter={showAutoCounter}>
 						<button
@@ -1191,7 +1203,7 @@
 							</button>
 							<button class="bet-amount" type="button" disabled={!isIdle} onclick={openBetMenu}>
 								<span class="lbl">BET</span>
-								<span class="val">{betStr}</span>
+								<span class="val">{betCompactStr}</span>
 							</button>
 							<button class="step" type="button" disabled={incDisabled} onclick={increaseBet}>
 								+

@@ -1501,3 +1501,21 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-bonus-card-x-smoke/shot-0.png`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-bonus-card-x-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Compact currency labels)
+- Small HUD currency labels now use compact K/M formatting, so values like UAH 20,000 render as `20K ₴` instead of a full `20 000,00` amount.
+- Bonus buy cost badges use the same compact currency formatting, e.g. `70K ₴` and `31.2K ₴`.
+- The bottom BET stepper has its own adaptive width and participates in the HUD width calculation, so the widened stake pill scales correctly on narrow screens.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-compact-currency-labels/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-compact-currency-labels/frontend-flappy-multiplier-compact-currency-labels-2026-05-06.zip`
+  - SHA-256: `d351037ab9ea283b4ad67f4c5222e604d7f34d03166335a3485243e9c22d01dc`
+
+### Validation runs
+- Targeted Playwright UAH check saved to `output/playwright/compact-currency-labels/uah-20k-hud-visible.png`; confirmed `20K ₴`, `70K ₴`, and `31.2K ₴` fit without text overflow.
+- Targeted mobile viewport UAH check at 390x844 also confirmed the compact BET and bonus labels fit.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client checked `output/web-game-compact-currency-smoke/shot-0.png` and `shot-1.png`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-compact-currency-labels-2026-05-06.zip` - passes.
