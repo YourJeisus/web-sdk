@@ -266,7 +266,7 @@ html, body {
 .icon-btn.xs { width: 22px; height: 22px; border-width: 2px; font-size: 10px; }
 .icon-btn.lg { width: 56px; height: 56px; font-size: 24px; }
 
-/* === PRIMARY BUTTON (FLAP / CASH OUT) — chunky pill === */
+/* === PRIMARY BUTTON (FLAP / STOP / CASH OUT) — chunky pill === */
 .primary-btn {
   display: inline-flex;
   align-items: center;
@@ -306,6 +306,15 @@ html, body {
     inset 0 -4px 0 rgba(0,0,0,0.22),
     0 4px 0 rgba(0,0,0,0.22),
     0 8px 16px rgba(13,93,32,0.35);
+}
+.primary-btn.stop {
+  background: linear-gradient(180deg, #ff9188 0%, #ef3f34 52%, #9b130d 100%);
+  border-color: #5c0906;
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,0.44),
+    inset 0 -4px 0 rgba(0,0,0,0.26),
+    0 4px 0 rgba(0,0,0,0.24),
+    0 8px 16px rgba(155,19,13,0.4);
 }
 .primary-btn.blue {
   background: linear-gradient(180deg, #9ad6ff 0%, #2476e0 50%, #0d3a78 100%);

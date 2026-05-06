@@ -1405,3 +1405,20 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-terminal-steer-console-clean/shot-0.png` and `shot-1.png`; no errors file was produced.
 - `FLAPPY_URL=http://localhost:3003/demo OUTPUT_SUBDIR=terminal-steer-radical pnpm --filter flappy qa:terminal-crash` - passes 24/24; contacts: 15 bottom pipe, 6 top pipe, 3 ground; minimum pipe contact distance outside the gap was ~69.2px.
 - `unzip -tq frontend-flappy-multiplier-console-terminal-fix-2026-05-06.zip` - passes.
+
+## 2026-05-06 (Autoplay stop on main action)
+- Changed the active Flappy DOM main action so `FLAP` becomes an enabled red `STOP` button while `stateBet.autoSpinsCounter` is active.
+- Clicking `STOP` now clears both autoplay counters immediately, broadcasts the shared `stopButtonClick` event, stops Space-hold turbo, and returns the main action to `FLAP`.
+- Added `window.__flappyUi.mainAction` and `data-action` telemetry so QA can assert the visible primary action state.
+- Created frontend upload artifact:
+  - `output/stake-engine/flappy-multiplier-2026-05-06-autoplay-stop/frontend`
+  - `output/stake-engine/flappy-multiplier-2026-05-06-autoplay-stop/frontend-flappy-multiplier-autoplay-stop-2026-05-06.zip`
+  - SHA-256: `a9068773947145f4dbb3f37d1a149c679d4928e09ed0372430c6e4da3e9f39e5`
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Targeted Playwright check saved to `output/playwright/autoplay-stop-button`; confirmed `STOP` is visible/enabled during autoplay and clicking it clears the autoplay counter back to 0.
+- Web-game Playwright client checked `output/web-game-autoplay-stop-button/shot-0.png` and `shot-1.png`; no errors file was produced.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `unzip -tq frontend-flappy-multiplier-autoplay-stop-2026-05-06.zip` - passes.

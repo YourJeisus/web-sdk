@@ -85,6 +85,8 @@
 	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
 	const showAutoCounter = $derived(stateBet.autoSpinsCounter > 0);
+	const mainActionIsStop = $derived(stateBetDerived.hasAutoBetCounter());
+	const mainActionLabel = $derived(mainActionIsStop ? 'STOP' : 'FLAP');
 	const autoCounterWidth = $derived(
 		showAutoCounter ? tier === 'xs' ? 48 : isCompact ? 58 : 70 : 0,
 	);
@@ -300,6 +302,15 @@
 		context.eventEmitter.broadcast({ type: 'birdFlap' });
 	}
 
+	function stopAutoplay() {
+		if (!stateBetDerived.hasAutoBetCounter()) return;
+		context.eventEmitter.broadcast({ type: 'soundPressBet' });
+		stateBet.autoSpinsCounter = 0;
+		stateBet.autoSpinsInitialCounter = 0;
+		context.eventEmitter.broadcast({ type: 'stopButtonClick' });
+		stopSpaceHold();
+	}
+
 	function clearSpaceHoldTurboTimer() {
 		if (spaceHoldTurboTimer === null) return;
 		window.clearTimeout(spaceHoldTurboTimer);
@@ -344,6 +355,10 @@
 	});
 
 	function onPressBet() {
+		if (mainActionIsStop) {
+			stopAutoplay();
+			return;
+		}
 		if (isIdle) {
 			context.eventEmitter.broadcast({ type: 'soundPressBet' });
 			bet();
@@ -355,6 +370,7 @@
 	}
 
 	const betDisabled = $derived.by(() => {
+		if (mainActionIsStop) return false;
 		if (isIdle) return !stateBetDerived.isBetCostAvailable();
 		return !canFlapBird();
 	});
@@ -820,6 +836,11 @@
 					? String(stateBet.autoSpinsInitialCounter)
 					: '∞',
 			},
+			mainAction: {
+				label: mainActionLabel,
+				disabled: betDisabled,
+				action: mainActionIsStop ? 'stop' : 'flap',
+			},
 			bonus: {
 				visible: bonusVisible,
 				phase: bonusPhase,
@@ -1075,11 +1096,15 @@
 						</div>
 						<button
 							class={`primary-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
+							class:stop={mainActionIsStop}
 							type="button"
 							disabled={betDisabled}
+							aria-label={mainActionLabel}
+							data-testid="main-action"
+							data-action={mainActionIsStop ? 'stop' : 'flap'}
 							onclick={onPressBet}
 						>
-							FLAP
+							{mainActionLabel}
 						</button>
 					</div>
 					<button
