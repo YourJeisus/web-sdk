@@ -11,9 +11,9 @@
 	const FRUIT_KEY: Record<FruitType, string> = {
 		apple: 'fruitApple',
 		banana: 'fruitBanana',
-		cherry: 'fruitStrawberry', // no dedicated sprite — use strawberry
+		cherry: 'fruitCherry',
 		strawberry: 'fruitStrawberry',
-		blueberry: 'fruitApple', // no dedicated sprite — use apple
+		blueberry: 'fruitBlueberry',
 		golden_apple: 'fruitGoldenApple',
 		shield: 'fruitShield',
 		star: 'fruitStar',
@@ -25,9 +25,9 @@
 	const FRUIT_ASPECT: Record<FruitType, number> = {
 		apple: 356 / 374,
 		banana: 432 / 351,
-		cherry: 286 / 336,
+		cherry: 1,
 		strawberry: 286 / 336,
-		blueberry: 356 / 374,
+		blueberry: 1,
 		golden_apple: 256 / 380,
 		shield: 1070 / 1384,
 		star: 611 / 661,
@@ -140,6 +140,13 @@
 	};
 
 	const pipeXForIndex = (index: number) => stateGame.activePipeX + index * pipeSpacing;
+	const pipePassFloatAnchor = (pipeIndex: number) => {
+		const pipe = stateGame.pipes[pipeIndex];
+		if (!pipe) return null;
+		const x = pipeXForIndex(pipe.index);
+		if (Math.abs(x - BIRD_X) > PIPE_WIDTH * 1.25) return null;
+		return { x, y: pipe.gapY };
+	};
 
 	const isPipeInStarDropLane = () =>
 		stateGame.pipes.some((pipe) =>
@@ -372,7 +379,9 @@
 		},
 		pipePassed: (event) => {
 			if (stateGame.crashed) return;
-			spawnFloatLabel(event.baseMult, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
+			const anchor = pipePassFloatAnchor(event.pipeIndex);
+			if (!anchor) return;
+			spawnFloatLabel(event.baseMult, 'pipe', anchor.x, anchor.y);
 			ensureAnimating();
 		},
 		fruitIncoming: (event) => {

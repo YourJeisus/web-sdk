@@ -14,6 +14,7 @@ import { stateModal, stateUrlDerived } from 'state-shared';
 import { BIRD_RADIUS, BIRD_X, GROUND_Y, PIPE_WIDTH } from './constants';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { i18nDerived } from '../i18n/i18nDerived';
+import { isAllSoundOff, syncHiddenMasterVolume } from './soundControls';
 
 /**
  * Set all required contexts at the root level
@@ -24,6 +25,7 @@ export const setContext = () => {
 	setContextXstate({ stateXstate, stateXstateDerived });
 	setContextLayout({ stateLayout, stateLayoutDerived });
 	setContextApp({ stateApp });
+	syncHiddenMasterVolume();
 
 	if (typeof window !== 'undefined') {
 		if (!(window as any).advanceTime) {
@@ -61,8 +63,11 @@ export const setContext = () => {
 		(window as any).render_game_to_text = () => {
 			const board = stateGameDerived.boardLayout();
 			const pipeSpacing = stateGameDerived.pipeSpacing();
-			const crashPipe = stateGame.pipes[stateGame.pipesPassed] ?? null;
-			const crashPipeX = crashPipe ? stateGame.activePipeX + crashPipe.index * pipeSpacing : null;
+			const crashPipeIndex =
+				stateGame.crashPipeIndex >= 0 ? stateGame.crashPipeIndex : stateGame.pipesPassed;
+			const crashPipe = stateGame.pipes[crashPipeIndex] ?? null;
+			const crashPipeX =
+				crashPipe ? stateGame.activePipeX + crashPipe.index * pipeSpacing : null;
 			const crashPipeGeometry =
 				crashPipe && crashPipeX !== null
 					? {
@@ -95,10 +100,9 @@ export const setContext = () => {
 				winAmount: bookEventAmountToNormalisedAmount(stateBet.winBookEventAmount),
 				winMultiplier: stateBet.winBookEventAmount / 100,
 				sound: {
-					master: stateSound.volumeValueMaster,
 					music: stateSound.volumeValueMusic,
 					effects: stateSound.volumeValueSoundEffect,
-					muted: stateSound.volumeValueMaster === 0,
+					muted: isAllSoundOff(),
 				},
 				round: {
 					isActive: stateGame.isRoundActive,

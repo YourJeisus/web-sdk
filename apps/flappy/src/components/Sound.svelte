@@ -12,6 +12,8 @@
 			sound.players.once.play({ name: 'sfx_hit' });
 			setTimeout(() => sound.players.once.play({ name: 'sfx_die' }), 300);
 		},
+		soundPressGeneral: () => sound.players.once.play({ name: 'sfx_wing', forcePlay: true }),
+		soundPressBet: () => sound.players.once.play({ name: 'sfx_swooshing', forcePlay: true }),
 		soundOnce: ({ name, forcePlay }) =>
 			sound.players.once.play({ name: name as any, forcePlay }),
 	});

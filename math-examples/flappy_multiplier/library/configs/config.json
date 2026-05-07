@@ -27,31 +27,31 @@
     },
     {
       "name": "easy_star",
-      "cost": 3.5,
+      "cost": 6.52,
       "maxWin": 75,
       "targetRtp": 0.965
     },
     {
       "name": "easy_shield",
-      "cost": 1.56,
+      "cost": 2.66,
       "maxWin": 75,
       "targetRtp": 0.965
     },
     {
       "name": "medium_star",
-      "cost": 6.25,
+      "cost": 19.27,
       "maxWin": 500,
       "targetRtp": 0.965
     },
     {
       "name": "medium_shield",
-      "cost": 2.0,
+      "cost": 2.23,
       "maxWin": 500,
       "targetRtp": 0.965
     },
     {
       "name": "hard_star",
-      "cost": 13.0,
+      "cost": 52.18,
       "maxWin": 5000,
       "targetRtp": 0.965
     },
@@ -63,7 +63,7 @@
     },
     {
       "name": "expert_star",
-      "cost": 23.5,
+      "cost": 117.25,
       "maxWin": 50000,
       "targetRtp": 0.965
     },

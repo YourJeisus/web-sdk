@@ -44,13 +44,13 @@ const emptyAssets = {
 };
 
 const buyCosts = {
-	easy_star: 3.5,
+	easy_star: 6.52,
 	easy_shield: 2.66,
-	medium_star: 6.25,
-	medium_shield: 2.22,
-	hard_star: 13.0,
+	medium_star: 19.27,
+	medium_shield: 2.23,
+	hard_star: 52.18,
 	hard_shield: 3.25,
-	expert_star: 23.5,
+	expert_star: 117.25,
 	expert_shield: 6.0,
 } as const;
 

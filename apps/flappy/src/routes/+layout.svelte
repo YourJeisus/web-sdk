@@ -7,6 +7,7 @@
 	import Game from '../components/Game.svelte';
 	import LoaderDiji from '../components/LoaderDiji.svelte';
 	import { setContext } from '../game/context';
+	import { stateApp } from '../game/stateApp';
 	import { flappyBetModeMeta, flappyGameRuleMeta } from '../game/meta';
 
 	import messagesMap from '../i18n/messagesMap';
@@ -61,7 +62,11 @@
 		</Authenticate>
 	</GlobalStyle>
 
-	<LoaderDiji logoSrc={dijiLogoUrl} />
+	<LoaderDiji
+		logoSrc={dijiLogoUrl}
+		progress={stateApp.loadingProgress}
+		complete={stateApp.loaded}
+	/>
 
 	{@render props.children()}
 {/if}

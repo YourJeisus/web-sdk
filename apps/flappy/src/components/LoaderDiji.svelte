@@ -1,31 +1,46 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { waitForTimeout } from 'utils-shared/wait';
 
 	type Props = {
 		logoSrc: string;
-		timeout?: number;
+		progress?: number;
+		complete?: boolean;
+		minVisibleMs?: number;
 		oncomplete?: () => void;
 	};
 
 	const props: Props = $props();
 
 	let loading = $state(true);
+	let minVisibleElapsed = $state(false);
 
-	async function handleLogoLoad() {
-		await waitForTimeout(props.timeout ?? 2000);
+	const displayProgress = $derived(
+		Math.max(0, Math.min(100, props.complete ? 100 : (props.progress ?? 0))),
+	);
+
+	onMount(() => {
+		const timeout = window.setTimeout(() => {
+			minVisibleElapsed = true;
+		}, props.minVisibleMs ?? 300);
+
+		return () => window.clearTimeout(timeout);
+	});
+
+	$effect(() => {
+		if (!loading || !minVisibleElapsed || !props.complete) return;
 		loading = false;
 		props.oncomplete?.();
-	}
+	});
 </script>
 
 {#if loading}
 	<div class="loader-wrap" transition:fade>
 		<div class="loader-content">
-			<img class="diji-logo" src={props.logoSrc} alt="DIJI" draggable="false" onload={handleLogoLoad} />
+			<img class="diji-logo" src={props.logoSrc} alt="DIJI" draggable="false" />
 			<div class="progress-container">
 				<div class="progress-track">
-					<div class="progress-fill"></div>
+					<div class="progress-fill" style={`width:${displayProgress}%;`}></div>
 				</div>
 			</div>
 		</div>
@@ -74,18 +89,6 @@
 		height: 100%;
 		background: #ff0000;
 		border-radius: 3px;
-		animation: loading 2s ease-in-out infinite;
-	}
-
-	@keyframes loading {
-		0% {
-			width: 0%;
-		}
-		50% {
-			width: 80%;
-		}
-		100% {
-			width: 100%;
-		}
+		transition: width 0.18s ease-out;
 	}
 </style>

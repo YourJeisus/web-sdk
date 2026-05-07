@@ -19,6 +19,7 @@
 	import { assetUrl } from '../game/assetUrl';
 	import { BIRD_BASE_Y, GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
 	import { getRandomDemoBook } from '../game/mockData';
+	import { isAllSoundOff, toggleAllSound, toggleSoundChannel } from '../game/soundControls';
 	import { createEmptyRoundBreakdown, stateGame } from '../game/stateGame.svelte';
 	import { playBookEvents } from '../game/utils';
 	import { i18nDerived } from '../i18n/i18nDerived';
@@ -57,10 +58,10 @@
 	const isNarrowMobile = $derived(canvas.width < 360 && canvas.height > canvas.width);
 	const isPopoutSmall = $derived(canvas.width <= 520 && canvas.height <= 300);
 	const showLoading = $derived(context.stateLayout.showLoadingScreen);
-	const loadingProgress = $derived(
-		Math.max(0, Math.min(100, context.stateApp.loadingProgress || context.stateApp.progress || 0)),
-	);
 	const loadingReady = $derived(context.stateApp.loaded);
+	const loadingProgress = $derived(
+		Math.max(0, Math.min(100, loadingReady ? 100 : context.stateApp.loadingProgress)),
+	);
 
 	let loadingClicked = $state(false);
 	let resultVisible = $state(false);
@@ -150,7 +151,7 @@
 	const autoSpinDisabled = $derived(stateConfig.jurisdiction.disabledAutoplay);
 	const buyBonusDisabled = $derived(!isIdle || stateConfig.jurisdiction.disabledBuyFeature);
 	const menuDisabled = $derived(stateGame.isRoundActive);
-	const isMuted = $derived(stateSound.volumeValueMaster === 0);
+	const isMuted = $derived(isAllSoundOff());
 
 	const resultIsCrash = $derived(stateGame.crashed && resultAmount <= 0);
 	const resultIsBig = $derived(resultWinLevel >= WIN_LEVELS.BIG && resultAmount > 0);
@@ -189,7 +190,7 @@
 		apple: 'APPLE',
 		banana: 'BANANA',
 		cherry: 'CHERRY',
-		strawberry: 'BERRY',
+		strawberry: 'STRAWBERRY',
 		blueberry: 'BLUEBERRY',
 		golden_apple: 'GOLDEN',
 		shield: 'SHIELD',
@@ -679,7 +680,7 @@
 	}
 
 	function toggleSound() {
-		stateSound.volumeValueMaster = isMuted ? 50 : 0;
+		toggleAllSound();
 	}
 
 	function openSettings() {
@@ -691,12 +692,8 @@
 		stateModal.modal = null;
 	}
 
-	function toggleVolume(key: 'master' | 'music' | 'effects') {
-		if (key === 'master')
-			stateSound.volumeValueMaster = stateSound.volumeValueMaster === 0 ? 50 : 0;
-		if (key === 'music') stateSound.volumeValueMusic = stateSound.volumeValueMusic === 0 ? 50 : 0;
-		if (key === 'effects')
-			stateSound.volumeValueSoundEffect = stateSound.volumeValueSoundEffect === 0 ? 50 : 0;
+	function toggleVolume(key: 'music' | 'effects') {
+		toggleSoundChannel(key);
 	}
 
 	function resetToStandaloneHome() {
@@ -923,8 +920,9 @@
 	const paytableItems = [
 		{ icon: asset('fruit_apple.png'), name: 'APPLE', mult: 'x1.04-1.05', text: 'INFO_VALUE_APPLE' },
 		{ icon: asset('fruit_banana.png'), name: 'BANANA', mult: 'x1.08-1.10', text: 'INFO_VALUE_BANANA' },
-		{ icon: asset('fruit_strawberry.png'), name: 'CHERRY', mult: 'x1.15-1.25', text: 'INFO_VALUE_CHERRY' },
-		{ icon: asset('fruit_strawberry.png'), name: 'BERRY', mult: 'x1.30-2.20', text: 'INFO_VALUE_BERRY' },
+		{ icon: asset('fruit_cherry.png'), name: 'CHERRY', mult: 'x1.15-1.25', text: 'INFO_VALUE_CHERRY' },
+		{ icon: asset('fruit_strawberry.png'), name: 'STRAWBERRY', mult: 'x1.30-1.50', text: 'INFO_VALUE_STRAWBERRY' },
+		{ icon: asset('fruit_blueberry.png'), name: 'BLUEBERRY', mult: 'x1.60-2.20', text: 'INFO_VALUE_BLUEBERRY' },
 		{ icon: asset('fruit_golden_apple.png'), name: 'GOLDEN', mult: 'x3-x50', text: 'INFO_VALUE_GOLDEN' },
 		{ icon: asset('fruit_rotten.png'), name: 'ROTTEN', mult: 'x0.80-0.90', text: 'INFO_VALUE_ROTTEN' },
 		{ icon: asset('fruit_poison.png'), name: 'POISON', mult: 'x0.50-0.60', text: 'INFO_VALUE_POISON' },
@@ -934,7 +932,6 @@
 
 	const modeInfoCards: Array<{
 		mode: Difficulty;
-		icon: string;
 		pipes: string;
 		pipeMult: string;
 		fruits: string;
@@ -945,7 +942,6 @@
 	}> = [
 		{
 			mode: 'easy',
-			icon: asset('bird.png'),
 			pipes: '6',
 			pipeMult: 'x1.05-x1.35',
 			fruits: '0-2',
@@ -956,7 +952,6 @@
 		},
 		{
 			mode: 'medium',
-			icon: asset('pipe.png'),
 			pipes: '8',
 			pipeMult: 'x1.07-x1.78',
 			fruits: '1-2',
@@ -967,7 +962,6 @@
 		},
 		{
 			mode: 'hard',
-			icon: asset('fruit_poison.png'),
 			pipes: '10',
 			pipeMult: 'x1.10-x2.40',
 			fruits: '1-3',
@@ -978,7 +972,6 @@
 		},
 		{
 			mode: 'expert',
-			icon: asset('fruit_star.png'),
 			pipes: '15',
 			pipeMult: 'x1.15-x3.00',
 			fruits: '1-3',
@@ -1005,10 +998,10 @@
 	];
 
 	const featureCostRows = [
-		{ mode: 'easy' as Difficulty, star: 'x3.50', shield: 'x2.66' },
-		{ mode: 'medium' as Difficulty, star: 'x6.25', shield: 'x2.22' },
-		{ mode: 'hard' as Difficulty, star: 'x13.00', shield: 'x3.25' },
-		{ mode: 'expert' as Difficulty, star: 'x23.50', shield: 'x6.00' },
+		{ mode: 'easy' as Difficulty, star: 'x6.52', shield: 'x2.66' },
+		{ mode: 'medium' as Difficulty, star: 'x19.27', shield: 'x2.23' },
+		{ mode: 'hard' as Difficulty, star: 'x52.18', shield: 'x3.25' },
+		{ mode: 'expert' as Difficulty, star: 'x117.25', shield: 'x6.00' },
 	];
 
 	const rtpRows = [
@@ -1707,7 +1700,7 @@
 				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>
 					{i18nDerived.t('SETTINGS')}
 				</div>
-				{#each [[i18nDerived.t('MASTER'), 'master', stateSound.volumeValueMaster], [i18nDerived.t('MUSIC'), 'music', stateSound.volumeValueMusic], [i18nDerived.t('EFFECTS'), 'effects', stateSound.volumeValueSoundEffect]] as [label, key, value]}
+				{#each [[i18nDerived.t('MUSIC'), 'music', stateSound.volumeValueMusic], [i18nDerived.t('EFFECTS'), 'effects', stateSound.volumeValueSoundEffect]] as [label, key, value]}
 					<div class="modal-row" style={`padding:${tier === 'xs' ? '6px 4px' : '10px 6px'};`}>
 						<span class="row-label" style={`font-size:${tier === 'xs' ? 11 : 14}px;`}>{label}</span>
 						<button
@@ -1715,7 +1708,7 @@
 							class="toggle"
 							class:on={value > 0}
 							aria-label={`Toggle ${label}`}
-							onclick={() => toggleVolume(key as 'master' | 'music' | 'effects')}
+							onclick={() => toggleVolume(key as 'music' | 'effects')}
 						></button>
 					</div>
 				{/each}
@@ -1827,7 +1820,6 @@
 							{#each modeInfoCards as item}
 								<article class={`mode-info-card ${item.mode}`}>
 									<div class="mode-card-top">
-										<img src={item.icon} alt="" />
 										<div>
 											<h3>{modeLabel(item.mode)}</h3>
 											<p>{i18nDerived.t(item.text)}</p>

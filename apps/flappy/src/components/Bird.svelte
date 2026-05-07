@@ -37,7 +37,7 @@
 	const boardLayout = $derived(context.stateGameDerived.boardLayout());
 	const pipeSpacing = $derived(context.stateGameDerived.pipeSpacing());
 
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 
 	// Bird sprite dimensions — anim: 1000x700, armor: 1621x1144, die: 1148x796
 	const BIRD_SPRITE_W = BIRD_RADIUS * 7.5;
@@ -105,6 +105,7 @@
 	const startShieldRecovery = () => {
 		postCrashActive = false;
 		shieldRecoveryActive = true;
+		stateGame.shieldRecoveryActive = true;
 
 		// Freeze world scrolling during recovery
 		stateGame.worldPaused = true;
@@ -202,6 +203,7 @@
 				shieldGlowAlpha = 0;
 				armorFadeAlpha = 0;
 				armored = false;
+				stateGame.shieldRecoveryActive = false;
 				stateGame.worldPaused = false;
 				stateGame.terminalWorldPaused = false;
 				rotation = -0.3;
@@ -217,6 +219,8 @@
 	const shieldCrashAndRecover = () => {
 		shieldAvailable = false;
 		armored = true;
+		shieldRecoveryActive = true;
+		stateGame.shieldRecoveryActive = true;
 		if (armorTimeout) { clearTimeout(armorTimeout); armorTimeout = null; }
 
 		// Phase 1: visual crash (bird falls, rotates — same as normal crash)
@@ -295,6 +299,7 @@
 	};
 
 	type CrashPipeGeometry = {
+		index: number;
 		gapY: number;
 		gapTop: number;
 		gapBottom: number;
@@ -302,12 +307,17 @@
 		right: number;
 	};
 
+	const getCrashPipeIndex = () =>
+		stateGame.crashPipeIndex >= 0 ? stateGame.crashPipeIndex : stateGame.pipesPassed;
+
 	const getCrashPipeGeometry = (): CrashPipeGeometry | null => {
-		const crashPipe = stateGame.pipes[stateGame.pipesPassed];
+		const crashPipeIndex = getCrashPipeIndex();
+		const crashPipe = stateGame.pipes[crashPipeIndex];
 		if (!crashPipe) return null;
-		const pipeX = pipeXForIndex(stateGame.pipesPassed);
+		const pipeX = pipeXForIndex(crashPipeIndex);
 		const halfGap = crashPipe.gap / 2;
 		return {
+			index: crashPipeIndex,
 			gapY: crashPipe.gapY,
 			gapTop: crashPipe.gapY - halfGap,
 			gapBottom: crashPipe.gapY + halfGap,
@@ -448,7 +458,7 @@
 	/** Crash approach progress: 0 = just started, 1 = at pipe */
 	const getCrashProgress = (): number => {
 		if (stateGame.crashTargetY === null || stateGame.crashStartTime === 0) return 0;
-		const crashPipeX = pipeXForIndex(stateGame.pipesPassed);
+		const crashPipeX = pipeXForIndex(getCrashPipeIndex());
 		const currentDistance = crashPipeX - PIPE_WIDTH / 2 - BIRD_X;
 		const progress = 1 - clamp(currentDistance / pipeSpacing, 0, 1);
 		return progress;
@@ -496,7 +506,7 @@
 	): CrashContact => ({
 		type: 'pipe',
 		side: hit,
-		pipeIndex: stateGame.pipesPassed,
+		pipeIndex: geometry.index,
 		birdY: stateGame.birdBaseY,
 		gapTop: geometry.gapTop,
 		gapBottom: geometry.gapBottom,
@@ -509,7 +519,7 @@
 	const recordPipeContact = (hit: CrashHit, geometry: CrashPipeGeometry) => {
 		stateGame.crashContact = buildPipeContact(hit, geometry);
 		stateGame.crashValidContact = true;
-		stateGame.crashPipeIndex = stateGame.pipesPassed;
+		stateGame.crashPipeIndex = geometry.index;
 	};
 
 	const recordGroundContact = () => {
@@ -520,7 +530,7 @@
 			valid: true,
 		};
 		stateGame.crashValidContact = true;
-		stateGame.crashPipeIndex = stateGame.pipesPassed;
+		stateGame.crashPipeIndex = getCrashPipeIndex();
 	};
 
 	const setCrashPlan = (plan: CrashPlan) => {
@@ -554,6 +564,8 @@
 	};
 
 	const steerLateGapPassToGround = (progress: number) => {
+		if (shieldAvailable || armored || stateGame.shieldUsedPipeIndex !== null) return false;
+
 		const geometry = getCrashPipeGeometry();
 		if (!geometry) return false;
 
@@ -766,7 +778,12 @@
 
 			// --- Phase B: Choose crash mode on first frame with crashTargetY ---
 			if (stateGame.crashTargetY !== null && !crashModeChosen) {
-				crashModeLocal = chooseCrashMode();
+				if (stateGame.crashPlan) {
+					setCrashPlan(stateGame.crashPlan);
+					crashModeLocal = stateGame.crashPlan;
+				} else {
+					crashModeLocal = chooseCrashMode();
+				}
 				crashModeChosen = true;
 			}
 			if (stateGame.crashPlan && stateGame.crashPlan !== crashModeLocal) {
@@ -791,6 +808,12 @@
 		};
 		rafId = requestAnimationFrame(tick);
 	};
+
+	onMount(() => {
+		if (stateGame.isRoundActive && !stateGame.crashed && !autopilotActive) {
+			startAutopilot();
+		}
+	});
 
 	// ─────────────────────────────────────────────
 	// Normal flight (no crash target)

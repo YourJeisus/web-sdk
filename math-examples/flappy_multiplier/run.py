@@ -8,6 +8,8 @@ import sys
 import json
 import csv
 import time
+import math
+import bisect
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -23,6 +25,18 @@ except ImportError:
 from game_config import config
 from game_events import visible_payout_from_events
 from gamestate import GameState
+
+try:
+    import numpy as np
+    NUMPY_AVAILABLE = True
+except ImportError:
+    NUMPY_AVAILABLE = False
+
+
+LOOKUP_TOTAL_WEIGHT = 20_000_000
+MAX_WIN_MAX_ODDS = 20_000_000
+STAR_COST_DECIMALS = 2
+DERIVED_COST_OVERRIDES: Dict[str, float] = {}
 
 
 DEV_CONFIG = {
@@ -86,6 +100,8 @@ def _get_mode_max_win(mode_obj) -> int:
 
 
 def _get_cost_for_mode(mode: str) -> float:
+    if mode in DERIVED_COST_OVERRIDES:
+        return DERIVED_COST_OVERRIDES[mode]
     for mode_obj in config.bet_modes:
         if _get_mode_name(mode_obj) == mode:
             return _get_mode_cost(mode_obj)
@@ -270,7 +286,429 @@ def _rtp_from_average_payout(avg_payout: float, mode: str) -> float:
     return avg_payout / (_get_cost_for_mode(mode) * 100)
 
 
+def _resolve_mode_parts(mode: str) -> tuple[str, Optional[str], str]:
+    return config.resolve_bet_mode(mode)
+
+
+def extract_book_metadata(book: Dict[str, Any], mode: str) -> Dict[str, Any]:
+    events = book["events"]
+    round_start = events[0] if events else {}
+    has_star = any(event.get("type") == "fruitCollected" and event.get("fruit") == "star" for event in events)
+    has_shield = any(event.get("type") in ("shieldActivated", "shieldUsed") for event in events)
+    star_card = next((event.get("value") for event in events if event.get("type") == "bonusEnd"), None)
+    base_mode, feature, resolved_mode = _resolve_mode_parts(mode)
+
+    return {
+        "mode": mode,
+        "base_mode": base_mode,
+        "feature": feature,
+        "resolved_mode": resolved_mode,
+        "payout": book["payoutMultiplier"],
+        "has_star": has_star,
+        "star_card": star_card,
+        "star_pipe": round_start.get("starPipe"),
+        "has_shield": has_shield,
+    }
+
+
+def _softmax(scores: "np.ndarray") -> "np.ndarray":
+    shifted = scores - float(np.max(scores))
+    exp_scores = np.exp(shifted)
+    return exp_scores / float(np.sum(exp_scores))
+
+
+def _integerize_continuous_weights(continuous: List[float], total_weight: int, min_weight: int = 1) -> List[int]:
+    floors = [max(min_weight, int(math.floor(value))) for value in continuous]
+    diff = total_weight - sum(floors)
+
+    if diff > 0:
+        fractions = sorted(
+            range(len(continuous)),
+            key=lambda idx: continuous[idx] - math.floor(continuous[idx]),
+            reverse=True,
+        )
+        for idx in fractions[:diff]:
+            floors[idx] += 1
+    elif diff < 0:
+        removable = sorted(
+            [idx for idx, weight in enumerate(floors) if weight > min_weight],
+            key=lambda idx: continuous[idx] - math.floor(continuous[idx]),
+        )
+        for idx in removable[: -diff]:
+            floors[idx] -= 1
+
+    if sum(floors) != total_weight:
+        raise ValueError(f"Unable to integerize weights to total {total_weight}; got {sum(floors)}")
+    return floors
+
+
+def _smooth_extra_weights(
+    payouts: List[int],
+    extra_total: int,
+    target_extra_avg: float,
+    star_flags: Optional[List[int]] = None,
+    target_extra_star_rate: Optional[float] = None,
+) -> List[float]:
+    if extra_total <= 0:
+        return [0.0] * len(payouts)
+    if not NUMPY_AVAILABLE:
+        raise RuntimeError("numpy is required for constraint-aware lookup optimization")
+
+    payout_arr = np.asarray(payouts, dtype=float)
+    payout_scale = float(np.std(payout_arr)) or 1.0
+    payout_feature = (payout_arr - float(np.mean(payout_arr))) / payout_scale
+
+    if star_flags is None or target_extra_star_rate is None:
+        low, high = -80.0, 80.0
+        for _ in range(90):
+            mid = (low + high) / 2
+            probs = _softmax(mid * payout_feature)
+            avg = float(np.dot(probs, payout_arr))
+            if avg < target_extra_avg:
+                low = mid
+            else:
+                high = mid
+        probs = _softmax(((low + high) / 2) * payout_feature)
+        return (probs * extra_total).tolist()
+
+    from scipy.optimize import least_squares
+
+    star_arr = np.asarray(star_flags, dtype=float)
+    target_star = min(1.0, max(0.0, target_extra_star_rate))
+    payout_norm = max(1.0, abs(target_extra_avg))
+
+    def residual(params):
+        scores = params[0] * payout_feature + params[1] * star_arr
+        probs = _softmax(scores)
+        payout_res = (float(np.dot(probs, payout_arr)) - target_extra_avg) / payout_norm
+        star_res = (float(np.dot(probs, star_arr)) - target_star) / max(0.001, target_star, 1 - target_star)
+        return [payout_res, star_res]
+
+    result = least_squares(residual, x0=np.zeros(2), max_nfev=400)
+    probs = _softmax(result.x[0] * payout_feature + result.x[1] * star_arr)
+    return (probs * extra_total).tolist()
+
+
+def _repair_rtp_by_unit_swaps(weights: List[int], payouts: List[int], mode: str, max_iterations: int = 250000) -> None:
+    target_avg = _target_rtp_for_mode(mode) * _get_cost_for_mode(mode) * 100
+    target_sum = target_avg * sum(weights)
+    current_sum = sum(weight * payout for weight, payout in zip(weights, payouts))
+    tolerance = _get_cost_for_mode(mode) * 100 * 0.0002 * sum(weights)
+
+    if abs(current_sum - target_sum) <= tolerance:
+        return
+
+    sorted_indices = sorted(range(len(payouts)), key=lambda idx: payouts[idx])
+    sorted_payouts = [payouts[idx] for idx in sorted_indices]
+    low_cursor = 0
+    high_cursor = len(sorted_indices) - 1
+
+    for _ in range(max_iterations):
+        if abs(current_sum - target_sum) <= tolerance:
+            return
+
+        if current_sum < target_sum:
+            while low_cursor < len(sorted_indices) and weights[sorted_indices[low_cursor]] <= 1:
+                low_cursor += 1
+            if low_cursor >= len(sorted_indices):
+                return
+            src = sorted_indices[low_cursor]
+            desired = payouts[src] + (target_sum - current_sum)
+            min_dst_pos = bisect.bisect_right(sorted_payouts, payouts[src])
+            dst_pos = min(bisect.bisect_right(sorted_payouts, desired) - 1, len(sorted_indices) - 1)
+            dst_pos = max(dst_pos, min_dst_pos)
+            if dst_pos >= len(sorted_indices):
+                return
+            dst = sorted_indices[dst_pos]
+        else:
+            while high_cursor >= 0 and weights[sorted_indices[high_cursor]] <= 1:
+                high_cursor -= 1
+            if high_cursor < 0:
+                return
+            src = sorted_indices[high_cursor]
+            desired = payouts[src] - (current_sum - target_sum)
+            max_dst_pos = bisect.bisect_left(sorted_payouts, payouts[src]) - 1
+            dst_pos = bisect.bisect_left(sorted_payouts, desired)
+            dst_pos = min(max(dst_pos, 0), max_dst_pos)
+            if dst_pos < 0:
+                return
+            dst = sorted_indices[dst_pos]
+
+        if payouts[src] == payouts[dst]:
+            return
+        weights[src] -= 1
+        weights[dst] += 1
+        current_sum += payouts[dst] - payouts[src]
+
+
+def _optimize_rtp_constrained_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
+    payouts = [book["payoutMultiplier"] for book in books]
+    metas = [extract_book_metadata(book, mode) for book in books]
+    book_count = len(books)
+    total_weight = max(LOOKUP_TOTAL_WEIGHT, book_count)
+    extra_total = total_weight - book_count
+    target_avg = _target_rtp_for_mode(mode) * _get_cost_for_mode(mode) * 100
+    base_sum = sum(payouts)
+    target_extra_sum = target_avg * total_weight - base_sum
+    target_extra_avg = target_extra_sum / extra_total if extra_total else target_avg
+
+    base_mode, feature, _ = _resolve_mode_parts(mode)
+    star_flags = None
+    target_star_rate = None
+    if feature is None:
+        target_star_count = config.organic_star_chances.get(base_mode, 0.0) * total_weight
+        current_star_count = sum(1 for meta in metas if meta["has_star"])
+        target_extra_star_count = target_star_count - current_star_count
+        target_star_rate = target_extra_star_count / extra_total if extra_total else 0.0
+        star_flags = [1 if meta["has_star"] else 0 for meta in metas]
+        if target_extra_star_count < 0:
+            raise ValueError(
+                f"{mode} generated more organic Star books than the target can support: "
+                f"generated={current_star_count}, target_weight={target_star_count:.0f}"
+            )
+
+    extras = _smooth_extra_weights(payouts, extra_total, target_extra_avg, star_flags, target_star_rate)
+    continuous = [1.0 + extra for extra in extras]
+    weights = _integerize_continuous_weights(continuous, total_weight)
+    _repair_rtp_by_unit_swaps(weights, payouts, mode)
+
+    avg = _weighted_average_payout(payouts, weights)
+    max_payout = max(payouts)
+    max_weight = sum(weight for payout, weight in zip(payouts, weights) if payout == max_payout)
+    organic_star_weight = sum(weight for meta, weight in zip(metas, weights) if meta["has_star"])
+
+    return weights, {
+        "mode": mode,
+        "applied": True,
+        "optimizer": "constraint_smooth",
+        "initial_rtp_percent": round(_rtp_from_average_payout(_weighted_average_payout(payouts, [1] * book_count), mode) * 100, 2),
+        "optimized_rtp_percent": round(_rtp_from_average_payout(avg, mode) * 100, 4),
+        "target_rtp_percent": round(_target_rtp_for_mode(mode) * 100, 2),
+        "total_weight": sum(weights),
+        "adjusted_books": sum(1 for weight in weights if weight != 1),
+        "max_weight": max(weights),
+        "max_payout": max_payout,
+        "max_payout_weight": max_weight,
+        "max_payout_odds": sum(weights) / max_weight if max_weight else None,
+        "organic_star_percent": round(organic_star_weight / sum(weights) * 100, 4) if feature is None else 0,
+    }
+
+
+def _star_deck_targets(base_mode: str, total_weight: int) -> Dict[int, int]:
+    targets = {
+        value: int(round(weight / 100 * total_weight))
+        for value, weight in config.star_decks[base_mode]
+    }
+    diff = total_weight - sum(targets.values())
+    if diff:
+        first_value = config.star_decks[base_mode][0][0]
+        targets[first_value] += diff
+    return targets
+
+
+def _star_weights_for_cost_target(
+    payouts: List[int],
+    card_indices: Dict[int, List[int]],
+    card_targets: Dict[int, int],
+    target_avg: float,
+) -> List[int]:
+    if not NUMPY_AVAILABLE:
+        raise RuntimeError("numpy is required for Star lookup optimization")
+
+    payout_arr = np.asarray(payouts, dtype=float)
+
+    def build_continuous(alpha: float) -> List[float]:
+        weights = [0.0] * len(payouts)
+        for card, indices in card_indices.items():
+            target = card_targets[card]
+            if target < len(indices):
+                raise ValueError(f"Not enough target weight for card {card}: target={target}, books={len(indices)}")
+            extra = target - len(indices)
+            card_payouts = payout_arr[indices]
+            scale = float(np.std(card_payouts)) or 1.0
+            feature = (card_payouts - float(np.mean(card_payouts))) / scale
+            probs = _softmax(alpha * feature)
+            extras = probs * extra
+            for local_idx, book_idx in enumerate(indices):
+                weights[book_idx] = 1.0 + float(extras[local_idx])
+        return weights
+
+    def avg_for(alpha: float) -> float:
+        weights = build_continuous(alpha)
+        return sum(weight * payout for weight, payout in zip(weights, payouts)) / sum(weights)
+
+    low, high = -80.0, 80.0
+    low_avg = avg_for(low)
+    high_avg = avg_for(high)
+    if target_avg <= min(low_avg, high_avg):
+        alpha = low if low_avg <= high_avg else high
+    elif target_avg >= max(low_avg, high_avg):
+        alpha = high if high_avg >= low_avg else low
+    else:
+        for _ in range(80):
+            mid = (low + high) / 2
+            mid_avg = avg_for(mid)
+            if mid_avg < target_avg:
+                low = mid
+            else:
+                high = mid
+        alpha = (low + high) / 2
+
+    final_weights = [0] * len(payouts)
+    for card, indices in card_indices.items():
+        target = card_targets[card]
+        continuous = build_continuous(alpha)
+        card_continuous = [continuous[idx] for idx in indices]
+        card_weights = _integerize_continuous_weights(card_continuous, target)
+        for local_idx, book_idx in enumerate(indices):
+            final_weights[book_idx] = card_weights[local_idx]
+    return final_weights
+
+
+def _optimize_star_buy_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
+    payouts = [book["payoutMultiplier"] for book in books]
+    metas = [extract_book_metadata(book, mode) for book in books]
+    base_mode, _, _ = _resolve_mode_parts(mode)
+    total_weight = max(LOOKUP_TOTAL_WEIGHT, len(books))
+    card_targets = _star_deck_targets(base_mode, total_weight)
+
+    card_indices: Dict[int, List[int]] = {value: [] for value in card_targets}
+    for idx, meta in enumerate(metas):
+        card = meta["star_card"]
+        if card in card_indices:
+            card_indices[card].append(idx)
+
+    missing = [card for card, indices in card_indices.items() if not indices]
+    if missing:
+        raise ValueError(f"{mode} has no generated books for Star cards: {missing}")
+
+    uniform_weights = [0] * len(books)
+    for card, indices in card_indices.items():
+        target = card_targets[card]
+        if target < len(indices):
+            raise ValueError(f"{mode} has too many books for card {card}: books={len(indices)}, target={target}")
+        per_book, remainder = divmod(target, len(indices))
+        for offset, idx in enumerate(indices):
+            uniform_weights[idx] = per_book + (1 if offset < remainder else 0)
+
+    uniform_avg = _weighted_average_payout(payouts, uniform_weights)
+    rounded_cost = round((uniform_avg / 100) / config.feature_rtp, STAR_COST_DECIMALS)
+    target_avg = rounded_cost * config.feature_rtp * 100
+    weights = _star_weights_for_cost_target(payouts, card_indices, card_targets, target_avg)
+
+    final_avg = _weighted_average_payout(payouts, weights)
+    final_cost = round((final_avg / 100) / config.feature_rtp, STAR_COST_DECIMALS)
+    if final_cost != rounded_cost:
+        target_avg = final_cost * config.feature_rtp * 100
+        weights = _star_weights_for_cost_target(payouts, card_indices, card_targets, target_avg)
+        final_avg = _weighted_average_payout(payouts, weights)
+        final_cost = round((final_avg / 100) / config.feature_rtp, STAR_COST_DECIMALS)
+
+    DERIVED_COST_OVERRIDES[mode] = final_cost
+    config.buy_cost_multipliers[mode] = final_cost
+
+    max_payout = max(payouts)
+    max_weight = sum(weight for payout, weight in zip(payouts, weights) if payout == max_payout)
+    card_distribution = {}
+    for card, indices in card_indices.items():
+        card_distribution[card] = sum(weights[idx] for idx in indices) / sum(weights) * 100
+
+    return weights, {
+        "mode": mode,
+        "applied": True,
+        "optimizer": "star_deck_constrained",
+        "initial_rtp_percent": round(_rtp_from_average_payout(_weighted_average_payout(payouts, [1] * len(books)), mode) * 100, 2),
+        "optimized_rtp_percent": round((final_avg / 100) / final_cost * 100, 4),
+        "target_rtp_percent": round(config.feature_rtp * 100, 2),
+        "total_weight": sum(weights),
+        "adjusted_books": sum(1 for weight in weights if weight != 1),
+        "max_weight": max(weights),
+        "max_payout": max_payout,
+        "max_payout_weight": max_weight,
+        "max_payout_odds": sum(weights) / max_weight if max_weight else None,
+        "derived_cost": final_cost,
+        "star_card_distribution": card_distribution,
+    }
+
+
+def _set_derived_cost(mode: str, cost: float) -> None:
+    DERIVED_COST_OVERRIDES[mode] = cost
+    config.buy_cost_multipliers[mode] = cost
+
+
+def _feature_rtp_for_cost(books: List[Dict[str, Any]], weights: List[int], cost: float) -> float:
+    payouts = [book["payoutMultiplier"] for book in books]
+    avg = _weighted_average_payout(payouts, weights)
+    return (avg / 100) / cost
+
+
+def _shield_cost_candidate(avg_payout: float, current_target_avg: float) -> float:
+    raw_cost = (avg_payout / 100) / config.feature_rtp
+    cents = raw_cost * 100
+    if avg_payout > current_target_avg:
+        return math.ceil(cents) / 100
+    return max(0.01, math.floor(cents) / 100)
+
+
+def _optimize_shield_buy_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
+    original_cost = _get_cost_for_mode(mode)
+    weights, summary = _optimize_rtp_constrained_weights(books, mode)
+    achieved_rtp = _feature_rtp_for_cost(books, weights, original_cost)
+
+    if abs(achieved_rtp - config.feature_rtp) <= 0.0005:
+        summary["optimizer"] = "shield_constraint_smooth"
+        return weights, summary
+
+    payouts = [book["payoutMultiplier"] for book in books]
+    avg_payout = _weighted_average_payout(payouts, weights)
+    current_target_avg = original_cost * config.feature_rtp * 100
+    derived_cost = _shield_cost_candidate(avg_payout, current_target_avg)
+    direction = 1 if avg_payout > current_target_avg else -1
+
+    best_weights = weights
+    best_summary = summary
+    best_cost = derived_cost
+    best_error = abs(achieved_rtp - config.feature_rtp)
+
+    for offset in range(0, 101):
+        candidate_cost = round(derived_cost + direction * offset * 0.01, 2)
+        if candidate_cost <= 0:
+            continue
+
+        _set_derived_cost(mode, candidate_cost)
+        candidate_weights, candidate_summary = _optimize_rtp_constrained_weights(books, mode)
+        candidate_rtp = _feature_rtp_for_cost(books, candidate_weights, candidate_cost)
+        candidate_error = abs(candidate_rtp - config.feature_rtp)
+
+        if candidate_error < best_error:
+            best_weights = candidate_weights
+            best_summary = candidate_summary
+            best_cost = candidate_cost
+            best_error = candidate_error
+
+        if candidate_error <= 0.0005:
+            break
+
+    _set_derived_cost(mode, best_cost)
+    final_avg = _weighted_average_payout(payouts, best_weights)
+    best_summary.update({
+        "optimizer": "shield_cost_constrained",
+        "derived_cost": best_cost,
+        "optimized_rtp_percent": round((final_avg / 100) / best_cost * 100, 4),
+        "target_rtp_percent": round(config.feature_rtp * 100, 2),
+    })
+    return best_weights, best_summary
+
+
 def optimize_lookup_weights(books: List[Dict[str, Any]], mode: str) -> tuple[List[int], Dict[str, Any]]:
+    _, feature, _ = _resolve_mode_parts(mode)
+    if run_conditions["run_optimization"]:
+        if feature == "star":
+            return _optimize_star_buy_weights(books, mode)
+        if feature == "shield":
+            return _optimize_shield_buy_weights(books, mode)
+        return _optimize_rtp_constrained_weights(books, mode)
+
     payouts = [book["payoutMultiplier"] for book in books]
     book_count = len(payouts)
     weights = [int(book.get("lookupWeight", 1)) for book in books]
@@ -416,7 +854,7 @@ def write_lookup_table(books: List[Dict[str, Any]], mode: str) -> tuple[str, Lis
 
 
 def write_index_file(modes_info: Dict[str, Dict[str, str]]) -> None:
-    mode_costs = {_get_mode_name(m): _get_mode_cost(m) for m in config.bet_modes}
+    mode_costs = {_get_mode_name(m): _get_cost_for_mode(_get_mode_name(m)) for m in config.bet_modes}
 
     index = {
         "modes": [
@@ -488,6 +926,7 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Option
                          optimization_summary: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     payouts = [book["payoutMultiplier"] for book in books]
     weights = weights or [1] * len(books)
+    metas = [extract_book_metadata(book, mode) for book in books]
     total_weight = sum(weights)
     total_payout = sum(payout * weight for payout, weight in zip(payouts, weights))
     num_sims = len(books)
@@ -506,13 +945,15 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Option
     mega_wins = sum(weight for payout, weight in zip(payouts, weights) if payout >= 10000)
 
     max_payout = max(payouts)
+    max_payout_weight = sum(weight for payout, weight in zip(payouts, weights) if payout == max_payout)
+    max_payout_odds = total_weight / max_payout_weight if max_payout_weight else float("inf")
     avg_win = (
         sum(payout * weight for payout, weight in zip(payouts, weights) if payout > 0) / hit_weight / 100
         if hit_weight
         else 0
     )
 
-    _, feature, _ = config.resolve_bet_mode(mode)
+    base_mode, feature, _ = config.resolve_bet_mode(mode)
     if feature == "star":
         base_rtp = 0
         bonus_rtp = rtp
@@ -520,8 +961,23 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Option
         base_rtp = rtp
         bonus_rtp = 0
 
+    star_weight = sum(weight for meta, weight in zip(metas, weights) if meta["has_star"])
+    star_card_distribution = {}
+    if star_weight:
+        card_weights = {}
+        for meta, weight in zip(metas, weights):
+            card = meta["star_card"]
+            if card is not None:
+                card_weights[card] = card_weights.get(card, 0) + weight
+        star_card_distribution = {
+            f"{card / 100:.2f}x": round(weight / star_weight * 100, 4)
+            for card, weight in sorted(card_weights.items())
+        }
+
     stats = {
         "mode": mode,
+        "base_mode": base_mode,
+        "feature": feature,
         "num_simulations": num_sims,
         "total_weight": total_weight,
         "bet_cost_multiplier": round(bet_cost, 4),
@@ -530,6 +986,12 @@ def calculate_statistics(books: List[Dict[str, Any]], mode: str, weights: Option
         "bonus_rtp_percent": round(bonus_rtp, 2),
         "hit_rate_percent": round(hit_rate, 2),
         "max_payout_x": max_payout / 100,
+        "max_payout_weight": max_payout_weight,
+        "max_payout_odds": max_payout_odds,
+        "max_payout_achievable": max_payout_odds <= MAX_WIN_MAX_ODDS,
+        "star_rate_percent": round(star_weight / total_weight * 100, 4),
+        "target_organic_star_percent": round(config.organic_star_chances.get(base_mode, 0) * 100, 4) if feature is None else 0,
+        "star_card_distribution": star_card_distribution,
         "avg_win_x": round(avg_win, 2),
         "distribution": {
             "zero_wins": zero_wins,
@@ -558,6 +1020,17 @@ def print_statistics(stats: Dict[str, Any]) -> None:
     print(f"  Bonus RTP: {stats['bonus_rtp_percent']:.2f}%")
     print(f"Hit Rate: {stats['hit_rate_percent']:.2f}%")
     print(f"Max Payout: {stats['max_payout_x']:.2f}x")
+    print(
+        f"Max Win Odds: 1 in {stats['max_payout_odds']:.2f} "
+        f"[{'OK' if stats['max_payout_achievable'] else 'NOT COMPLIANT'}]"
+    )
+    if stats["feature"] is None:
+        print(
+            f"Organic Star: {stats['star_rate_percent']:.4f}% "
+            f"(target {stats['target_organic_star_percent']:.4f}%)"
+        )
+    elif stats["feature"] == "star":
+        print(f"Star Cards: {stats['star_card_distribution']}")
     print(f"Average Win: {stats['avg_win_x']:.2f}x")
     print()
     print("Win Distribution:")
@@ -606,7 +1079,7 @@ def write_config_files() -> None:
         "betModes": [
             {
                 "name": _get_mode_name(mode),
-                "cost": _get_mode_cost(mode),
+                "cost": _get_cost_for_mode(_get_mode_name(mode)),
                 "maxWin": _get_mode_max_win(mode),
                 "targetRtp": _target_rtp_for_mode(_get_mode_name(mode)),
             }

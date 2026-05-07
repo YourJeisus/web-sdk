@@ -7,8 +7,10 @@ export type SoundEffectName =
 	| 'sfx_die'
 	| 'sfx_swooshing';
 
+export type MusicName = 'bg_music_loop';
 export type SoundName = SoundEffectName;
 
 const sound = createSound<SoundName>();
+const music = createSound<MusicName>();
 
-export { sound };
+export { music, sound };

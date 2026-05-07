@@ -41,35 +41,35 @@
       "name": "easy_star",
       "baseMode": "easy",
       "feature": "star",
-      "cost": 3.5,
+      "cost": 6.52,
       "maxWin": 75
     },
     {
       "name": "easy_shield",
       "baseMode": "easy",
       "feature": "shield",
-      "cost": 1.56,
+      "cost": 2.66,
       "maxWin": 75
     },
     {
       "name": "medium_star",
       "baseMode": "medium",
       "feature": "star",
-      "cost": 6.25,
+      "cost": 19.27,
       "maxWin": 500
     },
     {
       "name": "medium_shield",
       "baseMode": "medium",
       "feature": "shield",
-      "cost": 2.0,
+      "cost": 2.23,
       "maxWin": 500
     },
     {
       "name": "hard_star",
       "baseMode": "hard",
       "feature": "star",
-      "cost": 13.0,
+      "cost": 52.18,
       "maxWin": 5000
     },
     {
@@ -83,7 +83,7 @@
       "name": "expert_star",
       "baseMode": "expert",
       "feature": "star",
-      "cost": 23.5,
+      "cost": 117.25,
       "maxWin": 50000
     },
     {

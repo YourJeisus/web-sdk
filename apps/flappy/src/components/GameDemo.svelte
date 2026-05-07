@@ -53,7 +53,7 @@
 
 	onMount(() => {
 		stateApp.loaded = true;
-		stateApp.progress = 100;
+		stateApp.loadingProgress = 100;
 		setTimeout(() => {
 			stateLayout.showLoadingScreen = false;
 		}, 0);

@@ -108,7 +108,7 @@
 					<Graphics
 						draw={(g) => {
 							g.clear();
-							const progress = context.stateApp.progress || 0;
+							const progress = context.stateApp.loadingProgress || 0;
 							const width = Math.max(0, (progress / 100) * 296);
 							g.roundRect(-148, -8, width, 16, 8);
 							g.fill({ color: 0xff9a1f });
@@ -117,7 +117,7 @@
 					<Text
 						y={30}
 						anchor={{ x: 0.5, y: 0.5 }}
-						text={`${i18nDerived.loading()} ${Math.round(context.stateApp.progress || 0)}%`}
+						text={`${i18nDerived.loading()} ${Math.round(context.stateApp.loadingProgress || 0)}%`}
 						style={{
 							fontFamily: 'Bungee',
 							fontSize: 13,

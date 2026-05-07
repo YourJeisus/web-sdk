@@ -115,7 +115,7 @@ const en: Messages = {
 		'Easy 1x, max win 75x. Medium 1x, max win 500x. Hard 1x, max win 5000x. Expert 1x, max win 50000x.',
 	RULE_FEATURES_TITLE: 'FEATURES',
 	RULE_FEATURES_TEXT:
-		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature prices: Easy 3.50x, Medium 6.25x, Hard 13.00x, Expert 23.50x. Shield feature prices: Easy 2.66x, Medium 2.22x, Hard 3.25x, Expert 6.00x.',
+		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature prices: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 117.25x. Shield feature prices: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
 	RULE_RTP_TITLE: 'RTP',
 	RULE_RTP_TEXT:
 		'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
@@ -158,7 +158,9 @@ const en: Messages = {
 		'The rare high-ceiling route: fifteen fast pipes, strongest pipe growth, highest risk, and a 50,000x cap.',
 	INFO_VALUE_APPLE: 'Small positive fruit. Available in every base mode.',
 	INFO_VALUE_BANANA: 'Moderate positive fruit. Available in every base mode.',
-	INFO_VALUE_CHERRY: 'Positive fruit shown with the berry sprite when no dedicated cherry art is available.',
+	INFO_VALUE_CHERRY: 'Positive fruit. Available in every base mode.',
+	INFO_VALUE_STRAWBERRY: 'Rare positive fruit in Medium and above with a stronger boost.',
+	INFO_VALUE_BLUEBERRY: 'Very rare positive fruit in Medium and above with the strongest normal fruit boost.',
 	INFO_VALUE_BERRY: 'Strawberry and blueberry tiers appear in higher modes for stronger boosts.',
 	INFO_VALUE_GOLDEN: 'Rare positive fruit. Its range grows sharply from Easy to Expert.',
 	INFO_VALUE_ROTTEN: 'Negative fruit in Medium and above. It reduces the visible multiplier.',
@@ -266,7 +268,7 @@ const socialEn: Messages = {
 	BET_LOST: 'PLAY ENDED',
 	TOTAL_LOSS: 'TOTAL RESULT',
 	RULE_FEATURES_TEXT:
-		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature can be played for: Easy 3.50x, Medium 6.25x, Hard 13.00x, Expert 23.50x. Shield feature can be played for: Easy 2.66x, Medium 2.22x, Hard 3.25x, Expert 6.00x.',
+		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature can be played for: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 117.25x. Shield feature can be played for: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
 	RULE_RTP_TEXT:
 		'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
 	RULE_UI_TEXT:
@@ -793,7 +795,10 @@ export const baseMessages = {
 			'Редкий маршрут с высоким потолком: пятнадцать быстрых труб, максимальный рост, высокий риск и лимит 50 000x.',
 		INFO_VALUE_APPLE: 'Небольшой положительный фрукт. Доступен во всех базовых режимах.',
 		INFO_VALUE_BANANA: 'Средний положительный фрукт. Доступен во всех базовых режимах.',
-		INFO_VALUE_CHERRY: 'Положительный фрукт; используется ягодный спрайт, если отдельной вишни нет.',
+		INFO_VALUE_CHERRY: 'Положительный фрукт. Доступен во всех базовых режимах.',
+		INFO_VALUE_STRAWBERRY: 'Редкий положительный фрукт в Medium и выше с более сильным приростом.',
+		INFO_VALUE_BLUEBERRY:
+			'Очень редкий положительный фрукт в Medium и выше с самым сильным обычным фруктовым приростом.',
 		INFO_VALUE_BERRY: 'Клубника и черника появляются в старших режимах и дают более сильный прирост.',
 		INFO_VALUE_GOLDEN: 'Редкий положительный фрукт. Его диапазон резко растет от Easy к Expert.',
 		INFO_VALUE_ROTTEN: 'Негативный фрукт в Medium и выше. Уменьшает видимый множитель.',

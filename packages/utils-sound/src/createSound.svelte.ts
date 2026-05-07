@@ -38,6 +38,12 @@ function createSound<TSoundName extends string>() {
 			loop: createPlayer<TSoundName, PlayLoop>({ loadedAudio, loop: true, howl, createPlay: createPlayLoop<TSoundName> }), // prettier-ignore
 			once: createPlayer<TSoundName, PlayOnce>({ loadedAudio, loop: false, howl, createPlay: createPlayOnce<TSoundName> }), //  prettier-ignore
 		};
+		audioContextState = Howler.ctx.state;
+		visibilityState = document.visibilityState;
+		syncOutputEnabled();
+		volumeMusicEffect();
+		volumeLoopEffect();
+		volumeOnceEffect();
 
 		// audioContextState and visibilityState
 		const onAudioContextChange = () => (audioContextState = Howler.ctx.state);

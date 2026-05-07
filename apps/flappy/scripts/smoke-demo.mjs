@@ -92,7 +92,12 @@ try {
 
 	// Open settings through the debug hook so the smoke test does not depend on pixel coordinates.
 	await page.evaluate(() => window.__flappyDebug?.openSettings?.());
-	await page.getByText(/master/i).first().waitFor({ state: 'visible', timeout: 5_000 });
+	await page.getByText(/music/i).first().waitFor({ state: 'visible', timeout: 5_000 });
+	await page.getByText(/effects/i).first().waitFor({ state: 'visible', timeout: 5_000 });
+	const settingsText = await page.locator('.modal').innerText();
+	if (/master/i.test(settingsText)) {
+		throw new Error('Settings should not show the master sound channel');
+	}
 	await page.evaluate(() => window.__flappyDebug?.closeSettings?.());
 
 	const initialState = await readGameState(page);

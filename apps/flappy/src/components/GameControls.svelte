@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { Container, Graphics, Text } from 'pixi-svelte';
 	import { onMount } from 'svelte';
-	import { stateBet, stateConfig, stateModal, stateSound } from 'state-shared';
+	import { stateBet, stateConfig, stateModal } from 'state-shared';
 	import { bookEventAmountToCurrencyString, numberToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../game/context';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { stateGame } from '../game/stateGame.svelte';
+	import { isAllSoundOff, toggleAllSound } from '../game/soundControls';
 	import GameButton from './GameButton.svelte';
 
 	const context = getContext();
@@ -26,11 +27,11 @@
 	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const menuDisabled = $derived(stateGame.isRoundActive);
 
-	const isMuted = $derived(stateSound.volumeValueMaster === 0);
+	const isMuted = $derived(isAllSoundOff());
 	const settingsOpen = $derived(stateModal.modal?.name === 'settings');
 
 	const toggleSound = () => {
-		stateSound.volumeValueMaster = isMuted ? 50 : 0;
+		toggleAllSound();
 	};
 
 	const toggleSettings = () => {

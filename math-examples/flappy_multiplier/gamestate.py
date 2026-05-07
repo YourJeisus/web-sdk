@@ -50,6 +50,7 @@ class GameState:
         self.mode = self.config.default_mode
         self.bet_mode = self.config.default_mode
         self.buy_feature = None
+        self.organic_star = False
         self.pipe_multipliers: List[int] = []
         self.pipe_count = 0
         self.payout_hundredths = 0
@@ -81,11 +82,21 @@ class GameState:
         cap = self.config.get_mode_max_win(self.mode) * 100
         if self.buy_feature == "shield":
             return min(cap, self._sample_shield_payout()), None
-        if self.buy_feature == "star":
+        if self._has_star_feature():
             path = self._sample_star_path()
             card = sample_star_card(self.mode)
             return min(cap, apply_factor(path, card)), card
         return min(cap, self._sample_base_payout()), None
+
+    def _has_star_feature(self) -> bool:
+        return self.buy_feature == "star" or self.organic_star
+
+    def _select_pipe_count(self) -> int:
+        if self.buy_feature == "shield":
+            shield_pipe_count = self.config.shield_configs[self.mode].get("pipe_count")
+            if shield_pipe_count is not None:
+                return int(shield_pipe_count)
+        return select_pipe_count(self.mode)
 
     @staticmethod
     def _weighted_entry_choice(entries: List[PayoutBookEntry]) -> PayoutBookEntry:
@@ -151,7 +162,7 @@ class GameState:
         if self.buy_feature == "shield":
             sc = self.config.shield_configs[self.mode]
             return min(self.pipe_count - 1, sc["min_pre"] + sc["min_post"])
-        if self.buy_feature == "star":
+        if self._has_star_feature():
             sc = self.config.star_configs[self.mode]
             return min(self.pipe_count - 1, sc["window"][0] + sc["min_post"])
         return 0
@@ -240,10 +251,15 @@ class GameState:
         if random.random() > 0.45 and abs(target - current) < max(20, current * 0.25):
             return index, current, False, gold_used
 
+        shield_negative_guard = (
+            self.config.shield_configs[self.mode]["min_post"]
+            if shield_use_pipe is not None
+            else 0
+        )
         forbidden_negative = (
             shield_use_pipe is not None
             and pipe_index >= shield_use_pipe
-            and pipe_index < shield_use_pipe + 2
+            and pipe_index < shield_use_pipe + shield_negative_guard
         ) or (
             star_after_pipe is not None
             and pipe_index + 1 >= star_after_pipe
@@ -283,7 +299,7 @@ class GameState:
         if shield_use_pipe is not None:
             passed = max(passed, shield_use_pipe + self.config.shield_configs[self.mode]["min_post"])
             passed = min(passed, self.pipe_count - 1)
-        star_after_pipe = self._star_pipe(passed) if self.buy_feature == "star" and passed > 0 else None
+        star_after_pipe = self._star_pipe(passed) if self._has_star_feature() and passed > 0 else None
 
         events: List[Dict[str, Any]] = []
         index = 0
@@ -387,8 +403,12 @@ class GameState:
 
         self.bet_mode = self.select_mode(forced_mode)
         self.mode, self.buy_feature, _ = self.config.resolve_bet_mode(self.bet_mode)
+        self.organic_star = (
+            self.buy_feature is None
+            and random.random() < self.config.organic_star_candidate_chances.get(self.mode, 0)
+        )
 
-        self.pipe_count = select_pipe_count(self.mode)
+        self.pipe_count = self._select_pipe_count()
         self.pipe_multipliers = sample_pipe_multipliers(self.pipe_count, self.mode)
 
         if forced_payout_hundredths is None:

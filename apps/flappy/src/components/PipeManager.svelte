@@ -50,9 +50,12 @@
 		);
 	};
 
-	// Label fade distance: how many px of scrolling to fully fade the label after passing
-	const LABEL_FADE_PX = 300;
+	// Label fade distance after the physical pipe body has passed the bird.
+	const LABEL_FADE_PX = 120;
 	const easeOut = (t: number) => 1 - (1 - t) * (1 - t);
+	const hideLabelsForCrash = $derived(
+		stateGame.crashed && !stateGame.shieldArmored && !stateGame.shieldRecoveryActive,
+	);
 
 	let rafId = 0;
 	let lastTs = 0;
@@ -193,11 +196,12 @@
 		/>
 
 		<!-- Multiplier label — fades out as pipe scrolls past bird -->
-		{@const passed = pipe.index < stateGame.pipesPassed}
+		{@const pipeRight = pipe.x + PIPE_WIDTH / 2}
+		{@const passed = pipeRight < BIRD_X}
 		{@const labelMultiplier = pipe.baseMult}
-		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipe.x) / LABEL_FADE_PX) : 0}
+		{@const fadeRaw = passed ? Math.min(1, (BIRD_X - pipeRight) / LABEL_FADE_PX) : 0}
 		{@const fadeT = easeOut(fadeRaw)}
-		{#if pipe.showLabel && stateGame.isRoundActive && !stateGame.crashed && fadeT < 1}
+		{#if pipe.showLabel && stateGame.isRoundActive && !hideLabelsForCrash && fadeT < 1}
 			<Container
 				x={pipe.x}
 				y={pipe.gapY - fadeT * 100 - 35}

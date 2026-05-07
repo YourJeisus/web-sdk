@@ -150,10 +150,10 @@ class GameConfig(Config):
         }
 
         self.shield_configs = {
-            "easy": {"enabled": True, "min_pre": 2, "min_post": 2, "window": (3, 4), "floor": 115},
-            "medium": {"enabled": True, "min_pre": 3, "min_post": 2, "window": (4, 6), "floor": 162},
-            "hard": {"enabled": True, "min_pre": 3, "min_post": 3, "window": (4, 7), "floor": 300},
-            "expert": {"enabled": True, "min_pre": 4, "min_post": 3, "window": (5, 9), "floor": 589},
+            "easy": {"enabled": True, "min_pre": 3, "min_post": 3, "window": (4, 4), "floor": 115, "pipe_count": 7},
+            "medium": {"enabled": True, "min_pre": 3, "min_post": 3, "window": (4, 6), "floor": 162},
+            "hard": {"enabled": True, "min_pre": 4, "min_post": 3, "window": (5, 7), "floor": 300},
+            "expert": {"enabled": True, "min_pre": 5, "min_post": 3, "window": (6, 9), "floor": 589},
         }
 
         self.star_configs = {
@@ -161,6 +161,20 @@ class GameConfig(Config):
             "medium": {"window": (3, 5), "min_post": 2, "path_floor": 64},
             "hard": {"window": (3, 7), "min_post": 3, "path_floor": 65},
             "expert": {"window": (4, 10), "min_post": 3, "path_floor": 73},
+        }
+
+        self.organic_star_chances = {
+            "easy": 0.002,
+            "medium": 0.004,
+            "hard": 0.007,
+            "expert": 0.010,
+        }
+
+        # Organic Star candidates are generated more often than the final
+        # weighted target so the lookup optimizer has enough path variety.
+        self.organic_star_candidate_chances = {
+            mode: min(0.05, chance * 5)
+            for mode, chance in self.organic_star_chances.items()
         }
 
         self.mode_configs: Dict[str, Dict] = {
@@ -329,13 +343,13 @@ class GameConfig(Config):
 
         # UI/RGS cost is the total stake multiplier: base bet * (1 + featurePrice).
         self.buy_cost_multipliers = {
-            "easy_star": 3.50,
-            "easy_shield": 1.56,
-            "medium_star": 6.25,
-            "medium_shield": 2.00,
-            "hard_star": 13.00,
+            "easy_star": 6.52,
+            "easy_shield": 2.66,
+            "medium_star": 19.27,
+            "medium_shield": 2.23,
+            "hard_star": 52.18,
             "hard_shield": 3.25,
-            "expert_star": 23.50,
+            "expert_star": 117.25,
             "expert_shield": 6.00,
         }
 

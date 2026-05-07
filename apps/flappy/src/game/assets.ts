@@ -78,9 +78,19 @@ export default {
 		src: assetUrl('sprites/fruit_banana.png'),
 		preload: true,
 	},
+	fruitCherry: {
+		type: 'sprite' as const,
+		src: assetUrl('sprites/fruit_cherry.png'),
+		preload: true,
+	},
 	fruitStrawberry: {
 		type: 'sprite' as const,
 		src: assetUrl('sprites/fruit_strawberry.png'),
+		preload: true,
+	},
+	fruitBlueberry: {
+		type: 'sprite' as const,
+		src: assetUrl('sprites/fruit_blueberry.png'),
 		preload: true,
 	},
 	fruitStar: {
@@ -181,6 +191,11 @@ export default {
 	sound: {
 		type: 'audio' as const,
 		src: assetUrl('audio/sounds.json'),
+		preload: true,
+	},
+	music: {
+		type: 'audio' as const,
+		src: assetUrl('audio/music.json'),
 		preload: true,
 	},
 } as const;

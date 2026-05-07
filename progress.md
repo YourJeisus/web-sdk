@@ -219,6 +219,19 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `pnpm --filter flappy smoke:demo` — passes (the concurrent preview restart reported a port-in-use message, but smoke completed successfully against the running preview).
 - Web-game client run: `output/web-game-star-drop-window/shot-0.png` confirmed the bonus overlay appears after Star arrival and no console errors were written.
 
+## 2026-05-07 (rules modal compact layout fix)
+- Moved custom modal close buttons inside the panel bounds so the close circle is no longer clipped by modal/stage overflow.
+- Converted rules/values modal content to flex scroll sizing against the stage height, with fixed tab/nav rows and explicit spacing before the detail content.
+- Added short-height compaction for popout-style screens so the control-page tabs do not overlap the detail cards.
+- Removed decorative/random icons from the Modes info page; mode cards now show only labels, descriptions, and metrics.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` - passes. Existing Vite large chunk warning remains.
+- Web-game client settings capture saved under `output/web-game-menu-close-fix-settings`; close button is fully visible.
+- Direct Playwright checks for `popout-s` 1024x500, `short-compact` 400x225, and desktop 2048x1240 saved under `output/playwright/flappy-menu-layout-fix`; DOM metrics confirmed close button inside the modal and tabs/content/nav do not intersect.
+- Direct Playwright checks for the Modes tab saved under `output/playwright/flappy-modes-no-icons`; DOM metrics confirmed four mode cards and zero images inside `.mode-info-card`.
+
 ## 2026-05-07 (rules/info modal expansion)
 - Studied Crystal Mine's custom `GameInfoModal.svelte`: it replaces shared Rules/Paytable with a multi-page modal, page tabs/navigation, symbol imagery, mode RTP/max-win details, controls, autoplay, and legal copy.
 - Reworked Flappy's prototype Rules/Values modal into a 6-page info window inside `FlappyPrototypeOverlay.svelte`:
@@ -1637,3 +1650,108 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - Web-game Playwright client run saved to `output/web-game-info-modal-smoke-pass2`; screenshot reviewed.
 - Direct Playwright modal screenshots saved to `output/playwright/flappy-info-modal-2026-05-07-pass2`; desktop RU pages, mobile RU controls, and social EN features were reviewed with no console errors.
+
+## 2026-05-07 (Starfruit + max-win compliance math)
+- Reworked Flappy math generation around weighted lookup books:
+  - base modes now include organic Star candidates and final lookup weights target Easy 0.20%, Medium 0.40%, Hard 0.70%, Expert 1.00%;
+  - paid Star books now preserve the configured deck distributions exactly;
+  - lookup total weight is 20,000,000 so every max payout is achievable at least at `1 in 20M`;
+  - integer repair now picks closest payout deltas instead of jumping only to the largest tail outcome.
+- Recalculated feature costs from production EV:
+  - Star: Easy `6.52x`, Medium `19.27x`, Hard `52.18x`, Expert `117.25x`;
+  - Shield: Easy `2.66x`, Medium `2.23x`, Hard `3.25x`, Expert `6.00x`.
+- Updated frontend metadata, rules copy, info modal feature cost rows, and demo books.
+- Published artifacts:
+  - math folder: `output/flappy-starfruit-compliance-2026-05-07/math`
+  - frontend folder: `output/flappy-starfruit-compliance-2026-05-07/frontend`
+  - math zip: `output/flappy-starfruit-compliance-2026-05-07-math.zip`
+  - frontend zip: `output/flappy-starfruit-compliance-2026-05-07-frontend.zip`
+
+### Validation runs
+- `python3 math-examples/flappy_multiplier/run.py --production` - passes; all 12 lookup tables regenerated.
+- Independent publish-file audit - passes; event payout equals lookup payout, caps are respected, max odds are `<= 1 in 20M`, organic Star and paid Star deck distributions match targets, and shield pre/post constraints hold.
+- `python3 math-examples/flappy_multiplier/game_executables.py validate 1` - passes.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 medium_shield` - passes at `96.52%` RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 easy` - passes at `96.98%` RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 hard` - passes at `97.00%` RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 expert_star` - passes at `96.50%` RTP.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Playwright viewport screenshot saved to `flappy-demo-costs-2026-05-07.png`; reviewed and confirmed visible feature prices show `6.52` and `2.66` on the Easy controls.
+
+## 2026-05-07 (Shield recovery pipe labels)
+- Fixed shield recovery desync where `shieldUsed` could advance subsequent pipe events while the bird was still in the recovery animation, especially under turbo.
+- Kept pipe multiplier labels visible during shield absorb/recovery while still hiding them for real terminal crashes.
+- Anchored pipe-pass floating labels to the actual pipe gap and skipped them if the event is not physically near the bird, preventing detached labels from appearing low on the field and flying upward after recovery.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client run saved to `output/web-game-shield-recovery-fix-pass2`; no console errors.
+- Direct turbo shield Playwright run saved to `output/playwright/shield-turbo-recovery-fix`; reviewed shots around crash/recovery/resume and confirmed pipe multipliers remain in pipe gaps.
+
+## 2026-05-07 (Shield pipe-contact regression)
+- Investigated the reported "air death" during Shield and found the first Shield crash could miss the pipe-contact path, letting the fallback ground crash run after the pipe had already scrolled away.
+- Made Shield crash planning explicit (`topEdge`/`bottomEdge`) when a shield boundary is the next event, and made Bird respect an externally requested crash plan before picking a random/local one.
+- Replaced index-based event slicing with an object-first `eventsAfter` helper so scheduling uses the actual current book event; the fallback now ignores missing indexes instead of matching `undefined`.
+- Added an on-mount autopilot bootstrap for cases where Bird mounts after `roundStart`, so active demo/book rounds cannot sit at stale Y while pipe events advance.
+- Kept the Shield recovery wait tied to the explicit recovery/world-pause flags, so later pipe events do not advance while the bird is still recovering.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game client run saved to `output/web-game-shield-recovery-fix-pass-final`; reviewed gameplay screenshot around shield collision/recovery.
+- Direct Playwright state trace for normal and turbo Shield rounds confirmed the first contact is `type: "pipe"` with `overlapX: true`; final ground contact occurs only after Shield recovery and later round end.
+- Turbo screenshots saved to `output/playwright/shield-turbo-final`; reviewed `contact.png`, `recovery.png`, and `after-recovery.png` for pipe-bound multiplier labels.
+
+## 2026-05-07 (Loader progress sync)
+- Investigated loading desync: `apps/flappy/src/components/LoaderDiji.svelte` used a 2s CSS progress animation, while `packages/pixi-svelte/src/lib/components/AssetsLoader.svelte` only updated `loadingProgress` for post-load assets and skipped Flappy's `preload: true` asset phase.
+- Replaced the CSS-timed DIJI loader with `progress`/`complete` props wired to `stateApp.loadingProgress` and `stateApp.loaded`.
+- Reworked `pixi-svelte` asset loading progress to track unique source URLs across preload/postload phases; source fetch completion drives visible progress and Pixi decode/cache completion is required before `loaded=true`.
+- Replaced stale Flappy `stateApp.progress` reads/writes with `stateApp.loadingProgress`.
+- Important local note: `pixi-svelte` package consumers use generated `packages/pixi-svelte/dist`, so `pnpm --filter pixi-svelte build` is needed locally after source edits before building Flappy.
+
+### Validation runs
+- `pnpm --filter pixi-svelte build` - passes with the existing Node engine warning.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Production-loader Playwright trace with mock RGS and delayed asset responses passed: progress showed many intermediate values from `0` to `92`, never reached `100` before `Tap to play`, and the loader did not disappear early. Screenshot: `output/playwright/loader-sync/production-loader-ready.png`.
+- Re-ran the same delayed-loader trace against the existing dev server at `http://localhost:3003`; it now uses the rebuilt `pixi-svelte/dist` and passes with the same progressive values.
+- Web-game client run against preview saved under `output/web-game-loader-sync-preview`; screenshots reviewed and no error files were produced.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+
+## 2026-05-07 (Shield terminal death + label fade)
+- Removed the extra post-Shield recovery pipe-interval wait from `handleShieldUse`; book events now resume immediately after recovery instead of letting the world scroll freely while event processing is blocked.
+- Locked crash targeting to a concrete `crashPipeIndex` and made Bird/debug geometry use that locked pipe instead of whatever `pipesPassed` happens to be later.
+- For terminal death after Shield, preselect `topEdge`/`bottomEdge` and block the late gap-to-ground fallback so the final death cannot briefly route through `ground`.
+- Changed persistent pipe multiplier label fade to start from the pipe's physical right edge passing the bird and shortened fade distance to `120px`.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- Direct Playwright Shield traces for normal and turbo - pass; first contact and terminal contact are both `type: "pipe"` with `overlapX: true`, and `sawGroundPlanAfterShield` is false.
+- Web-game client run saved to `output/web-game-shield-terminal-fix`; states confirm terminal contact on pipe index 7, not ground.
+- Turbo visual screenshots saved to `output/playwright/shield-terminal-fix`; reviewed recovery/terminal contact and pipe multiplier placement.
+- Buy Shield UI in `/demo` opens the `buyBonus` modal for `buyKind="shield"`; local demo confirm does not start a real buy round, so full buy-mode round remains covered through the shared book event path.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+
+## 2026-05-07 (Background music + two-channel sound settings)
+- Added `music/bg_music_loop.mp3` as the Flappy background music source and copied it into `apps/flappy/static/assets/audio/bg_music_loop.mp3`.
+- Added a separate `music.json` Howler sprite with `bg_music_loop` looping over the full track.
+- Added a Flappy `music` sound player alongside the existing effect sprite; background music starts after the first pointer/key gesture so browser autoplay policy is respected.
+- Reworked Flappy mute controls to toggle `music` and `effects` together instead of using the hidden master channel.
+- Removed the custom Flappy settings modal's `MASTER` row; settings now expose only `MUSIC` and `EFFECTS`.
+- Kept the hidden shared `volumeValueMaster` normalized to `100` for Flappy so `music/effects` are not attenuated by an invisible master value.
+- Updated `utils-sound` load initialization to apply current AudioContext/visibility state and initial channel volumes immediately after creating Howler players.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter utils-sound lint` - blocked by the existing package-level ESLint v9 config issue: no `eslint.config.(js|mjs|cjs)` file is present for that package.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game client run against preview saved under `output/web-game-audio-settings-preview`; screenshot reviewed and confirms the settings modal shows only `Music` and `Effects`.
+- Direct Playwright settings trace against preview passed: top sound button mutes/restores both channels, settings rows are exactly `MUSIC`/`EFFECTS`, no `MASTER` row is present, independent toggles update `render_game_to_text().sound`, and no console errors were produced. Screenshot: `output/playwright/audio-settings/settings-two-channel.png`.
+- Direct Playwright music request trace confirms `http://127.0.0.1:4175/assets/audio/bg_music_loop.mp3` is requested after the first start gesture, with no request failures.
+- `pnpm --filter flappy smoke:demo` initially failed because the smoke script still expected a `MASTER` settings row; updated the smoke assertion to require `MUSIC`/`EFFECTS` and reject `MASTER`.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
