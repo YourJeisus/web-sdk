@@ -10,7 +10,7 @@ import { stateApp } from './stateApp';
 
 import { stateBet, stateSound } from 'state-shared';
 import { bookEventAmountToNormalisedAmount } from 'utils-shared/amount';
-import { stateModal } from 'state-shared';
+import { stateModal, stateUrlDerived } from 'state-shared';
 import { BIRD_RADIUS, BIRD_X, GROUND_Y, PIPE_WIDTH } from './constants';
 import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { i18nDerived } from '../i18n/i18nDerived';
@@ -62,21 +62,20 @@ export const setContext = () => {
 			const board = stateGameDerived.boardLayout();
 			const pipeSpacing = stateGameDerived.pipeSpacing();
 			const crashPipe = stateGame.pipes[stateGame.pipesPassed] ?? null;
-			const crashPipeX = crashPipe
-				? stateGame.activePipeX + crashPipe.index * pipeSpacing
-				: null;
-			const crashPipeGeometry = crashPipe && crashPipeX !== null
-				? {
-						index: crashPipe.index,
-						x: crashPipeX,
-						left: crashPipeX - PIPE_WIDTH / 2,
-						right: crashPipeX + PIPE_WIDTH / 2,
-						gapY: crashPipe.gapY,
-						gapTop: crashPipe.gapY - crashPipe.gap / 2,
-						gapBottom: crashPipe.gapY + crashPipe.gap / 2,
-						gap: crashPipe.gap,
-					}
-				: null;
+			const crashPipeX = crashPipe ? stateGame.activePipeX + crashPipe.index * pipeSpacing : null;
+			const crashPipeGeometry =
+				crashPipe && crashPipeX !== null
+					? {
+							index: crashPipe.index,
+							x: crashPipeX,
+							left: crashPipeX - PIPE_WIDTH / 2,
+							right: crashPipeX + PIPE_WIDTH / 2,
+							gapY: crashPipe.gapY,
+							gapTop: crashPipe.gapY - crashPipe.gap / 2,
+							gapBottom: crashPipe.gapY + crashPipe.gap / 2,
+							gap: crashPipe.gap,
+						}
+					: null;
 			const ui = (window as any).__flappyUi ?? null;
 			return JSON.stringify({
 				coords: { origin: 'center', x: 'right', y: 'down' },
@@ -88,6 +87,8 @@ export const setContext = () => {
 				},
 				mode: stateGame.mode,
 				activeBetModeKey: stateBet.activeBetModeKey,
+				locale: stateUrlDerived.lang(),
+				social: stateUrlDerived.social(),
 				speedProfile: stateGame.speedProfile,
 				turbo: stateBet.isTurbo,
 				spaceHoldTurbo: stateGame.spaceHoldTurboActive,
@@ -99,21 +100,22 @@ export const setContext = () => {
 					effects: stateSound.volumeValueSoundEffect,
 					muted: stateSound.volumeValueMaster === 0,
 				},
-					round: {
-						isActive: stateGame.isRoundActive,
-						crashed: stateGame.crashed,
-						crashPlan: stateGame.crashPlan,
-						crashContact: stateGame.crashContact,
-						validContact: stateGame.crashValidContact,
-						crashPipeIndex: stateGame.crashPipeIndex,
-						terminalWorldPaused: stateGame.terminalWorldPaused,
-						pipeIndex: stateGame.currentPipeIndex,
-						totalPipes: stateGame.pipeCount,
+				round: {
+					isActive: stateGame.isRoundActive,
+					crashed: stateGame.crashed,
+					crashPlan: stateGame.crashPlan,
+					crashContact: stateGame.crashContact,
+					validContact: stateGame.crashValidContact,
+					crashPipeIndex: stateGame.crashPipeIndex,
+					terminalWorldPaused: stateGame.terminalWorldPaused,
+					pipeIndex: stateGame.currentPipeIndex,
+					totalPipes: stateGame.pipeCount,
 					multiplier: stateGame.currentMultiplier / 100,
 					fruit: {
 						collected: stateGame.fruitCollected,
 						missed: stateGame.fruitMissed,
 					},
+					breakdown: stateGame.roundBreakdown,
 					bonus: {
 						active: stateGame.bonus.active,
 						phase: stateGame.bonus.phase,
@@ -134,6 +136,10 @@ export const setContext = () => {
 					armored: stateGame.shieldArmored,
 					recoveryActive: stateGame.shieldRecoveryActive,
 					glowAlpha: stateGame.shieldGlowAlpha,
+					usePipeIndex: stateGame.shieldUsePipeIndex,
+					usedPipeIndex: stateGame.shieldUsedPipeIndex,
+					prePipes: stateGame.shieldPrePipes,
+					postPipes: stateGame.shieldPostPipes,
 				},
 				pipe: {
 					activeX: stateGame.activePipeX,

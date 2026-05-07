@@ -62,14 +62,6 @@
 
 		// Set phase to ready - waiting for player input
 		context.stateGame.demo.phase = 'ready';
-
-		console.log('[Demo] New round prepared:', {
-			mode: serverResponse.mode,
-			islandCount: serverResponse.islands.length,
-			collectedCount: serverResponse.collected.length,
-			isGoldenWave: serverResponse.isGoldenWave,
-			expectedPayout: serverResponse.payoutMultiplier / 100,
-		});
 	}
 
 	/**
@@ -92,19 +84,10 @@
 			context.stateGame.dropPoint = selectedDropPoint;
 			context.stateGame.force = selectedForce;
 
-			console.log('[Demo] Throwing with player input:', {
-				dropPoint: selectedDropPoint,
-				force: selectedForce,
-				expectedOutcome: {
-					collected: serverResponse.collected.length,
-					payout: serverResponse.payoutMultiplier / 100,
-				},
-			});
-
 			// Play all events (reveal → wave → movement → collect → win)
 			await playBookEvents(events);
-		} catch (error) {
-			console.error('Demo error:', error);
+		} catch {
+			context.stateGame.demo.phase = 'idle';
 		} finally {
 			context.stateGame.demo.phase = 'idle';
 			serverResponse = null;
@@ -136,12 +119,6 @@
 
 		context.stateGame.demo.phase = 'playing';
 
-		console.log('[Demo] Lucky spin!', {
-			islandCount: serverResponse.islands.length,
-			collectedCount: serverResponse.collected.length,
-			expectedPayout: serverResponse.payoutMultiplier / 100,
-		});
-
 		try {
 			const events = processServerResponseWithPlayerInput(serverResponse, {
 				dropPoint,
@@ -149,8 +126,8 @@
 			});
 
 			await playBookEvents(events);
-		} catch (error) {
-			console.error('Demo error:', error);
+		} catch {
+			context.stateGame.demo.phase = 'idle';
 		} finally {
 			context.stateGame.demo.phase = 'idle';
 			serverResponse = null;
@@ -183,7 +160,9 @@
 	};
 
 	// Can throw: in ready phase and drop point selected
-	const canThrow = $derived(phase === 'ready' && selectedDropPoint !== null && serverResponse !== null);
+	const canThrow = $derived(
+		phase === 'ready' && selectedDropPoint !== null && serverResponse !== null,
+	);
 
 	// Status text
 	const statusText = $derived(() => {

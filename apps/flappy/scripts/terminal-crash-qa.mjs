@@ -20,10 +20,17 @@ const viewports = viewportFilter?.length
 const rounds = [
 	{ name: 'crash', selector: '[data-testid="demo-crash"]' },
 	{ name: 'partial', selector: '[data-testid="demo-partial"]' },
+	{ name: 'shield', selector: '[data-testid="demo-shield"]', shield: true },
 ];
 
 const inputPatterns = ['none', 'spam', 'hold', 'random'];
 const visualContactMargin = 18;
+const shieldRequirements = {
+	easy: { pre: 3, post: 3 },
+	medium: { pre: 3, post: 3 },
+	hard: { pre: 4, post: 3 },
+	expert: { pre: 5, post: 3 },
+};
 
 async function getState(page) {
 	const raw = await page.evaluate(() => window.render_game_to_text?.());
@@ -142,6 +149,22 @@ function assertValidCrashContact(state, label) {
 	}
 }
 
+function assertShieldGuarantee(state, label) {
+	const req = shieldRequirements[state?.mode];
+	if (!req) {
+		throw new Error(`${label}: unknown shield mode ${state?.mode}`);
+	}
+	if (state.shield?.usedPipeIndex === null || state.shield?.usedPipeIndex === undefined) {
+		throw new Error(`${label}: shield was never consumed`);
+	}
+	if (state.shield.prePipes < req.pre) {
+		throw new Error(`${label}: shield consumed too early; pre=${state.shield.prePipes}, expected >=${req.pre}`);
+	}
+	if (state.shield.postPipes < req.post) {
+		throw new Error(`${label}: final crash happened too early after shield; post=${state.shield.postPipes}, expected >=${req.post}`);
+	}
+}
+
 async function runScenario(browser, viewport, round, pattern, report) {
 	const label = `${viewport.name}/${round.name}/${pattern}`;
 	const dir = path.join(outputRoot, viewport.name, round.name);
@@ -157,7 +180,7 @@ async function runScenario(browser, viewport, round, pattern, report) {
 		const finalState = await waitForState(
 			page,
 			(state) => !state.round?.isActive && state.round?.crashed,
-			18000,
+			round.shield ? 45000 : 18000,
 		);
 		if (pattern === 'hold') await page.keyboard.up('Space');
 		await inputTask;
@@ -165,6 +188,7 @@ async function runScenario(browser, viewport, round, pattern, report) {
 		if (monitorError) throw new Error(monitorError);
 
 		assertValidCrashContact(finalState, label);
+		if (round.shield) assertShieldGuarantee(finalState, label);
 
 		const screenshot = path.join(dir, `${pattern}.png`);
 		await page.screenshot({ path: screenshot, fullPage: true });

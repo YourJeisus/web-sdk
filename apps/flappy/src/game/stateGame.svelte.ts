@@ -1,4 +1,4 @@
-import type { GameMode, SpeedProfile } from './typesBookEvent';
+import type { FruitType, GameMode, SpeedProfile } from './typesBookEvent';
 import {
 	BIRD_BASE_Y,
 	BIRD_X,
@@ -21,6 +21,36 @@ export type PipeState = {
 	gapY: number;
 	gap: number;
 };
+
+export type RoundBreakdownPipe = {
+	index: number;
+	value: number;
+	cumulative: number;
+};
+
+export type RoundBreakdownFruit = {
+	fruit: FruitType;
+	value: number;
+	kind: 'collected' | 'missed';
+	cumulative: number;
+};
+
+export type RoundBreakdownBonus = {
+	value: number;
+	cumulative: number;
+};
+
+export type RoundBreakdown = {
+	pipes: RoundBreakdownPipe[];
+	fruits: RoundBreakdownFruit[];
+	bonuses: RoundBreakdownBonus[];
+};
+
+export const createEmptyRoundBreakdown = (): RoundBreakdown => ({
+	pipes: [],
+	fruits: [],
+	bonuses: [],
+});
 
 export type BonusPhase = 'hidden' | 'picking' | 'reveal' | 'result';
 
@@ -70,6 +100,7 @@ export const stateGame = $state({
 	fruitCollected: 0,
 	fruitMissed: 0,
 	fruitDecor: 0,
+	roundBreakdown: createEmptyRoundBreakdown(),
 	activePipeX: 0,
 	pipes: [] as PipeState[],
 	bonus: {
@@ -107,6 +138,10 @@ export const stateGame = $state({
 	shieldArmored: false,
 	shieldRecoveryActive: false,
 	shieldGlowAlpha: 0,
+	shieldUsePipeIndex: null as number | null,
+	shieldUsedPipeIndex: null as number | null,
+	shieldPrePipes: 0,
+	shieldPostPipes: 0,
 	spaceHoldTurboActive: false,
 	roundSeed: 1,
 	speedMultiplier: 1,

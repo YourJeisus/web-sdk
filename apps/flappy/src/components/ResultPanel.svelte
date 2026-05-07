@@ -81,8 +81,12 @@
 	});
 
 	const canvasSizes = $derived(context.stateLayoutDerived.canvasSizes());
-	const isPortraitMobile = $derived(canvasSizes.width < 500 && canvasSizes.height > canvasSizes.width);
-	const isShortLandscape = $derived(canvasSizes.height < 380 && canvasSizes.width > canvasSizes.height);
+	const isPortraitMobile = $derived(
+		canvasSizes.width < 500 && canvasSizes.height > canvasSizes.width,
+	);
+	const isShortLandscape = $derived(
+		canvasSizes.height < 380 && canvasSizes.width > canvasSizes.height,
+	);
 	const isCrash = $derived(stateGame.crashed && amount <= 0);
 	const shouldShow = $derived(visible && (amount > 0 || isCrash || isFinal));
 	const isBig = $derived(winLevel >= WIN_LEVELS.BIG && amount > 0);
@@ -90,7 +94,8 @@
 	const panelH = $derived(isPortraitMobile ? 190 : isShortLandscape ? 174 : isBig ? 300 : 240);
 	const scale = $derived.by(() => {
 		const maxW = (canvasSizes.width * (isPortraitMobile ? 0.86 : 0.72)) / panelW;
-		const maxH = (canvasSizes.height * (isShortLandscape ? 0.62 : isPortraitMobile ? 0.36 : 0.58)) / panelH;
+		const maxH =
+			(canvasSizes.height * (isShortLandscape ? 0.62 : isPortraitMobile ? 0.36 : 0.58)) / panelH;
 		return Math.min(1, maxW, maxH) * (isBig ? 1 + Math.sin(pulseTime * 3) * 0.025 : 1);
 	});
 	const panelY = $derived.by(() => {
@@ -99,7 +104,7 @@
 		return canvasSizes.height * 0.46;
 	});
 	const title = $derived.by(() => {
-		if (isCrash) return 'CRASHED';
+		if (isCrash) return i18nDerived.t('CRASHED');
 		if (isBig) return i18nDerived.bigWin();
 		if (winLevel > 0) {
 			const labels: Record<number, string> = {
@@ -110,7 +115,7 @@
 			};
 			return labels[winLevel] ?? i18nDerived.youWon();
 		}
-		return 'CASHED OUT';
+		return i18nDerived.t('CASHED_OUT');
 	});
 	const numberText = $derived(isCrash ? '0.00x' : `${displayAmount.toFixed(2)}x`);
 	const numberHeight = $derived(isPortraitMobile ? 46 : isShortLandscape ? 44 : isBig ? 82 : 64);
@@ -120,7 +125,10 @@
 	const drawScrim = (g: any) => {
 		g.clear();
 		g.rect(0, 0, canvasSizes.width, canvasSizes.height);
-		g.fill({ color: isCrash ? 0x000000 : isBig ? 0x170033 : 0x0a0818, alpha: isCrash ? 0.58 : isBig ? 0.5 : 0.38 });
+		g.fill({
+			color: isCrash ? 0x000000 : isBig ? 0x170033 : 0x0a0818,
+			alpha: isCrash ? 0.58 : isBig ? 0.5 : 0.38,
+		});
 	};
 
 	const drawRays = (g: any) => {
@@ -131,9 +139,12 @@
 			const a0 = (i / 24) * Math.PI * 2 + pulseTime * 0.35;
 			const a1 = a0 + Math.PI / 48;
 			g.poly([
-				0, 0,
-				Math.cos(a0) * radius, Math.sin(a0) * radius,
-				Math.cos(a1) * radius, Math.sin(a1) * radius,
+				0,
+				0,
+				Math.cos(a0) * radius,
+				Math.sin(a0) * radius,
+				Math.cos(a1) * radius,
+				Math.sin(a1) * radius,
 			]);
 			g.fill({ color: 0xffd166, alpha: 0.11 });
 		}
@@ -159,7 +170,7 @@
 	<Container x={canvasSizes.width / 2} y={canvasSizes.height / 2}>
 		<Graphics draw={drawRays} />
 	</Container>
-	<Container x={canvasSizes.width / 2} y={panelY} scale={scale}>
+	<Container x={canvasSizes.width / 2} y={panelY} {scale}>
 		<Graphics draw={drawPanel} />
 		{#if isBig}
 			<Text
@@ -193,7 +204,7 @@
 			<BitmapNumber text={numberText} height={numberHeight} anchor={0.5} />
 		</Container>
 		<Text
-			text={isCrash ? 'BET LOST' : i18nDerived.youWon()}
+			text={isCrash ? i18nDerived.t('BET_LOST') : i18nDerived.youWon()}
 			y={panelH * 0.32}
 			anchor={{ x: 0.5, y: 0.5 }}
 			style={{

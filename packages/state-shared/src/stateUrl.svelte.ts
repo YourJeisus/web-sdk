@@ -12,20 +12,27 @@ export type Key =
 	| 'device'
 	| 'social'
 	| 'demo'
-	// keys for replay 
+	// keys for replay
 	| 'replay'
 	| 'amount'
 	| 'game'
 	| 'mode'
 	| 'version'
-	| 'event'
-	;
+	| 'event';
 
 const getUrlSearchParam = (key: Key) => page.url.searchParams.get(key) as string;
+const localeSet = new Set<string>(locales);
+
+const normalizeLanguage = (value: string): Language => {
+	const normalized = value.toLowerCase();
+	if (!normalized) return 'en';
+	if (normalized === 'br') return 'pt';
+	if (normalized === 'po') return 'pl';
+	return (localeSet.has(normalized) ? normalized : 'en') as Language;
+};
 
 // params for play
-const lang = () =>
-	getUrlSearchParam('lang') === 'br' ? 'pt' : (getUrlSearchParam('lang') as Language) || 'en';
+const lang = () => normalizeLanguage(getUrlSearchParam('lang') || 'en');
 const sessionID = () => getUrlSearchParam('sessionID') || '';
 const rgsUrl = () => getUrlSearchParam('rgs_url') || '';
 const social = () => getUrlSearchParam('social') === 'true';

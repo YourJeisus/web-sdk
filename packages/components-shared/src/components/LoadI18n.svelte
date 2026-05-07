@@ -21,22 +21,22 @@
 	let loaded = $state(false);
 
 	const loadMessages = (lang: Language) => {
-		const messages = props.messagesMap[lang];
-		if (props.debug) console.log({ messages });
-		return messages;
+		const baseMessages = props.messagesMap[lang] ?? props.messagesMap.en ?? {};
+		const socialMessages = stateUrlDerived.social()
+			? (props.messagesMap[`sweeps_${lang}`] ?? props.messagesMap.sweeps_en ?? {})
+			: {};
+		return { ...baseMessages, ...socialMessages };
 	};
 
 	onMount(() => {
 		try {
 			const messages = loadMessages(stateUrlDerived.lang());
 			stateI18nDerived.init(stateUrlDerived.lang(), messages);
-		} catch (error) {
-			console.error("Loading fallback locale 'en' because of error", error);
+		} catch {
 			try {
 				const messages = loadMessages('en');
 				stateI18nDerived.init('en', messages);
-			} catch (error) {
-				console.error("Loading fallback locale 'en' without any messages because of error", error);
+			} catch {
 				stateI18nDerived.init('en', {});
 			}
 		}

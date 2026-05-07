@@ -2,7 +2,7 @@ import { stateBet, stateBetDerived, stateConfig } from 'state-shared';
 import type { BookEvent, BookEventContext, BookEventOfType } from './typesBookEvent';
 import type { BookEventHandlerMap } from 'utils-book';
 import { eventEmitter } from './eventEmitter';
-import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { createEmptyRoundBreakdown, stateGame, stateGameDerived } from './stateGame.svelte';
 import { stateLayoutDerived } from './stateLayout';
 import { stateXstateDerived } from './stateXstate';
 import { delay } from './helpers';
@@ -244,6 +244,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.fruitCollected = 0;
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
+		stateGame.roundBreakdown = createEmptyRoundBreakdown();
 		stateGame.crashTargetY = null;
 		stateGame.crashStartTime = 0;
 		stateGame.crashDirection = 0;
@@ -253,6 +254,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.crashValidContact = false;
 		stateGame.crashPipeIndex = -1;
 		stateGame.terminalWorldPaused = false;
+		stateGame.shieldUsePipeIndex = bookEvent.shieldUsePipe ?? null;
+		stateGame.shieldUsedPipeIndex = null;
+		stateGame.shieldPrePipes = 0;
+		stateGame.shieldPostPipes = 0;
 		if (stateGame.roundSeed <= 0) {
 			stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
 		}
@@ -337,6 +342,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.pipesPassed = pipeIndex + 1;
 		stateGame.speedMultiplier = 1 + stateGame.pipesPassed * PIPE_SPEED_INCREMENT;
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.baseMult);
+		stateGame.roundBreakdown.pipes = [
+			...stateGame.roundBreakdown.pipes,
+			{ index: pipeIndex, value: bookEvent.baseMult, cumulative: stateGame.currentMultiplier },
+		];
+		if (stateGame.shieldUsedPipeIndex !== null) {
+			stateGame.shieldPostPipes = Math.max(
+				0,
+				stateGame.pipesPassed - stateGame.shieldPrePipes,
+			);
+		}
 
 		await eventEmitter.broadcastAsync({
 			type: 'pipePassed',
@@ -402,6 +417,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	fruitCollected: async (bookEvent: BookEventOfType<'fruitCollected'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
 		stateGame.fruitCollected += 1;
+		stateGame.roundBreakdown.fruits = [
+			...stateGame.roundBreakdown.fruits,
+			{
+				fruit: bookEvent.fruit,
+				value: bookEvent.value,
+				kind: 'collected',
+				cumulative: stateGame.currentMultiplier,
+			},
+		];
 		await eventEmitter.broadcastAsync({
 			type: 'fruitCollected',
 			fruit: bookEvent.fruit,
@@ -425,6 +449,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	fruitMissed: async (bookEvent: BookEventOfType<'fruitMissed'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
 		stateGame.fruitMissed += 1;
+		stateGame.roundBreakdown.fruits = [
+			...stateGame.roundBreakdown.fruits,
+			{
+				fruit: bookEvent.fruit,
+				value: bookEvent.value,
+				kind: 'missed',
+				cumulative: stateGame.currentMultiplier,
+			},
+		];
 		await eventEmitter.broadcastAsync({
 			type: 'fruitMissed',
 			fruit: bookEvent.fruit,
@@ -485,6 +518,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	bonusEnd: async (bookEvent: BookEventOfType<'bonusEnd'>) => {
 		stateGame.currentMultiplier = applyFactor(stateGame.currentMultiplier, bookEvent.value);
 		stateGame.bonus.value = bookEvent.value;
+		stateGame.roundBreakdown.bonuses = [
+			...stateGame.roundBreakdown.bonuses,
+			{ value: bookEvent.value, cumulative: stateGame.currentMultiplier },
+		];
 		eventEmitter.broadcast({
 			type: 'bonusEnd',
 			bonusId: bookEvent.bonusId,
@@ -504,7 +541,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.bonus.active = false;
 		stateGame.bonus.phase = 'hidden';
 	},
-	shieldUsed: async (_bookEvent: BookEventOfType<'shieldUsed'>) => handleShieldUse(),
+	shieldUsed: async (bookEvent: BookEventOfType<'shieldUsed'>) => {
+		stateGame.shieldUsedPipeIndex = bookEvent.pipeIndex;
+		stateGame.shieldPrePipes = stateGame.pipesPassed;
+		stateGame.shieldPostPipes = 0;
+		await handleShieldUse();
+	},
 	shieldCrash: async (_bookEvent: BookEventOfType<'shieldCrash'>) => handleShieldUse(),
 	endRound: async (bookEvent: BookEventOfType<'endRound'>) => {
 		stateGame.currentMultiplier = bookEvent.payoutMultiplier;

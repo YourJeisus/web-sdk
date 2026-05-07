@@ -3,7 +3,7 @@ import { createPrimaryMachines, createIntermediateMachines, createGameActor } fr
 
 import type { Bet } from './typesBookEvent';
 import { playBet } from './utils';
-import { stateGame } from './stateGame.svelte';
+import { createEmptyRoundBreakdown, stateGame } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import { BIRD_BASE_Y } from './constants';
 
@@ -17,6 +17,13 @@ const resetCrashState = () => {
 	stateGame.crashValidContact = false;
 	stateGame.crashPipeIndex = -1;
 	stateGame.terminalWorldPaused = false;
+};
+
+const resetShieldState = () => {
+	stateGame.shieldUsePipeIndex = null;
+	stateGame.shieldUsedPipeIndex = null;
+	stateGame.shieldPrePipes = 0;
+	stateGame.shieldPostPipes = 0;
 };
 
 const resetBirdLaunchState = () => {
@@ -33,6 +40,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.isRoundActive = false;
 		stateGame.crashed = false;
 		resetCrashState();
+		resetShieldState();
 		stateGame.pipeCount = 0;
 		stateGame.currentPipeIndex = -1;
 		stateGame.pipesPassed = 0;
@@ -41,6 +49,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.fruitCollected = 0;
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
+		stateGame.roundBreakdown = createEmptyRoundBreakdown();
 		stateGame.bonus.active = false;
 		stateGame.birdTargetY = 0;
 	},
@@ -48,6 +57,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.isRoundActive = false;
 		stateGame.crashed = false;
 		resetCrashState();
+		resetShieldState();
 		resetBirdLaunchState();
 		stateGame.pipeCount = 0;
 		stateGame.pipes = [];
@@ -57,6 +67,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		stateGame.fruitCollected = 0;
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
+		stateGame.roundBreakdown = createEmptyRoundBreakdown();
 		stateBet.winBookEventAmount = 0;
 	},
 	onNewGameError: () => {

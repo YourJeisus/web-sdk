@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Popup } from 'components-shared';
 	import { zIndex } from 'constants-shared/zIndex';
-	import { stateModal } from 'state-shared';
+	import { stateI18nDerived, stateModal } from 'state-shared';
 	import { numberToCurrencyString } from 'utils-shared/amount';
 
 	import BaseContent from './BaseContent.svelte';
@@ -23,14 +23,18 @@
 		}
 	}
 
+	function t(key: string) {
+		return stateI18nDerived.translate(key);
+	}
+
 	function formatInsufficientFunds(error: any) {
 		const requiredAmount = Number(error?.requiredAmount);
 		const balanceAmount = Number(error?.balanceAmount);
 		const hasAmounts = Number.isFinite(requiredAmount) && Number.isFinite(balanceAmount);
 		if (hasAmounts) {
-			return `You do not have enough balance for this action. Required: ${numberToCurrencyString(requiredAmount)}. Balance: ${numberToCurrencyString(balanceAmount)}. Lower your bet or add funds.`;
+			return `${t('INSUFFICIENT_FUNDS_WITH_AMOUNTS')} ${t('REQUIRED')}: ${numberToCurrencyString(requiredAmount)}. ${t('BALANCE')}: ${numberToCurrencyString(balanceAmount)}. ${t('LOWER_BET_OR_ADD_FUNDS')}`;
 		}
-		return 'You do not have enough balance for this bet. Lower your bet or add funds.';
+		return `${t('INSUFFICIENT_FUNDS_GENERIC')} ${t('LOWER_BET_OR_ADD_FUNDS')}`;
 	}
 
 	function normalizeError(error: any): NormalizedError {
@@ -40,84 +44,84 @@
 
 		if (error?.userMessage) {
 			return {
-				title: valueToText(error?.title).trim() || 'Notice',
+				title: valueToText(error?.title).trim() || t('NOTICE'),
 				message,
 			};
 		}
 
 		if (
-			code.toUpperCase() === 'ERR_IPB'
-			|| rawText.includes('err_ipb')
-			|| rawText.includes('insufficient')
-			|| rawText.includes('not enough')
-			|| rawText.includes('low balance')
-			|| rawText.includes('no funds')
-			|| rawText.includes('insufficient_funds')
+			code.toUpperCase() === 'ERR_IPB' ||
+			rawText.includes('err_ipb') ||
+			rawText.includes('insufficient') ||
+			rawText.includes('not enough') ||
+			rawText.includes('low balance') ||
+			rawText.includes('no funds') ||
+			rawText.includes('insufficient_funds')
 		) {
 			return {
-				title: 'Insufficient funds',
+				title: t('INSUFFICIENT_FUNDS_TITLE'),
 				message: formatInsufficientFunds(error),
 			};
 		}
 
 		if (
-			rawText.includes('err_val')
-			|| rawText.includes('invalid amount')
-			|| rawText.includes('invalid bet')
+			rawText.includes('err_val') ||
+			rawText.includes('invalid amount') ||
+			rawText.includes('invalid bet')
 		) {
 			return {
-				title: 'Invalid bet amount',
-				message: 'The bet amount is not valid. Choose a different bet amount and try again.',
+				title: t('INVALID_BET_AMOUNT_TITLE'),
+				message: t('INVALID_BET_AMOUNT_MESSAGE'),
 			};
 		}
 
 		if (rawText.includes('err_bet_limit') || rawText.includes('bet limit')) {
 			return {
-				title: 'Bet limit reached',
-				message: 'This bet is outside the allowed limits. Choose a different bet amount and try again.',
+				title: t('BET_LIMIT_REACHED_TITLE'),
+				message: t('BET_LIMIT_REACHED_MESSAGE'),
 			};
 		}
 
 		if (rawText.includes('err_game_disabled') || rawText.includes('game disabled')) {
 			return {
-				title: 'Game unavailable',
-				message: 'This game is currently unavailable. Please try again later.',
+				title: t('GAME_UNAVAILABLE_TITLE'),
+				message: t('GAME_UNAVAILABLE_MESSAGE'),
 			};
 		}
 
 		if (
-			rawText.includes('failed to fetch')
-			|| rawText.includes('network')
-			|| rawText.includes('load failed')
+			rawText.includes('failed to fetch') ||
+			rawText.includes('network') ||
+			rawText.includes('load failed')
 		) {
 			return {
-				title: 'Connection problem',
-				message: 'The game could not reach the server. Check your connection and try again.',
+				title: t('CONNECTION_PROBLEM_TITLE'),
+				message: t('CONNECTION_PROBLEM_MESSAGE'),
 			};
 		}
 
 		if (
-			rawText.includes('unauthorized')
-			|| rawText.includes('forbidden')
-			|| rawText.includes('session')
-			|| rawText.includes('auth')
+			rawText.includes('unauthorized') ||
+			rawText.includes('forbidden') ||
+			rawText.includes('session') ||
+			rawText.includes('auth')
 		) {
 			return {
-				title: 'Session problem',
-				message: 'Your game session could not be verified. Refresh the game and try again.',
+				title: t('SESSION_PROBLEM_TITLE'),
+				message: t('SESSION_PROBLEM_MESSAGE'),
 			};
 		}
 
 		if (rawText.includes('empty state') || rawText.includes('round')) {
 			return {
-				title: 'Round could not start',
-				message: 'The server did not return a playable round. Please try again.',
+				title: t('ROUND_COULD_NOT_START_TITLE'),
+				message: t('ROUND_COULD_NOT_START_MESSAGE'),
 			};
 		}
 
 		return {
-			title: 'Something went wrong',
-			message: 'We could not complete this action. Please try again.',
+			title: t('SOMETHING_WENT_WRONG_TITLE'),
+			message: t('SOMETHING_WENT_WRONG_MESSAGE'),
 		};
 	}
 </script>

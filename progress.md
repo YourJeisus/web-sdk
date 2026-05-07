@@ -123,6 +123,48 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Consider a later performance pass for the large client bundle warning (`_app/immutable/bundle.*.js` > 500 kB after minification).
 - Decide whether to relax or update the repo-wide Node engine floor (`>=22.16.0`) if 22.12.x should remain supported locally.
 
+## 2026-05-07 (approval guidelines, social mode, localization)
+- Reviewed `docs/approval-guidelines`: key frontend gaps were social wording (`social=true`), language resilience, and fuller rules/values communication.
+- Added a full Flappy i18n catalog for `ar/de/en/es/fi/fr/hi/id/ja/ko/pl/pt/ru/tr/zh/vi`, plus `po -> pl` and `br -> pt` URL aliases and unknown-language fallback to `en`.
+- Made `LoadI18n` social-aware: `?social=true` overlays `sweeps_<lang>` messages on top of the base locale.
+- Replaced visible social-sensitive labels in the custom Flappy UI and shared bonus/error modals:
+  - social mode uses play/play amount/get bonus/values phrasing instead of bet/buy/real cost/paytable/cash-style wording,
+  - result, autoplay summary, settings, rules, and values panels now go through i18n,
+  - `render_game_to_text` now reports `locale` and `social`.
+- Expanded in-game rules/values copy to include mode max wins, RTP targets, feature mode multipliers, feature descriptions, and UI guide coverage.
+
+### Validation runs
+- `pnpm --filter flappy lint` — passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` — passes. Existing large Vite chunk warning remains.
+- `pnpm --filter flappy smoke:demo` — passes.
+- `components-ui-html` standalone lint still fails due to its pre-existing missing ESLint v9 flat config; Flappy build successfully compiles the changed shared package.
+- Web-game client run against `http://localhost:3003/demo?social=true&lang=es` saved screenshots/state under `output/web-game-social-es-final`; state confirms `locale="es"`, `social=true`, and main action label `JUGAR`.
+- Direct Playwright checks:
+  - `social=true` for `en/es/ru/po` has no console errors,
+  - `po` normalizes to `pl`,
+  - unknown `lang=xx` falls back to `en`,
+  - social English Rules/Values text has no visible restricted terms from the guideline list.
+
+## 2026-05-07 (Stake Engine pre-submit pass)
+- Removed remaining runtime console output paths from Flappy startup/demo/shared i18n/auth flows so production preview stays clean.
+- Fixed the custom DOM bonus flow: card reveal and bonus result are now separate phases, and replay auto-continues reveal/result independently.
+- Added guarded active-round auto-resume after loading when authenticate returns `round.active=true`; targeted QA confirmed no new `/wallet/play` is sent during resume.
+- Updated submission QA scripts for localized loading text, current Star feature selectors, and dynamic replay multiplier checks.
+- Created the review artifact and email draft at `documentation/flappy-stake-engine-review-2026-05-07.md`.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` - passes. Existing Vite large chunk warning remains.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Full Social localization open check passed for `ar/de/en/es/fi/fr/hi/id/ja/ko/pl/po/pt/ru/tr/vi/zh`; no console messages, failed requests, 4xx/5xx responses, or missing-key text.
+- Viewport matrix passed across 7 viewport sizes x 7 scenarios: `output/playwright/flappy-presubmit-viewport-2026-05-07-pass2`.
+- RGS mock submission QA passed: click play, demo launch, Space, Star feature buy, replay, replay-again, language/currency/result metadata; artifact `output/playwright/flappy-presubmit-rgs-2026-05-07-final`.
+- Cold-start active-round resume QA passed with `playCalls=0`: `output/playwright/flappy-presubmit-resume-2026-05-07`.
+- Web-game Playwright client run passed and screenshot reviewed: `output/web-game-presubmit-social-en-after-resume`.
+
+### Event IDs
+- Review Event IDs were filled from generated math book ids (`book.id`) in `math-examples/flappy_multiplier/library/books/*.jsonl` and written into `documentation/flappy-stake-engine-review-2026-05-07.md`.
+
 ## 2026-05-06 (autoplay flow/UI pass)
 - Suppressed `resultPanelShow` / update / final events while xstate is in `autoBet` or an auto-spins counter is active, so autoplay rounds continue without the HOME / RETRY / PLAY AGAIN result overlay between rounds.
 - Removed the Advanced section from the auto-spins modal; autoplay now only exposes the number-of-rounds picker.
@@ -176,6 +218,13 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `pnpm --filter flappy build` — passes; existing Vite large bundle warning remains.
 - `pnpm --filter flappy smoke:demo` — passes (the concurrent preview restart reported a port-in-use message, but smoke completed successfully against the running preview).
 - Web-game client run: `output/web-game-star-drop-window/shot-0.png` confirmed the bonus overlay appears after Star arrival and no console errors were written.
+
+## 2026-05-07 (rules/info modal expansion)
+- Studied Crystal Mine's custom `GameInfoModal.svelte`: it replaces shared Rules/Paytable with a multi-page modal, page tabs/navigation, symbol imagery, mode RTP/max-win details, controls, autoplay, and legal copy.
+- Reworked Flappy's prototype Rules/Values modal into a 6-page info window inside `FlappyPrototypeOverlay.svelte`:
+  - Overview, all 4 base modes, values, Star/Shield feature modes, RTP/max-win, and controls pages.
+  - Existing sprite assets are used as illustrations for bird, pipes, fruits, Star, Shield, and cards.
+  - English and Russian i18n strings added for the new content.
 - Direct Playwright capture: `output/playwright-star-realtime/shot-00..02.png`; observed Star falling at normal speed while pipes continue moving (`activePipeX` changed from about -3991 to -5195 before bonus overlay).
 
 ## 2026-03-10 (bottom bar composition pass)
@@ -1519,3 +1568,72 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Web-game Playwright client checked `output/web-game-compact-currency-smoke/shot-0.png` and `shot-1.png`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
 - `unzip -tq frontend-flappy-multiplier-compact-currency-labels-2026-05-06.zip` - passes.
+
+## 2026-05-07 (Balanced Shield guarantees)
+- Implemented the Balanced Shield mechanics plan:
+  - `easy_shield` now uses shield-only `pipeCount=7` and guarantees 3 pipes before `shieldUsed` plus 3 pipes after recovery.
+  - `medium_shield` guarantees 3+3, `hard_shield` guarantees 4+3, and `expert_shield` guarantees 5+3.
+  - Negative fruit is blocked across the full guaranteed post-shield pipe window.
+- Added shield debug counters to `render_game_to_text()` (`usePipeIndex`, `usedPipeIndex`, `prePipes`, `postPipes`) for QA assertions.
+- Updated demo shield round to the new Hard 4+3 guarantee.
+- Updated shield feature prices after regeneration:
+  - Easy Shield `2.66x`, Medium Shield `2.22x`, Hard Shield `3.25x`, Expert Shield `6.00x`.
+- Expanded `qa:terminal-crash` and `qa:viewport-matrix` to assert shield pre/post pipe guarantees.
+- Regenerated production math books, lookup tables, configs, publish files, and compressed `.zst` books via a temporary Python venv with `zstandard`.
+
+### Validation runs
+- `/tmp/flappy-zstd-venv/bin/python math-examples/flappy_multiplier/run.py --production` - passes; all base modes at 97.00% RTP and all feature modes at 96.50% RTP.
+- Generated shield book invariant check - passes for all 400k shield books; each book has one `shieldUsed`, required pre/post pipe counts, and no poison/rotten in the guaranteed post-shield window.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 easy_shield` - passes at 96.50% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 medium_shield` - passes at 96.50% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 hard_shield` - passes at 96.50% RTP.
+- `python3 math-examples/flappy_multiplier/test_rtp.py 1000 expert_shield` - passes at 96.50% RTP.
+- `python3 math-examples/flappy_multiplier/game_executables.py validate 1` - passes.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- `FLAPPY_URL=http://localhost:3004/demo OUTPUT_SUBDIR=shield-balanced-terminal-crash-dev pnpm --filter flappy qa:terminal-crash` - passes 36 scenarios across desktop/popout/mobile, including shield.
+- `FLAPPY_URL=http://localhost:3004/demo OUTPUT_SUBDIR=shield-balanced-viewport-matrix pnpm --filter flappy qa:viewport-matrix` - passes 49 captures with shield pre/post assertions.
+- Note: an initial `qa:terminal-crash` attempt against `vite preview` failed because preview served a stale `.svelte-kit/output/server` module path; QA was rerun successfully against the dev server.
+
+## 2026-05-07 (Pipe multiplier labels)
+- Changed visible pipe multiplier labels from cumulative round multiplier to the individual pipe `baseMult`, so each pipe shows the multiplier it contributes.
+- Changed the pipe-pass floating label to use `baseMult` as well; HUD cumulative multiplier logic remains unchanged.
+- Validation:
+  - `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+  - `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+  - Web-game Playwright client run saved to `output/web-game-pipe-label-base-mult-smoke`; reviewed `shot-0.png` and confirmed pipe labels show per-pipe values while the HUD multiplier remains cumulative.
+
+## 2026-05-07 (Result multiplier breakdown)
+- Added a per-round multiplier breakdown journal to `stateGame`:
+  - passed pipes record their individual `baseMult` and cumulative value,
+  - applied fruit events record fruit type, multiplier value, and collected/missed kind,
+  - card bonus end records its applied multiplier.
+- The final DOM result card now shows a compact breakdown below the summary:
+  - pipes count and combined pipe multiplier,
+  - each applied fruit type with its combined multiplier, including negative fruits such as Poison,
+  - bonus multiplier when present,
+  - final displayed multiplier as the total/result line.
+- Exposed the breakdown in `render_game_to_text()` for QA/debug checks.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- Web-game Playwright client run saved to `output/web-game-result-breakdown-smoke`; reviewed result screenshot with `PIPES 3`, `APPLE`, and final multiplier rows.
+- Direct Playwright negative-fruit check saved to `output/playwright/result-breakdown-negative/negative-fruit-result.png`; confirmed `POISON x0.5` appears in the result breakdown.
+- Direct Playwright compact viewport check saved to `output/playwright/result-breakdown-compact/popout-s-negative-fruit-result.png`; 400x225 result card fits within the viewport.
+
+## 2026-05-07 (Rules/info modal expansion follow-up)
+- Expanded Flappy's in-game Rules/Values modal after comparing Crystal Mine's multi-page `GameInfoModal.svelte` implementation.
+- New modal pages: Overview, Modes, Values, Features, RTP, Controls.
+- Existing game sprites illustrate bird/pipe route, fruits, Star, Shield, and feature/card mechanics.
+- Mode page now describes Easy/Medium/Hard/Expert with pipe count, pipe multiplier range, fruit slots, speed, volatility, and max win.
+- Feature page lists all Star/Shield feature mode multipliers by difficulty.
+- Added English and Russian i18n for the new info content; social English modal check found no restricted terms.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large client bundle warnings.
+- `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+- Web-game Playwright client run saved to `output/web-game-info-modal-smoke-pass2`; screenshot reviewed.
+- Direct Playwright modal screenshots saved to `output/playwright/flappy-info-modal-2026-05-07-pass2`; desktop RU pages, mobile RU controls, and social EN features were reviewed with no console errors.

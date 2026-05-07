@@ -44,14 +44,14 @@ const emptyAssets = {
 };
 
 const buyCosts = {
-	easy_star: 3.50,
-	easy_shield: 1.56,
+	easy_star: 3.5,
+	easy_shield: 2.66,
 	medium_star: 6.25,
-	medium_shield: 2.00,
-	hard_star: 13.00,
+	medium_shield: 2.22,
+	hard_star: 13.0,
 	hard_shield: 3.25,
-	expert_star: 23.50,
-	expert_shield: 6.00,
+	expert_star: 23.5,
+	expert_shield: 6.0,
 } as const;
 
 const defaultMode = (mode: keyof typeof modeCopy) => {
@@ -85,12 +85,12 @@ const buyMode = (
 		text: {
 			title,
 			dialog: isStar
-				? `Buys the Star feature in ${modeCopy[mode].title} difficulty with a server-side card reveal.`
-				: `Buys a Shield in ${modeCopy[mode].title} difficulty; one pipe crash is absorbed and flight resumes.`,
-			description: isStar ? 'Paid Star card reveal.' : 'Paid Shield extra life.',
-			button: 'BUY',
-			tickerIdle: 'PLACE YOUR BET',
-			tickerSpin: isStar ? 'STAR BUY ACTIVE' : 'SHIELD BUY ACTIVE',
+				? `Opens the Star feature in ${modeCopy[mode].title} difficulty with a server-side card reveal.`
+				: `Opens a Shield in ${modeCopy[mode].title} difficulty; one pipe crash is absorbed and flight resumes.`,
+			description: isStar ? 'Star card reveal feature.' : 'Shield extra life feature.',
+			button: 'PLAY',
+			tickerIdle: 'READY',
+			tickerSpin: isStar ? 'STAR FEATURE ACTIVE' : 'SHIELD FEATURE ACTIVE',
 			betAmountLabel: title,
 		},
 		maxWin: modeCopy[mode].maxWin,
@@ -120,8 +120,7 @@ const gameRules: GameRuleData[] = [
 		containers: [
 			{
 				title: 'FLIGHT',
-				text:
-					'The final payout is selected from the server payout book first. The client visualizes the pre-generated pipe, fruit, shield, and star events.',
+				text: 'The final win is selected from the server result book first. The client visualizes the pre-generated pipe, fruit, shield, and star events.',
 				image: '',
 				imagePosition: 'left',
 				row: 0,
@@ -129,8 +128,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'MULTIPLIERS',
-				text:
-					'Pipes provide the base flight curve. Fruits and feature events are generated cap-aware so visible bonuses do not imply impossible payouts.',
+				text: 'Pipes provide the base flight curve. Fruits and feature events are generated cap-aware so visible bonuses do not imply impossible win amounts.',
 				image: '',
 				imagePosition: 'left',
 				row: 1,
@@ -138,7 +136,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'RTP',
-				text: 'The theoretical RTP target is 97.00% for base modes and 96.50% for paid feature modes.',
+				text: 'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -208,7 +206,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'BONUS BUY',
-				text: 'SHIELD / STAR BUTTONS | Buy the selected feature for the active difficulty when the jurisdiction allows it.',
+				text: 'SHIELD / STAR BUTTONS | Open the selected feature for the active difficulty when the jurisdiction allows it.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -224,7 +222,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'BET CONTROLS',
-				text: 'BOTTOM BAR | Decrease/increase bet and start or stop the round.',
+				text: 'BOTTOM BAR | Decrease/increase the play amount and start or stop the round.',
 				image: '',
 				imagePosition: 'left',
 				row: 4,
@@ -236,14 +234,13 @@ const gameRules: GameRuleData[] = [
 
 const payTable: GameRuleData[] = [
 	{
-		title: 'PAYTABLE',
+		title: 'WIN VALUES',
 		rows: 1,
 		columns: 1,
 		containers: [
 			{
 				title: 'PIPE + FRUIT VALUES',
-				text:
-					'PIPES: Easy x1.05–x1.35, Medium x1.07–x1.78, Hard x1.10–x2.40, Expert x1.15–x3.00. FRUITS: Apple x1.04–x1.05, Banana x1.08–x1.10, Cherry x1.15–x1.25, Strawberry x1.30–x1.50, Blueberry x1.60–x2.20, Golden Fruit up to x50, Rotten x0.90–x0.80, Poison x0.60–x0.50. Shield is an extra life feature; Star is a paid card-reveal feature.',
+				text: 'PIPES: Easy x1.05–x1.35, Medium x1.07–x1.78, Hard x1.10–x2.40, Expert x1.15–x3.00. FRUITS: Apple x1.04–x1.05, Banana x1.08–x1.10, Cherry x1.15–x1.25, Strawberry x1.30–x1.50, Blueberry x1.60–x2.20, Golden Fruit up to x50, Rotten x0.90–x0.80, Poison x0.60–x0.50. Shield is an extra life feature; Star is a card-reveal feature.',
 				image: '',
 				imagePosition: 'top',
 				row: 0,

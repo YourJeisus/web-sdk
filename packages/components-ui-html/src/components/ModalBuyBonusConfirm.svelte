@@ -36,7 +36,10 @@
 </script>
 
 {#if stateModal.modal?.name === 'buyBonusConfirm'}
-	<Popup zIndex={zIndex.dialog} onclose={() => (stateModal.modal = stateBonus.buyBonusModal ?? { name: 'buyBonus' })}>
+	<Popup
+		zIndex={zIndex.dialog}
+		onclose={() => (stateModal.modal = stateBonus.buyBonusModal ?? { name: 'buyBonus' })}
+	>
 		<BaseContent maxWidth="500px">
 			<BaseTitle>
 				{selectedBetModeData.text.title}
@@ -46,9 +49,9 @@
 				<div class="real-cost-confirm">
 					<div>{selectedBetModeData.text.title}</div>
 					<strong>
-						<span>BET {numberToCurrencyString(stateBet.betAmount)}</span>
+						<span>{i18nDerived.bet()} {numberToCurrencyString(stateBet.betAmount)}</span>
 						<span>x{selectedCostMultiplier.toFixed(2)}</span>
-						<span>{numberToCurrencyString(realCost)} REAL COST</span>
+						<span>{numberToCurrencyString(realCost)} {i18nDerived.realCost()}</span>
 					</strong>
 				</div>
 			</BaseScrollable>

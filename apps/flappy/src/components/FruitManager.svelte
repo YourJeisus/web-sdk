@@ -372,7 +372,7 @@
 		},
 		pipePassed: (event) => {
 			if (stateGame.crashed) return;
-			spawnFloatLabel(event.cumulative, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
+			spawnFloatLabel(event.baseMult, 'pipe', BIRD_X + 80, stateGame.birdTargetY);
 			ensureAnimating();
 		},
 		fruitIncoming: (event) => {

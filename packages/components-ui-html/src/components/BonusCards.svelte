@@ -61,9 +61,9 @@
 						{numberToCurrencyString(stateBet.betAmount * betModeData.costMultiplier)}
 					</div>
 					<div class="cost-breakdown">
-						<span>BET {numberToCurrencyString(stateBet.betAmount)}</span>
+						<span>{i18nDerived.bet()} {numberToCurrencyString(stateBet.betAmount)}</span>
 						<span>{costMultiplierText(betModeData.costMultiplier)}</span>
-						<span>REAL COST</span>
+						<span>{i18nDerived.realCost()}</span>
 					</div>
 				</div>
 			{/snippet}

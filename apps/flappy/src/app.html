@@ -9,7 +9,7 @@
 		<script>
 			// Pre-load fonts for PixiJS Canvas rendering
 			// CSS @font-face doesn't work for Canvas API - must use document.fonts
-			(function() {
+			(function () {
 				if (document.fonts && document.fonts.load) {
 					Promise.all([
 						document.fonts.load('400 16px "proxima-nova"'),
@@ -17,7 +17,7 @@
 						document.fonts.load('600 16px "proxima-nova"'),
 						document.fonts.load('700 16px "proxima-nova"'),
 						document.fonts.load('400 16px "Bungee"'),
-					]).catch(function(e) { console.warn('Font preload failed:', e); });
+					]).catch(function () {});
 				}
 			})();
 		</script>

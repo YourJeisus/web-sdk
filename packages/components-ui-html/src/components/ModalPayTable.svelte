@@ -8,6 +8,7 @@
 	import BaseContent from './BaseContent.svelte';
 	import BaseScrollable from './BaseScrollable.svelte';
 	import BaseTitle from './BaseTitle.svelte';
+	import { i18nDerived } from '../i18n/i18nDerived';
 
 	type Props = {
 		children: Snippet;
@@ -19,7 +20,7 @@
 {#if stateModal.modal?.name === 'payTable'}
 	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
 		<BaseContent maxWidth="100%">
-			<BaseTitle>Paytable</BaseTitle>
+			<BaseTitle>{i18nDerived.payTable()}</BaseTitle>
 			<BaseScrollable type="column">
 				<div class="flappy-rules-list">
 					{#each stateMeta.gameRuleMeta.payTable as section}

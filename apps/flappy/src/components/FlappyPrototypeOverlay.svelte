@@ -1,6 +1,14 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { stateBet, stateBetDerived, stateConfig, stateMeta, stateModal, stateSound, stateUrlDerived } from 'state-shared';
+	import {
+		stateBet,
+		stateBetDerived,
+		stateConfig,
+		stateMeta,
+		stateModal,
+		stateSound,
+		stateUrlDerived,
+	} from 'state-shared';
 	import {
 		bookEventAmountToCurrencyString,
 		numberToCompactCurrencyString,
@@ -11,11 +19,11 @@
 	import { assetUrl } from '../game/assetUrl';
 	import { BIRD_BASE_Y, GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
 	import { getRandomDemoBook } from '../game/mockData';
-	import { stateGame } from '../game/stateGame.svelte';
+	import { createEmptyRoundBreakdown, stateGame } from '../game/stateGame.svelte';
 	import { playBookEvents } from '../game/utils';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import type { WinLevel } from '../game/typesEmitterEvent';
-	import type { Bet, BookEvent } from '../game/typesBookEvent';
+	import type { Bet, BookEvent, FruitType } from '../game/typesBookEvent';
 
 	import './flappyPrototype.css';
 
@@ -50,7 +58,7 @@
 	const isPopoutSmall = $derived(canvas.width <= 520 && canvas.height <= 300);
 	const showLoading = $derived(context.stateLayout.showLoadingScreen);
 	const loadingProgress = $derived(
-		Math.max(0, Math.min(100, context.stateApp.loadingProgress || context.stateApp.progress || 0))
+		Math.max(0, Math.min(100, context.stateApp.loadingProgress || context.stateApp.progress || 0)),
 	);
 	const loadingReady = $derived(context.stateApp.loaded);
 
@@ -76,25 +84,29 @@
 	let replayStarted = $state(false);
 	let replayBetSnapshot = $state<Bet | null>(null);
 	let replayBonusPickQueued = $state(false);
-	let replayBonusContinueQueued = $state(false);
+	let replayBonusRevealContinueQueued = $state(false);
+	let replayBonusResultContinueQueued = $state(false);
+	let resumeBetQueued = $state(false);
 	let standaloneRoundRunning = $state(false);
 	let stageElement = $state<HTMLDivElement | null>(null);
+	let infoPage = $state(1);
 	let spaceHeld = false;
 	let spaceHoldTurboReady = false;
 	let spaceHoldTurboTimer: number | null = null;
 	let spaceHoldTurboActive = false;
 	let timers: number[] = [];
+	let lastInfoModalName: string | null = null;
 
 	const activeMode = $derived(stateBetDerived.activeBetMode());
 	const isIdle = $derived(context.stateXstateDerived.isIdle() && !stateGame.isRoundActive);
 	const selectedDifficulty = $derived.by<Difficulty>(() => {
-		const mode = activeMode?.type === 'buy'
-			? activeMode.parent
-			: activeMode?.mode || stateBet.activeBetModeKey;
+		const mode =
+			activeMode?.type === 'buy'
+				? activeMode.parent
+				: activeMode?.mode || stateBet.activeBetModeKey;
 		const normalized = String(mode || 'easy').toLowerCase();
-		return modes.includes(normalized as Difficulty) ? normalized as Difficulty : 'easy';
+		return modes.includes(normalized as Difficulty) ? (normalized as Difficulty) : 'easy';
 	});
-	const selectedDifficultyLabel = $derived(selectedDifficulty.toUpperCase());
 	const betStr = $derived(numberToCurrencyString(stateBet.betAmount));
 	const betCompactStr = $derived(numberToCompactCurrencyString(stateBet.betAmount));
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
@@ -102,9 +114,9 @@
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
 	const showAutoCounter = $derived(stateBet.autoSpinsCounter > 0);
 	const mainActionIsStop = $derived(stateBetDerived.hasAutoBetCounter());
-	const mainActionLabel = $derived(mainActionIsStop ? 'STOP' : 'FLAP');
+	const mainActionLabel = $derived(mainActionIsStop ? i18nDerived.stop() : i18nDerived.flap());
 	const autoCounterWidth = $derived(
-		showAutoCounter ? tier === 'xs' ? 48 : isCompact ? 58 : 70 : 0,
+		showAutoCounter ? (tier === 'xs' ? 48 : isCompact ? 58 : 70) : 0,
 	);
 	const autoCounterGap = $derived(showAutoCounter ? 4 : 0);
 	const autoSpinsRemainingText = $derived(
@@ -119,15 +131,19 @@
 		Boolean(stateUrlDerived.sessionID() || stateUrlDerived.rgsUrl() || isReplay),
 	);
 	const isStandalone = $derived(!hasStakeEngineLaunchParams);
-	const showStandaloneWinChip = $derived(isStandalone && isIdle && tier !== 'xs' && canvas.width >= 320);
+	const showStandaloneWinChip = $derived(
+		isStandalone && isIdle && tier !== 'xs' && canvas.width >= 320,
+	);
 	const dijiLogoUrl = $derived(
 		typeof document === 'undefined'
 			? './ui/diji_logo.png'
-			: new URL('./ui/diji_logo.png', document.baseURI).href
+			: new URL('./ui/diji_logo.png', document.baseURI).href,
 	);
 
 	const smallestBet = $derived(stateConfig.betAmountOptions[0]);
-	const biggestBet = $derived(stateConfig.betAmountOptions[stateConfig.betAmountOptions.length - 1]);
+	const biggestBet = $derived(
+		stateConfig.betAmountOptions[stateConfig.betAmountOptions.length - 1],
+	);
 	const decDisabled = $derived(!isIdle || stateBet.betAmount === smallestBet);
 	const incDisabled = $derived(!isIdle || stateBet.betAmount === biggestBet);
 	const turboDisabled = $derived(stateConfig.jurisdiction.disabledTurbo);
@@ -138,9 +154,11 @@
 
 	const resultIsCrash = $derived(stateGame.crashed && resultAmount <= 0);
 	const resultIsBig = $derived(resultWinLevel >= WIN_LEVELS.BIG && resultAmount > 0);
-	const resultShouldShow = $derived(resultVisible && (resultAmount > 0 || resultIsCrash || resultIsFinal));
+	const resultShouldShow = $derived(
+		resultVisible && (resultAmount > 0 || resultIsCrash || resultIsFinal),
+	);
 	const resultTitle = $derived.by(() => {
-		if (resultIsCrash) return 'CRASHED';
+		if (resultIsCrash) return i18nDerived.t('CRASHED');
 		if (resultIsBig) return i18nDerived.bigWin().toUpperCase();
 		if (resultWinLevel > 0) {
 			const labels: Record<number, string> = {
@@ -151,7 +169,7 @@
 			};
 			return (labels[resultWinLevel] ?? i18nDerived.youWon()).toUpperCase();
 		}
-		return 'CASHED OUT';
+		return i18nDerived.t('CASHED_OUT');
 	});
 	const resultMultiplierText = $derived(`x${resultDisplayAmount.toFixed(2)}`);
 	const resultAmountText = $derived(
@@ -162,11 +180,77 @@
 		if (resultAmountText.length >= 11) return 'tight';
 		return '';
 	});
-	const resultSubText = $derived(`BET ${betStr}  |  ${resultMultiplierText}  |  ${Math.max(0, stateGame.pipesPassed)} PIPES`);
+	const resultSubText = $derived(
+		`${i18nDerived.t('PLAY_AMOUNT')} ${betStr}  |  ${resultMultiplierText}  |  ${Math.max(0, stateGame.pipesPassed)} ${i18nDerived.pipes()}`,
+	);
+	type ResultBreakdownTone = 'good' | 'bad' | 'neutral';
+	type ResultBreakdownRow = { label: string; value: string; tone: ResultBreakdownTone };
+	const fruitLabelMap: Record<FruitType, string> = {
+		apple: 'APPLE',
+		banana: 'BANANA',
+		cherry: 'CHERRY',
+		strawberry: 'BERRY',
+		blueberry: 'BLUEBERRY',
+		golden_apple: 'GOLDEN',
+		shield: 'SHIELD',
+		star: 'STAR',
+		rotten: 'ROTTEN',
+		poison: 'POISON',
+	};
+	const applyBreakdownFactor = (current: number, factor: number) =>
+		Math.max(0, Math.round((current * factor) / 100));
+	const productFactor = (values: number[]) =>
+		values.reduce((current, value) => applyBreakdownFactor(current, value), 100);
+	const factorText = (value: number) => `x${(value / 100).toFixed(2).replace(/\.?0+$/, '')}`;
+	const resultBreakdownRows = $derived.by<ResultBreakdownRow[]>(() => {
+		if (!resultShouldShow) return [];
+		const rows: ResultBreakdownRow[] = [];
+		const pipeValues = stateGame.roundBreakdown.pipes.map((pipe) => pipe.value);
+		if (pipeValues.length > 0) {
+			rows.push({
+				label: `${i18nDerived.pipes()} ${pipeValues.length}`,
+				value: factorText(productFactor(pipeValues)),
+				tone: 'neutral',
+			});
+		}
+
+		const fruitGroups = new Map<FruitType, number[]>();
+		for (const fruit of stateGame.roundBreakdown.fruits) {
+			if (fruit.value === 100) continue;
+			const values = fruitGroups.get(fruit.fruit) ?? [];
+			values.push(fruit.value);
+			fruitGroups.set(fruit.fruit, values);
+		}
+		for (const [fruit, values] of fruitGroups) {
+			const product = productFactor(values);
+			rows.push({
+				label: `${fruitLabelMap[fruit]}${values.length > 1 ? ` x${values.length}` : ''}`,
+				value: factorText(product),
+				tone: product < 100 ? 'bad' : 'good',
+			});
+		}
+
+		const bonusValues = stateGame.roundBreakdown.bonuses
+			.map((bonus) => bonus.value)
+			.filter((value) => value !== 100);
+		if (bonusValues.length > 0) {
+			rows.push({
+				label: i18nDerived.bonusLabel(),
+				value: factorText(productFactor(bonusValues)),
+				tone: 'good',
+			});
+		}
+
+		return rows;
+	});
 	const autoSummaryIsLoss = $derived(autoSummaryNetAmount < -0.005);
 	const autoSummaryIsWin = $derived(autoSummaryNetAmount > 0.005);
 	const autoSummaryTitle = $derived(
-		autoSummaryIsLoss ? 'TOTAL LOSS' : autoSummaryIsWin ? 'TOTAL WIN' : 'BREAK EVEN',
+		autoSummaryIsLoss
+			? i18nDerived.t('TOTAL_LOSS')
+			: autoSummaryIsWin
+				? i18nDerived.totalWin()
+				: i18nDerived.t('BREAK_EVEN'),
 	);
 	const autoSummaryAmountText = $derived(
 		`${autoSummaryIsLoss ? '-' : autoSummaryIsWin ? '+' : ''}${numberToCurrencyString(Math.abs(autoSummaryNetAmount))}`,
@@ -177,10 +261,10 @@
 		return '';
 	});
 	const autoSummaryRoundsText = $derived(
-		`${autoSummaryRoundsPlayed} ROUND${autoSummaryRoundsPlayed === 1 ? '' : 'S'} COMPLETE`,
+		`${autoSummaryRoundsPlayed} ${autoSummaryRoundsPlayed === 1 ? i18nDerived.t('ROUND_COMPLETE') : i18nDerived.t('ROUNDS_COMPLETE')}`,
 	);
 	const autoSummaryBalanceText = $derived(
-		`BET ${numberToCurrencyString(autoSummaryBetAmount)} | START ${numberToCurrencyString(autoSummaryStartBalance)} | END ${numberToCurrencyString(autoSummaryEndBalance)}`,
+		`${i18nDerived.t('PLAY_AMOUNT')} ${numberToCurrencyString(autoSummaryBetAmount)} | ${i18nDerived.t('START')} ${numberToCurrencyString(autoSummaryStartBalance)} | ${i18nDerived.t('END')} ${numberToCurrencyString(autoSummaryEndBalance)}`,
 	);
 
 	const bonusVisible = $derived(stateGame.bonus.active);
@@ -200,56 +284,81 @@
 		tier === 'xs'
 			? Math.max(96, Math.min(106, Math.round(canvas.width * 0.26)))
 			: tier === 'sm-port'
-				? canvas.width < 360 ? 92 : 104
-				: tier === 'sm-land' ? 128 : 154,
+				? canvas.width < 360
+					? 92
+					: 104
+				: tier === 'sm-land'
+					? 128
+					: 154,
 	);
 	const betStepperWidth = $derived(
 		tier === 'xs'
 			? mainActionWidth + 14
 			: tier === 'sm-port'
 				? mainActionWidth + 20
-				: tier === 'sm-land' ? mainActionWidth + 26 : mainActionWidth + 42,
+				: tier === 'sm-land'
+					? mainActionWidth + 26
+					: mainActionWidth + 42,
 	);
 	const sideActionWidth = $derived(
 		tier === 'xs'
 			? Math.max(50, Math.min(58, Math.round(canvas.width * 0.14)))
 			: tier === 'sm-port'
-				? canvas.width < 360 ? 44 : 50
-				: tier === 'sm-land' ? 76 : 96,
+				? canvas.width < 360
+					? 44
+					: 50
+				: tier === 'sm-land'
+					? 76
+					: 96,
 	);
 	const actionGap = $derived(tier === 'md' ? 12 : tier === 'sm-port' && canvas.width < 360 ? 4 : 6);
 	const actionNaturalWidth = $derived(
-		sideActionWidth * 2 + autoCounterWidth + autoCounterGap + betStepperWidth + mainActionWidth + actionGap * 3,
+		sideActionWidth * 2 +
+			autoCounterWidth +
+			autoCounterGap +
+			betStepperWidth +
+			mainActionWidth +
+			actionGap * 3,
 	);
-	const actionScale = $derived(Math.min(1, Math.max(0.78, (canvas.width - 16) / actionNaturalWidth)));
+	const actionScale = $derived(
+		Math.min(1, Math.max(0.78, (canvas.width - 16) / actionNaturalWidth)),
+	);
 	const groundSurfaceScreenY = $derived.by(() => {
 		const designY = boardLayout.y + GROUND_SURFACE_Y * boardLayout.scale;
 		const pivotY = mainLayout.height * mainLayout.anchor;
 		return mainLayout.y + (designY - pivotY) * mainLayout.scale;
 	});
 	const topHudPadding = $derived(
-		tier === 'xs'
-			? 8
-			: tier === 'sm-port'
-				? canvas.height >= 640
-					? 14
-					: 12
-				: 12,
+		tier === 'xs' ? 8 : tier === 'sm-port' ? (canvas.height >= 640 ? 14 : 12) : 12,
 	);
 	const topHudSideInset = $derived(
 		tier === 'xs'
 			? 8
 			: tier === 'sm-port'
-				? canvas.width < 360 ? 14 : 18
+				? canvas.width < 360
+					? 14
+					: 18
 				: tier === 'sm-land'
 					? 14
 					: 12,
 	);
 	const topHudButtonSize = $derived(tier === 'xs' ? 22 : tier === 'sm-land' ? 30 : 42);
-	const bonusRailLeft = $derived(tier === 'xs' ? 8 : tier === 'sm-port' ? 10 : tier === 'sm-land' ? 24 : 28);
-	const bonusRailScale = $derived(isPopoutSmall ? 1 : tier === 'md' || tier === 'sm-land' ? 1.3 : 1);
+	const bonusRailLeft = $derived(
+		tier === 'xs' ? 8 : tier === 'sm-port' ? 10 : tier === 'sm-land' ? 24 : 28,
+	);
+	const bonusRailScale = $derived(
+		isPopoutSmall ? 1 : tier === 'md' || tier === 'sm-land' ? 1.3 : 1,
+	);
 	const bonusRailStackHeight = $derived.by(() => {
-		const cardHeight = isPopoutSmall ? (tier === 'xs' ? 45 : 57) : tier === 'xs' ? 68 : isCompact ? 86 : 106;
+		const cardHeight = isPopoutSmall
+			? tier === 'xs'
+				? 45
+				: 57
+			: tier === 'xs'
+				? 68
+				: isCompact
+					? 86
+					: 106;
 		const stackGap = isPopoutSmall ? 6 : 10;
 		return (cardHeight * 2 + stackGap) * bonusRailScale;
 	});
@@ -258,13 +367,16 @@
 		const topHudBottom = tier === 'xs' ? 34 : tier === 'sm-land' ? 40 : 54;
 		const minTop = topHudBottom + bonusRailStackHeight / 2 + 4;
 		const groundTop = canvas.height - groundHeight;
-		const groundGap = tier === 'xs'
-			? 8
-			: tier === 'sm-land'
-				? 2
-				: tier === 'sm-port'
-					? isNarrowMobile ? 89 : 74
-					: 4;
+		const groundGap =
+			tier === 'xs'
+				? 8
+				: tier === 'sm-land'
+					? 2
+					: tier === 'sm-port'
+						? isNarrowMobile
+							? 89
+							: 74
+						: 4;
 		const targetTop = groundTop - bonusRailStackHeight / 2 - groundGap;
 		return Math.max(minTop, targetTop);
 	});
@@ -440,12 +552,12 @@
 			autoSessionMachineStarted = true;
 		}
 		if (
-			autoSessionActive
-			&& autoSessionMachineStarted
-			&& !isAutoBetting
-			&& !stateGame.isRoundActive
-			&& stateBet.autoSpinsCounter === 0
-			&& bonusPhase === 'hidden'
+			autoSessionActive &&
+			autoSessionMachineStarted &&
+			!isAutoBetting &&
+			!stateGame.isRoundActive &&
+			stateBet.autoSpinsCounter === 0 &&
+			bonusPhase === 'hidden'
 		) {
 			finishAutoSummarySession();
 		}
@@ -543,7 +655,11 @@
 
 	function costSummary(kind?: BuyKind) {
 		const multiplier = modeCostMultiplier(kind);
-		return `${modeTitle(kind)} | BET ${betStr} x${multiplier.toFixed(2)} | REAL COST ${numberToCurrencyString(realCost(kind))}`;
+		return `${modeTitle(kind)} | ${i18nDerived.t('PLAY_AMOUNT')} ${betStr} x${multiplier.toFixed(2)} | ${i18nDerived.t('REAL_COST')} ${numberToCurrencyString(realCost(kind))}`;
+	}
+
+	function featureAriaLabel(kind: BuyKind) {
+		return `${modeTitle(kind)}. ${costSummary(kind)}`;
 	}
 
 	function buyCost(kind: BuyKind) {
@@ -576,9 +692,11 @@
 	}
 
 	function toggleVolume(key: 'master' | 'music' | 'effects') {
-		if (key === 'master') stateSound.volumeValueMaster = stateSound.volumeValueMaster === 0 ? 50 : 0;
+		if (key === 'master')
+			stateSound.volumeValueMaster = stateSound.volumeValueMaster === 0 ? 50 : 0;
 		if (key === 'music') stateSound.volumeValueMusic = stateSound.volumeValueMusic === 0 ? 50 : 0;
-		if (key === 'effects') stateSound.volumeValueSoundEffect = stateSound.volumeValueSoundEffect === 0 ? 50 : 0;
+		if (key === 'effects')
+			stateSound.volumeValueSoundEffect = stateSound.volumeValueSoundEffect === 0 ? 50 : 0;
 	}
 
 	function resetToStandaloneHome() {
@@ -592,6 +710,7 @@
 		stateGame.fruitCollected = 0;
 		stateGame.fruitMissed = 0;
 		stateGame.fruitDecor = 0;
+		stateGame.roundBreakdown = createEmptyRoundBreakdown();
 		stateGame.activePipeX = 0;
 		stateGame.roundSeed = Math.floor(Math.random() * 100000) || 1;
 		stateGame.crashTargetY = null;
@@ -608,6 +727,10 @@
 		stateGame.shieldArmored = false;
 		stateGame.shieldRecoveryActive = false;
 		stateGame.shieldGlowAlpha = 0;
+		stateGame.shieldUsePipeIndex = null;
+		stateGame.shieldUsedPipeIndex = null;
+		stateGame.shieldPrePipes = 0;
+		stateGame.shieldPostPipes = 0;
 		stateGame.birdBaseY = BIRD_BASE_Y;
 		stateGame.birdTargetY = BIRD_BASE_Y;
 		stateGame.birdOffsetY = 0;
@@ -707,7 +830,6 @@
 		if (bonusPhase !== 'reveal' || !bonusRevealReady) return;
 		const resolve = stateGame.bonus.pickResolve;
 		if (resolve) {
-			stateGame.bonus.continueRequested = true;
 			stateGame.bonus.pickResolve = null;
 			resolve();
 		}
@@ -753,6 +875,34 @@
 		return Math.min(480, canvas.width - 60);
 	}
 
+	function infoModalWidth() {
+		if (tier === 'xs') return Math.max(304, canvas.width - 16);
+		if (tier === 'sm-port') return canvas.width - 18;
+		if (tier === 'sm-land') return Math.min(640, canvas.width - 24);
+		return Math.min(700, canvas.width - 60);
+	}
+
+	function openInfoModal(page: number, name: 'gameRules' | 'payTable') {
+		infoPage = page;
+		stateModal.modal = { name };
+	}
+
+	function openRulesInfo() {
+		openInfoModal(1, 'gameRules');
+	}
+
+	function openValuesInfo() {
+		openInfoModal(3, 'payTable');
+	}
+
+	function prevInfoPage() {
+		infoPage = Math.max(1, infoPage - 1);
+	}
+
+	function nextInfoPage() {
+		infoPage = Math.min(infoTabs.length, infoPage + 1);
+	}
+
 	function shouldIgnoreKey(event: KeyboardEvent) {
 		if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return true;
 		const target = event.target as HTMLElement | null;
@@ -761,23 +911,150 @@
 		return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
 	}
 
+	const infoTabs = [
+		{ page: 1, key: 'INFO_TAB_OVERVIEW' },
+		{ page: 2, key: 'INFO_TAB_MODES' },
+		{ page: 3, key: 'INFO_TAB_VALUES' },
+		{ page: 4, key: 'INFO_TAB_FEATURES' },
+		{ page: 5, key: 'INFO_TAB_RTP' },
+		{ page: 6, key: 'INFO_TAB_CONTROLS' },
+	] as const;
+
 	const paytableItems = [
-		{ icon: asset('fruit_apple.png'), name: 'APPLE', mult: 'x1.04-1.05' },
-		{ icon: asset('fruit_banana.png'), name: 'BANANA', mult: 'x1.08-1.10' },
-		{ icon: asset('fruit_strawberry.png'), name: 'BERRY', mult: 'x1.30-2.20' },
-		{ icon: asset('fruit_star.png'), name: 'STAR', mult: 'BONUS' },
-		{ icon: asset('fruit_golden_apple.png'), name: 'GOLDEN', mult: 'x3-x50' },
-		{ icon: asset('bird_armor.png'), name: 'SHIELD', mult: 'PROTECT' },
-		{ icon: asset('fruit_rotten.png'), name: 'ROTTEN', mult: 'x0.80-0.90' },
-		{ icon: asset('fruit_poison.png'), name: 'POISON', mult: 'x0.50-0.60' },
+		{ icon: asset('fruit_apple.png'), name: 'APPLE', mult: 'x1.04-1.05', text: 'INFO_VALUE_APPLE' },
+		{ icon: asset('fruit_banana.png'), name: 'BANANA', mult: 'x1.08-1.10', text: 'INFO_VALUE_BANANA' },
+		{ icon: asset('fruit_strawberry.png'), name: 'CHERRY', mult: 'x1.15-1.25', text: 'INFO_VALUE_CHERRY' },
+		{ icon: asset('fruit_strawberry.png'), name: 'BERRY', mult: 'x1.30-2.20', text: 'INFO_VALUE_BERRY' },
+		{ icon: asset('fruit_golden_apple.png'), name: 'GOLDEN', mult: 'x3-x50', text: 'INFO_VALUE_GOLDEN' },
+		{ icon: asset('fruit_rotten.png'), name: 'ROTTEN', mult: 'x0.80-0.90', text: 'INFO_VALUE_ROTTEN' },
+		{ icon: asset('fruit_poison.png'), name: 'POISON', mult: 'x0.50-0.60', text: 'INFO_VALUE_POISON' },
+		{ icon: asset('fruit_star.png'), name: 'STAR', mult: 'BONUS', text: 'INFO_VALUE_STAR' },
+		{ icon: asset('fruit_shield.png'), name: 'SHIELD', mult: 'PROTECT', text: 'INFO_VALUE_SHIELD' },
 	];
 
-	const ruleRows = [
-		['FLIGHT', 'The flight path is resolved by the server book. Pass pipes to grow the multiplier.'],
-		['FRUITS', 'Good fruits increase the multiplier; bad fruits reduce it or can crash the round.'],
-		['BONUS BUY', 'Star opens the card bonus. Shield absorbs one crash and resumes the flight.'],
-		['AUTO / TURBO', 'Autoplay uses the SDK settings. Turbo only changes animation speed.'],
+	const modeInfoCards: Array<{
+		mode: Difficulty;
+		icon: string;
+		pipes: string;
+		pipeMult: string;
+		fruits: string;
+		maxWin: string;
+		speed: string;
+		volatility: string;
+		text: string;
+	}> = [
+		{
+			mode: 'easy',
+			icon: asset('bird.png'),
+			pipes: '6',
+			pipeMult: 'x1.05-x1.35',
+			fruits: '0-2',
+			maxWin: '75x',
+			speed: 'INFO_SPEED_NORMAL',
+			volatility: 'INFO_VOL_LOW',
+			text: 'INFO_MODE_EASY_TEXT',
+		},
+		{
+			mode: 'medium',
+			icon: asset('pipe.png'),
+			pipes: '8',
+			pipeMult: 'x1.07-x1.78',
+			fruits: '1-2',
+			maxWin: '500x',
+			speed: 'INFO_SPEED_NORMAL',
+			volatility: 'INFO_VOL_MEDIUM',
+			text: 'INFO_MODE_MEDIUM_TEXT',
+		},
+		{
+			mode: 'hard',
+			icon: asset('fruit_poison.png'),
+			pipes: '10',
+			pipeMult: 'x1.10-x2.40',
+			fruits: '1-3',
+			maxWin: '5,000x',
+			speed: 'INFO_SPEED_FAST',
+			volatility: 'INFO_VOL_HIGH',
+			text: 'INFO_MODE_HARD_TEXT',
+		},
+		{
+			mode: 'expert',
+			icon: asset('fruit_star.png'),
+			pipes: '15',
+			pipeMult: 'x1.15-x3.00',
+			fruits: '1-3',
+			maxWin: '50,000x',
+			speed: 'INFO_SPEED_FAST',
+			volatility: 'INFO_VOL_EXTREME',
+			text: 'INFO_MODE_EXPERT_TEXT',
+		},
 	];
+
+	const featureCards = [
+		{
+			icon: asset('fruit_star.png'),
+			title: 'STAR',
+			badge: 'INFO_FEATURE_STAR_BADGE',
+			text: 'INFO_FEATURE_STAR_TEXT',
+		},
+		{
+			icon: asset('fruit_shield.png'),
+			title: 'SHIELD',
+			badge: 'INFO_FEATURE_SHIELD_BADGE',
+			text: 'INFO_FEATURE_SHIELD_TEXT',
+		},
+	];
+
+	const featureCostRows = [
+		{ mode: 'easy' as Difficulty, star: 'x3.50', shield: 'x2.66' },
+		{ mode: 'medium' as Difficulty, star: 'x6.25', shield: 'x2.22' },
+		{ mode: 'hard' as Difficulty, star: 'x13.00', shield: 'x3.25' },
+		{ mode: 'expert' as Difficulty, star: 'x23.50', shield: 'x6.00' },
+	];
+
+	const rtpRows = [
+		{ label: 'INFO_RTP_BASE_LABEL', value: '97.00%', text: 'INFO_RTP_BASE_TEXT' },
+		{ label: 'INFO_RTP_FEATURE_LABEL', value: '96.50%', text: 'INFO_RTP_FEATURE_TEXT' },
+		{ label: 'INFO_RTP_MAX_WIN_LABEL', value: '50,000x', text: 'INFO_RTP_MAX_WIN_TEXT' },
+	];
+
+	const flowRows = [
+		{ icon: asset('bird_anim_1.png'), title: 'INFO_FLOW_PLAY_TITLE', text: 'INFO_FLOW_PLAY_TEXT' },
+		{ icon: asset('pipe_cap.png'), title: 'INFO_FLOW_PIPE_TITLE', text: 'INFO_FLOW_PIPE_TEXT' },
+		{ icon: asset('fruit_golden_apple.png'), title: 'INFO_FLOW_FRUIT_TITLE', text: 'INFO_FLOW_FRUIT_TEXT' },
+		{ icon: asset('card_back.png'), title: 'INFO_FLOW_SETTLE_TITLE', text: 'INFO_FLOW_SETTLE_TEXT' },
+	];
+
+	const controlRows = [
+		{ symbol: '≡', title: 'INFO_CONTROL_MENU_TITLE', text: 'INFO_CONTROL_MENU_TEXT' },
+		{ symbol: '♪', title: 'INFO_CONTROL_SOUND_TITLE', text: 'INFO_CONTROL_SOUND_TEXT' },
+		{ symbol: 'AUTO', title: 'INFO_CONTROL_AUTO_TITLE', text: 'INFO_CONTROL_AUTO_TEXT' },
+		{ symbol: 'TURBO', title: 'INFO_CONTROL_TURBO_TITLE', text: 'INFO_CONTROL_TURBO_TEXT' },
+		{ symbol: '+/-', title: 'INFO_CONTROL_AMOUNT_TITLE', text: 'INFO_CONTROL_AMOUNT_TEXT' },
+		{ symbol: 'SPACE', title: 'INFO_CONTROL_SPACE_TITLE', text: 'INFO_CONTROL_SPACE_TEXT' },
+	];
+
+	const modeLabelMap = {
+		easy: i18nDerived.easy,
+		medium: i18nDerived.medium,
+		hard: i18nDerived.hard,
+		expert: i18nDerived.expert,
+	};
+
+	function modeLabel(mode: Difficulty) {
+		return modeLabelMap[mode]().toUpperCase();
+	}
+
+	const infoTitle = $derived(
+		i18nDerived.t(infoTabs[Math.max(0, Math.min(infoTabs.length - 1, infoPage - 1))]?.key ?? 'RULES'),
+	);
+
+	$effect(() => {
+		const modalName = stateModal.modal?.name ?? null;
+		if ((modalName === 'gameRules' || modalName === 'payTable') && modalName !== lastInfoModalName) {
+			infoPage = modalName === 'payTable' ? 3 : 1;
+		}
+		lastInfoModalName = modalName;
+	});
 
 	onMount(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -883,9 +1160,24 @@
 	});
 
 	$effect(() => {
+		if (!stateBet.betToResume?.active) {
+			resumeBetQueued = false;
+			return;
+		}
+		if (showLoading || isReplay || resumeBetQueued || !context.stateXstateDerived.isIdle()) {
+			return;
+		}
+		resumeBetQueued = true;
+		addTimer(() => {
+			context.eventEmitter.broadcast({ type: 'resumeBet' });
+		}, 80);
+	});
+
+	$effect(() => {
 		if (!isReplay || !bonusVisible || bonusPhase === 'hidden') {
 			replayBonusPickQueued = false;
-			replayBonusContinueQueued = false;
+			replayBonusRevealContinueQueued = false;
+			replayBonusResultContinueQueued = false;
 			return;
 		}
 
@@ -894,13 +1186,13 @@
 			addTimer(() => handleCardClick(stateGame.bonus.pickedIndex), 450);
 		}
 
-		if (bonusPhase === 'reveal' && bonusRevealReady && !replayBonusContinueQueued) {
-			replayBonusContinueQueued = true;
+		if (bonusPhase === 'reveal' && bonusRevealReady && !replayBonusRevealContinueQueued) {
+			replayBonusRevealContinueQueued = true;
 			addTimer(() => handleBonusRevealContinue(), 650);
 		}
 
-		if (bonusPhase === 'result' && !replayBonusContinueQueued) {
-			replayBonusContinueQueued = true;
+		if (bonusPhase === 'result' && !replayBonusResultContinueQueued) {
+			replayBonusResultContinueQueued = true;
 			addTimer(() => handleBonusContinue(), 900);
 		}
 	});
@@ -992,7 +1284,8 @@
 				</div>
 			</div>
 		{:else}
-			<button class="loading-hit" type="button" aria-label="Start" onclick={handleLoadingClick}></button>
+			<button class="loading-hit" type="button" aria-label="Start" onclick={handleLoadingClick}
+			></button>
 			<div class="bg-layer">
 				<img class="bg-img" src={asset('bg.png')} alt="" />
 			</div>
@@ -1004,16 +1297,16 @@
 					class="logo-flappy"
 					style={`font-size:${tier === 'xs' ? 24 : tier === 'sm-port' ? 38 : 64}px;`}
 				>
-					Flappy
+					{i18nDerived.flappy()}
 					<span
 						class="sub"
 						style={`font-size:${tier === 'xs' ? 6 : tier === 'sm-port' ? 9 : 13}px;`}
 					>
-						Multiplier
+						{i18nDerived.flappyMultiplier()}
 					</span>
 				</div>
 				<div class="loading-caption">
-					TAP TO PLAY
+					{i18nDerived.t('TAP_TO_PLAY')}
 				</div>
 			</div>
 			<div class="ground-strip" style={`height:${groundHeight}px;`}></div>
@@ -1074,7 +1367,7 @@
 					style={`top:${tier === 'xs' ? 4 : tier === 'sm-port' ? 12 : 18}px;`}
 				>
 					<div class={`mult-display ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}>
-						<div class="mult-label">Multiplier</div>
+						<div class="mult-label">{i18nDerived.t('MULTIPLIER')}</div>
 						<div class="mult-value">{multiplierText}</div>
 					</div>
 				</div>
@@ -1094,7 +1387,7 @@
 									class:active={selectedDifficulty === mode}
 									onclick={() => selectDifficulty(mode)}
 								>
-									{mode.toUpperCase()}
+									{modeLabel(mode)}
 								</button>
 							{/each}
 						</div>
@@ -1105,44 +1398,40 @@
 					class="bonus-rail"
 					style={`left:${bonusRailLeft}px;--bonus-rail-top:${bonusRailTop}px;--bonus-rail-scale:${bonusRailScale};`}
 				>
-						<button
-							class={`bonus-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
-							type="button"
-							data-testid="bonus-buy-star"
-							disabled={buyBonusDisabled}
-							onclick={() => openBuyBonus('star')}
-							aria-label={`Buy star bonus. ${costSummary('star')}`}
-							title={costSummary('star')}
-						>
-							<span class="bonus-card">
-								<span class="bonus-card-sparkle"></span>
-								<span class="bonus-card-shine"></span>
-							</span>
-							<span
-								class="bonus-icon"
-								style={`background-image:url(${asset('fruit_star.png')});`}
-							></span>
-							<span class="bonus-cost">{buyCost('star')}</span>
-						</button>
-						<button
-							class={`bonus-btn has-armor ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
-							type="button"
-							data-testid="bonus-buy-shield"
-							disabled={buyBonusDisabled}
-							onclick={() => openBuyBonus('shield')}
-							aria-label={`Buy shield bonus. ${costSummary('shield')}`}
-							title={costSummary('shield')}
-						>
-							<span class="bonus-card">
-								<span class="bonus-card-sparkle"></span>
-								<span class="bonus-card-shine"></span>
-							</span>
-							<span
-								class="bonus-icon"
-								style={`background-image:url(${asset('bird_armor.png')});`}
-							></span>
-							<span class="bonus-cost">{buyCost('shield')}</span>
-						</button>
+					<button
+						class={`bonus-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
+						type="button"
+						data-testid="bonus-buy-star"
+						disabled={buyBonusDisabled}
+						onclick={() => openBuyBonus('star')}
+						aria-label={featureAriaLabel('star')}
+						title={costSummary('star')}
+					>
+						<span class="bonus-card">
+							<span class="bonus-card-sparkle"></span>
+							<span class="bonus-card-shine"></span>
+						</span>
+						<span class="bonus-icon" style={`background-image:url(${asset('fruit_star.png')});`}
+						></span>
+						<span class="bonus-cost">{buyCost('star')}</span>
+					</button>
+					<button
+						class={`bonus-btn has-armor ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
+						type="button"
+						data-testid="bonus-buy-shield"
+						disabled={buyBonusDisabled}
+						onclick={() => openBuyBonus('shield')}
+						aria-label={featureAriaLabel('shield')}
+						title={costSummary('shield')}
+					>
+						<span class="bonus-card">
+							<span class="bonus-card-sparkle"></span>
+							<span class="bonus-card-shine"></span>
+						</span>
+						<span class="bonus-icon" style={`background-image:url(${asset('bird_armor.png')});`}
+						></span>
+						<span class="bonus-cost">{buyCost('shield')}</span>
+					</button>
 				</div>
 
 				<div class="tap-hint-wrap">
@@ -1150,15 +1439,12 @@
 						class="tap-hint"
 						style={`font-size:${tier === 'xs' ? 10 : tier === 'sm-port' ? 14 : 22}px;`}
 					>
-						Tap to flap!
+						{i18nDerived.t('TAP_TO_FLAP')}
 					</div>
 				</div>
 			{/if}
 
-			<div
-				class="hud-bottom"
-				style={`padding:${tier === 'xs' ? 4 : tier === 'md' ? 10 : 8}px;`}
-			>
+			<div class="hud-bottom" style={`padding:${tier === 'xs' ? 4 : tier === 'md' ? 10 : 8}px;`}>
 				{#if isIdle && tier === 'md'}
 					<div class="bottom-difficulty">
 						<div class="diff-group">
@@ -1169,7 +1455,7 @@
 									class:active={selectedDifficulty === mode}
 									onclick={() => selectDifficulty(mode)}
 								>
-									{mode.toUpperCase()}
+									{modeLabel(mode)}
 								</button>
 							{/each}
 						</div>
@@ -1187,12 +1473,12 @@
 							disabled={autoSpinDisabled}
 							onclick={openAutoSpin}
 						>
-							AUTO
+							{i18nDerived.autoSpin()}
 						</button>
 						{#if showAutoCounter}
 							<div class={`auto-counter ${isCompact ? 'sm' : ''}`}>
-								<span><strong>{autoSpinsPlayedText}</strong> done</span>
-								<span><strong>{autoSpinsRemainingText}</strong> left</span>
+								<span><strong>{autoSpinsPlayedText}</strong> {i18nDerived.t('DONE')}</span>
+								<span><strong>{autoSpinsRemainingText}</strong> {i18nDerived.t('LEFT')}</span>
 							</div>
 						{/if}
 					</div>
@@ -1202,7 +1488,7 @@
 								-
 							</button>
 							<button class="bet-amount" type="button" disabled={!isIdle} onclick={openBetMenu}>
-								<span class="lbl">BET</span>
+								<span class="lbl">{i18nDerived.betLabel()}</span>
 								<span class="val">{betCompactStr}</span>
 							</button>
 							<button class="step" type="button" disabled={incDisabled} onclick={increaseBet}>
@@ -1229,7 +1515,7 @@
 						disabled={turboDisabled}
 						onclick={toggleTurbo}
 					>
-						TURBO
+						{i18nDerived.turbo()}
 					</button>
 				</div>
 			</div>
@@ -1240,16 +1526,16 @@
 			{#if bonusPhase === 'result'}
 				<div class="overlay-card bonus-result-card">
 					<div class={`result-banner ${isCompact ? 'sm' : ''}`}>
-						<div class="rb-title">LUCKY PICK!</div>
+						<div class="rb-title">{i18nDerived.t('LUCKY_PICK')}</div>
 						<div class="rb-amount">{bonusMult(stateGame.bonus.value)}</div>
-						<div class="rb-sub">BONUS MULTIPLIER</div>
+						<div class="rb-sub">{i18nDerived.t('BONUS_MULTIPLIER')}</div>
 						<div class="rb-actions">
 							<button
 								class={`primary-btn green ${isCompact ? 'sm' : ''}`}
 								type="button"
 								onclick={handleBonusContinue}
 							>
-								CONTINUE
+								{i18nDerived.t('CONTINUE')}
 							</button>
 						</div>
 					</div>
@@ -1262,12 +1548,11 @@
 						class="tap-hint"
 						style={`font-size:${tier === 'xs' ? 13 : tier === 'sm-port' ? 20 : 26}px;margin-bottom:${tier === 'xs' ? 10 : 18}px;`}
 					>
-						{bonusPhase === 'picking' ? 'Pick a card!' : 'Lucky pick!'}
+						{bonusPhase === 'picking'
+							? i18nDerived.t('PICK_A_CARD_PROMPT')
+							: i18nDerived.t('LUCKY_PICK_PROMPT')}
 					</div>
-					<div
-						class="pick-card-row"
-						style={`gap:${tier === 'xs' ? 8 : 16}px;`}
-					>
+					<div class="pick-card-row" style={`gap:${tier === 'xs' ? 8 : 16}px;`}>
 						{#each bonusPrizes as prize, index}
 							{@const value = bonusValues[index] ?? prize}
 							{@const multiplier = bonusCardMultiplier(value)}
@@ -1275,11 +1560,15 @@
 								type="button"
 								class="pick-card"
 								class:revealed={revealedCards[index]}
-								class:picked-ready={bonusPhase === 'reveal' && bonusRevealReady && stateGame.bonus.playerPick === index}
+								class:picked-ready={bonusPhase === 'reveal' &&
+									bonusRevealReady &&
+									stateGame.bonus.playerPick === index}
 								class:dimmed={bonusPhase !== 'picking' && stateGame.bonus.playerPick !== index}
 								style={`width:${cw}px;height:${ch}px;--pcw:${cw}px;`}
-								disabled={bonusPhase !== 'picking' && !(bonusPhase === 'reveal' && bonusRevealReady)}
-								onclick={() => (bonusPhase === 'picking' ? handleCardClick(index) : handleBonusRevealContinue())}
+								disabled={bonusPhase !== 'picking' &&
+									!(bonusPhase === 'reveal' && bonusRevealReady)}
+								onclick={() =>
+									bonusPhase === 'picking' ? handleCardClick(index) : handleBonusRevealContinue()}
 								aria-label={`Pick card ${index + 1}`}
 							>
 								<span class="pick-card-inner">
@@ -1312,7 +1601,7 @@
 							disabled={!bonusRevealReady}
 							onclick={handleBonusRevealContinue}
 						>
-							Tap to continue
+							{i18nDerived.tapToContinue()}
 						</button>
 					{/if}
 				</div>
@@ -1320,9 +1609,7 @@
 		{/if}
 
 		{#if resultShouldShow}
-			<div
-				class={`scrim ${resultIsCrash ? 'dark' : ''} ${resultIsBig ? 'bigwin' : ''}`}
-			></div>
+			<div class={`scrim ${resultIsCrash ? 'dark' : ''} ${resultIsBig ? 'bigwin' : ''}`}></div>
 			{#if resultIsBig}
 				<div class="rays"></div>
 			{/if}
@@ -1336,6 +1623,20 @@
 					<div class="rb-title">{resultTitle}</div>
 					<div class={`rb-amount ${resultAmountSize}`}>{resultAmountText}</div>
 					<div class="rb-sub">{resultSubText}</div>
+					{#if resultBreakdownRows.length > 0}
+						<div class="rb-breakdown" data-testid="result-breakdown">
+							{#each resultBreakdownRows as row (row.label)}
+								<div class={`rb-break-row ${row.tone}`}>
+									<span>{row.label}</span>
+									<strong>{row.value}</strong>
+								</div>
+							{/each}
+							<div class="rb-break-row total">
+								<span>{i18nDerived.t('MULTIPLIER')}</span>
+								<strong>{resultMultiplierText}</strong>
+							</div>
+						</div>
+					{/if}
 					{#if isReplay}
 						<div class="rb-cost">{costSummary()}</div>
 					{/if}
@@ -1346,7 +1647,7 @@
 							data-testid="result-home"
 							onclick={hideResult}
 						>
-							HOME
+							{i18nDerived.t('HOME')}
 						</button>
 						<button
 							class={`primary-btn ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
@@ -1355,9 +1656,9 @@
 							onclick={handlePlayAgain}
 						>
 							{#if isReplay}
-								REPLAY EVENT
+								{i18nDerived.t('REPLAY_EVENT')}
 							{:else}
-								{resultIsCrash ? 'RETRY' : 'PLAY AGAIN'}
+								{resultIsCrash ? i18nDerived.t('RETRY') : i18nDerived.t('PLAY_AGAIN')}
 							{/if}
 						</button>
 					</div>
@@ -1383,7 +1684,7 @@
 							data-testid="autoplay-summary-done"
 							onclick={hideAutoSummary}
 						>
-							DONE
+							{i18nDerived.t('DONE').toUpperCase()}
 						</button>
 						<button
 							class={`primary-btn green ${tier === 'xs' ? 'xs' : isCompact ? 'sm' : ''}`}
@@ -1392,7 +1693,7 @@
 							disabled={autoSpinDisabled}
 							onclick={openAutoAgain}
 						>
-							AUTO AGAIN
+							{i18nDerived.t('AUTO_AGAIN')}
 						</button>
 					</div>
 				</div>
@@ -1400,15 +1701,13 @@
 		{/if}
 
 		{#if stateModal.modal?.name === 'settings'}
-			<button class="scrim" type="button" aria-label="Close settings" onclick={closeModal}></button>
+			<button class="scrim" type="button" aria-label="Close" onclick={closeModal}></button>
 			<div class="modal" style={`width:${modalWidth()}px;padding:${tier === 'xs' ? 10 : 18}px;`}>
 				<button class="icon-btn sm modal-close" type="button" onclick={closeModal}>×</button>
-				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>Settings</div>
-				{#each [
-					['Master', 'master', stateSound.volumeValueMaster],
-					['Music', 'music', stateSound.volumeValueMusic],
-					['Effects', 'effects', stateSound.volumeValueSoundEffect],
-				] as [label, key, value]}
+				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>
+					{i18nDerived.t('SETTINGS')}
+				</div>
+				{#each [[i18nDerived.t('MASTER'), 'master', stateSound.volumeValueMaster], [i18nDerived.t('MUSIC'), 'music', stateSound.volumeValueMusic], [i18nDerived.t('EFFECTS'), 'effects', stateSound.volumeValueSoundEffect]] as [label, key, value]}
 					<div class="modal-row" style={`padding:${tier === 'xs' ? '6px 4px' : '10px 6px'};`}>
 						<span class="row-label" style={`font-size:${tier === 'xs' ? 11 : 14}px;`}>{label}</span>
 						<button
@@ -1421,11 +1720,19 @@
 					</div>
 				{/each}
 				<div class="modal-actions">
-					<button class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`} type="button" onclick={() => (stateModal.modal = { name: 'gameRules' })}>
-						Rules
+					<button
+						class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`}
+						type="button"
+						onclick={openRulesInfo}
+					>
+						{i18nDerived.t('RULES')}
 					</button>
-					<button class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`} type="button" onclick={() => (stateModal.modal = { name: 'payTable' })}>
-						Paytable
+					<button
+						class={`sec-btn ${tier === 'xs' ? 'sm' : ''}`}
+						type="button"
+						onclick={openValuesInfo}
+					>
+						{i18nDerived.t('PAYTABLE')}
 					</button>
 				</div>
 				<button
@@ -1433,52 +1740,206 @@
 					type="button"
 					onclick={closeModal}
 				>
-					Resume
+					{i18nDerived.t('RESUME')}
 				</button>
 			</div>
 		{/if}
 
-		{#if stateModal.modal?.name === 'payTable'}
-			<button class="scrim" type="button" aria-label="Close paytable" onclick={closeModal}></button>
-			<div class="modal" style={`width:${modalWidth()}px;padding:${tier === 'xs' ? 10 : 18}px;`}>
+		{#if stateModal.modal?.name === 'payTable' || stateModal.modal?.name === 'gameRules'}
+			<button class="scrim" type="button" aria-label="Close" onclick={closeModal}></button>
+			<div
+				class="modal game-info-modal"
+				style={`width:${infoModalWidth()}px;padding:${tier === 'xs' ? 10 : 18}px;`}
+			>
 				<button class="icon-btn sm modal-close" type="button" onclick={closeModal}>×</button>
-				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>Paytable</div>
-				<div class="paytable-caption">BASE RTP 97.0% | FEATURES 96.5%</div>
-				<div
-					class="paytable-grid"
-					style={`grid-template-columns:repeat(4, minmax(0, 1fr));gap:${isNarrowMobile ? 4 : 8}px;`}
-				>
-					{#each paytableItems as item}
-						<div class="paytable-cell" style={`padding:${tier === 'xs' || isNarrowMobile ? '4px 2px 2px' : '8px 6px 6px'};`}>
-							<div
-								class="pt-icon"
-								style={`width:${tier === 'xs' || isNarrowMobile ? 24 : 40}px;height:${tier === 'xs' || isNarrowMobile ? 24 : 40}px;background-image:url(${item.icon});`}
-							></div>
-							<div class="pt-name" style={`font-size:${tier === 'xs' || isNarrowMobile ? 7 : 10}px;`}>{item.name}</div>
-							<div class="pt-mult" style={`font-size:${tier === 'xs' || isNarrowMobile ? 9 : 13}px;`}>{item.mult}</div>
-						</div>
+				<div class="info-modal-head">
+					<div class="paytable-caption">
+						{stateModal.modal?.name === 'payTable' ? i18nDerived.t('VALUES') : i18nDerived.t('GAME_RULES')}
+					</div>
+					<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>
+						{infoTitle}
+					</div>
+					<div class="info-page-indicator">
+						{i18nDerived.t('INFO_PAGE_OF')
+							.replace('{current}', String(infoPage))
+							.replace('{total}', String(infoTabs.length))}
+					</div>
+				</div>
+
+				<div class="info-tabs" aria-label={i18nDerived.t('INFO_TABS_LABEL')}>
+					{#each infoTabs as tab}
+						<button
+							type="button"
+							class:selected={infoPage === tab.page}
+							onclick={() => (infoPage = tab.page)}
+						>
+							{i18nDerived.t(tab.key)}
+						</button>
 					{/each}
 				</div>
-				{#if tier !== 'xs' && !isNarrowMobile}
-					<div class="paytable-note">
-						Pass pipes -> grow multiplier | Cash out anytime | Poison can crash the round
-					</div>
-				{/if}
-			</div>
-		{/if}
 
-		{#if stateModal.modal?.name === 'gameRules'}
-			<button class="scrim" type="button" aria-label="Close rules" onclick={closeModal}></button>
-			<div class="modal" style={`width:${modalWidth()}px;padding:${tier === 'xs' ? 10 : 18}px;`}>
-				<button class="icon-btn sm modal-close" type="button" onclick={closeModal}>×</button>
-				<div class="modal-title" style={`font-size:${tier === 'xs' ? 13 : 18}px;`}>Rules</div>
-				<div class="rules-list">
-					{#each ruleRows as [title, text]}
-						<div class="rule-cell">
-							<div class="pt-name">{title}</div>
-							<div class="rule-text">{text}</div>
+				<div class="info-scroll">
+					{#if infoPage === 1}
+						<div class="info-hero">
+							<div class="info-hero-art" aria-hidden="true">
+								<img class="hero-bird" src={asset('bird_armor.png')} alt="" />
+								<img class="hero-pipe" src={asset('pipe_cap.png')} alt="" />
+								<img class="hero-star" src={asset('fruit_star.png')} alt="" />
+							</div>
+							<div class="info-hero-copy">
+								<h3>{i18nDerived.t('INFO_OVERVIEW_TITLE')}</h3>
+								<p>{i18nDerived.t('INFO_OVERVIEW_TEXT')}</p>
+							</div>
 						</div>
-					{/each}
+
+						<div class="info-stat-grid">
+							<div class="info-stat">
+								<span>{i18nDerived.t('INFO_RTP_BASE_LABEL')}</span>
+								<strong>97.00%</strong>
+							</div>
+							<div class="info-stat">
+								<span>{i18nDerived.t('INFO_RTP_FEATURE_LABEL')}</span>
+								<strong>96.50%</strong>
+							</div>
+							<div class="info-stat">
+								<span>{i18nDerived.t('INFO_RTP_MAX_WIN_LABEL')}</span>
+								<strong>50,000x</strong>
+							</div>
+							<div class="info-stat">
+								<span>{i18nDerived.t('INFO_MODE_COUNT_LABEL')}</span>
+								<strong>12</strong>
+							</div>
+						</div>
+
+						<div class="info-flow">
+							{#each flowRows as row}
+								<article class="info-flow-row">
+									<img src={row.icon} alt="" />
+									<div>
+										<h4>{i18nDerived.t(row.title)}</h4>
+										<p>{i18nDerived.t(row.text)}</p>
+									</div>
+								</article>
+							{/each}
+						</div>
+					{:else if infoPage === 2}
+						<div class="mode-card-grid">
+							{#each modeInfoCards as item}
+								<article class={`mode-info-card ${item.mode}`}>
+									<div class="mode-card-top">
+										<img src={item.icon} alt="" />
+										<div>
+											<h3>{modeLabel(item.mode)}</h3>
+											<p>{i18nDerived.t(item.text)}</p>
+										</div>
+									</div>
+									<div class="mode-metrics">
+										<span>{i18nDerived.t('INFO_PIPES_LABEL')} <strong>{item.pipes}</strong></span>
+										<span>{i18nDerived.t('INFO_PIPE_MULT_LABEL')} <strong>{item.pipeMult}</strong></span>
+										<span>{i18nDerived.t('INFO_FRUIT_SLOTS_LABEL')} <strong>{item.fruits}</strong></span>
+										<span>{i18nDerived.t('INFO_SPEED_LABEL')} <strong>{i18nDerived.t(item.speed)}</strong></span>
+										<span>{i18nDerived.t('INFO_VOLATILITY_LABEL')} <strong>{i18nDerived.t(item.volatility)}</strong></span>
+										<span>{i18nDerived.t('INFO_MAX_WIN_LABEL')} <strong>{item.maxWin}</strong></span>
+									</div>
+								</article>
+							{/each}
+						</div>
+					{:else if infoPage === 3}
+						<div class="paytable-caption">{i18nDerived.t('BASE_RTP_CAPTION')}</div>
+						<div class="paytable-grid info-value-grid">
+							{#each paytableItems as item}
+								<article class="paytable-cell info-value-cell">
+									<div class="pt-icon" style={`background-image:url(${item.icon});`}></div>
+									<div class="pt-name">{item.name}</div>
+									<div class="pt-mult">{item.mult}</div>
+									<p>{i18nDerived.t(item.text)}</p>
+								</article>
+							{/each}
+						</div>
+						<div class="paytable-note">
+							{i18nDerived.t('VALUES_NOTE')}
+						</div>
+					{:else if infoPage === 4}
+						<div class="feature-card-grid">
+							{#each featureCards as feature}
+								<article class="feature-info-card">
+									<img src={feature.icon} alt="" />
+									<div>
+										<h3>{i18nDerived.t(feature.title)}</h3>
+										<span>{i18nDerived.t(feature.badge)}</span>
+										<p>{i18nDerived.t(feature.text)}</p>
+									</div>
+								</article>
+							{/each}
+						</div>
+
+						<div class="feature-cost-table">
+							<div class="feature-cost-head">
+								<span>{i18nDerived.t('MODE')}</span>
+								<span>{i18nDerived.t('STAR')}</span>
+								<span>{i18nDerived.t('SHIELD')}</span>
+							</div>
+							{#each featureCostRows as row}
+								<div class="feature-cost-row">
+									<span>{modeLabel(row.mode)}</span>
+									<strong>{row.star}</strong>
+									<strong>{row.shield}</strong>
+								</div>
+							{/each}
+						</div>
+						<p class="info-note">{i18nDerived.t('INFO_FEATURE_COST_NOTE')}</p>
+					{:else if infoPage === 5}
+						<div class="rtp-card-grid">
+							{#each rtpRows as row}
+								<article class="rtp-card">
+									<span>{i18nDerived.t(row.label)}</span>
+									<strong>{row.value}</strong>
+									<p>{i18nDerived.t(row.text)}</p>
+								</article>
+							{/each}
+						</div>
+						<div class="maxwin-strip">
+							{#each modeInfoCards as item}
+								<div>
+									<span>{modeLabel(item.mode)}</span>
+									<strong>{item.maxWin}</strong>
+								</div>
+							{/each}
+						</div>
+						<p class="info-note">{i18nDerived.t('INFO_RTP_BOOK_NOTE')}</p>
+					{:else if infoPage === 6}
+						<div class="control-card-grid">
+							{#each controlRows as row}
+								<article class="control-info-card">
+									<span>{row.symbol}</span>
+									<div>
+										<h3>{i18nDerived.t(row.title)}</h3>
+										<p>{i18nDerived.t(row.text)}</p>
+									</div>
+								</article>
+							{/each}
+						</div>
+						<p class="info-note">{i18nDerived.t('INFO_DISCLAIMER')}</p>
+					{/if}
+				</div>
+
+				<div class="info-nav">
+					<button class="sec-btn sm" type="button" onclick={prevInfoPage} disabled={infoPage === 1}>
+						{i18nDerived.t('INFO_PREV')}
+					</button>
+					<div class="info-dots" aria-hidden="true">
+						{#each infoTabs as tab}
+							<span class:active={infoPage === tab.page}></span>
+						{/each}
+					</div>
+					<button
+						class="sec-btn sm"
+						type="button"
+						onclick={nextInfoPage}
+						disabled={infoPage === infoTabs.length}
+					>
+						{i18nDerived.t('INFO_NEXT')}
+					</button>
 				</div>
 			</div>
 		{/if}

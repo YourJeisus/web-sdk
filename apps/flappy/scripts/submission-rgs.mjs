@@ -65,59 +65,65 @@ async function fulfillMockRgs(route, records) {
 	if (pathname === '/wallet/authenticate') {
 		const payload = JSON.parse(request.postData() || '{}');
 		records.auth.push(payload);
-		await route.fulfill(jsonResponse({
-			balance: {
-				amount: 1_000 * apiAmountMultiplier,
-				currency: payload.currency || 'USD',
-			},
-			config: {
-				gameID: 'flappy_multiplier',
-				minBet: 100_000,
-				maxBet: 100_000_000,
-				stepBet: 100_000,
-				defaultBetLevel: 1_000_000,
-				betLevels: [100_000, 200_000, 500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000],
-				betModes: {},
-				jurisdiction: {
-					socialCasino: false,
-					disabledFullscreen: false,
-					disabledTurbo: false,
-					disabledSuperTurbo: false,
-					disabledAutoplay: false,
-					disabledSlamstop: false,
-					disabledSpacebar: false,
-					disabledBuyFeature: false,
-					displayNetPosition: false,
-					displayRTP: false,
-					displaySessionTimer: false,
-					minimumRoundDuration: 0,
+		await route.fulfill(
+			jsonResponse({
+				balance: {
+					amount: 1_000 * apiAmountMultiplier,
+					currency: payload.currency || 'USD',
 				},
-			},
-		}));
+				config: {
+					gameID: 'flappy_multiplier',
+					minBet: 100_000,
+					maxBet: 100_000_000,
+					stepBet: 100_000,
+					defaultBetLevel: 1_000_000,
+					betLevels: [100_000, 200_000, 500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000],
+					betModes: {},
+					jurisdiction: {
+						socialCasino: false,
+						disabledFullscreen: false,
+						disabledTurbo: false,
+						disabledSuperTurbo: false,
+						disabledAutoplay: false,
+						disabledSlamstop: false,
+						disabledSpacebar: false,
+						disabledBuyFeature: false,
+						displayNetPosition: false,
+						displayRTP: false,
+						displaySessionTimer: false,
+						minimumRoundDuration: 0,
+					},
+				},
+			}),
+		);
 		return;
 	}
 
 	if (pathname === '/wallet/play') {
 		const payload = JSON.parse(request.postData() || '{}');
 		records.play.push(payload);
-		await route.fulfill(jsonResponse({
-			balance: {
-				amount: 999 * apiAmountMultiplier,
-				currency: payload.currency || 'USD',
-			},
-			round: await makeRound(payload.mode || 'easy', payload.amount || apiAmountMultiplier),
-		}));
+		await route.fulfill(
+			jsonResponse({
+				balance: {
+					amount: 999 * apiAmountMultiplier,
+					currency: payload.currency || 'USD',
+				},
+				round: await makeRound(payload.mode || 'easy', payload.amount || apiAmountMultiplier),
+			}),
+		);
 		return;
 	}
 
 	if (pathname === '/wallet/end-round') {
 		records.endRound.push(JSON.parse(request.postData() || '{}'));
-		await route.fulfill(jsonResponse({
-			balance: {
-				amount: 1_001 * apiAmountMultiplier,
-				currency: 'USD',
-			},
-		}));
+		await route.fulfill(
+			jsonResponse({
+				balance: {
+					amount: 1_001 * apiAmountMultiplier,
+					currency: 'USD',
+				},
+			}),
+		);
 		return;
 	}
 
@@ -187,20 +193,21 @@ async function openGamePage(
 	await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
 	await page.waitForFunction(() => typeof window.render_game_to_text === 'function');
 	await page.waitForFunction(
-		() => Array.from(document.querySelectorAll('.wrap')).every((element) => {
-			const style = window.getComputedStyle(element);
-			const rect = element.getBoundingClientRect();
-			return (
-				style.display === 'none' ||
-				style.visibility === 'hidden' ||
-				Number(style.opacity) === 0 ||
-				rect.width === 0 ||
-				rect.height === 0
-			);
-		}),
+		() =>
+			Array.from(document.querySelectorAll('.wrap')).every((element) => {
+				const style = window.getComputedStyle(element);
+				const rect = element.getBoundingClientRect();
+				return (
+					style.display === 'none' ||
+					style.visibility === 'hidden' ||
+					Number(style.opacity) === 0 ||
+					rect.width === 0 ||
+					rect.height === 0
+				);
+			}),
 		{ timeout: 15_000 },
 	);
-	await page.getByText(/TAP TO PLAY|CLICK TO CONTINUE/i).waitFor({ state: 'visible', timeout: 15_000 });
+	await page.locator('.loading-hit').waitFor({ state: 'visible', timeout: 15_000 });
 	await page.locator('.loading-hit').click({ timeout: 8_000 });
 	await page.locator('.loading-hit').waitFor({ state: 'detached', timeout: 12_000 });
 	if (options.waitForIdleControls) {
@@ -261,7 +268,12 @@ async function run() {
 			});
 			const playBefore = records.play.length;
 			await page.locator('button.primary-btn').filter({ hasText: 'FLAP' }).click();
-			const playPayload = await waitForRecord(records, 'play', playBefore + 1, 'demo launch FLAP play');
+			const playPayload = await waitForRecord(
+				records,
+				'play',
+				playBefore + 1,
+				'demo launch FLAP play',
+			);
 			assertPlayMode(playPayload, 'easy', 'demo launch FLAP');
 			results.demo_launch_play_calls = records.play.length - playBefore;
 			results.demo_launch_payload = playPayload;
@@ -292,7 +304,7 @@ async function run() {
 				lang: 'en',
 			});
 			const playBefore = records.play.length;
-			await page.locator('button[aria-label^="Buy star bonus"]').click();
+			await page.locator('[data-testid="bonus-buy-star"]').click();
 			await page.getByText(/REAL COST/i).waitFor({ state: 'visible', timeout: 8_000 });
 			await page.waitForTimeout(1_000);
 			results.buy_play_before_confirm = records.play.length - playBefore;
@@ -337,15 +349,31 @@ async function run() {
 				'replay event ends',
 				35_000,
 			);
-			const bodyText = await page.locator('body').innerText();
+			const expectedReplayMultiplier = `x${endedState.winMultiplier.toFixed(2)}`;
+			const displayStarted = Date.now();
+			let bodyText = await page.locator('body').innerText();
+			while (
+				!bodyText.toLowerCase().includes(expectedReplayMultiplier.toLowerCase()) &&
+				Date.now() - displayStarted < 5_000
+			) {
+				await page.waitForTimeout(150);
+				bodyText = await page.locator('body').innerText();
+			}
 			results.replay_calls = records.replay.length;
 			results.replay_paths = records.replay;
 			results.replay_round_ended = true;
 			results.replay_final_state = endedState;
 			results.replay_currency_visible = bodyText.includes('€') || bodyText.includes('EUR');
 			results.replay_real_cost_visible = /REAL COST/i.test(bodyText);
-			results.replay_multiplier_visible = /x2\.86/i.test(bodyText);
+			results.replay_multiplier_visible = bodyText
+				.toLowerCase()
+				.includes(expectedReplayMultiplier.toLowerCase());
 			results.replay_ended_screenshot = await screenshot(page, 'replay-ended-real-cost');
+			if (!results.replay_currency_visible) throw new Error('Replay currency is not visible');
+			if (!results.replay_real_cost_visible) throw new Error('Replay real cost is not visible');
+			if (!results.replay_multiplier_visible) {
+				throw new Error(`Replay multiplier ${expectedReplayMultiplier} is not visible`);
+			}
 
 			await page.getByRole('button', { name: /REPLAY EVENT/i }).click();
 			await waitForState(
