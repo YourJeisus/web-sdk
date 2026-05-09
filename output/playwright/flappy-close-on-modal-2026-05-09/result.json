@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "modal": {
+      "left": 340,
+      "top": 250.90625,
+      "right": 860,
+      "bottom": 424.09375,
+      "width": 520,
+      "height": 173.1875
+    },
+    "close": {
+      "left": 808.8125,
+      "top": 258.90625,
+      "right": 852,
+      "bottom": 302.09375,
+      "width": 43.1875,
+      "height": 43.1875,
+      "centerX": 830.40625,
+      "centerY": 280.5
+    },
+    "closeStyle": {
+      "display": "grid",
+      "placeItems": "center",
+      "alignItems": "center",
+      "justifyItems": "center",
+      "lineHeight": "32px",
+      "fontSize": "32px",
+      "paddingTop": "0px"
+    }
+  },
+  "closedByButton": true
+}

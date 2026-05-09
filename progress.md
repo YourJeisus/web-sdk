@@ -1841,3 +1841,15 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Production-preview Playwright modal sweep passed against `http://localhost:4173`: 35 insufficient-balance modal cases covered all base/social locales, `po/br` aliases, close button, Escape, backdrop close, and retry-over-result behavior. Results: `output/playwright/flappy-insufficient-balance-locales-2026-05-09/results.json`.
 - Screenshots reviewed: `output/playwright/flappy-insufficient-balance-locales-2026-05-09/ru-idle-error.png` and `output/playwright/flappy-insufficient-balance-locales-2026-05-09/ru-retry-error.png`.
 - Web-game client run saved to `output/web-game/flappy-insufficient-balance-locales-2026-05-09`; screenshot reviewed and `render_game_to_text` reported active gameplay state without modal errors.
+
+## 2026-05-09 (Popup close button placement)
+- Moved the shared `Popup` close button into the popup content shell so the close control is attached to the modal instead of floating in the screen corner.
+- Centered the close glyph using grid alignment, zero padding, and a smaller font size so the `×` sits correctly inside the circular Flappy close button.
+- Refreshed the StakeEngine upload folder from the new build: `output/stake-engine/flappy-multiplier-2026-05-09-krw-bet-format/frontend`.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter components-shared lint` - blocked by the existing package-level ESLint v9 config issue: no `eslint.config.(js|mjs|cjs)` file is present for that package.
+- `pnpm --filter flappy build` - passes with the existing Node engine and large bundle warnings.
+- Production-preview Playwright close-placement check passed against `http://localhost:4173`: the close button center is within the modal bounds and clicking it closes the insufficient-balance modal. Screenshot: `output/playwright/flappy-close-on-modal-2026-05-09/insufficient-balance-close-on-modal.png`.
+- Web-game client run saved to `output/web-game/flappy-close-on-modal-2026-05-09`; screenshot reviewed and `render_game_to_text` reported active gameplay state.

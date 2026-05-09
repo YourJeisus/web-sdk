@@ -51,12 +51,16 @@
 			style="--zIndex: {zIndexInternal.clickToCloseLayer}"
 		></div>
 
-		{#if !props.persistent}
-			<div class="close-button-wrap" style="--zIndex: {zIndexInternal.closeButton}">
-				<button class="close-button" data-test="close-button" onclick={closeModal}>×</button>
-			</div>
-		{/if}
-		{@render props.children()}
+		<div class="popup-content-shell" style="--zIndex: {zIndexInternal.contentLayer}">
+			{#if !props.persistent}
+				<div class="close-button-wrap" style="--zIndex: {zIndexInternal.closeButton}">
+					<button class="close-button" data-test="close-button" type="button" onclick={closeModal}>
+						×
+					</button>
+				</div>
+			{/if}
+			{@render props.children()}
+		</div>
 	</div>
 </div>
 
@@ -109,6 +113,16 @@
 		height: 100%;
 	}
 
+	.popup-content-shell {
+		position: relative;
+		z-index: var(--zIndex);
+		display: flex;
+		max-width: 100%;
+		max-height: 100%;
+		align-items: center;
+		justify-content: center;
+	}
+
 	.close-button-wrap {
 		position: absolute;
 		top: 0;
@@ -119,11 +133,14 @@
 	.close-button {
 		cursor: pointer;
 		color: white;
-		font-size: 3rem;
+		display: grid;
+		place-items: center;
+		font-size: 2rem;
 		font-weight: 900;
+		padding: 0;
 		background-color: transparent;
 		border-color: transparent;
-		line-height: 0px; /* to remove the button style influence */
+		line-height: 1;
 		width: 3rem;
 		height: 3rem;
 	}
