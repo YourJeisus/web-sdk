@@ -348,6 +348,8 @@ export const baseMessages = {
 		MUSIC: 'الموسيقى',
 		EFFECTS: 'المؤثرات',
 		RESUME: 'استئناف',
+		INSUFFICIENT_FUNDS_TITLE: 'رصيد غير كافٍ',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: 'الرصيد غير كافٍ. يرجى إضافة أموال.',
 	}),
 	de: define({
 		FLAP: 'FLATTERN',
@@ -384,6 +386,9 @@ export const baseMessages = {
 		MUSIC: 'Musik',
 		EFFECTS: 'Effekte',
 		RESUME: 'Fortsetzen',
+		INSUFFICIENT_FUNDS_TITLE: 'Nicht genügend Guthaben',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Nicht genügend Guthaben. Bitte lade Geld auf.',
 	}),
 	es: define({
 		FLAP: 'ALETEAR',
@@ -427,6 +432,9 @@ export const baseMessages = {
 		MUSIC: 'Música',
 		EFFECTS: 'Efectos',
 		RESUME: 'Reanudar',
+		INSUFFICIENT_FUNDS_TITLE: 'Fondos insuficientes',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Saldo insuficiente. Añade fondos, por favor.',
 	}),
 	fi: define({
 		FLAP: 'LÄPÄYTÄ',
@@ -463,6 +471,8 @@ export const baseMessages = {
 		MUSIC: 'Musiikki',
 		EFFECTS: 'Tehosteet',
 		RESUME: 'Jatka',
+		INSUFFICIENT_FUNDS_TITLE: 'Saldo ei riitä',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: 'Saldo ei riitä. Lisää varoja.',
 	}),
 	fr: define({
 		FLAP: 'BATTRE',
@@ -499,6 +509,9 @@ export const baseMessages = {
 		MUSIC: 'Musique',
 		EFFECTS: 'Effets',
 		RESUME: 'Reprendre',
+		INSUFFICIENT_FUNDS_TITLE: 'Fonds insuffisants',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Solde insuffisant. Veuillez ajouter des fonds.',
 	}),
 	hi: define({
 		FLAP: 'फड़फड़ाएं',
@@ -535,6 +548,9 @@ export const baseMessages = {
 		MUSIC: 'संगीत',
 		EFFECTS: 'इफेक्ट',
 		RESUME: 'फिर शुरू करें',
+		INSUFFICIENT_FUNDS_TITLE: 'अपर्याप्त बैलेंस',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'बैलेंस पर्याप्त नहीं है। कृपया धनराशि जोड़ें।',
 	}),
 	id: define({
 		FLAP: 'KEPAK',
@@ -571,6 +587,8 @@ export const baseMessages = {
 		MUSIC: 'Musik',
 		EFFECTS: 'Efek',
 		RESUME: 'Lanjutkan',
+		INSUFFICIENT_FUNDS_TITLE: 'Dana tidak cukup',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: 'Saldo tidak cukup. Silakan tambah dana.',
 	}),
 	ja: define({
 		FLAP: 'フラップ',
@@ -607,6 +625,8 @@ export const baseMessages = {
 		MUSIC: '音楽',
 		EFFECTS: '効果音',
 		RESUME: '再開',
+		INSUFFICIENT_FUNDS_TITLE: '残高不足',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: '残高が不足しています。入金してください。',
 	}),
 	ko: define({
 		FLAP: '날기',
@@ -643,6 +663,9 @@ export const baseMessages = {
 		MUSIC: '음악',
 		EFFECTS: '효과음',
 		RESUME: '재개',
+		INSUFFICIENT_FUNDS_TITLE: '잔액 부족',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'잔액이 부족합니다. 자금을 추가해 주세요.',
 	}),
 	pl: define({
 		FLAP: 'MACHNIJ',
@@ -679,6 +702,9 @@ export const baseMessages = {
 		MUSIC: 'Muzyka',
 		EFFECTS: 'Efekty',
 		RESUME: 'Wznów',
+		INSUFFICIENT_FUNDS_TITLE: 'Niewystarczające środki',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Saldo jest niewystarczające. Doładuj środki.',
 	}),
 	pt: define({
 		FLAP: 'BATER',
@@ -717,6 +743,9 @@ export const baseMessages = {
 		MUSIC: 'Música',
 		EFFECTS: 'Efeitos',
 		RESUME: 'Retomar',
+		INSUFFICIENT_FUNDS_TITLE: 'Fundos insuficientes',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Saldo insuficiente. Adicione fundos, por favor.',
 	}),
 	ru: define({
 		FLAP: 'ВЗМАХ',
@@ -889,6 +918,9 @@ export const baseMessages = {
 		MUSIC: 'Müzik',
 		EFFECTS: 'Efektler',
 		RESUME: 'Sürdür',
+		INSUFFICIENT_FUNDS_TITLE: 'Yetersiz bakiye',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Bakiye yetersiz. Lütfen bakiye ekleyin.',
 	}),
 	vi: define({
 		FLAP: 'VỖ CÁNH',
@@ -925,6 +957,9 @@ export const baseMessages = {
 		MUSIC: 'Nhạc',
 		EFFECTS: 'Hiệu ứng',
 		RESUME: 'Tiếp tục',
+		INSUFFICIENT_FUNDS_TITLE: 'Không đủ số dư',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Số dư không đủ. Vui lòng nạp thêm tiền.',
 	}),
 	zh: define({
 		FLAP: '拍翼',
@@ -961,6 +996,8 @@ export const baseMessages = {
 		MUSIC: '音乐',
 		EFFECTS: '音效',
 		RESUME: '继续',
+		INSUFFICIENT_FUNDS_TITLE: '余额不足',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: '余额不足，请充值。',
 	}),
 } as const satisfies Record<string, Messages>;
 
@@ -981,6 +1018,9 @@ export const socialMessages = {
 		CASHED_OUT: 'اكتملت الجولة',
 		BET_LOST: 'انتهى اللعب',
 		TOTAL_LOSS: 'النتيجة الإجمالية',
+		INSUFFICIENT_FUNDS_TITLE: 'عملات غير كافية',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'العملات غير كافية. يرجى الحصول على المزيد من العملات.',
 	}),
 	de: social(baseMessages.de, {
 		FLAP: 'SPIELEN',
@@ -997,6 +1037,9 @@ export const socialMessages = {
 		CASHED_OUT: 'RUNDE ABGESCHLOSSEN',
 		BET_LOST: 'SPIEL BEENDET',
 		TOTAL_LOSS: 'GESAMTERGEBNIS',
+		INSUFFICIENT_FUNDS_TITLE: 'Nicht genügend Münzen',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Nicht genügend Münzen. Bitte hole dir weitere Münzen.',
 	}),
 	es: social(baseMessages.es, {
 		FLAP: 'JUGAR',
@@ -1013,6 +1056,9 @@ export const socialMessages = {
 		CASHED_OUT: 'RONDA COMPLETADA',
 		BET_LOST: 'JUGADA TERMINADA',
 		TOTAL_LOSS: 'RESULTADO TOTAL',
+		INSUFFICIENT_FUNDS_TITLE: 'Monedas insuficientes',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Monedas insuficientes. Consigue más monedas, por favor.',
 	}),
 	fi: social(baseMessages.fi, {
 		FLAP: 'PELAA',
@@ -1029,6 +1075,9 @@ export const socialMessages = {
 		CASHED_OUT: 'KIERROS VALMIS',
 		BET_LOST: 'PELI PÄÄTTYI',
 		TOTAL_LOSS: 'KOKONAISTULOS',
+		INSUFFICIENT_FUNDS_TITLE: 'Kolikot eivät riitä',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Kolikot eivät riitä. Hanki lisää kolikoita.',
 	}),
 	fr: social(baseMessages.fr, {
 		FLAP: 'JOUER',
@@ -1045,6 +1094,9 @@ export const socialMessages = {
 		CASHED_OUT: 'MANCHE TERMINÉE',
 		BET_LOST: 'JEU TERMINÉ',
 		TOTAL_LOSS: 'RÉSULTAT TOTAL',
+		INSUFFICIENT_FUNDS_TITLE: 'Pièces insuffisantes',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Pièces insuffisantes. Veuillez obtenir plus de pièces.',
 	}),
 	hi: social(baseMessages.hi, {
 		FLAP: 'खेलें',
@@ -1061,6 +1113,9 @@ export const socialMessages = {
 		CASHED_OUT: 'राउंड पूरा',
 		BET_LOST: 'खेल समाप्त',
 		TOTAL_LOSS: 'कुल परिणाम',
+		INSUFFICIENT_FUNDS_TITLE: 'अपर्याप्त कॉइन',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'कॉइन पर्याप्त नहीं हैं। कृपया और कॉइन प्राप्त करें।',
 	}),
 	id: social(baseMessages.id, {
 		FLAP: 'MAIN',
@@ -1077,6 +1132,9 @@ export const socialMessages = {
 		CASHED_OUT: 'RONDE SELESAI',
 		BET_LOST: 'MAIN SELESAI',
 		TOTAL_LOSS: 'HASIL TOTAL',
+		INSUFFICIENT_FUNDS_TITLE: 'Koin tidak cukup',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Koin tidak cukup. Silakan dapatkan lebih banyak koin.',
 	}),
 	ja: social(baseMessages.ja, {
 		FLAP: 'プレイ',
@@ -1093,6 +1151,9 @@ export const socialMessages = {
 		CASHED_OUT: 'ラウンド完了',
 		BET_LOST: 'プレイ終了',
 		TOTAL_LOSS: '合計結果',
+		INSUFFICIENT_FUNDS_TITLE: 'コイン不足',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'コインが不足しています。コインを追加してください。',
 	}),
 	ko: social(baseMessages.ko, {
 		FLAP: '플레이',
@@ -1109,6 +1170,9 @@ export const socialMessages = {
 		CASHED_OUT: '라운드 완료',
 		BET_LOST: '플레이 종료',
 		TOTAL_LOSS: '총 결과',
+		INSUFFICIENT_FUNDS_TITLE: '코인 부족',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'코인이 부족합니다. 코인을 더 받아 주세요.',
 	}),
 	pl: social(baseMessages.pl, {
 		FLAP: 'GRAJ',
@@ -1125,6 +1189,9 @@ export const socialMessages = {
 		CASHED_OUT: 'RUNDA UKOŃCZONA',
 		BET_LOST: 'GRA ZAKOŃCZONA',
 		TOTAL_LOSS: 'WYNIK ŁĄCZNY',
+		INSUFFICIENT_FUNDS_TITLE: 'Za mało monet',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Masz za mało monet. Zdobądź więcej monet.',
 	}),
 	pt: social(baseMessages.pt, {
 		FLAP: 'JOGAR',
@@ -1141,6 +1208,9 @@ export const socialMessages = {
 		CASHED_OUT: 'RODADA CONCLUÍDA',
 		BET_LOST: 'JOGADA ENCERRADA',
 		TOTAL_LOSS: 'RESULTADO TOTAL',
+		INSUFFICIENT_FUNDS_TITLE: 'Moedas insuficientes',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Moedas insuficientes. Obtenha mais moedas, por favor.',
 	}),
 	ru: social(baseMessages.ru, {
 		FLAP: 'ИГРАТЬ',
@@ -1157,6 +1227,9 @@ export const socialMessages = {
 		CASHED_OUT: 'РАУНД ЗАВЕРШЕН',
 		BET_LOST: 'ИГРА ЗАВЕРШЕНА',
 		TOTAL_LOSS: 'ОБЩИЙ РЕЗУЛЬТАТ',
+		INSUFFICIENT_FUNDS_TITLE: 'Недостаточно монет',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Недостаточно монет, получите, пожалуйста, ещё монеты',
 	}),
 	tr: social(baseMessages.tr, {
 		FLAP: 'OYNA',
@@ -1173,6 +1246,9 @@ export const socialMessages = {
 		CASHED_OUT: 'TUR TAMAMLANDI',
 		BET_LOST: 'OYUN BİTTİ',
 		TOTAL_LOSS: 'TOPLAM SONUÇ',
+		INSUFFICIENT_FUNDS_TITLE: 'Yetersiz jeton',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Jeton yetersiz. Lütfen daha fazla jeton alın.',
 	}),
 	vi: social(baseMessages.vi, {
 		FLAP: 'CHƠI',
@@ -1189,6 +1265,9 @@ export const socialMessages = {
 		CASHED_OUT: 'VÒNG HOÀN TẤT',
 		BET_LOST: 'LƯỢT CHƠI KẾT THÚC',
 		TOTAL_LOSS: 'TỔNG KẾT QUẢ',
+		INSUFFICIENT_FUNDS_TITLE: 'Không đủ xu',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Bạn không đủ xu. Vui lòng nhận thêm xu.',
 	}),
 	zh: social(baseMessages.zh, {
 		FLAP: '游玩',
@@ -1205,5 +1284,7 @@ export const socialMessages = {
 		CASHED_OUT: '回合完成',
 		BET_LOST: '游玩结束',
 		TOTAL_LOSS: '总结果',
+		INSUFFICIENT_FUNDS_TITLE: '金币不足',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: '金币不足，请获取更多金币。',
 	}),
 } as const satisfies Record<string, Messages>;

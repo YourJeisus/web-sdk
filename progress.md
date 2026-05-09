@@ -1827,3 +1827,17 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - `pnpm --filter flappy smoke:demo` - passes.
 - Direct root-route Playwright scan against `http://127.0.0.1:4174/` produced zero browser console warnings/errors, page errors, request failures, or 4xx/5xx responses; audio files returned 200 and Howler reported loaded instances.
 - Web-game client run saved to `output/web-game-console-clean-minimal-build-2026-05-07`; no `errors-*.json`, gameplay screenshot reviewed.
+
+## 2026-05-09 (Insufficient balance modal localization)
+- Added explicit insufficient-balance error title/message translations for every supported Flappy locale: `ar`, `de`, `en`, `es`, `fi`, `fr`, `hi`, `id`, `ja`, `ko`, `pl`, `pt`, `ru`, `tr`, `vi`, and `zh`.
+- Added social-mode variants for the same keys so `social=true` uses coin-oriented wording instead of real-money deposit wording.
+- Verified the locale aliases `po -> pl` and `br -> pt` still show localized insufficient-balance modal copy.
+
+### Validation runs
+- Static coverage script passed: all 16 base locales and all 16 social locales include `INSUFFICIENT_FUNDS_TITLE` and `INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE`.
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` - passes with the existing Node engine and large bundle warnings.
+- Refreshed the StakeEngine upload folder from the new build: `output/stake-engine/flappy-multiplier-2026-05-09-krw-bet-format/frontend`.
+- Production-preview Playwright modal sweep passed against `http://localhost:4173`: 35 insufficient-balance modal cases covered all base/social locales, `po/br` aliases, close button, Escape, backdrop close, and retry-over-result behavior. Results: `output/playwright/flappy-insufficient-balance-locales-2026-05-09/results.json`.
+- Screenshots reviewed: `output/playwright/flappy-insufficient-balance-locales-2026-05-09/ru-idle-error.png` and `output/playwright/flappy-insufficient-balance-locales-2026-05-09/ru-retry-error.png`.
+- Web-game client run saved to `output/web-game/flappy-insufficient-balance-locales-2026-05-09`; screenshot reviewed and `render_game_to_text` reported active gameplay state without modal errors.

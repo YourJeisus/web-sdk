@@ -1,0 +1,315 @@
+[
+  {
+    "mode": "base",
+    "lang": "ar",
+    "title": "رصيد غير كافٍ",
+    "message": "الرصيد غير كافٍ. يرجى إضافة أموال.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "de",
+    "title": "Nicht genügend Guthaben",
+    "message": "Nicht genügend Guthaben. Bitte lade Geld auf.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "en",
+    "title": "Insufficient funds",
+    "message": "Insufficient balance. Please add funds.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "es",
+    "title": "Fondos insuficientes",
+    "message": "Saldo insuficiente. Añade fondos, por favor.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "fi",
+    "title": "Saldo ei riitä",
+    "message": "Saldo ei riitä. Lisää varoja.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "fr",
+    "title": "Fonds insuffisants",
+    "message": "Solde insuffisant. Veuillez ajouter des fonds.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "hi",
+    "title": "अपर्याप्त बैलेंस",
+    "message": "बैलेंस पर्याप्त नहीं है। कृपया धनराशि जोड़ें।",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "id",
+    "title": "Dana tidak cukup",
+    "message": "Saldo tidak cukup. Silakan tambah dana.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "ja",
+    "title": "残高不足",
+    "message": "残高が不足しています。入金してください。",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "ko",
+    "title": "잔액 부족",
+    "message": "잔액이 부족합니다. 자금을 추가해 주세요.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "pl",
+    "title": "Niewystarczające środki",
+    "message": "Saldo jest niewystarczające. Doładuj środki.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "pt",
+    "title": "Fundos insuficientes",
+    "message": "Saldo insuficiente. Adicione fundos, por favor.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "ru",
+    "title": "Недостаточно средств",
+    "message": "Недостаточно баланса, пополните, пожалуйста, средства",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "tr",
+    "title": "Yetersiz bakiye",
+    "message": "Bakiye yetersiz. Lütfen bakiye ekleyin.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "vi",
+    "title": "Không đủ số dư",
+    "message": "Số dư không đủ. Vui lòng nạp thêm tiền.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "base",
+    "lang": "zh",
+    "title": "余额不足",
+    "message": "余额不足，请充值。",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "ar",
+    "title": "عملات غير كافية",
+    "message": "العملات غير كافية. يرجى الحصول على المزيد من العملات.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "de",
+    "title": "Nicht genügend Münzen",
+    "message": "Nicht genügend Münzen. Bitte hole dir weitere Münzen.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "en",
+    "title": "Insufficient coins",
+    "message": "Insufficient coins. Please get more coins.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "es",
+    "title": "Monedas insuficientes",
+    "message": "Monedas insuficientes. Consigue más monedas, por favor.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "fi",
+    "title": "Kolikot eivät riitä",
+    "message": "Kolikot eivät riitä. Hanki lisää kolikoita.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "fr",
+    "title": "Pièces insuffisantes",
+    "message": "Pièces insuffisantes. Veuillez obtenir plus de pièces.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "hi",
+    "title": "अपर्याप्त कॉइन",
+    "message": "कॉइन पर्याप्त नहीं हैं। कृपया और कॉइन प्राप्त करें।",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "id",
+    "title": "Koin tidak cukup",
+    "message": "Koin tidak cukup. Silakan dapatkan lebih banyak koin.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "ja",
+    "title": "コイン不足",
+    "message": "コインが不足しています。コインを追加してください。",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "ko",
+    "title": "코인 부족",
+    "message": "코인이 부족합니다. 코인을 더 받아 주세요.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "pl",
+    "title": "Za mało monet",
+    "message": "Masz za mało monet. Zdobądź więcej monet.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "pt",
+    "title": "Moedas insuficientes",
+    "message": "Moedas insuficientes. Obtenha mais moedas, por favor.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "ru",
+    "title": "Недостаточно монет",
+    "message": "Недостаточно монет, получите, пожалуйста, ещё монеты",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "tr",
+    "title": "Yetersiz jeton",
+    "message": "Jeton yetersiz. Lütfen daha fazla jeton alın.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "vi",
+    "title": "Không đủ xu",
+    "message": "Bạn không đủ xu. Vui lòng nhận thêm xu.",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "social",
+    "lang": "zh",
+    "title": "金币不足",
+    "message": "金币不足，请获取更多金币。",
+    "authCalls": 1,
+    "playCalls": 0,
+    "closeButton": true
+  },
+  {
+    "mode": "alias",
+    "lang": "po",
+    "normalized": "pl",
+    "title": "Niewystarczające środki",
+    "message": "Saldo jest niewystarczające. Doładuj środki.",
+    "closeButton": true
+  },
+  {
+    "mode": "alias",
+    "lang": "br",
+    "normalized": "pt",
+    "title": "Fundos insuficientes",
+    "message": "Saldo insuficiente. Adicione fundos, por favor.",
+    "closeButton": true
+  },
+  {
+    "mode": "close-methods",
+    "lang": "ru",
+    "closeButton": true,
+    "escape": true,
+    "backdrop": true,
+    "retryModal": true,
+    "playCalls": 0
+  }
+]
