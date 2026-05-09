@@ -35,7 +35,7 @@ export const getProcessed = ({
 	key: string;
 	type: RawType;
 	rawAsset: RawAsset;
-	src: string | SpineSrc;
+	src: string | SpineSrc | RawAudio;
 }) => {
 	if (type === 'font') return; // No need to process raw font data and add it to the loaded assets.
 	const processMethod = PROCESS_METHOD_MAP[type];

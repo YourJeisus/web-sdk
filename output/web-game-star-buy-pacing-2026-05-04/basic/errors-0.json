@@ -1,0 +1,10 @@
+[
+  {
+    "type": "console.error",
+    "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  },
+  {
+    "type": "console.error",
+    "text": "TypeError: Failed to fetch\n    at __sveltekit_ps0m0n.app.window.fetch (http://127.0.0.1:4173/demo:43:13173)\n    at HP (http://127.0.0.1:4173/demo:95:1364)\n    at Object.post (http://127.0.0.1:4173/demo:95:1506)\n    at VX (http://127.0.0.1:4173/demo:95:2060)\n    at Ise (http://127.0.0.1:4173/demo:1289:4364)\n    at http://127.0.0.1:4173/demo:1289:5902"
+  }
+]

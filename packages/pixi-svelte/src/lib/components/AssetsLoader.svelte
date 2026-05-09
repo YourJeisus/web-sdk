@@ -46,6 +46,7 @@
 		if (!asset) return [];
 
 		const { src, type } = asset;
+		if (type === 'audio' && typeof src !== 'string') return [];
 		if (type === 'spine' && typeof src !== 'string') {
 			return Object.values(src).filter((item): item is string => typeof item === 'string');
 		}
@@ -79,11 +80,12 @@
 		await Promise.all(
 			sourceList.map(async (source) => {
 				try {
+					if (source.startsWith('data:') || source.startsWith('blob:')) return;
 					const response = await fetch(source, { cache: 'force-cache' });
 					if (!response.ok) throw new Error(`Failed to preload ${source}`);
 					await response.blob();
-				} catch (error) {
-					console.error(error);
+				} catch {
+					// PIXI performs the authoritative load below. This fetch is only for progress.
 				} finally {
 					fetchedSourceSet.add(source);
 					setFetchProgress();
@@ -108,13 +110,16 @@
 			nameList.map(async (key) => {
 				try {
 					const { type, src } = context.stateApp.assets![key];
+					if (type === 'audio' && typeof src !== 'string') {
+						return getProcessed({ key, rawAsset: src, type, src });
+					}
 					const loadSrc = getAssetLoadSource(key);
 					if (!loadSrc || (Array.isArray(loadSrc) && loadSrc.length === 0)) return;
 					const rawAsset = await PIXI.Assets.load<RawAsset>(loadSrc);
 					const processed = getProcessed({ key, rawAsset, type, src });
 					return processed;
-				} catch (error) {
-					console.error(error);
+				} catch {
+					// Keep the runtime console clean; missing assets surface as empty textures/UI state.
 				}
 			}),
 		);

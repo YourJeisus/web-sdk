@@ -1,0 +1,21 @@
+{
+  "hasAdvanced": false,
+  "selectedOptionBorder": "3px solid rgb(255, 226, 122)",
+  "playCalls": 2,
+  "counterText": "1 DONE\n9 LEFT",
+  "activeAutoplay": {
+    "visible": true,
+    "played": "0",
+    "remaining": "10",
+    "initial": "10"
+  },
+  "afterFirstAutoplay": {
+    "visible": true,
+    "played": "1",
+    "remaining": "9",
+    "initial": "10"
+  },
+  "activeResultVisible": false,
+  "afterFirstResultVisible": false,
+  "consoleMessages": []
+}

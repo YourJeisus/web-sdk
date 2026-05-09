@@ -1,0 +1,39 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - generic:
+      - generic:
+        - generic [ref=e3]:
+          - generic [ref=e4]: $
+          - generic [ref=e5]:
+            - generic [ref=e6]: BALANCE
+            - generic [ref=e7]: $1,000.00
+        - generic [ref=e8]:
+          - button "Sound" [ref=e9] [cursor=pointer]: ♪
+          - button "Menu" [ref=e10] [cursor=pointer]: ☰
+      - generic [ref=e11]:
+        - button "AUTO" [ref=e12] [cursor=pointer]
+        - generic [ref=e13]:
+          - generic [ref=e14]:
+            - button "-" [disabled] [ref=e15]
+            - button "BET $1.00" [disabled] [ref=e16]:
+              - generic [ref=e17]: BET
+              - text: $1.00
+            - button "+" [disabled] [ref=e18]
+          - button "FLAP" [disabled] [ref=e19]
+        - button "TURBO" [ref=e20] [cursor=pointer]
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - button "PLAY" [ref=e23] [cursor=pointer]
+        - button "BIG WIN" [ref=e24] [cursor=pointer]
+        - button "PARTIAL" [ref=e25] [cursor=pointer]
+        - button "CRASH" [ref=e26] [cursor=pointer]
+        - button "SHIELD" [ref=e27] [cursor=pointer]
+      - generic [ref=e28]:
+        - generic [ref=e29] [cursor=pointer]: 🍎apple
+        - generic [ref=e30] [cursor=pointer]: 🍌banana
+        - generic [ref=e31] [cursor=pointer]: 🍓straw
+        - generic [ref=e32] [cursor=pointer]: 🍏gold
+        - generic [ref=e33] [cursor=pointer]: 🛡shield
+        - generic [ref=e34] [cursor=pointer]: ⭐star
+        - generic [ref=e35] [cursor=pointer]: 🤢rotten
+        - generic [ref=e36] [cursor=pointer]: ☠poison

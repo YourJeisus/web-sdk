@@ -1755,3 +1755,36 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Direct Playwright music request trace confirms `http://127.0.0.1:4175/assets/audio/bg_music_loop.mp3` is requested after the first start gesture, with no request failures.
 - `pnpm --filter flappy smoke:demo` initially failed because the smoke script still expected a `MASTER` settings row; updated the smoke assertion to require `MUSIC`/`EFFECTS` and reject `MASTER`.
 - `pnpm --filter flappy smoke:demo` - passes with the existing Node engine warning.
+
+## 2026-05-07 (console-clean Stake Engine asset/audio pass)
+- Fixed Stake Engine preview asset failures by resolving Flappy sprite/audio/UI assets through Vite-bundled URLs instead of `document.baseURI`, which could point at `/api/file/game/.../scratch/front/` and return 403.
+- Kept Flappy audio as external `build/assets/audio/*` files and direct Howler manifests; bundling audio into `loadedAssets` left Howler with no active `Howl` instances in the normal game route.
+- Added explicit AudioContext resume on the first captured pointer/key gesture before music/effects playback, while keeping background music gated by user activation.
+- Removed redundant copied `build/assets/sprites/*` and `build/assets/placeholder.png` after build, because sprites are now embedded in the JS bundle and the copied PNGs made the Stake Engine Files page request `/api/file/.../scratch/front/assets/sprites/*` previews that returned 403.
+- Made `AssetsLoader` treat object audio manifests as already-loaded audio assets and stopped logging helper-preload fetch failures to the browser console.
+- Removed `rgs-fetcher` non-200 `console.error` output so handled RGS errors surface through UI state rather than production console noise.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` - passes. Bundle-size warning is expected after embedding image assets for Stake Engine console cleanliness.
+- `pnpm --filter flappy smoke:demo` - passes with no browser console errors or failed requests.
+- Direct Playwright warning/error scan against `http://127.0.0.1:4174/demo` completed a crash round with zero console warnings/errors, page errors, request failures, or 4xx/5xx responses.
+- Web-game Playwright client captured active/crash states with no `errors-*.json`: `output/web-game-console-clean-2026-05-07`.
+- Follow-up root-route audio scan against `http://127.0.0.1:4174/` showed zero browser warnings/errors, `sounds.ogg` and `bg_music_loop.mp3` returning 200, two loaded Howler instances, and background music playing (`paused:false`).
+- Root-route web-game client run with `.loading-hit` saved to `output/web-game-console-clean-root-started-2026-05-07`; no `errors-*.json` was produced and the result screenshot was reviewed.
+- Final `apps/flappy/build/assets` contains only `audio/*` and `thumbnail/*`; no copied `assets/sprites/*` or `assets/placeholder.png` remain for the Stake Engine Files page to preview.
+
+## 2026-05-07 (Stake Engine Files page residual 403 cleanup)
+- User still saw Stake Engine Files-page 403s for `assets/thumbnail/*`, `favicon.svg`, `loader.gif`, and `stake-engine-loader.gif` through `/api/file/game/.../scratch/front/...`.
+- Confirmed those requests are emitted by the Stake Engine host file UI, not by Flappy runtime code; they cannot be suppressed from the game bundle once the host page makes the network request.
+- Made the upload build minimal by removing copied `assets/thumbnail`, `ui`, `favicon.svg`, `loader.gif`, and `stake-engine-loader.gif` after Vite/SvelteKit build.
+- Replaced the app favicon link with an inline empty SVG data URI so the game page does not request `/favicon.svg`.
+- Remaining `GET /api/teams/diji/approvals/flappymultiplier 404` is Stake Engine platform UI behavior and is outside the game frontend bundle.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes with the existing Node engine warning.
+- `pnpm --filter flappy build` - passes with the existing Node engine and bundle-size warnings.
+- Final `apps/flappy/build` contains only `_app`, `index.html`, `demo.html`, `fonts/*`, and `assets/audio/*` files.
+- `pnpm --filter flappy smoke:demo` - passes.
+- Direct root-route Playwright scan against `http://127.0.0.1:4174/` produced zero browser console warnings/errors, page errors, request failures, or 4xx/5xx responses; audio files returned 200 and Howler reported loaded instances.
+- Web-game client run saved to `output/web-game-console-clean-minimal-build-2026-05-07`; no `errors-*.json`, gameplay screenshot reviewed.

@@ -1,0 +1,7 @@
+{
+  "hasAdvanced": false,
+  "startBorder": {
+    "border": "3px solid rgb(255, 226, 122)",
+    "background": "linear-gradient(rgb(110, 224, 106) 0%, rgb(43, 177, 58) 58%, rgb(13, 111, 32) 100%)"
+  }
+}

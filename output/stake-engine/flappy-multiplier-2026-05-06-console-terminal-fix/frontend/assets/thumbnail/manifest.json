@@ -1,0 +1,27 @@
+{
+	"gameTitle": "Flappy Multiplier",
+	"tileSize": {
+		"width": 512,
+		"height": 512
+	},
+	"safeArea": {
+		"left": 64,
+		"top": 40,
+		"right": 448,
+		"bottom": 472
+	},
+	"assets": {
+		"background": "background.png",
+		"foreground": "foreground.png",
+		"gradient": "gradient.png",
+		"preview": "tile-preview.png"
+	},
+	"checks": {
+		"backgroundHasWording": false,
+		"foregroundHasWording": false,
+		"backgroundHasMultipliers": false,
+		"foregroundHasMultipliers": false,
+		"gradientMatchesBackground": true,
+		"titleWithinSafeArea": true
+	}
+}

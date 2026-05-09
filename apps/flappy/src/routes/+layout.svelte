@@ -6,6 +6,7 @@
 	import { stateMeta, stateBet } from 'state-shared';
 	import Game from '../components/Game.svelte';
 	import LoaderDiji from '../components/LoaderDiji.svelte';
+	import { staticUrl } from '../game/assetUrl';
 	import { setContext } from '../game/context';
 	import { stateApp } from '../game/stateApp';
 	import { flappyBetModeMeta, flappyGameRuleMeta } from '../game/meta';
@@ -25,7 +26,7 @@
 	);
 	const isStandalone = $derived(!isDemo && !hasStakeEngineLaunchParams);
 
-	const dijiLogoUrl = './ui/diji_logo.png';
+	const dijiLogoUrl = staticUrl('ui/diji_logo.png');
 
 	setContext();
 	stateMeta.betModeMeta = flappyBetModeMeta;

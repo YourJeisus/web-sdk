@@ -1,0 +1,26 @@
+{
+  "difficulty": {
+    "x": 59.1640625,
+    "y": 426,
+    "width": 201.671875,
+    "height": 30,
+    "bottom": 456,
+    "right": 260.8359375
+  },
+  "bonus": {
+    "x": 10,
+    "y": 236,
+    "width": 60,
+    "height": 182,
+    "bottom": 418,
+    "right": 70
+  },
+  "action": {
+    "x": 18,
+    "y": 523,
+    "width": 284,
+    "height": 37,
+    "bottom": 560,
+    "right": 302
+  }
+}

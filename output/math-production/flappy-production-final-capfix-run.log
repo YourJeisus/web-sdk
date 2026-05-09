@@ -1,0 +1,1607 @@
+Running in PRODUCTION mode
+
+============================================================
+Flappy Multiplier
+Stake Engine Math SDK Simulation Runner
+============================================================
+
+Using existing crash weights from /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/crash_weights.json
+  (Delete crash_weights.json to force re-calibration)
+
+--- Processing mode: easy ---
+
+Generating 100000 simulations for mode 'easy'...
+  Thread 0: 1000/100000 simulations, RTP so far: 96.52%
+  Thread 0: 2000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 3000/100000 simulations, RTP so far: 96.69%
+  Thread 0: 4000/100000 simulations, RTP so far: 98.57%
+  Thread 0: 5000/100000 simulations, RTP so far: 99.06%
+  Thread 0: 6000/100000 simulations, RTP so far: 98.94%
+  Thread 0: 7000/100000 simulations, RTP so far: 97.87%
+  Thread 0: 8000/100000 simulations, RTP so far: 98.12%
+  Thread 0: 9000/100000 simulations, RTP so far: 97.52%
+  Thread 0: 10000/100000 simulations, RTP so far: 97.67%
+  Thread 0: 11000/100000 simulations, RTP so far: 97.30%
+  Thread 0: 12000/100000 simulations, RTP so far: 97.71%
+  Thread 0: 13000/100000 simulations, RTP so far: 97.55%
+  Thread 0: 14000/100000 simulations, RTP so far: 97.69%
+  Thread 0: 15000/100000 simulations, RTP so far: 97.46%
+  Thread 0: 16000/100000 simulations, RTP so far: 97.28%
+  Thread 0: 17000/100000 simulations, RTP so far: 97.27%
+  Thread 0: 18000/100000 simulations, RTP so far: 97.32%
+  Thread 0: 19000/100000 simulations, RTP so far: 97.17%
+  Thread 0: 20000/100000 simulations, RTP so far: 97.12%
+  Thread 0: 21000/100000 simulations, RTP so far: 96.88%
+  Thread 0: 22000/100000 simulations, RTP so far: 96.74%
+  Thread 0: 23000/100000 simulations, RTP so far: 96.76%
+  Thread 0: 24000/100000 simulations, RTP so far: 96.80%
+  Thread 0: 25000/100000 simulations, RTP so far: 96.94%
+  Thread 0: 26000/100000 simulations, RTP so far: 96.72%
+  Thread 0: 27000/100000 simulations, RTP so far: 96.67%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 29000/100000 simulations, RTP so far: 96.81%
+  Thread 0: 30000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 31000/100000 simulations, RTP so far: 96.79%
+  Thread 0: 32000/100000 simulations, RTP so far: 96.90%
+  Thread 0: 33000/100000 simulations, RTP so far: 97.00%
+  Thread 0: 34000/100000 simulations, RTP so far: 97.03%
+  Thread 0: 35000/100000 simulations, RTP so far: 97.06%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.94%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.88%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.81%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.82%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.77%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.78%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.86%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.88%
+  Thread 0: 44000/100000 simulations, RTP so far: 96.71%
+  Thread 0: 45000/100000 simulations, RTP so far: 96.71%
+  Thread 0: 46000/100000 simulations, RTP so far: 96.69%
+  Thread 0: 47000/100000 simulations, RTP so far: 96.63%
+  Thread 0: 48000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 49000/100000 simulations, RTP so far: 96.65%
+  Thread 0: 50000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 51000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 52000/100000 simulations, RTP so far: 96.68%
+  Thread 0: 53000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 54000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 55000/100000 simulations, RTP so far: 96.49%
+  Thread 0: 56000/100000 simulations, RTP so far: 96.47%
+  Thread 0: 57000/100000 simulations, RTP so far: 96.54%
+  Thread 0: 58000/100000 simulations, RTP so far: 96.53%
+  Thread 0: 59000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 60000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 61000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 62000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 63000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 65000/100000 simulations, RTP so far: 96.53%
+  Thread 0: 66000/100000 simulations, RTP so far: 96.56%
+  Thread 0: 67000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 68000/100000 simulations, RTP so far: 96.54%
+  Thread 0: 69000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 70000/100000 simulations, RTP so far: 96.54%
+  Thread 0: 71000/100000 simulations, RTP so far: 96.56%
+  Thread 0: 72000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.63%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.63%
+  Thread 0: 75000/100000 simulations, RTP so far: 96.66%
+  Thread 0: 76000/100000 simulations, RTP so far: 96.69%
+  Thread 0: 77000/100000 simulations, RTP so far: 96.65%
+  Thread 0: 78000/100000 simulations, RTP so far: 96.67%
+  Thread 0: 79000/100000 simulations, RTP so far: 96.69%
+  Thread 0: 80000/100000 simulations, RTP so far: 96.66%
+  Thread 0: 81000/100000 simulations, RTP so far: 96.62%
+  Thread 0: 82000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 83000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 84000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 85000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 86000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 87000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 88000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 89000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 90000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 91000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 92000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 93000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 94000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 95000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 96000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 97000/100000 simulations, RTP so far: 96.56%
+  Thread 0: 98000/100000 simulations, RTP so far: 96.56%
+  Thread 0: 99000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 100000/100000 simulations, RTP so far: 96.43%
+Thread 0 finished with 96.43% RTP
+Generated 100000 simulations in 1.2s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_easy.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_easy.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_easy.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: easy
+============================================================
+Simulations: 100,000
+Bet Cost: 1.00x
+Total RTP: 96.43%
+  Base RTP:  96.43%
+  Bonus RTP: 0.00%
+Hit Rate: 59.44%
+Max Payout: 4.16x
+Average Win: 1.62x
+
+Win Distribution:
+  No Win:      40557 (40.6%)
+  Small (<5x): 59443 (59.4%)
+  Medium:          0 (0.0%)
+  Big:             0 (0.0%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: medium ---
+
+Generating 100000 simulations for mode 'medium'...
+  Thread 0: 1000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 2000/100000 simulations, RTP so far: 93.69%
+  Thread 0: 3000/100000 simulations, RTP so far: 94.58%
+  Thread 0: 4000/100000 simulations, RTP so far: 97.50%
+  Thread 0: 5000/100000 simulations, RTP so far: 98.93%
+  Thread 0: 6000/100000 simulations, RTP so far: 99.48%
+  Thread 0: 7000/100000 simulations, RTP so far: 98.69%
+  Thread 0: 8000/100000 simulations, RTP so far: 99.03%
+  Thread 0: 9000/100000 simulations, RTP so far: 98.24%
+  Thread 0: 10000/100000 simulations, RTP so far: 99.21%
+  Thread 0: 11000/100000 simulations, RTP so far: 98.57%
+  Thread 0: 12000/100000 simulations, RTP so far: 98.67%
+  Thread 0: 13000/100000 simulations, RTP so far: 98.61%
+  Thread 0: 14000/100000 simulations, RTP so far: 98.69%
+  Thread 0: 15000/100000 simulations, RTP so far: 98.15%
+  Thread 0: 16000/100000 simulations, RTP so far: 98.09%
+  Thread 0: 17000/100000 simulations, RTP so far: 98.16%
+  Thread 0: 18000/100000 simulations, RTP so far: 98.10%
+  Thread 0: 19000/100000 simulations, RTP so far: 98.05%
+  Thread 0: 20000/100000 simulations, RTP so far: 97.90%
+  Thread 0: 21000/100000 simulations, RTP so far: 97.43%
+  Thread 0: 22000/100000 simulations, RTP so far: 97.16%
+  Thread 0: 23000/100000 simulations, RTP so far: 97.05%
+  Thread 0: 24000/100000 simulations, RTP so far: 97.10%
+  Thread 0: 25000/100000 simulations, RTP so far: 97.27%
+  Thread 0: 26000/100000 simulations, RTP so far: 96.89%
+  Thread 0: 27000/100000 simulations, RTP so far: 96.78%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 29000/100000 simulations, RTP so far: 96.83%
+  Thread 0: 30000/100000 simulations, RTP so far: 96.97%
+  Thread 0: 31000/100000 simulations, RTP so far: 96.96%
+  Thread 0: 32000/100000 simulations, RTP so far: 96.94%
+  Thread 0: 33000/100000 simulations, RTP so far: 96.90%
+  Thread 0: 34000/100000 simulations, RTP so far: 97.01%
+  Thread 0: 35000/100000 simulations, RTP so far: 97.03%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.85%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.68%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.67%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.67%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.66%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.61%
+  Thread 0: 44000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 45000/100000 simulations, RTP so far: 96.16%
+  Thread 0: 46000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 49000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 50000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 52000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 57000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 58000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 59000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 60000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 61000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 62000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 63000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 65000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 66000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 67000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 68000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 69000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 71000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 72000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 75000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 76000/100000 simulations, RTP so far: 96.09%
+  Thread 0: 77000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 78000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 79000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 80000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 81000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 82000/100000 simulations, RTP so far: 96.09%
+  Thread 0: 83000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 84000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 85000/100000 simulations, RTP so far: 96.18%
+  Thread 0: 86000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 87000/100000 simulations, RTP so far: 96.13%
+  Thread 0: 88000/100000 simulations, RTP so far: 96.22%
+  Thread 0: 89000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 90000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 91000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 92000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 93000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 94000/100000 simulations, RTP so far: 96.22%
+  Thread 0: 95000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 96000/100000 simulations, RTP so far: 96.17%
+  Thread 0: 97000/100000 simulations, RTP so far: 96.18%
+  Thread 0: 98000/100000 simulations, RTP so far: 96.27%
+  Thread 0: 99000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 100000/100000 simulations, RTP so far: 96.14%
+Thread 0 finished with 96.14% RTP
+Generated 100000 simulations in 1.2s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_medium.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_medium.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_medium.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: medium
+============================================================
+Simulations: 100,000
+Bet Cost: 1.00x
+Total RTP: 96.14%
+  Base RTP:  96.14%
+  Bonus RTP: 0.00%
+Hit Rate: 41.00%
+Max Payout: 32.06x
+Average Win: 2.35x
+
+Win Distribution:
+  No Win:      59004 (59.0%)
+  Small (<5x): 39207 (39.2%)
+  Medium:       1780 (1.8%)
+  Big:             9 (0.0%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: hard ---
+
+Generating 100000 simulations for mode 'hard'...
+  Thread 0: 1000/100000 simulations, RTP so far: 102.78%
+  Thread 0: 2000/100000 simulations, RTP so far: 91.73%
+  Thread 0: 3000/100000 simulations, RTP so far: 91.67%
+  Thread 0: 4000/100000 simulations, RTP so far: 97.82%
+  Thread 0: 5000/100000 simulations, RTP so far: 102.05%
+  Thread 0: 6000/100000 simulations, RTP so far: 100.14%
+  Thread 0: 7000/100000 simulations, RTP so far: 97.72%
+  Thread 0: 8000/100000 simulations, RTP so far: 97.19%
+  Thread 0: 9000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 10000/100000 simulations, RTP so far: 98.89%
+  Thread 0: 11000/100000 simulations, RTP so far: 98.92%
+  Thread 0: 12000/100000 simulations, RTP so far: 100.97%
+  Thread 0: 13000/100000 simulations, RTP so far: 102.15%
+  Thread 0: 14000/100000 simulations, RTP so far: 102.07%
+  Thread 0: 15000/100000 simulations, RTP so far: 100.66%
+  Thread 0: 16000/100000 simulations, RTP so far: 99.96%
+  Thread 0: 17000/100000 simulations, RTP so far: 100.22%
+  Thread 0: 18000/100000 simulations, RTP so far: 100.14%
+  Thread 0: 19000/100000 simulations, RTP so far: 100.53%
+  Thread 0: 20000/100000 simulations, RTP so far: 100.86%
+  Thread 0: 21000/100000 simulations, RTP so far: 100.30%
+  Thread 0: 22000/100000 simulations, RTP so far: 99.88%
+  Thread 0: 23000/100000 simulations, RTP so far: 99.22%
+  Thread 0: 24000/100000 simulations, RTP so far: 98.67%
+  Thread 0: 25000/100000 simulations, RTP so far: 98.36%
+  Thread 0: 26000/100000 simulations, RTP so far: 97.55%
+  Thread 0: 27000/100000 simulations, RTP so far: 97.30%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.82%
+  Thread 0: 29000/100000 simulations, RTP so far: 97.00%
+  Thread 0: 30000/100000 simulations, RTP so far: 97.03%
+  Thread 0: 31000/100000 simulations, RTP so far: 97.10%
+  Thread 0: 32000/100000 simulations, RTP so far: 97.32%
+  Thread 0: 33000/100000 simulations, RTP so far: 97.38%
+  Thread 0: 34000/100000 simulations, RTP so far: 97.57%
+  Thread 0: 35000/100000 simulations, RTP so far: 97.29%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.96%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.82%
+  Thread 0: 39000/100000 simulations, RTP so far: 97.19%
+  Thread 0: 40000/100000 simulations, RTP so far: 97.11%
+  Thread 0: 41000/100000 simulations, RTP so far: 97.09%
+  Thread 0: 42000/100000 simulations, RTP so far: 97.16%
+  Thread 0: 43000/100000 simulations, RTP so far: 97.08%
+  Thread 0: 44000/100000 simulations, RTP so far: 96.62%
+  Thread 0: 45000/100000 simulations, RTP so far: 96.31%
+  Thread 0: 46000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.60%
+  Thread 0: 49000/100000 simulations, RTP so far: 96.34%
+  Thread 0: 50000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 52000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.74%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 57000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 58000/100000 simulations, RTP so far: 96.17%
+  Thread 0: 59000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 60000/100000 simulations, RTP so far: 96.45%
+  Thread 0: 61000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 62000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 63000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.74%
+  Thread 0: 65000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 66000/100000 simulations, RTP so far: 96.45%
+  Thread 0: 67000/100000 simulations, RTP so far: 96.62%
+  Thread 0: 68000/100000 simulations, RTP so far: 96.42%
+  Thread 0: 69000/100000 simulations, RTP so far: 96.34%
+  Thread 0: 70000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 71000/100000 simulations, RTP so far: 96.19%
+  Thread 0: 72000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.01%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 75000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 76000/100000 simulations, RTP so far: 96.06%
+  Thread 0: 77000/100000 simulations, RTP so far: 96.09%
+  Thread 0: 78000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 79000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 80000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 82000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 85000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 86000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 87000/100000 simulations, RTP so far: 95.72%
+  Thread 0: 88000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 89000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 90000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 91000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 92000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 93000/100000 simulations, RTP so far: 95.53%
+  Thread 0: 94000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 95000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 96000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 97000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 98000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 99000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 100000/100000 simulations, RTP so far: 95.65%
+Thread 0 finished with 95.65% RTP
+Generated 100000 simulations in 1.2s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_hard.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_hard.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_hard.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: hard
+============================================================
+Simulations: 100,000
+Bet Cost: 1.00x
+Total RTP: 95.65%
+  Base RTP:  90.09%
+  Bonus RTP: 5.56%
+Hit Rate: 28.72%
+Max Payout: 229.50x
+Average Win: 3.33x
+
+Win Distribution:
+  No Win:      71279 (71.3%)
+  Small (<5x): 25082 (25.1%)
+  Medium:       3353 (3.4%)
+  Big:           272 (0.3%)
+  Mega (100x+):   14 (0.0%)
+============================================================
+
+
+--- Processing mode: expert ---
+
+Generating 100000 simulations for mode 'expert'...
+  Thread 0: 1000/100000 simulations, RTP so far: 88.15%
+  Thread 0: 2000/100000 simulations, RTP so far: 78.87%
+  Thread 0: 3000/100000 simulations, RTP so far: 87.89%
+  Thread 0: 4000/100000 simulations, RTP so far: 83.67%
+  Thread 0: 5000/100000 simulations, RTP so far: 80.49%
+  Thread 0: 6000/100000 simulations, RTP so far: 80.43%
+  Thread 0: 7000/100000 simulations, RTP so far: 77.81%
+  Thread 0: 8000/100000 simulations, RTP so far: 81.02%
+  Thread 0: 9000/100000 simulations, RTP so far: 81.10%
+  Thread 0: 10000/100000 simulations, RTP so far: 82.75%
+  Thread 0: 11000/100000 simulations, RTP so far: 82.41%
+  Thread 0: 12000/100000 simulations, RTP so far: 82.96%
+  Thread 0: 13000/100000 simulations, RTP so far: 82.44%
+  Thread 0: 14000/100000 simulations, RTP so far: 83.18%
+  Thread 0: 15000/100000 simulations, RTP so far: 83.15%
+  Thread 0: 16000/100000 simulations, RTP so far: 85.64%
+  Thread 0: 17000/100000 simulations, RTP so far: 85.50%
+  Thread 0: 18000/100000 simulations, RTP so far: 84.83%
+  Thread 0: 19000/100000 simulations, RTP so far: 83.93%
+  Thread 0: 20000/100000 simulations, RTP so far: 84.22%
+  Thread 0: 21000/100000 simulations, RTP so far: 85.91%
+  Thread 0: 22000/100000 simulations, RTP so far: 85.75%
+  Thread 0: 23000/100000 simulations, RTP so far: 85.06%
+  Thread 0: 24000/100000 simulations, RTP so far: 88.98%
+  Thread 0: 25000/100000 simulations, RTP so far: 88.43%
+  Thread 0: 26000/100000 simulations, RTP so far: 88.05%
+  Thread 0: 27000/100000 simulations, RTP so far: 88.37%
+  Thread 0: 28000/100000 simulations, RTP so far: 89.01%
+  Thread 0: 29000/100000 simulations, RTP so far: 88.70%
+  Thread 0: 30000/100000 simulations, RTP so far: 88.10%
+  Thread 0: 31000/100000 simulations, RTP so far: 87.76%
+  Thread 0: 32000/100000 simulations, RTP so far: 87.91%
+  Thread 0: 33000/100000 simulations, RTP so far: 87.30%
+  Thread 0: 34000/100000 simulations, RTP so far: 87.39%
+  Thread 0: 35000/100000 simulations, RTP so far: 87.29%
+  Thread 0: 36000/100000 simulations, RTP so far: 86.74%
+  Thread 0: 37000/100000 simulations, RTP so far: 86.37%
+  Thread 0: 38000/100000 simulations, RTP so far: 86.34%
+  Thread 0: 39000/100000 simulations, RTP so far: 86.52%
+  Thread 0: 40000/100000 simulations, RTP so far: 86.39%
+  Thread 0: 41000/100000 simulations, RTP so far: 86.01%
+  Thread 0: 42000/100000 simulations, RTP so far: 86.08%
+  Thread 0: 43000/100000 simulations, RTP so far: 86.39%
+  Thread 0: 44000/100000 simulations, RTP so far: 86.45%
+  Thread 0: 45000/100000 simulations, RTP so far: 86.56%
+  Thread 0: 46000/100000 simulations, RTP so far: 86.89%
+  Thread 0: 47000/100000 simulations, RTP so far: 86.54%
+  Thread 0: 48000/100000 simulations, RTP so far: 86.50%
+  Thread 0: 49000/100000 simulations, RTP so far: 86.55%
+  Thread 0: 50000/100000 simulations, RTP so far: 86.28%
+  Thread 0: 51000/100000 simulations, RTP so far: 86.62%
+  Thread 0: 52000/100000 simulations, RTP so far: 86.57%
+  Thread 0: 53000/100000 simulations, RTP so far: 86.46%
+  Thread 0: 54000/100000 simulations, RTP so far: 86.62%
+  Thread 0: 55000/100000 simulations, RTP so far: 86.65%
+  Thread 0: 56000/100000 simulations, RTP so far: 86.47%
+  Thread 0: 57000/100000 simulations, RTP so far: 87.06%
+  Thread 0: 58000/100000 simulations, RTP so far: 87.12%
+  Thread 0: 59000/100000 simulations, RTP so far: 87.02%
+  Thread 0: 60000/100000 simulations, RTP so far: 86.72%
+  Thread 0: 61000/100000 simulations, RTP so far: 86.53%
+  Thread 0: 62000/100000 simulations, RTP so far: 86.61%
+  Thread 0: 63000/100000 simulations, RTP so far: 86.28%
+  Thread 0: 64000/100000 simulations, RTP so far: 86.25%
+  Thread 0: 65000/100000 simulations, RTP so far: 86.17%
+  Thread 0: 66000/100000 simulations, RTP so far: 85.91%
+  Thread 0: 67000/100000 simulations, RTP so far: 86.59%
+  Thread 0: 68000/100000 simulations, RTP so far: 86.58%
+  Thread 0: 69000/100000 simulations, RTP so far: 86.47%
+  Thread 0: 70000/100000 simulations, RTP so far: 86.17%
+  Thread 0: 71000/100000 simulations, RTP so far: 86.26%
+  Thread 0: 72000/100000 simulations, RTP so far: 86.20%
+  Thread 0: 73000/100000 simulations, RTP so far: 86.18%
+  Thread 0: 74000/100000 simulations, RTP so far: 86.18%
+  Thread 0: 75000/100000 simulations, RTP so far: 85.93%
+  Thread 0: 76000/100000 simulations, RTP so far: 85.94%
+  Thread 0: 77000/100000 simulations, RTP so far: 85.94%
+  Thread 0: 78000/100000 simulations, RTP so far: 85.71%
+  Thread 0: 79000/100000 simulations, RTP so far: 85.68%
+  Thread 0: 80000/100000 simulations, RTP so far: 85.60%
+  Thread 0: 81000/100000 simulations, RTP so far: 85.65%
+  Thread 0: 82000/100000 simulations, RTP so far: 86.41%
+  Thread 0: 83000/100000 simulations, RTP so far: 86.33%
+  Thread 0: 84000/100000 simulations, RTP so far: 86.48%
+  Thread 0: 85000/100000 simulations, RTP so far: 88.67%
+  Thread 0: 86000/100000 simulations, RTP so far: 88.95%
+  Thread 0: 87000/100000 simulations, RTP so far: 89.00%
+  Thread 0: 88000/100000 simulations, RTP so far: 88.84%
+  Thread 0: 89000/100000 simulations, RTP so far: 88.69%
+  Thread 0: 90000/100000 simulations, RTP so far: 88.41%
+  Thread 0: 91000/100000 simulations, RTP so far: 88.52%
+  Thread 0: 92000/100000 simulations, RTP so far: 91.58%
+  Thread 0: 93000/100000 simulations, RTP so far: 91.39%
+  Thread 0: 94000/100000 simulations, RTP so far: 91.24%
+  Thread 0: 95000/100000 simulations, RTP so far: 91.18%
+  Thread 0: 96000/100000 simulations, RTP so far: 90.98%
+  Thread 0: 97000/100000 simulations, RTP so far: 90.84%
+  Thread 0: 98000/100000 simulations, RTP so far: 90.74%
+  Thread 0: 99000/100000 simulations, RTP so far: 90.55%
+  Thread 0: 100000/100000 simulations, RTP so far: 90.62%
+Thread 0 finished with 90.62% RTP
+Generated 100000 simulations in 1.3s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_expert.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_expert.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_expert.csv
+Optimized lookup table for expert: 90.62% -> 95.93% RTP, total weight 100,060
+
+============================================================
+Flappy Multiplier Statistics - Mode: expert
+============================================================
+Simulations: 100,000
+Lookup Weight: 100,060
+Bet Cost: 1.00x
+Total RTP: 95.93%
+  Base RTP:  89.89%
+  Bonus RTP: 6.05%
+Hit Rate: 24.77%
+Max Payout: 2757.28x
+Average Win: 3.87x
+
+Win Distribution:
+  No Win:      75274 (75.2%)
+  Small (<5x): 21655 (21.6%)
+  Medium:       2758 (2.8%)
+  Big:           338 (0.3%)
+  Mega (100x+):   35 (0.0%)
+============================================================
+
+
+--- Processing mode: easy_star ---
+
+Generating 100000 simulations for mode 'easy_star'...
+  Thread 0: 1000/100000 simulations, RTP so far: 96.49%
+  Thread 0: 2000/100000 simulations, RTP so far: 95.31%
+  Thread 0: 3000/100000 simulations, RTP so far: 95.56%
+  Thread 0: 4000/100000 simulations, RTP so far: 96.44%
+  Thread 0: 5000/100000 simulations, RTP so far: 96.78%
+  Thread 0: 6000/100000 simulations, RTP so far: 96.89%
+  Thread 0: 7000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 8000/100000 simulations, RTP so far: 96.57%
+  Thread 0: 9000/100000 simulations, RTP so far: 96.41%
+  Thread 0: 10000/100000 simulations, RTP so far: 96.56%
+  Thread 0: 11000/100000 simulations, RTP so far: 96.45%
+  Thread 0: 12000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 13000/100000 simulations, RTP so far: 96.54%
+  Thread 0: 14000/100000 simulations, RTP so far: 96.63%
+  Thread 0: 15000/100000 simulations, RTP so far: 96.53%
+  Thread 0: 16000/100000 simulations, RTP so far: 96.49%
+  Thread 0: 17000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 18000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 19000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 20000/100000 simulations, RTP so far: 96.46%
+  Thread 0: 21000/100000 simulations, RTP so far: 96.40%
+  Thread 0: 22000/100000 simulations, RTP so far: 96.31%
+  Thread 0: 23000/100000 simulations, RTP so far: 96.30%
+  Thread 0: 24000/100000 simulations, RTP so far: 96.29%
+  Thread 0: 25000/100000 simulations, RTP so far: 96.34%
+  Thread 0: 26000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 27000/100000 simulations, RTP so far: 96.18%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 29000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 30000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 31000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 32000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 33000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 34000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 35000/100000 simulations, RTP so far: 96.29%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.22%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.19%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.18%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.19%
+  Thread 0: 44000/100000 simulations, RTP so far: 96.13%
+  Thread 0: 45000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 46000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 47000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 49000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 50000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 51000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 52000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 53000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.98%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 57000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 58000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 59000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 60000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 61000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 62000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 63000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 64000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 65000/100000 simulations, RTP so far: 95.89%
+  Thread 0: 66000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 67000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 68000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 69000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 71000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 72000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 73000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 74000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 75000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 76000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 77000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 78000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 79000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 80000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 82000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.89%
+  Thread 0: 85000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 86000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 87000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 88000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 89000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 90000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 91000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 92000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 93000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 94000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 95000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 96000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 97000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 98000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 99000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 100000/100000 simulations, RTP so far: 95.91%
+Thread 0 finished with 95.91% RTP
+Generated 100000 simulations in 1.5s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_easy_star.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_easy_star.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_easy_star.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: easy_star
+============================================================
+Simulations: 100,000
+Bet Cost: 2.86x
+Total RTP: 95.91%
+  Base RTP:  60.99%
+  Bonus RTP: 34.91%
+Hit Rate: 100.00%
+Max Payout: 10.45x
+Average Win: 2.74x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 94447 (94.4%)
+  Medium:       5553 (5.6%)
+  Big:             0 (0.0%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: easy_shield ---
+
+Generating 100000 simulations for mode 'easy_shield'...
+  Thread 0: 1000/100000 simulations, RTP so far: 96.33%
+  Thread 0: 2000/100000 simulations, RTP so far: 95.72%
+  Thread 0: 3000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 4000/100000 simulations, RTP so far: 96.31%
+  Thread 0: 5000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 6000/100000 simulations, RTP so far: 96.31%
+  Thread 0: 7000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 8000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 9000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 10000/100000 simulations, RTP so far: 95.98%
+  Thread 0: 11000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 12000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 13000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 14000/100000 simulations, RTP so far: 95.89%
+  Thread 0: 15000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 16000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 17000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 18000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 19000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 20000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 21000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 22000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 23000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 24000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 25000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 26000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 27000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 28000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 29000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 30000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 31000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 32000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 33000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 34000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 35000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 36000/100000 simulations, RTP so far: 95.89%
+  Thread 0: 37000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 38000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 39000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 40000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 41000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 42000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 43000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 44000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 45000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 46000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.74%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 49000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 50000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 52000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.64%
+  Thread 0: 57000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 58000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 59000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 60000/100000 simulations, RTP so far: 95.64%
+  Thread 0: 61000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 62000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 63000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 64000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 65000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 66000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 67000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 68000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 69000/100000 simulations, RTP so far: 95.59%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.59%
+  Thread 0: 71000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 72000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 73000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 74000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 75000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 76000/100000 simulations, RTP so far: 95.68%
+  Thread 0: 77000/100000 simulations, RTP so far: 95.68%
+  Thread 0: 78000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 79000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 80000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 82000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 85000/100000 simulations, RTP so far: 95.64%
+  Thread 0: 86000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 87000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 88000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 89000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 90000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 91000/100000 simulations, RTP so far: 95.64%
+  Thread 0: 92000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 93000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 94000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 95000/100000 simulations, RTP so far: 95.60%
+  Thread 0: 96000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 97000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 98000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 99000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 100000/100000 simulations, RTP so far: 95.59%
+Thread 0 finished with 95.59% RTP
+Generated 100000 simulations in 2.0s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_easy_shield.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_easy_shield.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_easy_shield.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: easy_shield
+============================================================
+Simulations: 100,000
+Bet Cost: 2.29x
+Total RTP: 95.59%
+  Base RTP:  95.59%
+  Bonus RTP: 0.00%
+Hit Rate: 100.00%
+Max Payout: 7.03x
+Average Win: 2.19x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 99475 (99.5%)
+  Medium:        525 (0.5%)
+  Big:             0 (0.0%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: medium_star ---
+
+Generating 100000 simulations for mode 'medium_star'...
+  Thread 0: 1000/100000 simulations, RTP so far: 94.99%
+  Thread 0: 2000/100000 simulations, RTP so far: 93.81%
+  Thread 0: 3000/100000 simulations, RTP so far: 94.88%
+  Thread 0: 4000/100000 simulations, RTP so far: 96.17%
+  Thread 0: 5000/100000 simulations, RTP so far: 96.75%
+  Thread 0: 6000/100000 simulations, RTP so far: 97.15%
+  Thread 0: 7000/100000 simulations, RTP so far: 96.91%
+  Thread 0: 8000/100000 simulations, RTP so far: 96.85%
+  Thread 0: 9000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 10000/100000 simulations, RTP so far: 97.11%
+  Thread 0: 11000/100000 simulations, RTP so far: 96.83%
+  Thread 0: 12000/100000 simulations, RTP so far: 96.93%
+  Thread 0: 13000/100000 simulations, RTP so far: 97.00%
+  Thread 0: 14000/100000 simulations, RTP so far: 97.02%
+  Thread 0: 15000/100000 simulations, RTP so far: 96.90%
+  Thread 0: 16000/100000 simulations, RTP so far: 96.88%
+  Thread 0: 17000/100000 simulations, RTP so far: 96.85%
+  Thread 0: 18000/100000 simulations, RTP so far: 96.83%
+  Thread 0: 19000/100000 simulations, RTP so far: 96.85%
+  Thread 0: 20000/100000 simulations, RTP so far: 96.84%
+  Thread 0: 21000/100000 simulations, RTP so far: 96.65%
+  Thread 0: 22000/100000 simulations, RTP so far: 96.45%
+  Thread 0: 23000/100000 simulations, RTP so far: 96.36%
+  Thread 0: 24000/100000 simulations, RTP so far: 96.33%
+  Thread 0: 25000/100000 simulations, RTP so far: 96.38%
+  Thread 0: 26000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 27000/100000 simulations, RTP so far: 96.17%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.11%
+  Thread 0: 29000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 30000/100000 simulations, RTP so far: 96.22%
+  Thread 0: 31000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 32000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 33000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 34000/100000 simulations, RTP so far: 96.30%
+  Thread 0: 35000/100000 simulations, RTP so far: 96.30%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.16%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.11%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.11%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 44000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 45000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 46000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.72%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.68%
+  Thread 0: 49000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 50000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 52000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.68%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 57000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 58000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 59000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 60000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 61000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 62000/100000 simulations, RTP so far: 95.74%
+  Thread 0: 63000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 64000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 65000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 66000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 67000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 68000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 69000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 71000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 72000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 73000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 74000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 75000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 76000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 77000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 78000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 79000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 80000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 82000/100000 simulations, RTP so far: 95.95%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.94%
+  Thread 0: 85000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 86000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 87000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 88000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 89000/100000 simulations, RTP so far: 96.06%
+  Thread 0: 90000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 91000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 92000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 93000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 94000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 95000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 96000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 97000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 98000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 99000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 100000/100000 simulations, RTP so far: 96.08%
+Thread 0 finished with 96.08% RTP
+Generated 100000 simulations in 1.4s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_medium_star.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_medium_star.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_medium_star.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: medium_star
+============================================================
+Simulations: 100,000
+Bet Cost: 3.23x
+Total RTP: 96.08%
+  Base RTP:  65.15%
+  Bonus RTP: 30.93%
+Hit Rate: 100.00%
+Max Payout: 80.14x
+Average Win: 3.10x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 89121 (89.1%)
+  Medium:      10614 (10.6%)
+  Big:           265 (0.3%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: medium_shield ---
+
+Generating 100000 simulations for mode 'medium_shield'...
+  Thread 0: 1000/100000 simulations, RTP so far: 94.35%
+  Thread 0: 2000/100000 simulations, RTP so far: 93.54%
+  Thread 0: 3000/100000 simulations, RTP so far: 92.93%
+  Thread 0: 4000/100000 simulations, RTP so far: 94.07%
+  Thread 0: 5000/100000 simulations, RTP so far: 95.37%
+  Thread 0: 6000/100000 simulations, RTP so far: 96.39%
+  Thread 0: 7000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 8000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 9000/100000 simulations, RTP so far: 95.42%
+  Thread 0: 10000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 11000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 12000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 13000/100000 simulations, RTP so far: 95.75%
+  Thread 0: 14000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 15000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 16000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 17000/100000 simulations, RTP so far: 96.00%
+  Thread 0: 18000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 19000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 20000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 21000/100000 simulations, RTP so far: 95.75%
+  Thread 0: 22000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 23000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 24000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 25000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 26000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 27000/100000 simulations, RTP so far: 95.50%
+  Thread 0: 28000/100000 simulations, RTP so far: 95.41%
+  Thread 0: 29000/100000 simulations, RTP so far: 95.57%
+  Thread 0: 30000/100000 simulations, RTP so far: 95.74%
+  Thread 0: 31000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 32000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 33000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 34000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 35000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 36000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 37000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 38000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 39000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 40000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 41000/100000 simulations, RTP so far: 95.79%
+  Thread 0: 42000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 43000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 44000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 45000/100000 simulations, RTP so far: 95.60%
+  Thread 0: 46000/100000 simulations, RTP so far: 95.56%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.59%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.49%
+  Thread 0: 49000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 50000/100000 simulations, RTP so far: 95.52%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.61%
+  Thread 0: 52000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.63%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.62%
+  Thread 0: 56000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 57000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 58000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 59000/100000 simulations, RTP so far: 95.68%
+  Thread 0: 60000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 61000/100000 simulations, RTP so far: 95.71%
+  Thread 0: 62000/100000 simulations, RTP so far: 95.67%
+  Thread 0: 63000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 64000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 65000/100000 simulations, RTP so far: 95.72%
+  Thread 0: 66000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 67000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 68000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 69000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 71000/100000 simulations, RTP so far: 95.69%
+  Thread 0: 72000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 73000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 74000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 75000/100000 simulations, RTP so far: 95.73%
+  Thread 0: 76000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 77000/100000 simulations, RTP so far: 95.74%
+  Thread 0: 78000/100000 simulations, RTP so far: 95.75%
+  Thread 0: 79000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 80000/100000 simulations, RTP so far: 95.78%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 82000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.75%
+  Thread 0: 85000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 86000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 87000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 88000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 89000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 90000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 91000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 92000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 93000/100000 simulations, RTP so far: 95.82%
+  Thread 0: 94000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 95000/100000 simulations, RTP so far: 95.81%
+  Thread 0: 96000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 97000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 98000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 99000/100000 simulations, RTP so far: 95.80%
+  Thread 0: 100000/100000 simulations, RTP so far: 95.75%
+Thread 0 finished with 95.75% RTP
+Generated 100000 simulations in 1.9s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_medium_shield.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_medium_shield.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_medium_shield.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: medium_shield
+============================================================
+Simulations: 100,000
+Bet Cost: 4.01x
+Total RTP: 95.75%
+  Base RTP:  95.75%
+  Bonus RTP: 0.00%
+Hit Rate: 100.00%
+Max Payout: 85.51x
+Average Win: 3.84x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 80454 (80.5%)
+  Medium:      18494 (18.5%)
+  Big:          1052 (1.1%)
+  Mega (100x+):    0 (0.0%)
+============================================================
+
+
+--- Processing mode: hard_star ---
+
+Generating 100000 simulations for mode 'hard_star'...
+  Thread 0: 1000/100000 simulations, RTP so far: 96.58%
+  Thread 0: 2000/100000 simulations, RTP so far: 92.50%
+  Thread 0: 3000/100000 simulations, RTP so far: 94.33%
+  Thread 0: 4000/100000 simulations, RTP so far: 96.93%
+  Thread 0: 5000/100000 simulations, RTP so far: 97.62%
+  Thread 0: 6000/100000 simulations, RTP so far: 96.74%
+  Thread 0: 7000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 8000/100000 simulations, RTP so far: 95.43%
+  Thread 0: 9000/100000 simulations, RTP so far: 94.50%
+  Thread 0: 10000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 11000/100000 simulations, RTP so far: 96.39%
+  Thread 0: 12000/100000 simulations, RTP so far: 97.57%
+  Thread 0: 13000/100000 simulations, RTP so far: 98.16%
+  Thread 0: 14000/100000 simulations, RTP so far: 98.13%
+  Thread 0: 15000/100000 simulations, RTP so far: 97.78%
+  Thread 0: 16000/100000 simulations, RTP so far: 97.43%
+  Thread 0: 17000/100000 simulations, RTP so far: 97.26%
+  Thread 0: 18000/100000 simulations, RTP so far: 97.24%
+  Thread 0: 19000/100000 simulations, RTP so far: 97.59%
+  Thread 0: 20000/100000 simulations, RTP so far: 97.76%
+  Thread 0: 21000/100000 simulations, RTP so far: 97.59%
+  Thread 0: 22000/100000 simulations, RTP so far: 97.41%
+  Thread 0: 23000/100000 simulations, RTP so far: 97.03%
+  Thread 0: 24000/100000 simulations, RTP so far: 96.78%
+  Thread 0: 25000/100000 simulations, RTP so far: 96.52%
+  Thread 0: 26000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 27000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 28000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 29000/100000 simulations, RTP so far: 95.76%
+  Thread 0: 30000/100000 simulations, RTP so far: 95.77%
+  Thread 0: 31000/100000 simulations, RTP so far: 95.91%
+  Thread 0: 32000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 33000/100000 simulations, RTP so far: 95.99%
+  Thread 0: 34000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 35000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 36000/100000 simulations, RTP so far: 95.87%
+  Thread 0: 37000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 38000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.12%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.03%
+  Thread 0: 44000/100000 simulations, RTP so far: 95.85%
+  Thread 0: 45000/100000 simulations, RTP so far: 95.72%
+  Thread 0: 46000/100000 simulations, RTP so far: 95.51%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.46%
+  Thread 0: 48000/100000 simulations, RTP so far: 95.49%
+  Thread 0: 49000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 50000/100000 simulations, RTP so far: 95.98%
+  Thread 0: 51000/100000 simulations, RTP so far: 95.83%
+  Thread 0: 52000/100000 simulations, RTP so far: 95.92%
+  Thread 0: 53000/100000 simulations, RTP so far: 95.88%
+  Thread 0: 54000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 55000/100000 simulations, RTP so far: 95.86%
+  Thread 0: 56000/100000 simulations, RTP so far: 96.07%
+  Thread 0: 57000/100000 simulations, RTP so far: 96.20%
+  Thread 0: 58000/100000 simulations, RTP so far: 96.23%
+  Thread 0: 59000/100000 simulations, RTP so far: 96.19%
+  Thread 0: 60000/100000 simulations, RTP so far: 96.43%
+  Thread 0: 61000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 62000/100000 simulations, RTP so far: 96.49%
+  Thread 0: 63000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 65000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 66000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 67000/100000 simulations, RTP so far: 96.53%
+  Thread 0: 68000/100000 simulations, RTP so far: 96.44%
+  Thread 0: 69000/100000 simulations, RTP so far: 96.40%
+  Thread 0: 70000/100000 simulations, RTP so far: 96.31%
+  Thread 0: 71000/100000 simulations, RTP so far: 96.30%
+  Thread 0: 72000/100000 simulations, RTP so far: 96.27%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.23%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.22%
+  Thread 0: 75000/100000 simulations, RTP so far: 96.21%
+  Thread 0: 76000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 77000/100000 simulations, RTP so far: 96.27%
+  Thread 0: 78000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 79000/100000 simulations, RTP so far: 96.23%
+  Thread 0: 80000/100000 simulations, RTP so far: 96.23%
+  Thread 0: 81000/100000 simulations, RTP so far: 96.16%
+  Thread 0: 82000/100000 simulations, RTP so far: 96.18%
+  Thread 0: 83000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 84000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 85000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 86000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 87000/100000 simulations, RTP so far: 96.10%
+  Thread 0: 88000/100000 simulations, RTP so far: 96.26%
+  Thread 0: 89000/100000 simulations, RTP so far: 96.19%
+  Thread 0: 90000/100000 simulations, RTP so far: 96.11%
+  Thread 0: 91000/100000 simulations, RTP so far: 96.06%
+  Thread 0: 92000/100000 simulations, RTP so far: 96.02%
+  Thread 0: 93000/100000 simulations, RTP so far: 95.97%
+  Thread 0: 94000/100000 simulations, RTP so far: 96.05%
+  Thread 0: 95000/100000 simulations, RTP so far: 96.11%
+  Thread 0: 96000/100000 simulations, RTP so far: 96.09%
+  Thread 0: 97000/100000 simulations, RTP so far: 96.13%
+  Thread 0: 98000/100000 simulations, RTP so far: 96.15%
+  Thread 0: 99000/100000 simulations, RTP so far: 96.09%
+  Thread 0: 100000/100000 simulations, RTP so far: 96.00%
+Thread 0 finished with 96.00% RTP
+Generated 100000 simulations in 1.6s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_hard_star.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_hard_star.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_hard_star.csv
+
+============================================================
+Flappy Multiplier Statistics - Mode: hard_star
+============================================================
+Simulations: 100,000
+Bet Cost: 3.84x
+Total RTP: 96.00%
+  Base RTP:  63.49%
+  Bonus RTP: 32.51%
+Hit Rate: 100.00%
+Max Payout: 1003.17x
+Average Win: 3.69x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 85991 (86.0%)
+  Medium:      12737 (12.7%)
+  Big:          1203 (1.2%)
+  Mega (100x+):   69 (0.1%)
+============================================================
+
+
+--- Processing mode: hard_shield ---
+
+Generating 100000 simulations for mode 'hard_shield'...
+  Thread 0: 1000/100000 simulations, RTP so far: 93.07%
+  Thread 0: 2000/100000 simulations, RTP so far: 90.59%
+  Thread 0: 3000/100000 simulations, RTP so far: 94.65%
+  Thread 0: 4000/100000 simulations, RTP so far: 97.50%
+  Thread 0: 5000/100000 simulations, RTP so far: 104.38%
+  Thread 0: 6000/100000 simulations, RTP so far: 102.01%
+  Thread 0: 7000/100000 simulations, RTP so far: 101.60%
+  Thread 0: 8000/100000 simulations, RTP so far: 100.76%
+  Thread 0: 9000/100000 simulations, RTP so far: 98.84%
+  Thread 0: 10000/100000 simulations, RTP so far: 99.43%
+  Thread 0: 11000/100000 simulations, RTP so far: 98.82%
+  Thread 0: 12000/100000 simulations, RTP so far: 99.22%
+  Thread 0: 13000/100000 simulations, RTP so far: 99.20%
+  Thread 0: 14000/100000 simulations, RTP so far: 98.91%
+  Thread 0: 15000/100000 simulations, RTP so far: 98.49%
+  Thread 0: 16000/100000 simulations, RTP so far: 98.64%
+  Thread 0: 17000/100000 simulations, RTP so far: 98.01%
+  Thread 0: 18000/100000 simulations, RTP so far: 97.62%
+  Thread 0: 19000/100000 simulations, RTP so far: 98.10%
+  Thread 0: 20000/100000 simulations, RTP so far: 98.02%
+  Thread 0: 21000/100000 simulations, RTP so far: 98.21%
+  Thread 0: 22000/100000 simulations, RTP so far: 98.11%
+  Thread 0: 23000/100000 simulations, RTP so far: 97.88%
+  Thread 0: 24000/100000 simulations, RTP so far: 97.70%
+  Thread 0: 25000/100000 simulations, RTP so far: 97.53%
+  Thread 0: 26000/100000 simulations, RTP so far: 97.67%
+  Thread 0: 27000/100000 simulations, RTP so far: 97.57%
+  Thread 0: 28000/100000 simulations, RTP so far: 97.24%
+  Thread 0: 29000/100000 simulations, RTP so far: 97.01%
+  Thread 0: 30000/100000 simulations, RTP so far: 96.74%
+  Thread 0: 31000/100000 simulations, RTP so far: 97.01%
+  Thread 0: 32000/100000 simulations, RTP so far: 97.12%
+  Thread 0: 33000/100000 simulations, RTP so far: 97.18%
+  Thread 0: 34000/100000 simulations, RTP so far: 96.98%
+  Thread 0: 35000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 36000/100000 simulations, RTP so far: 96.36%
+  Thread 0: 37000/100000 simulations, RTP so far: 96.48%
+  Thread 0: 38000/100000 simulations, RTP so far: 96.41%
+  Thread 0: 39000/100000 simulations, RTP so far: 96.70%
+  Thread 0: 40000/100000 simulations, RTP so far: 96.49%
+  Thread 0: 41000/100000 simulations, RTP so far: 96.41%
+  Thread 0: 42000/100000 simulations, RTP so far: 96.62%
+  Thread 0: 43000/100000 simulations, RTP so far: 96.59%
+  Thread 0: 44000/100000 simulations, RTP so far: 96.38%
+  Thread 0: 45000/100000 simulations, RTP so far: 96.32%
+  Thread 0: 46000/100000 simulations, RTP so far: 96.08%
+  Thread 0: 47000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 48000/100000 simulations, RTP so far: 96.76%
+  Thread 0: 49000/100000 simulations, RTP so far: 96.75%
+  Thread 0: 50000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 51000/100000 simulations, RTP so far: 96.46%
+  Thread 0: 52000/100000 simulations, RTP so far: 96.41%
+  Thread 0: 53000/100000 simulations, RTP so far: 96.25%
+  Thread 0: 54000/100000 simulations, RTP so far: 96.39%
+  Thread 0: 55000/100000 simulations, RTP so far: 96.51%
+  Thread 0: 56000/100000 simulations, RTP so far: 96.63%
+  Thread 0: 57000/100000 simulations, RTP so far: 96.71%
+  Thread 0: 58000/100000 simulations, RTP so far: 96.62%
+  Thread 0: 59000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 60000/100000 simulations, RTP so far: 96.54%
+  Thread 0: 61000/100000 simulations, RTP so far: 96.50%
+  Thread 0: 62000/100000 simulations, RTP so far: 96.55%
+  Thread 0: 63000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.83%
+  Thread 0: 65000/100000 simulations, RTP so far: 96.73%
+  Thread 0: 66000/100000 simulations, RTP so far: 96.68%
+  Thread 0: 67000/100000 simulations, RTP so far: 97.26%
+  Thread 0: 68000/100000 simulations, RTP so far: 97.07%
+  Thread 0: 69000/100000 simulations, RTP so far: 97.23%
+  Thread 0: 70000/100000 simulations, RTP so far: 97.18%
+  Thread 0: 71000/100000 simulations, RTP so far: 97.05%
+  Thread 0: 72000/100000 simulations, RTP so far: 97.02%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.88%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.98%
+  Thread 0: 75000/100000 simulations, RTP so far: 97.01%
+  Thread 0: 76000/100000 simulations, RTP so far: 97.14%
+  Thread 0: 77000/100000 simulations, RTP so far: 97.09%
+  Thread 0: 78000/100000 simulations, RTP so far: 97.11%
+  Thread 0: 79000/100000 simulations, RTP so far: 97.21%
+  Thread 0: 80000/100000 simulations, RTP so far: 97.32%
+  Thread 0: 81000/100000 simulations, RTP so far: 97.22%
+  Thread 0: 82000/100000 simulations, RTP so far: 97.21%
+  Thread 0: 83000/100000 simulations, RTP so far: 97.14%
+  Thread 0: 84000/100000 simulations, RTP so far: 96.99%
+  Thread 0: 85000/100000 simulations, RTP so far: 96.93%
+  Thread 0: 86000/100000 simulations, RTP so far: 96.99%
+  Thread 0: 87000/100000 simulations, RTP so far: 97.00%
+  Thread 0: 88000/100000 simulations, RTP so far: 97.16%
+  Thread 0: 89000/100000 simulations, RTP so far: 97.08%
+  Thread 0: 90000/100000 simulations, RTP so far: 96.97%
+  Thread 0: 91000/100000 simulations, RTP so far: 97.07%
+  Thread 0: 92000/100000 simulations, RTP so far: 97.10%
+  Thread 0: 93000/100000 simulations, RTP so far: 97.53%
+  Thread 0: 94000/100000 simulations, RTP so far: 97.63%
+  Thread 0: 95000/100000 simulations, RTP so far: 97.69%
+  Thread 0: 96000/100000 simulations, RTP so far: 97.66%
+  Thread 0: 97000/100000 simulations, RTP so far: 97.82%
+  Thread 0: 98000/100000 simulations, RTP so far: 97.89%
+  Thread 0: 99000/100000 simulations, RTP so far: 97.78%
+  Thread 0: 100000/100000 simulations, RTP so far: 97.69%
+Thread 0 finished with 97.69% RTP
+Generated 100000 simulations in 1.7s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_hard_shield.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_hard_shield.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_hard_shield.csv
+Optimized lookup table for hard_shield: 97.69% -> 96.00% RTP, total weight 102,207
+
+============================================================
+Flappy Multiplier Statistics - Mode: hard_shield
+============================================================
+Simulations: 100,000
+Lookup Weight: 102,207
+Bet Cost: 5.35x
+Total RTP: 96.00%
+  Base RTP:  89.55%
+  Bonus RTP: 6.45%
+Hit Rate: 100.00%
+Max Payout: 2497.79x
+Average Win: 5.14x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 79158 (77.4%)
+  Medium:      19756 (19.3%)
+  Big:          3057 (3.0%)
+  Mega (100x+):  236 (0.2%)
+============================================================
+
+
+--- Processing mode: expert_star ---
+
+Generating 100000 simulations for mode 'expert_star'...
+  Thread 0: 1000/100000 simulations, RTP so far: 90.10%
+  Thread 0: 2000/100000 simulations, RTP so far: 86.86%
+  Thread 0: 3000/100000 simulations, RTP so far: 100.13%
+  Thread 0: 4000/100000 simulations, RTP so far: 95.90%
+  Thread 0: 5000/100000 simulations, RTP so far: 92.94%
+  Thread 0: 6000/100000 simulations, RTP so far: 91.32%
+  Thread 0: 7000/100000 simulations, RTP so far: 89.98%
+  Thread 0: 8000/100000 simulations, RTP so far: 90.70%
+  Thread 0: 9000/100000 simulations, RTP so far: 90.48%
+  Thread 0: 10000/100000 simulations, RTP so far: 90.90%
+  Thread 0: 11000/100000 simulations, RTP so far: 90.65%
+  Thread 0: 12000/100000 simulations, RTP so far: 90.78%
+  Thread 0: 13000/100000 simulations, RTP so far: 90.22%
+  Thread 0: 14000/100000 simulations, RTP so far: 90.59%
+  Thread 0: 15000/100000 simulations, RTP so far: 90.40%
+  Thread 0: 16000/100000 simulations, RTP so far: 91.37%
+  Thread 0: 17000/100000 simulations, RTP so far: 91.18%
+  Thread 0: 18000/100000 simulations, RTP so far: 90.94%
+  Thread 0: 19000/100000 simulations, RTP so far: 90.55%
+  Thread 0: 20000/100000 simulations, RTP so far: 90.74%
+  Thread 0: 21000/100000 simulations, RTP so far: 91.78%
+  Thread 0: 22000/100000 simulations, RTP so far: 91.56%
+  Thread 0: 23000/100000 simulations, RTP so far: 91.22%
+  Thread 0: 24000/100000 simulations, RTP so far: 92.61%
+  Thread 0: 25000/100000 simulations, RTP so far: 92.43%
+  Thread 0: 26000/100000 simulations, RTP so far: 92.33%
+  Thread 0: 27000/100000 simulations, RTP so far: 92.56%
+  Thread 0: 28000/100000 simulations, RTP so far: 93.10%
+  Thread 0: 29000/100000 simulations, RTP so far: 92.83%
+  Thread 0: 30000/100000 simulations, RTP so far: 92.54%
+  Thread 0: 31000/100000 simulations, RTP so far: 92.29%
+  Thread 0: 32000/100000 simulations, RTP so far: 92.51%
+  Thread 0: 33000/100000 simulations, RTP so far: 92.23%
+  Thread 0: 34000/100000 simulations, RTP so far: 92.26%
+  Thread 0: 35000/100000 simulations, RTP so far: 92.14%
+  Thread 0: 36000/100000 simulations, RTP so far: 91.88%
+  Thread 0: 37000/100000 simulations, RTP so far: 91.67%
+  Thread 0: 38000/100000 simulations, RTP so far: 91.63%
+  Thread 0: 39000/100000 simulations, RTP so far: 91.68%
+  Thread 0: 40000/100000 simulations, RTP so far: 91.64%
+  Thread 0: 41000/100000 simulations, RTP so far: 91.36%
+  Thread 0: 42000/100000 simulations, RTP so far: 91.41%
+  Thread 0: 43000/100000 simulations, RTP so far: 91.39%
+  Thread 0: 44000/100000 simulations, RTP so far: 91.50%
+  Thread 0: 45000/100000 simulations, RTP so far: 91.51%
+  Thread 0: 46000/100000 simulations, RTP so far: 91.61%
+  Thread 0: 47000/100000 simulations, RTP so far: 91.44%
+  Thread 0: 48000/100000 simulations, RTP so far: 91.47%
+  Thread 0: 49000/100000 simulations, RTP so far: 91.48%
+  Thread 0: 50000/100000 simulations, RTP so far: 91.30%
+  Thread 0: 51000/100000 simulations, RTP so far: 91.44%
+  Thread 0: 52000/100000 simulations, RTP so far: 91.39%
+  Thread 0: 53000/100000 simulations, RTP so far: 91.34%
+  Thread 0: 54000/100000 simulations, RTP so far: 91.44%
+  Thread 0: 55000/100000 simulations, RTP so far: 91.52%
+  Thread 0: 56000/100000 simulations, RTP so far: 91.43%
+  Thread 0: 57000/100000 simulations, RTP so far: 91.79%
+  Thread 0: 58000/100000 simulations, RTP so far: 91.74%
+  Thread 0: 59000/100000 simulations, RTP so far: 91.72%
+  Thread 0: 60000/100000 simulations, RTP so far: 91.59%
+  Thread 0: 61000/100000 simulations, RTP so far: 91.44%
+  Thread 0: 62000/100000 simulations, RTP so far: 91.50%
+  Thread 0: 63000/100000 simulations, RTP so far: 91.33%
+  Thread 0: 64000/100000 simulations, RTP so far: 91.34%
+  Thread 0: 65000/100000 simulations, RTP so far: 91.29%
+  Thread 0: 66000/100000 simulations, RTP so far: 91.15%
+  Thread 0: 67000/100000 simulations, RTP so far: 91.15%
+  Thread 0: 68000/100000 simulations, RTP so far: 91.15%
+  Thread 0: 69000/100000 simulations, RTP so far: 91.09%
+  Thread 0: 70000/100000 simulations, RTP so far: 90.93%
+  Thread 0: 71000/100000 simulations, RTP so far: 91.05%
+  Thread 0: 72000/100000 simulations, RTP so far: 91.06%
+  Thread 0: 73000/100000 simulations, RTP so far: 91.01%
+  Thread 0: 74000/100000 simulations, RTP so far: 91.03%
+  Thread 0: 75000/100000 simulations, RTP so far: 90.91%
+  Thread 0: 76000/100000 simulations, RTP so far: 90.92%
+  Thread 0: 77000/100000 simulations, RTP so far: 90.93%
+  Thread 0: 78000/100000 simulations, RTP so far: 90.78%
+  Thread 0: 79000/100000 simulations, RTP so far: 90.80%
+  Thread 0: 80000/100000 simulations, RTP so far: 90.73%
+  Thread 0: 81000/100000 simulations, RTP so far: 90.72%
+  Thread 0: 82000/100000 simulations, RTP so far: 91.14%
+  Thread 0: 83000/100000 simulations, RTP so far: 91.14%
+  Thread 0: 84000/100000 simulations, RTP so far: 91.21%
+  Thread 0: 85000/100000 simulations, RTP so far: 92.84%
+  Thread 0: 86000/100000 simulations, RTP so far: 93.07%
+  Thread 0: 87000/100000 simulations, RTP so far: 93.04%
+  Thread 0: 88000/100000 simulations, RTP so far: 92.96%
+  Thread 0: 89000/100000 simulations, RTP so far: 92.89%
+  Thread 0: 90000/100000 simulations, RTP so far: 92.76%
+  Thread 0: 91000/100000 simulations, RTP so far: 92.92%
+  Thread 0: 92000/100000 simulations, RTP so far: 94.10%
+  Thread 0: 93000/100000 simulations, RTP so far: 94.03%
+  Thread 0: 94000/100000 simulations, RTP so far: 93.96%
+  Thread 0: 95000/100000 simulations, RTP so far: 93.89%
+  Thread 0: 96000/100000 simulations, RTP so far: 93.81%
+  Thread 0: 97000/100000 simulations, RTP so far: 93.75%
+  Thread 0: 98000/100000 simulations, RTP so far: 93.71%
+  Thread 0: 99000/100000 simulations, RTP so far: 93.64%
+  Thread 0: 100000/100000 simulations, RTP so far: 93.67%
+Thread 0 finished with 93.67% RTP
+Generated 100000 simulations in 1.7s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_expert_star.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_expert_star.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_expert_star.csv
+Optimized lookup table for expert_star: 93.67% -> 95.87% RTP, total weight 101,192
+
+============================================================
+Flappy Multiplier Statistics - Mode: expert_star
+============================================================
+Simulations: 100,000
+Lookup Weight: 101,192
+Bet Cost: 3.86x
+Total RTP: 95.87%
+  Base RTP:  63.47%
+  Bonus RTP: 32.40%
+Hit Rate: 100.00%
+Max Payout: 4984.88x
+Average Win: 3.70x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 90056 (89.0%)
+  Medium:       9811 (9.7%)
+  Big:          1229 (1.2%)
+  Mega (100x+):   96 (0.1%)
+============================================================
+
+
+--- Processing mode: expert_shield ---
+
+Generating 100000 simulations for mode 'expert_shield'...
+  Thread 0: 1000/100000 simulations, RTP so far: 78.50%
+  Thread 0: 2000/100000 simulations, RTP so far: 77.82%
+  Thread 0: 3000/100000 simulations, RTP so far: 104.40%
+  Thread 0: 4000/100000 simulations, RTP so far: 95.00%
+  Thread 0: 5000/100000 simulations, RTP so far: 89.74%
+  Thread 0: 6000/100000 simulations, RTP so far: 89.99%
+  Thread 0: 7000/100000 simulations, RTP so far: 86.73%
+  Thread 0: 8000/100000 simulations, RTP so far: 91.09%
+  Thread 0: 9000/100000 simulations, RTP so far: 90.25%
+  Thread 0: 10000/100000 simulations, RTP so far: 89.74%
+  Thread 0: 11000/100000 simulations, RTP so far: 88.77%
+  Thread 0: 12000/100000 simulations, RTP so far: 89.70%
+  Thread 0: 13000/100000 simulations, RTP so far: 88.62%
+  Thread 0: 14000/100000 simulations, RTP so far: 88.08%
+  Thread 0: 15000/100000 simulations, RTP so far: 87.81%
+  Thread 0: 16000/100000 simulations, RTP so far: 92.40%
+  Thread 0: 17000/100000 simulations, RTP so far: 91.31%
+  Thread 0: 18000/100000 simulations, RTP so far: 91.96%
+  Thread 0: 19000/100000 simulations, RTP so far: 90.66%
+  Thread 0: 20000/100000 simulations, RTP so far: 90.19%
+  Thread 0: 21000/100000 simulations, RTP so far: 98.71%
+  Thread 0: 22000/100000 simulations, RTP so far: 98.70%
+  Thread 0: 23000/100000 simulations, RTP so far: 97.62%
+  Thread 0: 24000/100000 simulations, RTP so far: 98.53%
+  Thread 0: 25000/100000 simulations, RTP so far: 98.09%
+  Thread 0: 26000/100000 simulations, RTP so far: 98.03%
+  Thread 0: 27000/100000 simulations, RTP so far: 97.51%
+  Thread 0: 28000/100000 simulations, RTP so far: 96.89%
+  Thread 0: 29000/100000 simulations, RTP so far: 96.47%
+  Thread 0: 30000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 31000/100000 simulations, RTP so far: 107.18%
+  Thread 0: 32000/100000 simulations, RTP so far: 106.31%
+  Thread 0: 33000/100000 simulations, RTP so far: 106.61%
+  Thread 0: 34000/100000 simulations, RTP so far: 105.75%
+  Thread 0: 35000/100000 simulations, RTP so far: 105.37%
+  Thread 0: 36000/100000 simulations, RTP so far: 104.96%
+  Thread 0: 37000/100000 simulations, RTP so far: 104.38%
+  Thread 0: 38000/100000 simulations, RTP so far: 103.60%
+  Thread 0: 39000/100000 simulations, RTP so far: 102.96%
+  Thread 0: 40000/100000 simulations, RTP so far: 102.42%
+  Thread 0: 41000/100000 simulations, RTP so far: 101.66%
+  Thread 0: 42000/100000 simulations, RTP so far: 101.27%
+  Thread 0: 43000/100000 simulations, RTP so far: 101.14%
+  Thread 0: 44000/100000 simulations, RTP so far: 100.63%
+  Thread 0: 45000/100000 simulations, RTP so far: 100.22%
+  Thread 0: 46000/100000 simulations, RTP so far: 99.69%
+  Thread 0: 47000/100000 simulations, RTP so far: 99.08%
+  Thread 0: 48000/100000 simulations, RTP so far: 98.60%
+  Thread 0: 49000/100000 simulations, RTP so far: 98.49%
+  Thread 0: 50000/100000 simulations, RTP so far: 98.06%
+  Thread 0: 51000/100000 simulations, RTP so far: 97.74%
+  Thread 0: 52000/100000 simulations, RTP so far: 97.39%
+  Thread 0: 53000/100000 simulations, RTP so far: 97.33%
+  Thread 0: 54000/100000 simulations, RTP so far: 98.83%
+  Thread 0: 55000/100000 simulations, RTP so far: 98.88%
+  Thread 0: 56000/100000 simulations, RTP so far: 98.48%
+  Thread 0: 57000/100000 simulations, RTP so far: 98.05%
+  Thread 0: 58000/100000 simulations, RTP so far: 98.14%
+  Thread 0: 59000/100000 simulations, RTP so far: 97.76%
+  Thread 0: 60000/100000 simulations, RTP so far: 97.36%
+  Thread 0: 61000/100000 simulations, RTP so far: 96.95%
+  Thread 0: 62000/100000 simulations, RTP so far: 97.20%
+  Thread 0: 63000/100000 simulations, RTP so far: 96.85%
+  Thread 0: 64000/100000 simulations, RTP so far: 96.96%
+  Thread 0: 65000/100000 simulations, RTP so far: 96.66%
+  Thread 0: 66000/100000 simulations, RTP so far: 96.24%
+  Thread 0: 67000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 68000/100000 simulations, RTP so far: 95.66%
+  Thread 0: 69000/100000 simulations, RTP so far: 96.29%
+  Thread 0: 70000/100000 simulations, RTP so far: 95.96%
+  Thread 0: 71000/100000 simulations, RTP so far: 96.14%
+  Thread 0: 72000/100000 simulations, RTP so far: 95.93%
+  Thread 0: 73000/100000 simulations, RTP so far: 96.60%
+  Thread 0: 74000/100000 simulations, RTP so far: 96.38%
+  Thread 0: 75000/100000 simulations, RTP so far: 96.04%
+  Thread 0: 76000/100000 simulations, RTP so far: 96.01%
+  Thread 0: 77000/100000 simulations, RTP so far: 96.06%
+  Thread 0: 78000/100000 simulations, RTP so far: 95.84%
+  Thread 0: 79000/100000 simulations, RTP so far: 95.70%
+  Thread 0: 80000/100000 simulations, RTP so far: 95.52%
+  Thread 0: 81000/100000 simulations, RTP so far: 95.40%
+  Thread 0: 82000/100000 simulations, RTP so far: 95.25%
+  Thread 0: 83000/100000 simulations, RTP so far: 95.33%
+  Thread 0: 84000/100000 simulations, RTP so far: 95.65%
+  Thread 0: 85000/100000 simulations, RTP so far: 97.69%
+  Thread 0: 86000/100000 simulations, RTP so far: 100.88%
+  Thread 0: 87000/100000 simulations, RTP so far: 100.83%
+  Thread 0: 88000/100000 simulations, RTP so far: 100.54%
+  Thread 0: 89000/100000 simulations, RTP so far: 100.27%
+  Thread 0: 90000/100000 simulations, RTP so far: 99.90%
+  Thread 0: 91000/100000 simulations, RTP so far: 99.70%
+  Thread 0: 92000/100000 simulations, RTP so far: 99.78%
+  Thread 0: 93000/100000 simulations, RTP so far: 99.55%
+  Thread 0: 94000/100000 simulations, RTP so far: 99.32%
+  Thread 0: 95000/100000 simulations, RTP so far: 99.20%
+  Thread 0: 96000/100000 simulations, RTP so far: 99.10%
+  Thread 0: 97000/100000 simulations, RTP so far: 98.95%
+  Thread 0: 98000/100000 simulations, RTP so far: 98.85%
+  Thread 0: 99000/100000 simulations, RTP so far: 107.84%
+  Thread 0: 100000/100000 simulations, RTP so far: 109.56%
+Thread 0 finished with 109.56% RTP
+Generated 100000 simulations in 1.9s
+Wrote uncompressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books/books_expert_shield.jsonl
+Wrote compressed books to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/books_compressed/books_expert_shield.jsonl.zst
+Wrote lookup table to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/lookup_tables/lookUpTable_expert_shield.csv
+Optimized lookup table for expert_shield: 109.56% -> 96.00% RTP, total weight 116,649
+
+============================================================
+Flappy Multiplier Statistics - Mode: expert_shield
+============================================================
+Simulations: 100,000
+Lookup Weight: 116,649
+Bet Cost: 6.15x
+Total RTP: 96.00%
+  Base RTP:  90.66%
+  Bonus RTP: 5.34%
+Hit Rate: 100.00%
+Max Payout: 49922.96x
+Average Win: 5.90x
+
+Win Distribution:
+  No Win:          0 (0.0%)
+  Small (<5x): 97298 (83.4%)
+  Medium:      16201 (13.9%)
+  Big:          2804 (2.4%)
+  Mega (100x+):  346 (0.3%)
+============================================================
+
+Copied files to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/publish_files
+Wrote index file to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/publish_files/index.json
+Wrote config files to /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/configs
+
+--- Lookup Table Optimization ---
+Mode expert: 90.62% -> 95.93% RTP, adjusted_books=60, max_weight=2
+Mode hard_shield: 97.69% -> 96.00% RTP, adjusted_books=2207, max_weight=2
+Mode expert_star: 93.67% -> 95.87% RTP, adjusted_books=1192, max_weight=2
+Mode expert_shield: 109.56% -> 96.00% RTP, adjusted_books=15000, max_weight=3
+
+--- Analysis Summary ---
+Target RTP: 96.0% (±0.5%)
+Mode easy: RTP=96.43% (base=96.43%, bonus=0.00%) [OK], Hit Rate=59.44% [OK]
+Mode medium: RTP=96.14% (base=96.14%, bonus=0.00%) [OK], Hit Rate=41.00% [OK]
+Mode hard: RTP=95.65% (base=90.09%, bonus=5.56%) [OK], Hit Rate=28.72% [OK]
+Mode expert: RTP=95.93% (base=89.89%, bonus=6.05%) [OK], Hit Rate=24.77% [OK]
+Mode easy_star: RTP=95.91% (base=60.99%, bonus=34.91%) [OK], Hit Rate=100.00% [OK]
+Mode easy_shield: RTP=95.59% (base=95.59%, bonus=0.00%) [OK], Hit Rate=100.00% [OK]
+Mode medium_star: RTP=96.08% (base=65.15%, bonus=30.93%) [OK], Hit Rate=100.00% [OK]
+Mode medium_shield: RTP=95.75% (base=95.75%, bonus=0.00%) [OK], Hit Rate=100.00% [OK]
+Mode hard_star: RTP=96.00% (base=63.49%, bonus=32.51%) [OK], Hit Rate=100.00% [OK]
+Mode hard_shield: RTP=96.00% (base=89.55%, bonus=6.45%) [OK], Hit Rate=100.00% [OK]
+Mode expert_star: RTP=95.87% (base=63.47%, bonus=32.40%) [OK], Hit Rate=100.00% [OK]
+Mode expert_shield: RTP=96.00% (base=90.66%, bonus=5.34%) [OK], Hit Rate=100.00% [OK]
+
+============================================================
+Simulation complete!
+Output files: /Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/math-examples/flappy_multiplier/library/publish_files
+============================================================
+

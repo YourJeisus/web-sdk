@@ -1,0 +1,511 @@
+{
+  "idle": {
+    "coords": {
+      "origin": "center",
+      "x": "right",
+      "y": "down"
+    },
+    "board": {
+      "width": 764.6896551724137,
+      "height": 712.7999999999998,
+      "scale": 0.546206896551724,
+      "center": {
+        "x": 960,
+        "y": 585.6827586206898
+      }
+    },
+    "mode": "easy",
+    "activeBetModeKey": "EASY",
+    "speedProfile": "normal",
+    "turbo": false,
+    "winAmount": 0,
+    "sound": {
+      "master": 75,
+      "music": 75,
+      "effects": 75,
+      "muted": false
+    },
+    "round": {
+      "isActive": false,
+      "crashed": false,
+      "pipeIndex": -1,
+      "totalPipes": 0,
+      "multiplier": 1,
+      "fruit": {
+        "collected": 0,
+        "missed": 0
+      },
+      "bonus": {
+        "active": false,
+        "phase": "hidden",
+        "prizes": [],
+        "pickedIndex": -1,
+        "value": 0
+      }
+    },
+    "bird": {
+      "x": -120,
+      "y": 0
+    },
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "pipe": {
+      "activeX": 0,
+      "count": 0
+    },
+    "ui": {
+      "shop": {
+        "baseX": 77,
+        "baseY": 200.31034482758628,
+        "star": {
+          "x": 77,
+          "y": 410.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "shield": {
+          "x": 77,
+          "y": 454.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "selectedDifficulty": "easy"
+      },
+      "utility": {
+        "menu": {
+          "x": 1161,
+          "y": 422.3103448275863,
+          "width": 46,
+          "height": 40
+        },
+        "sound": {
+          "x": 1161,
+          "y": 470.3103448275863,
+          "width": 46,
+          "height": 40
+        }
+      },
+      "bottomHud": {
+        "top": 522.3103448275863,
+        "bottom": 665,
+        "limit": 522.3103448275863,
+        "scale": 0.8808003405704551,
+        "horizontal": true
+      }
+    },
+    "modal": null
+  },
+  "muted": {
+    "coords": {
+      "origin": "center",
+      "x": "right",
+      "y": "down"
+    },
+    "board": {
+      "width": 764.6896551724137,
+      "height": 712.7999999999998,
+      "scale": 0.546206896551724,
+      "center": {
+        "x": 960,
+        "y": 585.6827586206898
+      }
+    },
+    "mode": "easy",
+    "activeBetModeKey": "EASY",
+    "speedProfile": "normal",
+    "turbo": false,
+    "winAmount": 0,
+    "sound": {
+      "master": 0,
+      "music": 75,
+      "effects": 75,
+      "muted": true
+    },
+    "round": {
+      "isActive": false,
+      "crashed": false,
+      "pipeIndex": -1,
+      "totalPipes": 0,
+      "multiplier": 1,
+      "fruit": {
+        "collected": 0,
+        "missed": 0
+      },
+      "bonus": {
+        "active": false,
+        "phase": "hidden",
+        "prizes": [],
+        "pickedIndex": -1,
+        "value": 0
+      }
+    },
+    "bird": {
+      "x": -120,
+      "y": 0
+    },
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "pipe": {
+      "activeX": 0,
+      "count": 0
+    },
+    "ui": {
+      "shop": {
+        "baseX": 77,
+        "baseY": 200.31034482758628,
+        "star": {
+          "x": 77,
+          "y": 410.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "shield": {
+          "x": 77,
+          "y": 454.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "selectedDifficulty": "easy"
+      },
+      "utility": {
+        "menu": {
+          "x": 1161,
+          "y": 422.3103448275863,
+          "width": 46,
+          "height": 40
+        },
+        "sound": {
+          "x": 1161,
+          "y": 470.3103448275863,
+          "width": 46,
+          "height": 40
+        }
+      },
+      "bottomHud": {
+        "top": 522.3103448275863,
+        "bottom": 665,
+        "limit": 522.3103448275863,
+        "scale": 0.8808003405704551,
+        "horizontal": true
+      }
+    },
+    "modal": null
+  },
+  "unmuted": {
+    "coords": {
+      "origin": "center",
+      "x": "right",
+      "y": "down"
+    },
+    "board": {
+      "width": 764.6896551724137,
+      "height": 712.7999999999998,
+      "scale": 0.546206896551724,
+      "center": {
+        "x": 960,
+        "y": 585.6827586206898
+      }
+    },
+    "mode": "easy",
+    "activeBetModeKey": "EASY",
+    "speedProfile": "normal",
+    "turbo": false,
+    "winAmount": 0,
+    "sound": {
+      "master": 50,
+      "music": 75,
+      "effects": 75,
+      "muted": false
+    },
+    "round": {
+      "isActive": false,
+      "crashed": false,
+      "pipeIndex": -1,
+      "totalPipes": 0,
+      "multiplier": 1,
+      "fruit": {
+        "collected": 0,
+        "missed": 0
+      },
+      "bonus": {
+        "active": false,
+        "phase": "hidden",
+        "prizes": [],
+        "pickedIndex": -1,
+        "value": 0
+      }
+    },
+    "bird": {
+      "x": -120,
+      "y": 0
+    },
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "pipe": {
+      "activeX": 0,
+      "count": 0
+    },
+    "ui": {
+      "shop": {
+        "baseX": 77,
+        "baseY": 200.31034482758628,
+        "star": {
+          "x": 77,
+          "y": 410.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "shield": {
+          "x": 77,
+          "y": 454.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "selectedDifficulty": "easy"
+      },
+      "utility": {
+        "menu": {
+          "x": 1161,
+          "y": 422.3103448275863,
+          "width": 46,
+          "height": 40
+        },
+        "sound": {
+          "x": 1161,
+          "y": 470.3103448275863,
+          "width": 46,
+          "height": 40
+        }
+      },
+      "bottomHud": {
+        "top": 522.3103448275863,
+        "bottom": 665,
+        "limit": 522.3103448275863,
+        "scale": 0.8808003405704551,
+        "horizontal": true
+      }
+    },
+    "modal": null
+  },
+  "starModal": {
+    "coords": {
+      "origin": "center",
+      "x": "right",
+      "y": "down"
+    },
+    "board": {
+      "width": 764.6896551724137,
+      "height": 712.7999999999998,
+      "scale": 0.546206896551724,
+      "center": {
+        "x": 960,
+        "y": 585.6827586206898
+      }
+    },
+    "mode": "easy",
+    "activeBetModeKey": "EASY",
+    "speedProfile": "normal",
+    "turbo": false,
+    "winAmount": 0,
+    "sound": {
+      "master": 50,
+      "music": 75,
+      "effects": 75,
+      "muted": false
+    },
+    "round": {
+      "isActive": false,
+      "crashed": false,
+      "pipeIndex": -1,
+      "totalPipes": 0,
+      "multiplier": 1,
+      "fruit": {
+        "collected": 0,
+        "missed": 0
+      },
+      "bonus": {
+        "active": false,
+        "phase": "hidden",
+        "prizes": [],
+        "pickedIndex": -1,
+        "value": 0
+      }
+    },
+    "bird": {
+      "x": -120,
+      "y": 0
+    },
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "pipe": {
+      "activeX": 0,
+      "count": 0
+    },
+    "ui": {
+      "shop": {
+        "baseX": 77,
+        "baseY": 200.31034482758628,
+        "star": {
+          "x": 77,
+          "y": 410.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "shield": {
+          "x": 77,
+          "y": 454.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "selectedDifficulty": "easy"
+      },
+      "utility": {
+        "menu": {
+          "x": 1161,
+          "y": 422.3103448275863,
+          "width": 46,
+          "height": 40
+        },
+        "sound": {
+          "x": 1161,
+          "y": 470.3103448275863,
+          "width": 46,
+          "height": 40
+        }
+      },
+      "bottomHud": {
+        "top": 522.3103448275863,
+        "bottom": 665,
+        "limit": 522.3103448275863,
+        "scale": 0.8808003405704551,
+        "horizontal": true
+      }
+    },
+    "modal": {
+      "name": "buyBonus",
+      "buyKind": "star",
+      "parentMode": "easy"
+    }
+  },
+  "shieldModal": {
+    "coords": {
+      "origin": "center",
+      "x": "right",
+      "y": "down"
+    },
+    "board": {
+      "width": 764.6896551724137,
+      "height": 712.7999999999998,
+      "scale": 0.546206896551724,
+      "center": {
+        "x": 960,
+        "y": 585.6827586206898
+      }
+    },
+    "mode": "easy",
+    "activeBetModeKey": "EASY",
+    "speedProfile": "normal",
+    "turbo": false,
+    "winAmount": 0,
+    "sound": {
+      "master": 75,
+      "music": 75,
+      "effects": 75,
+      "muted": false
+    },
+    "round": {
+      "isActive": false,
+      "crashed": false,
+      "pipeIndex": -1,
+      "totalPipes": 0,
+      "multiplier": 1,
+      "fruit": {
+        "collected": 0,
+        "missed": 0
+      },
+      "bonus": {
+        "active": false,
+        "phase": "hidden",
+        "prizes": [],
+        "pickedIndex": -1,
+        "value": 0
+      }
+    },
+    "bird": {
+      "x": -120,
+      "y": 0
+    },
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "pipe": {
+      "activeX": 0,
+      "count": 0
+    },
+    "ui": {
+      "shop": {
+        "baseX": 77,
+        "baseY": 200.31034482758628,
+        "star": {
+          "x": 77,
+          "y": 410.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "shield": {
+          "x": 77,
+          "y": 454.3103448275863,
+          "width": 118,
+          "height": 36
+        },
+        "selectedDifficulty": "easy"
+      },
+      "utility": {
+        "menu": {
+          "x": 1161,
+          "y": 422.3103448275863,
+          "width": 46,
+          "height": 40
+        },
+        "sound": {
+          "x": 1161,
+          "y": 470.3103448275863,
+          "width": 46,
+          "height": 40
+        }
+      },
+      "bottomHud": {
+        "top": 522.3103448275863,
+        "bottom": 665,
+        "limit": 522.3103448275863,
+        "scale": 0.8808003405704551,
+        "horizontal": true
+      }
+    },
+    "modal": {
+      "name": "buyBonus",
+      "buyKind": "shield",
+      "parentMode": "easy"
+    }
+  },
+  "errors": []
+}

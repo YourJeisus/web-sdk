@@ -1,0 +1,10 @@
+[
+  {
+    "type": "console.error",
+    "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  },
+  {
+    "type": "console.error",
+    "text": "TypeError: Failed to fetch\n    at __sveltekit_1944yoj.app.window.fetch (http://127.0.0.1:4174/demo:43:13173)\n    at JC (http://127.0.0.1:4174/demo:95:1364)\n    at Object.post (http://127.0.0.1:4174/demo:95:1506)\n    at ej (http://127.0.0.1:4174/demo:95:2060)\n    at Use (http://127.0.0.1:4174/demo:1289:4364)\n    at http://127.0.0.1:4174/demo:1289:5902"
+  }
+]

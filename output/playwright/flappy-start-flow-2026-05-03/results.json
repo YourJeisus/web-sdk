@@ -1,0 +1,63 @@
+{
+  "root": {
+    "dom": {
+      "showLoadingHit": false,
+      "caption": null,
+      "logo": null
+    },
+    "errors": [
+      "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+      "TypeError: Failed to fetch\n    at __sveltekit_1z0tof.app.window.fetch (http://localhost:4174/:43:13173)\n    at GC (http://localhost:4174/:95:1364)\n    at Object.post (http://localhost:4174/:95:1506)\n    at zX (http://localhost:4174/:95:1831)\n    at r (http://localhost:4174/:95:2383)\n    at http://localhost:4174/:95:3623\n    at Pn (http://localhost:4174/:42:15764)\n    at http://localhost:4174/:43:11613\n    at wE (http://localhost:4174/:42:13266)\n    at qf (http://localhost:4174/:42:14144)"
+    ]
+  },
+  "flows": [
+    {
+      "viewport": {
+        "name": "popout-l",
+        "width": 800,
+        "height": 450
+      },
+      "before": {
+        "active": false,
+        "crashed": false,
+        "activePipeX": 1455,
+        "pipeCount": 0,
+        "birdY": -16.0004809289825
+      },
+      "after": {
+        "active": true,
+        "crashed": false,
+        "activePipeX": 1243.7749999999999,
+        "pipeCount": 6,
+        "birdY": -45.06649898226272
+      },
+      "pipeDelta": -211.23,
+      "birdDelta": -29.07,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "name": "mobile-port",
+        "width": 390,
+        "height": 844
+      },
+      "before": {
+        "active": false,
+        "crashed": false,
+        "activePipeX": 930,
+        "pipeCount": 0,
+        "birdY": -12.901786087193045
+      },
+      "after": {
+        "active": true,
+        "crashed": false,
+        "activePipeX": 810.7083333333327,
+        "pipeCount": 6,
+        "birdY": -11.33978644517544
+      },
+      "pipeDelta": -119.29,
+      "birdDelta": 1.56,
+      "errors": []
+    }
+  ]
+}

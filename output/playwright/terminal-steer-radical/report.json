@@ -1,0 +1,461 @@
+{
+  "url": "http://localhost:3003/demo",
+  "generatedAt": "2026-05-06T09:47:01.141Z",
+  "viewports": [
+    {
+      "name": "desktop-1200x675",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "name": "popout-s-400x225",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "report": [
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 211.1392997596136,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.81249999999994,
+        "pipeRight": 337.18750000000006,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -780.6163481291378,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -89.81249999999969,
+        "pipeRight": 330.18750000000034,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 289.0115242320222,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -96.55000000000007,
+        "pipeRight": 323.44999999999993,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 235.93469512510777,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11250000000032,
+        "pipeRight": 337.8874999999997,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/partial/none.png",
+      "contact": {
+        "type": "ground",
+        "birdY": 363,
+        "groundY": 363,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -838.5812033114684,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -79.32474999999431,
+        "pipeRight": 340.6752500000057,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 8.170073719586572,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -429.5085000000008,
+        "pipeRight": -9.508500000000822,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/desktop-1200x675/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 240.43316845386812,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -81.11499999999614,
+        "pipeRight": 338.88500000000386,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 211.3634654232095,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.02499999999912,
+        "pipeRight": 337.9750000000009,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -858.0038333307532,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.46249999999958,
+        "pipeRight": 337.5375000000004,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 285.34275815525996,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11250000000041,
+        "pipeRight": 337.8874999999996,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 231.2912043054032,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11249999999973,
+        "pipeRight": 337.8875000000003,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/partial/none.png",
+      "contact": {
+        "type": "ground",
+        "birdY": 363,
+        "groundY": 363,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -853.4202228883778,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -80.20325000000412,
+        "pipeRight": 339.7967499999959,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 3.4730177596734535,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -278.78099999999904,
+        "pipeRight": 141.21900000000096,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/popout-s-400x225/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 241.55058583475764,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -82.71625000000586,
+        "pipeRight": 337.28374999999414,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 211.17441730119447,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.07133333333327,
+        "pipeRight": 336.92866666666674,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 196.32165232964905,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -79.92483333333317,
+        "pipeRight": 340.07516666666686,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 257.0735305385032,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.61266666666707,
+        "pipeRight": 336.38733333333295,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 196.13958860675214,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -78.60533333333373,
+        "pipeRight": 341.39466666666624,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/partial/none.png",
+      "contact": {
+        "type": "ground",
+        "birdY": 363,
+        "groundY": 363,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -816.9259116451491,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -91.47016666667014,
+        "pipeRight": 328.52983333332986,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 12.010474660381528,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -94.6820000000007,
+        "pipeRight": 325.3179999999993,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "ground"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-steer-radical/mobile-s-320x568/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -687.9425921440427,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -79.37533333334204,
+        "pipeRight": 340.62466666665796,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    }
+  ]
+}

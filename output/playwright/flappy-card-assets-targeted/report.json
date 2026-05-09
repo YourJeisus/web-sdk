@@ -1,0 +1,345 @@
+{
+  "url": "http://localhost:3003/demo",
+  "report": [
+    {
+      "viewport": "desktop-1200x675",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "reveal",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -197.42413614886513,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -4660.034470588233,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 64.96552941176742,
+            "left": -145.03447058823258,
+            "right": 274.9655294117674,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "reveal",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      },
+      "fitChecks": [
+        {
+          "text": "5",
+          "prize": {
+            "width": 123.65374755859375,
+            "height": 176.43873596191406
+          },
+          "multiplier": {
+            "width": 54.006866455078125,
+            "height": 75.109375
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        },
+        {
+          "text": "50",
+          "prize": {
+            "width": 145.15875244140625,
+            "height": 207.12376403808594
+          },
+          "multiplier": {
+            "width": 134.62872314453125,
+            "height": 88.171875
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        },
+        {
+          "text": "15",
+          "prize": {
+            "width": 123.65374755859375,
+            "height": 176.43873596191406
+          },
+          "multiplier": {
+            "width": 104.1612548828125,
+            "height": 75.109375
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        }
+      ],
+      "hasPrizeText": false,
+      "errors": []
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "reveal",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -193.555733178157,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -3008.003764705886,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 141.99623529411383,
+            "left": -68.00376470588617,
+            "right": 351.99623529411383,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "reveal",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      },
+      "fitChecks": [
+        {
+          "text": "5",
+          "prize": {
+            "width": 64.77375793457031,
+            "height": 92.43125915527344
+          },
+          "multiplier": {
+            "width": 28.29000473022461,
+            "height": 39.33001708984375
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        },
+        {
+          "text": "50",
+          "prize": {
+            "width": 76.03875732421875,
+            "height": 108.50625610351562
+          },
+          "multiplier": {
+            "width": 70.5206298828125,
+            "height": 46.16998291015625
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        },
+        {
+          "text": "15",
+          "prize": {
+            "width": 64.77374267578125,
+            "height": 92.43125915527344
+          },
+          "multiplier": {
+            "width": 54.5675048828125,
+            "height": 39.33001708984375
+          },
+          "fitsWidth": true,
+          "fitsHeight": true
+        }
+      ],
+      "hasPrizeText": false,
+      "errors": []
+    }
+  ]
+}

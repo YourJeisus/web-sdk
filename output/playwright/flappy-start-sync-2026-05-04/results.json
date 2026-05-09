@@ -1,0 +1,118 @@
+[
+  {
+    "name": "play",
+    "viewport": {
+      "name": "popout-l",
+      "width": 800,
+      "height": 450
+    },
+    "before": {
+      "active": false,
+      "pipeX": 1455,
+      "pipeCount": 0,
+      "birdY": 4.22727610373752
+    },
+    "after35": {
+      "active": true,
+      "pipeX": 1338.3625000000002,
+      "pipeCount": 6,
+      "birdY": -7.155049550456724
+    },
+    "after150": {
+      "active": true,
+      "pipeX": 1163.362499999999,
+      "pipeCount": 6,
+      "birdY": -47.94061473628224
+    },
+    "delta35": -116.64,
+    "delta150": -291.64,
+    "errors": []
+  },
+  {
+    "name": "crash",
+    "viewport": {
+      "name": "popout-l",
+      "width": 800,
+      "height": 450
+    },
+    "before": {
+      "active": false,
+      "pipeX": 1455,
+      "pipeCount": 0,
+      "birdY": -12.57354108717859
+    },
+    "after35": {
+      "active": true,
+      "pipeX": 1353.4124999999995,
+      "pipeCount": 6,
+      "birdY": -4.090050549331245
+    },
+    "after150": {
+      "active": true,
+      "pipeX": 1185.2374999999977,
+      "pipeCount": 6,
+      "birdY": 49.511974518662576
+    },
+    "delta35": -101.59,
+    "delta150": -269.76,
+    "errors": []
+  },
+  {
+    "name": "play",
+    "viewport": {
+      "name": "mobile-port",
+      "width": 390,
+      "height": 844
+    },
+    "before": {
+      "active": false,
+      "pipeX": 868,
+      "pipeCount": 0,
+      "birdY": -13.037435439978406
+    },
+    "after35": {
+      "active": true,
+      "pipeX": 804.8249999999998,
+      "pipeCount": 6,
+      "birdY": -21.48720732604168
+    },
+    "after150": {
+      "active": true,
+      "pipeX": 693.5249999999994,
+      "pipeCount": 6,
+      "birdY": -53.701198680237304
+    },
+    "delta35": -63.18,
+    "delta150": -174.48,
+    "errors": []
+  },
+  {
+    "name": "crash",
+    "viewport": {
+      "name": "mobile-port",
+      "width": 390,
+      "height": 844
+    },
+    "before": {
+      "active": false,
+      "pipeX": 868,
+      "pipeCount": 0,
+      "birdY": -12.401833335964826
+    },
+    "after35": {
+      "active": true,
+      "pipeX": 799.9249999999997,
+      "pipeCount": 6,
+      "birdY": -0.2039858296792565
+    },
+    "after150": {
+      "active": true,
+      "pipeX": 687.6333333333325,
+      "pipeCount": 6,
+      "birdY": 70.67723958851509
+    },
+    "delta35": -68.08,
+    "delta150": -180.37,
+    "errors": []
+  }
+]

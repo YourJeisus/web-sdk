@@ -1,0 +1,479 @@
+{
+  "url": "http://127.0.0.1:4174/demo",
+  "generatedAt": "2026-05-05T08:03:32.865Z",
+  "viewports": [
+    {
+      "name": "desktop-1200x675",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "name": "popout-s-400x225",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "report": [
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 108.23709471754188,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11249999999967,
+        "pipeRight": 337.88750000000033,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -589.1027434508785,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11249999999924,
+        "pipeRight": 337.8875000000007,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -632.8052168868996,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11250000000064,
+        "pipeRight": 337.88749999999936,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 4.582131845381275,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -89.37499999999926,
+        "pipeRight": 330.62500000000074,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/partial/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 115.15545458105967,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -94.18749999999818,
+        "pipeRight": 325.8125000000018,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -653.2128546086735,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -100.24599999999737,
+        "pipeRight": 319.75400000000263,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -725.1318931071987,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -96.69874999999593,
+        "pipeRight": 323.3012500000041,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/desktop-1200x675/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -489.1040060446785,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -81.12199999999757,
+        "pipeRight": 338.87800000000243,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 65.2444202670272,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.20000000000056,
+        "pipeRight": 337.79999999999944,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -549.8453327067348,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11249999999978,
+        "pipeRight": 337.8875000000002,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -546.3699610215377,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11249999999998,
+        "pipeRight": 337.88750000000005,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": -9.499554684973875,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -82.11250000000018,
+        "pipeRight": 337.8874999999998,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/partial/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 33.45364858849055,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -80.15600000001268,
+        "pipeRight": 339.8439999999873,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -645.1492801778601,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -80.17175000001316,
+        "pipeRight": 339.82824999998684,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -612.2627559852543,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -80.97500000001037,
+        "pipeRight": 339.02499999998963,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/popout-s-400x225/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -505.9472893950353,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -80.20324999999957,
+        "pipeRight": 339.79675000000043,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/crash/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 115.88880946845372,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.30816666666709,
+        "pipeRight": 336.6918333333329,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/crash/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -562.5281025210232,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.30816666666692,
+        "pipeRight": 336.6918333333331,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/crash/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 0,
+        "birdY": -625.0970957965237,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.07133333333367,
+        "pipeRight": 336.92866666666635,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "crash",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/crash/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 0,
+        "birdY": 9.859091526197737,
+        "gapTop": -382.62526201713627,
+        "gapBottom": -2.625262017136265,
+        "pipeLeft": -83.30816666666692,
+        "pipeRight": 336.6918333333331,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "pipe"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "none",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/partial/none.png",
+      "contact": {
+        "type": "pipe",
+        "side": "bottom",
+        "pipeIndex": 3,
+        "birdY": 120.24338532088201,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -82.67700000000104,
+        "pipeRight": 337.32299999999896,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "bottomEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "spam",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/partial/spam.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -660.5298388712931,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -89.72716666666702,
+        "pipeRight": 330.272833333333,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "hold",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/partial/hold.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -713.6490684764805,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -88.38083333334089,
+        "pipeRight": 331.6191666666591,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "round": "partial",
+      "pattern": "random",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/terminal-crash-qa-after-start-fix/mobile-s-320x568/partial/random.png",
+      "contact": {
+        "type": "pipe",
+        "side": "top",
+        "pipeIndex": 3,
+        "birdY": -504.40249928811255,
+        "gapTop": -445.75724222092504,
+        "gapBottom": -65.75724222092504,
+        "pipeLeft": -78.36850000000686,
+        "pipeRight": 341.63149999999314,
+        "overlapX": true,
+        "valid": true
+      },
+      "plan": "topEdge"
+    }
+  ]
+}

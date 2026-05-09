@@ -1,0 +1,2105 @@
+{
+  "url": "http://localhost:3003/demo",
+  "generatedAt": "2026-05-01T13:24:09.533Z",
+  "viewports": [
+    {
+      "name": "popout-l-800x450",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "name": "popout-s-400x225",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "report": [
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -600.2586540350402
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -170.38775000000126,
+          "count": 6
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 8,
+          "multiplier": 2.18,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 29.54661013570876
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1
+        },
+        "pipe": {
+          "activeX": -4601.111250000001,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 3,
+          "totalPipes": 8,
+          "multiplier": 3.27,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -421.29624760776187
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -5644.121750000003,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -499.91263813807063
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -6324.729176470591,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -359.35305591369615
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -6297.938117647054,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-l-800x450/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 40,
+            "left": 10,
+            "right": 790
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": true,
+          "pipeIndex": -1,
+          "totalPipes": 6,
+          "multiplier": 0,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 363
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 499.76249999999817,
+          "count": 6
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 8,
+          "multiplier": 2.18,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -202.80861268110516
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1
+        },
+        "pipe": {
+          "activeX": -4250.610750000004,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 3,
+          "totalPipes": 8,
+          "multiplier": 3.27,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -291.63898467265636
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -5628.651750000022,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -277.00966666065574
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -6319.728705882355,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -389.22022726236384
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -6306.4542352941135,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/popout-s-400x225/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 34,
+            "left": 10,
+            "right": 390
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": true,
+          "pipeIndex": -1,
+          "totalPipes": 6,
+          "multiplier": 0,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 363
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 395.25833333333355,
+          "count": 6
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 8,
+          "multiplier": 2.18,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -287.7616187879315
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1
+        },
+        "pipe": {
+          "activeX": -3021.02166666667,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 3,
+          "totalPipes": 8,
+          "multiplier": 3.27,
+          "fruit": {
+            "collected": 1,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -559.8020065933326
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -3631.055333333337,
+          "count": 8
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -502.09014797751985
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -4339.952470588241,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -149.87478400066084
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": -4333.281882352951,
+          "count": 10
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/prototype-dom-controls-adjust4/mobile-s-320x568/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "topHud": {
+            "top": 10,
+            "bottom": 54,
+            "left": 10,
+            "right": 310
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1
+          }
+        },
+        "modal": null
+      }
+    }
+  ]
+}

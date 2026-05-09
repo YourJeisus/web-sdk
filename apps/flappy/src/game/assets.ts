@@ -5,7 +5,40 @@
  * Individual sprites loaded as PIXI.Texture via pixi-svelte asset pipeline.
  */
 
-import { assetUrl } from './assetUrl';
+import type { LoadedAudio } from 'pixi-svelte';
+
+import { assetUrl, staticUrl } from './assetUrl';
+
+type SoundEffectName = 'sfx_wing' | 'sfx_point' | 'sfx_hit' | 'sfx_die' | 'sfx_swooshing';
+type MusicName = 'bg_music_loop';
+
+export const soundManifest: LoadedAudio<SoundEffectName> = {
+	src: [staticUrl('assets/audio/sounds.ogg'), staticUrl('assets/audio/sounds.mp3')],
+	sprite: {
+		sfx_wing: [0, 341],
+		sfx_point: [2000, 1000],
+		sfx_hit: [4000, 550],
+		sfx_die: [6000, 759],
+		sfx_swooshing: [8000, 2000],
+	},
+	config: {
+		sfx_wing: { volume: 1 },
+		sfx_point: { volume: 1 },
+		sfx_hit: { volume: 1 },
+		sfx_die: { volume: 1 },
+		sfx_swooshing: { volume: 1 },
+	},
+};
+
+export const musicManifest: LoadedAudio<MusicName> = {
+	src: [staticUrl('assets/audio/bg_music_loop.mp3')],
+	sprite: {
+		bg_music_loop: [0, 167237, true],
+	},
+	config: {
+		bg_music_loop: { volume: 0.55 },
+	},
+};
 
 export default {
 	bg: {
@@ -186,16 +219,6 @@ export default {
 	fontX: {
 		type: 'sprite' as const,
 		src: assetUrl('sprites/font_x.png'),
-		preload: true,
-	},
-	sound: {
-		type: 'audio' as const,
-		src: assetUrl('audio/sounds.json'),
-		preload: true,
-	},
-	music: {
-		type: 'audio' as const,
-		src: assetUrl('audio/music.json'),
 		preload: true,
 	},
 } as const;

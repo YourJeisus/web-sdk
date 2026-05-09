@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-05-03T16:49:23.525Z",
+  "releaseName": "flappy-multiplier-2026-05-03",
+  "nodeVersion": "v22.16.0",
+  "source": {
+    "frontend": "apps/flappy/build",
+    "mathPublishFiles": "math-examples/flappy_multiplier/library/publish_files",
+    "config": "math-examples/flappy_multiplier/library/configs/config.json",
+    "configFe": "math-examples/flappy_multiplier/library/configs/config_fe.json",
+    "crashWeights": "math-examples/flappy_multiplier/crash_weights.json"
+  },
+  "output": {
+    "releaseDir": "output/stake-engine/flappy-multiplier-2026-05-03",
+    "frontendDir": "output/stake-engine/flappy-multiplier-2026-05-03/frontend",
+    "mathDir": "output/stake-engine/flappy-multiplier-2026-05-03/math",
+    "reportsDir": "output/stake-engine/flappy-multiplier-2026-05-03/reports",
+    "zips": [
+      {
+        "file": "output/stake-engine/flappy-multiplier-2026-05-03/frontend-flappy-multiplier-2026-05-03.zip",
+        "bytes": 20842085,
+        "sha256": "087cdb308b8c24e2f6fde52608ecccc7e02a7f023e0c40609e08373e08ccf9dc"
+      },
+      {
+        "file": "output/stake-engine/flappy-multiplier-2026-05-03/math-flappy-multiplier-2026-05-03.zip",
+        "bytes": 30634325,
+        "sha256": "dc375b3508359fb3d44fe4979c0f55ebba223f4c3509e46d12d67638f8dc89c6"
+      }
+    ],
+    "sha256Sums": "output/stake-engine/flappy-multiplier-2026-05-03/SHA256SUMS.txt"
+  },
+  "frontend": {
+    "fileCount": 62,
+    "hasIndexHtml": true,
+    "hasDemoHtml": true,
+    "hasThumbnailAssets": true
+  },
+  "math": {
+    "fileCount": 28,
+    "modeCount": 12,
+    "hasIndex": true,
+    "hasConfig": true,
+    "hasConfigFe": true,
+    "hasCrashWeights": true
+  },
+  "checks": {
+    "rtp": true,
+    "rgs": true,
+    "viewportSmoke": true
+  }
+}

@@ -1,0 +1,61 @@
+- generic [ref=e38]:
+  - generic:
+    - generic:
+      - generic [ref=e2]:
+        - generic [ref=e3]:
+          - generic [ref=e4]: $
+          - generic [ref=e5]:
+            - generic [ref=e6]: BALANCE
+            - generic [ref=e7]: $1,000.00
+        - generic [ref=e87]:
+          - generic [ref=e88]: +
+          - generic [ref=e89]:
+            - generic [ref=e90]: WIN
+            - generic [ref=e91]: $0.00
+      - generic [ref=e8]:
+        - button "Sound" [ref=e9] [cursor=pointer]: ♪
+        - button "Menu" [ref=e10] [cursor=pointer]: ☰
+    - generic [ref=e93]:
+      - button "EASY" [ref=e94] [cursor=pointer]
+      - button "MEDIUM" [ref=e95] [cursor=pointer]
+      - button "HARD" [ref=e96] [cursor=pointer]
+      - button "EXPERT" [ref=e97] [cursor=pointer]
+    - generic [ref=e98]:
+      - button "Buy star bonus. EASY STAR | BET $1.00 x2.86 | REAL COST $2.86" [ref=e99] [cursor=pointer]:
+        - generic [ref=e103]: $2.86
+      - button "Buy shield bonus. EASY SHIELD | BET $1.00 x2.29 | REAL COST $2.29" [ref=e104] [cursor=pointer]:
+        - generic [ref=e108]: $2.29
+    - generic:
+      - generic: Tap to flap!
+    - generic [ref=e11]:
+      - button "AUTO" [ref=e12] [cursor=pointer]
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - button "-" [disabled] [ref=e15]
+          - button "BET $1.00" [ref=e16] [cursor=pointer]:
+            - generic [ref=e17]: BET
+            - text: $1.00
+          - button "+" [ref=e18] [cursor=pointer]
+        - button "FLAP" [ref=e19] [cursor=pointer]
+      - button "TURBO" [ref=e20] [cursor=pointer]
+  - generic [ref=e111]:
+    - button [ref=e112]
+    - generic [ref=e113]:
+      - generic [ref=e114]: Sorry, something went wrong.
+      - paragraph [ref=e116]: "TypeError: Failed to fetch"
+  - generic:
+    - generic:
+      - button "PLAY"
+      - button "BIG WIN"
+      - button "PARTIAL"
+      - button "CRASH"
+      - button "SHIELD"
+    - generic:
+      - generic: 🍎apple
+      - generic: 🍌banana
+      - generic: 🍓straw
+      - generic: 🍏gold
+      - generic: 🛡shield
+      - generic: ⭐star
+      - generic: 🤢rotten
+      - generic: ☠poison

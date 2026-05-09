@@ -1,0 +1,1 @@
+{"coords":{"origin":"center","x":"right","y":"down"},"board":{"width":900,"height":525,"scale":0.75,"center":{"x":450,"y":656}},"mode":"easy","speedProfile":"normal","turbo":false,"round":{"isActive":true,"crashed":false,"gateIndex":1,"totalGates":4,"multiplier":2.3},"bird":{"x":-120,"y":0},"gate":{"activeX":-584.399587107438,"multipliers":[110,120,150,200]}}

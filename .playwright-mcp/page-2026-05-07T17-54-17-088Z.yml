@@ -1,0 +1,74 @@
+- generic [ref=e2]:
+  - generic:
+    - generic:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]: $
+          - generic [ref=e8]:
+            - generic [ref=e9]: BALANCE
+            - generic [ref=e10]: $1,000.00
+        - generic [ref=e43]:
+          - generic [ref=e44]: +
+          - generic [ref=e45]:
+            - generic [ref=e46]: WIN
+            - generic [ref=e47]: $0.00
+      - generic [ref=e11]:
+        - button "Sound" [ref=e12] [cursor=pointer]: ♪
+        - button "Menu" [active] [ref=e13] [cursor=pointer]: ☰
+    - generic [ref=e48]:
+      - button "EASY STAR. EASY STAR | BET $1.00 x6.52 | REAL COST $6.52" [ref=e49] [cursor=pointer]:
+        - generic [ref=e53]: $6.52
+      - button "EASY SHIELD. EASY SHIELD | BET $1.00 x2.66 | REAL COST $2.66" [ref=e54] [cursor=pointer]:
+        - generic [ref=e58]: $2.66
+    - generic:
+      - generic: Tap to flap!
+    - generic:
+      - generic [ref=e60]:
+        - button "EASY" [ref=e61] [cursor=pointer]
+        - button "MEDIUM" [ref=e62] [cursor=pointer]
+        - button "HARD" [ref=e63] [cursor=pointer]
+        - button "EXPERT" [ref=e64] [cursor=pointer]
+      - generic [ref=e14]:
+        - button "AUTO" [ref=e16] [cursor=pointer]
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - button "-" [disabled] [ref=e19]
+            - button "BET $1.00" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]: BET
+              - generic [ref=e22]: $1.00
+            - button "+" [ref=e23] [cursor=pointer]
+          - button "FLAP" [ref=e24] [cursor=pointer]
+        - button "TURBO" [ref=e25] [cursor=pointer]
+    - button "Close" [ref=e65]
+    - generic [ref=e66]:
+      - button "×" [ref=e67] [cursor=pointer]
+      - generic [ref=e68]: SETTINGS
+      - generic [ref=e69]:
+        - generic [ref=e70]: Master
+        - button "Toggle Master" [ref=e71] [cursor=pointer]
+      - generic [ref=e72]:
+        - generic [ref=e73]: Music
+        - button "Toggle Music" [ref=e74] [cursor=pointer]
+      - generic [ref=e75]:
+        - generic [ref=e76]: Effects
+        - button "Toggle Effects" [ref=e77] [cursor=pointer]
+      - generic [ref=e78]:
+        - button "Rules" [ref=e79] [cursor=pointer]
+        - button "PAYTABLE" [ref=e80] [cursor=pointer]
+      - button "Resume" [ref=e81] [cursor=pointer]
+  - generic:
+    - generic:
+      - button "PLAY"
+      - button "BIG WIN"
+      - button "PARTIAL"
+      - button "CRASH"
+      - button "SHIELD"
+    - generic:
+      - generic: 🍎apple
+      - generic: 🍌banana
+      - generic: 🍓straw
+      - generic: 🍏gold
+      - generic: 🛡shield
+      - generic: ⭐star
+      - generic: 🤢rotten
+      - generic: ☠poison

@@ -1,0 +1,230 @@
+[
+  {
+    "name": "crash",
+    "run": 0,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 0,
+      "birdY": 235.5274770887595,
+      "gapTop": -382.62526201713627,
+      "gapBottom": -2.625262017136265,
+      "outside": 238.15273910589576,
+      "radiusOutside": 196.15273910589576
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/crash-0-contact.png",
+    "errors": []
+  },
+  {
+    "name": "crash",
+    "run": 1,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 0,
+      "birdY": 235.11495019254818,
+      "gapTop": -382.62526201713627,
+      "gapBottom": -2.625262017136265,
+      "outside": 237.74021220968444,
+      "radiusOutside": 195.74021220968444
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/crash-1-contact.png",
+    "errors": []
+  },
+  {
+    "name": "partial",
+    "run": 0,
+    "contact": {
+      "type": "ground",
+      "y": 363,
+      "groundY": 363
+    },
+    "plan": "ground",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/partial-0-contact.png",
+    "errors": []
+  },
+  {
+    "name": "partial",
+    "run": 1,
+    "contact": {
+      "type": "ground",
+      "y": 363,
+      "groundY": 363
+    },
+    "plan": "ground",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/partial-1-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 0,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 1,
+      "birdY": 134.84470207818728,
+      "gapTop": -484.9002586709412,
+      "gapBottom": -104.90025867094118,
+      "outside": 239.74496074912847,
+      "radiusOutside": 197.74496074912847
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-0-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 1,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 1,
+      "birdY": 136.34672297728284,
+      "gapTop": -484.9002586709412,
+      "gapBottom": -104.90025867094118,
+      "outside": 241.24698164822402,
+      "radiusOutside": 199.24698164822402
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-1-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 2,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 5,
+      "birdY": 148.75907112883343,
+      "gapTop": -286.7741034155915,
+      "gapBottom": 93.22589658440847,
+      "outside": 55.53317454442495,
+      "radiusOutside": 13.533174544424952
+    },
+    "plan": "ground",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-2-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 3,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 4,
+      "birdY": 119.88779695262662,
+      "gapTop": -522.7680548496028,
+      "gapBottom": -142.76805484960278,
+      "outside": 262.6558518022294,
+      "radiusOutside": 220.6558518022294
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-3-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 4,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 1,
+      "birdY": 134.68956954728176,
+      "gapTop": -484.9002586709412,
+      "gapBottom": -104.90025867094118,
+      "outside": 239.58982821822295,
+      "radiusOutside": 197.58982821822295
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-4-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 5,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 0,
+      "birdY": 235.25660621355618,
+      "gapTop": -382.62526201713627,
+      "gapBottom": -2.625262017136265,
+      "outside": 237.88186823069245,
+      "radiusOutside": 195.88186823069245
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-5-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 6,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 4,
+      "birdY": 99.88137969279042,
+      "gapTop": -522.7680548496028,
+      "gapBottom": -142.76805484960278,
+      "outside": 242.64943454239318,
+      "radiusOutside": 200.64943454239318
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-6-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 7,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 1,
+      "birdY": 136.3583430526199,
+      "gapTop": -484.9002586709412,
+      "gapBottom": -104.90025867094118,
+      "outside": 241.25860172356107,
+      "radiusOutside": 199.25860172356107
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-7-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 8,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 5,
+      "birdY": 136.44170743792392,
+      "gapTop": -286.7741034155915,
+      "gapBottom": 93.22589658440847,
+      "outside": 43.21581085351545,
+      "radiusOutside": 1.2158108535154497
+    },
+    "plan": "ground",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-8-contact.png",
+    "errors": []
+  },
+  {
+    "name": "play-random",
+    "run": 9,
+    "contact": {
+      "type": "pipe",
+      "side": "bottom",
+      "pipeIndex": 0,
+      "birdY": 235.5394362701665,
+      "gapTop": -382.62526201713627,
+      "gapBottom": -2.625262017136265,
+      "outside": 238.16469828730277,
+      "radiusOutside": 196.16469828730277
+    },
+    "plan": "bottomEdge",
+    "shot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/no-input-gap-contact-after-pad-fix/play-random-9-contact.png",
+    "errors": []
+  }
+]

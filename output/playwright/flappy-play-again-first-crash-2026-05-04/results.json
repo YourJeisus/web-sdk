@@ -1,0 +1,476 @@
+{
+  "playRequests": 2,
+  "states": {
+    "standalone": {
+      "coords": {
+        "origin": "center",
+        "x": "right",
+        "y": "down"
+      },
+      "board": {
+        "width": 900.0000000000001,
+        "height": 838.9285714285714,
+        "scale": 0.6428571428571429,
+        "center": {
+          "x": 450,
+          "y": 1192.0604395604396
+        }
+      },
+      "mode": "easy",
+      "activeBetModeKey": "EASY",
+      "speedProfile": "normal",
+      "turbo": false,
+      "winAmount": 0,
+      "sound": {
+        "master": 75,
+        "music": 75,
+        "effects": 75,
+        "muted": false
+      },
+      "round": {
+        "isActive": false,
+        "crashed": false,
+        "pipeIndex": -1,
+        "totalPipes": 0,
+        "multiplier": 1,
+        "fruit": {
+          "collected": 0,
+          "missed": 0
+        },
+        "bonus": {
+          "active": false,
+          "phase": "hidden",
+          "prizes": [],
+          "pickedIndex": -1,
+          "value": 0
+        }
+      },
+      "bird": {
+        "x": -120,
+        "y": 17.132192846851375
+      },
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "pipe": {
+        "activeX": 637,
+        "count": 0
+      },
+      "ui": {
+        "topHud": {
+          "top": 14,
+          "bottom": 56,
+          "left": 18,
+          "right": 372,
+          "standaloneWinVisible": true
+        },
+        "bottomHud": {
+          "top": 752,
+          "bottom": 844,
+          "limit": 768,
+          "horizontal": false,
+          "source": "prototype-dom"
+        },
+        "difficulty": {
+          "selectedDifficulty": "easy",
+          "visible": true
+        },
+        "shop": {
+          "selectedDifficulty": "easy",
+          "visible": true
+        },
+        "result": {
+          "visible": false,
+          "amount": 0,
+          "winLevel": 0
+        },
+        "bonus": {
+          "visible": false,
+          "phase": "hidden",
+          "playerPick": -1
+        }
+      },
+      "modal": null
+    },
+    "crashResult": {
+      "coords": {
+        "origin": "center",
+        "x": "right",
+        "y": "down"
+      },
+      "board": {
+        "width": 900.0000000000001,
+        "height": 838.9285714285714,
+        "scale": 0.6428571428571429,
+        "center": {
+          "x": 450,
+          "y": 1192.0604395604396
+        }
+      },
+      "mode": "easy",
+      "activeBetModeKey": "EASY",
+      "speedProfile": "normal",
+      "turbo": false,
+      "winAmount": 0,
+      "sound": {
+        "master": 75,
+        "music": 75,
+        "effects": 75,
+        "muted": false
+      },
+      "round": {
+        "isActive": false,
+        "crashed": true,
+        "pipeIndex": -1,
+        "totalPipes": 6,
+        "multiplier": 0,
+        "fruit": {
+          "collected": 0,
+          "missed": 0
+        },
+        "bonus": {
+          "active": false,
+          "phase": "hidden",
+          "prizes": [],
+          "pickedIndex": -1,
+          "value": 0
+        }
+      },
+      "bird": {
+        "x": -120,
+        "y": 363
+      },
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "pipe": {
+        "activeX": 129.49999999999977,
+        "count": 6
+      },
+      "ui": {
+        "topHud": {
+          "top": 14,
+          "bottom": 56,
+          "left": 18,
+          "right": 372,
+          "standaloneWinVisible": true
+        },
+        "bottomHud": {
+          "top": 752,
+          "bottom": 844,
+          "limit": 768,
+          "horizontal": false,
+          "source": "prototype-dom"
+        },
+        "difficulty": {
+          "selectedDifficulty": "easy",
+          "visible": true
+        },
+        "shop": {
+          "selectedDifficulty": "easy",
+          "visible": true
+        },
+        "result": {
+          "visible": true,
+          "amount": 0,
+          "winLevel": 0
+        },
+        "bonus": {
+          "visible": false,
+          "phase": "hidden",
+          "playerPick": -1
+        }
+      },
+      "modal": null
+    },
+    "afterRetry400": {
+      "coords": {
+        "origin": "center",
+        "x": "right",
+        "y": "down"
+      },
+      "board": {
+        "width": 900.0000000000001,
+        "height": 838.9285714285714,
+        "scale": 0.6428571428571429,
+        "center": {
+          "x": 450,
+          "y": 1192.0604395604396
+        }
+      },
+      "mode": "easy",
+      "activeBetModeKey": "EASY",
+      "speedProfile": "normal",
+      "turbo": false,
+      "winAmount": 0,
+      "sound": {
+        "master": 75,
+        "music": 75,
+        "effects": 75,
+        "muted": false
+      },
+      "round": {
+        "isActive": true,
+        "crashed": false,
+        "pipeIndex": -1,
+        "totalPipes": 6,
+        "multiplier": 1,
+        "fruit": {
+          "collected": 0,
+          "missed": 0
+        },
+        "bonus": {
+          "active": false,
+          "phase": "hidden",
+          "prizes": [],
+          "pickedIndex": -1,
+          "value": 0
+        }
+      },
+      "bird": {
+        "x": -120,
+        "y": 231.21093575477786
+      },
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "pipe": {
+        "activeX": 473.44966666666727,
+        "count": 6
+      },
+      "ui": {
+        "topHud": {
+          "top": 14,
+          "bottom": 56,
+          "left": 18,
+          "right": 372,
+          "standaloneWinVisible": false
+        },
+        "bottomHud": {
+          "top": 752,
+          "bottom": 844,
+          "limit": 768,
+          "horizontal": false,
+          "source": "prototype-dom"
+        },
+        "difficulty": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "shop": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "result": {
+          "visible": false,
+          "amount": 0,
+          "winLevel": 0
+        },
+        "bonus": {
+          "visible": false,
+          "phase": "hidden",
+          "playerPick": -1
+        }
+      },
+      "modal": null
+    },
+    "afterRetry1100": {
+      "coords": {
+        "origin": "center",
+        "x": "right",
+        "y": "down"
+      },
+      "board": {
+        "width": 900.0000000000001,
+        "height": 838.9285714285714,
+        "scale": 0.6428571428571429,
+        "center": {
+          "x": 450,
+          "y": 1192.0604395604396
+        }
+      },
+      "mode": "easy",
+      "activeBetModeKey": "EASY",
+      "speedProfile": "normal",
+      "turbo": false,
+      "winAmount": 0,
+      "sound": {
+        "master": 75,
+        "music": 75,
+        "effects": 75,
+        "muted": false
+      },
+      "round": {
+        "isActive": true,
+        "crashed": false,
+        "pipeIndex": -1,
+        "totalPipes": 6,
+        "multiplier": 1,
+        "fruit": {
+          "collected": 0,
+          "missed": 0
+        },
+        "bonus": {
+          "active": false,
+          "phase": "hidden",
+          "prizes": [],
+          "pickedIndex": -1,
+          "value": 0
+        }
+      },
+      "bird": {
+        "x": -120,
+        "y": 231.32582877834218
+      },
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "pipe": {
+        "activeX": 211.44433333333336,
+        "count": 6
+      },
+      "ui": {
+        "topHud": {
+          "top": 14,
+          "bottom": 56,
+          "left": 18,
+          "right": 372,
+          "standaloneWinVisible": false
+        },
+        "bottomHud": {
+          "top": 752,
+          "bottom": 844,
+          "limit": 768,
+          "horizontal": false,
+          "source": "prototype-dom"
+        },
+        "difficulty": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "shop": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "result": {
+          "visible": false,
+          "amount": 0,
+          "winLevel": 0
+        },
+        "bonus": {
+          "visible": false,
+          "phase": "hidden",
+          "playerPick": -1
+        }
+      },
+      "modal": null
+    },
+    "afterRetry1600": {
+      "coords": {
+        "origin": "center",
+        "x": "right",
+        "y": "down"
+      },
+      "board": {
+        "width": 900.0000000000001,
+        "height": 838.9285714285714,
+        "scale": 0.6428571428571429,
+        "center": {
+          "x": 450,
+          "y": 1192.0604395604396
+        }
+      },
+      "mode": "easy",
+      "activeBetModeKey": "EASY",
+      "speedProfile": "normal",
+      "turbo": false,
+      "winAmount": 0,
+      "sound": {
+        "master": 75,
+        "music": 75,
+        "effects": 75,
+        "muted": false
+      },
+      "round": {
+        "isActive": true,
+        "crashed": true,
+        "pipeIndex": -1,
+        "totalPipes": 6,
+        "multiplier": 0,
+        "fruit": {
+          "collected": 0,
+          "missed": 0
+        },
+        "bonus": {
+          "active": false,
+          "phase": "hidden",
+          "prizes": [],
+          "pickedIndex": -1,
+          "value": 0
+        }
+      },
+      "bird": {
+        "x": -120,
+        "y": 352.509536
+      },
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "pipe": {
+        "activeX": 129.49999999999997,
+        "count": 6
+      },
+      "ui": {
+        "topHud": {
+          "top": 14,
+          "bottom": 56,
+          "left": 18,
+          "right": 372,
+          "standaloneWinVisible": false
+        },
+        "bottomHud": {
+          "top": 752,
+          "bottom": 844,
+          "limit": 768,
+          "horizontal": false,
+          "source": "prototype-dom"
+        },
+        "difficulty": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "shop": {
+          "selectedDifficulty": "easy",
+          "visible": false
+        },
+        "result": {
+          "visible": false,
+          "amount": 0,
+          "winLevel": 0
+        },
+        "bonus": {
+          "visible": false,
+          "phase": "hidden",
+          "playerPick": -1
+        }
+      },
+      "modal": null
+    }
+  },
+  "consoleErrors": []
+}

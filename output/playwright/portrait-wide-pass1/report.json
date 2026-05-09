@@ -1,0 +1,947 @@
+{
+  "url": "http://localhost:3003/demo",
+  "generatedAt": "2026-03-11T14:27:51.476Z",
+  "viewports": [
+    {
+      "name": "mobile-l-425x812",
+      "width": 425,
+      "height": 812
+    },
+    {
+      "name": "mobile-m-375x667",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "report": [
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-l-425x812/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 702,
+            "bottom": 806,
+            "limit": 678.2142857142857,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-l-425x812/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 66.98607243277962
+        },
+        "pipe": {
+          "activeX": -486.28549999999984,
+          "count": 6
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 702,
+            "bottom": 806,
+            "limit": 678.2142857142857,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-l-425x812/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -240.05777882367116
+        },
+        "pipe": {
+          "activeX": -4475.017882352941,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 702,
+            "bottom": 806,
+            "limit": 678.2142857142857,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-l-425x812/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -224.33690064550234
+        },
+        "pipe": {
+          "activeX": -4535.016941176472,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 702,
+            "bottom": 806,
+            "limit": 678.2142857142857,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-l-425x812/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 702,
+            "bottom": 806,
+            "limit": 678.2142857142857,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-m-375x667/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 557,
+            "bottom": 661,
+            "limit": 551.0714285714286,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-m-375x667/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "hard",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 0,
+          "totalPipes": 10,
+          "multiplier": 1.3,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -376.39279262744805
+        },
+        "pipe": {
+          "activeX": -1096.2068235294114,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 557,
+            "bottom": 661,
+            "limit": 551.0714285714286,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-m-375x667/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -298.9010409695923
+        },
+        "pipe": {
+          "activeX": -4462.767058823528,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 557,
+            "bottom": 661,
+            "limit": 551.0714285714286,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-m-375x667/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -198.93500195436854
+        },
+        "pipe": {
+          "activeX": -4506.801176470587,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 557,
+            "bottom": 661,
+            "limit": 551.0714285714286,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-m-375x667/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 557,
+            "bottom": 661,
+            "limit": 551.0714285714286,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-s-320x568/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 466,
+            "bottom": 564,
+            "limit": 471.8928571428571,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-s-320x568/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -236.7937520697489
+        },
+        "pipe": {
+          "activeX": -439.4228333333336,
+          "count": 6
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 466,
+            "bottom": 564,
+            "limit": 471.8928571428571,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-s-320x568/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 18.64,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -339.09145684477477
+        },
+        "pipe": {
+          "activeX": -4359.936235294113,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 466,
+            "bottom": 564,
+            "limit": 471.8928571428571,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-s-320x568/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "speedProfile": "fast",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "pipeIndex": 2,
+          "totalPipes": 10,
+          "multiplier": 37.28,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              150,
+              200,
+              250
+            ],
+            "pickedIndex": 1,
+            "value": 200
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -490.47203518344287
+        },
+        "pipe": {
+          "activeX": -4370.477411764704,
+          "count": 10
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 466,
+            "bottom": 564,
+            "limit": 471.8928571428571,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/portrait-wide-pass1/mobile-s-320x568/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "speedProfile": "normal",
+        "turbo": false,
+        "winAmount": 0,
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 0
+        },
+        "pipe": {
+          "activeX": 0,
+          "count": 0
+        },
+        "ui": {
+          "bottomHud": {
+            "top": 466,
+            "bottom": 564,
+            "limit": 471.8928571428571,
+            "scale": 1,
+            "horizontal": false
+          }
+        }
+      }
+    }
+  ]
+}

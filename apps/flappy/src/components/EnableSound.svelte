@@ -2,13 +2,9 @@
 	import { onMount } from 'svelte';
 	import { stateSound } from 'state-shared';
 
-	import type { LoadedAudio } from 'pixi-svelte';
-
-	import { getContext } from '../game/context';
-	import { music, sound, type MusicName, type SoundName } from '../game/sound';
-	import { syncHiddenMasterVolume } from '../game/soundControls';
-
-	const context = getContext();
+	import { music, sound } from '../game/sound';
+	import { musicManifest, soundManifest } from '../game/assets';
+	import { markAudioGestureReceived, syncHiddenMasterVolume } from '../game/soundControls';
 
 	let musicLoaded = $state(false);
 	let hasAudioGesture = $state(false);
@@ -18,31 +14,29 @@
 		music.players?.music.play({ name: 'bg_music_loop' });
 	}
 
+	async function resumeAudioContext() {
+		await Promise.all([sound.resumeAudioContext(), music.resumeAudioContext()]);
+	}
+
 	onMount(() => {
 		syncHiddenMasterVolume();
 
-		const loadedAudio = $state.snapshot(
-			context.stateApp.loadedAssets['sound'],
-		) as LoadedAudio<SoundName>;
-		const loadedMusic = $state.snapshot(
-			context.stateApp.loadedAssets['music'],
-		) as LoadedAudio<MusicName>;
-		const soundHandle = sound.load(loadedAudio);
-		const musicHandle = music.load(loadedMusic);
-		musicLoaded = true;
-
 		const markAudioGesture = () => {
+			markAudioGestureReceived();
 			hasAudioGesture = true;
-			startBackgroundMusic();
+			void resumeAudioContext().finally(startBackgroundMusic);
 		};
 
-		window.addEventListener('pointerdown', markAudioGesture, { passive: true });
-		window.addEventListener('keydown', markAudioGesture);
-		startBackgroundMusic();
+		const soundHandle = sound.load(soundManifest);
+		const musicHandle = music.load(musicManifest);
+		musicLoaded = true;
+
+		window.addEventListener('pointerdown', markAudioGesture, { capture: true, passive: true });
+		window.addEventListener('keydown', markAudioGesture, true);
 
 		return () => {
-			window.removeEventListener('pointerdown', markAudioGesture);
-			window.removeEventListener('keydown', markAudioGesture);
+			window.removeEventListener('pointerdown', markAudioGesture, true);
+			window.removeEventListener('keydown', markAudioGesture, true);
 			soundHandle.destroy();
 			musicHandle.destroy();
 		};

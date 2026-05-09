@@ -1,0 +1,2 @@
+bdce7d221cb956bc0922e7141d70bb449864369c893c8c4cafbc0b4c96c4add9  flappy-starfruit-compliance-2026-05-07-math.zip
+47143cbd1ffdfde0bfa69cddf8dee0d16f69da02df882ee37300fa549363e2ae  flappy-starfruit-compliance-2026-05-07-frontend.zip

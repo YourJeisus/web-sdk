@@ -1,0 +1,50 @@
+[
+  {
+    "viewport": {
+      "name": "popout-l",
+      "width": 800,
+      "height": 450
+    },
+    "before": {
+      "active": false,
+      "crashed": false,
+      "activePipeX": 1455,
+      "pipeCount": 0,
+      "birdY": 1.2644252880759352
+    },
+    "after": {
+      "active": true,
+      "crashed": false,
+      "activePipeX": 1279.7374999999995,
+      "pipeCount": 6,
+      "birdY": -21.382593338515157
+    },
+    "pipeDelta": -175.26,
+    "birdDelta": -22.65,
+    "errors": []
+  },
+  {
+    "viewport": {
+      "name": "mobile-port",
+      "width": 390,
+      "height": 844
+    },
+    "before": {
+      "active": false,
+      "crashed": false,
+      "activePipeX": 868,
+      "pipeCount": 0,
+      "birdY": -12.850523828265914
+    },
+    "after": {
+      "active": true,
+      "crashed": false,
+      "activePipeX": 769.7083333333331,
+      "pipeCount": 6,
+      "birdY": -29.964752592139853
+    },
+    "pipeDelta": -98.29,
+    "birdDelta": -17.11,
+    "errors": []
+  }
+]

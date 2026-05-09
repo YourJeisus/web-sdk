@@ -1,0 +1,146 @@
+[
+  {
+    "name": "mobile-s-320x568",
+    "width": 320,
+    "height": 568,
+    "diff": {
+      "x": 59.1640625,
+      "y": 413.90625,
+      "width": 201.671875,
+      "height": 30,
+      "bottom": 443.90625
+    },
+    "groundSurfaceY": 453.8928571428571,
+    "gap": 9.98660714285711,
+    "stateUi": {
+      "topHud": {
+        "top": 10,
+        "bottom": 52,
+        "left": 10,
+        "right": 310
+      },
+      "bottomHud": {
+        "top": 476,
+        "bottom": 568,
+        "limit": 492,
+        "horizontal": false,
+        "source": "prototype-dom"
+      },
+      "difficulty": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "shop": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "result": {
+        "visible": false,
+        "amount": 0,
+        "winLevel": 0
+      },
+      "bonus": {
+        "visible": false,
+        "phase": "hidden",
+        "playerPick": -1
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-difficulty-grass-anchor-2026-05-03/mobile-s-320x568.png"
+  },
+  {
+    "name": "mobile-m-375x667",
+    "width": 375,
+    "height": 667,
+    "diff": {
+      "x": 86.6640625,
+      "y": 493.078125,
+      "width": 201.671875,
+      "height": 30,
+      "bottom": 523.078125
+    },
+    "groundSurfaceY": 533.0714285714286,
+    "gap": 9.993303571428555,
+    "stateUi": {
+      "topHud": {
+        "top": 0,
+        "bottom": 42,
+        "left": 10,
+        "right": 365
+      },
+      "bottomHud": {
+        "top": 575,
+        "bottom": 667,
+        "limit": 591,
+        "horizontal": false,
+        "source": "prototype-dom"
+      },
+      "difficulty": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "shop": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "result": {
+        "visible": false,
+        "amount": 0,
+        "winLevel": 0
+      },
+      "bonus": {
+        "visible": false,
+        "phase": "hidden",
+        "playerPick": -1
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-difficulty-grass-anchor-2026-05-03/mobile-m-375x667.png"
+  },
+  {
+    "name": "mobile-l-425x812",
+    "width": 425,
+    "height": 812,
+    "diff": {
+      "x": 111.6640625,
+      "y": 620.21875,
+      "width": 201.671875,
+      "height": 30,
+      "bottom": 650.21875
+    },
+    "groundSurfaceY": 660.2142857142857,
+    "gap": 9.995535714285666,
+    "stateUi": {
+      "topHud": {
+        "top": 0,
+        "bottom": 42,
+        "left": 10,
+        "right": 415
+      },
+      "bottomHud": {
+        "top": 720,
+        "bottom": 812,
+        "limit": 736,
+        "horizontal": false,
+        "source": "prototype-dom"
+      },
+      "difficulty": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "shop": {
+        "selectedDifficulty": "easy",
+        "visible": true
+      },
+      "result": {
+        "visible": false,
+        "amount": 0,
+        "winLevel": 0
+      },
+      "bonus": {
+        "visible": false,
+        "phase": "hidden",
+        "playerPick": -1
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-difficulty-grass-anchor-2026-05-03/mobile-l-425x812.png"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "gameId": "flappy_multiplier",
+  "gameName": "Flappy Multiplier",
+  "rtp": 0.97,
+  "difficultyModes": [
+    {
+      "name": "easy",
+      "maxWin": 75,
+      "pipeRange": [
+        6,
+        6
+      ]
+    },
+    {
+      "name": "medium",
+      "maxWin": 500,
+      "pipeRange": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hard",
+      "maxWin": 5000,
+      "pipeRange": [
+        10,
+        10
+      ]
+    },
+    {
+      "name": "expert",
+      "maxWin": 50000,
+      "pipeRange": [
+        15,
+        15
+      ]
+    }
+  ],
+  "buyModes": [
+    {
+      "name": "easy_star",
+      "baseMode": "easy",
+      "feature": "star",
+      "cost": 3.5,
+      "maxWin": 75
+    },
+    {
+      "name": "easy_shield",
+      "baseMode": "easy",
+      "feature": "shield",
+      "cost": 2.66,
+      "maxWin": 75
+    },
+    {
+      "name": "medium_star",
+      "baseMode": "medium",
+      "feature": "star",
+      "cost": 6.25,
+      "maxWin": 500
+    },
+    {
+      "name": "medium_shield",
+      "baseMode": "medium",
+      "feature": "shield",
+      "cost": 2.22,
+      "maxWin": 500
+    },
+    {
+      "name": "hard_star",
+      "baseMode": "hard",
+      "feature": "star",
+      "cost": 13.0,
+      "maxWin": 5000
+    },
+    {
+      "name": "hard_shield",
+      "baseMode": "hard",
+      "feature": "shield",
+      "cost": 3.25,
+      "maxWin": 5000
+    },
+    {
+      "name": "expert_star",
+      "baseMode": "expert",
+      "feature": "star",
+      "cost": 23.5,
+      "maxWin": 50000
+    },
+    {
+      "name": "expert_shield",
+      "baseMode": "expert",
+      "feature": "shield",
+      "cost": 6.0,
+      "maxWin": 50000
+    }
+  ]
+}

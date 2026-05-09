@@ -1,0 +1,28 @@
+{
+  "modes": [
+    {
+      "name": "easy",
+      "cost": 1.0,
+      "events": "books_easy.jsonl.zst",
+      "weights": "lookUpTable_easy_0.csv"
+    },
+    {
+      "name": "medium",
+      "cost": 1.0,
+      "events": "books_medium.jsonl.zst",
+      "weights": "lookUpTable_medium_0.csv"
+    },
+    {
+      "name": "hard",
+      "cost": 1.0,
+      "events": "books_hard.jsonl.zst",
+      "weights": "lookUpTable_hard_0.csv"
+    },
+    {
+      "name": "expert",
+      "cost": 1.0,
+      "events": "books_expert.jsonl.zst",
+      "weights": "lookUpTable_expert_0.csv"
+    }
+  ]
+}

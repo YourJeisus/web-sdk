@@ -1,0 +1,30 @@
+{
+  "viewport": "mobile-s-320x568",
+  "bonusRail": {
+    "x": 10,
+    "y": 221,
+    "width": 60,
+    "height": 182,
+    "bottom": 403,
+    "right": 70
+  },
+  "firstBonus": {
+    "x": 10,
+    "y": 221,
+    "width": 60,
+    "height": 86,
+    "bottom": 307,
+    "right": 70
+  },
+  "difficulty": {
+    "x": 59.1640625,
+    "y": 413.90625,
+    "width": 201.671875,
+    "height": 30,
+    "bottom": 443.90625,
+    "right": 260.8359375
+  },
+  "grassTop": 453.8928571428571,
+  "difficultyGap": 9.98660714285711,
+  "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-s-bonus-plus15-2026-05-03/mobile-s-320x568.png"
+}

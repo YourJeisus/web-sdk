@@ -1,0 +1,76 @@
+{
+  "modes": [
+    {
+      "name": "easy",
+      "cost": 1.0,
+      "events": "books_easy.jsonl.zst",
+      "weights": "lookUpTable_easy_0.csv"
+    },
+    {
+      "name": "medium",
+      "cost": 1.0,
+      "events": "books_medium.jsonl.zst",
+      "weights": "lookUpTable_medium_0.csv"
+    },
+    {
+      "name": "hard",
+      "cost": 1.0,
+      "events": "books_hard.jsonl.zst",
+      "weights": "lookUpTable_hard_0.csv"
+    },
+    {
+      "name": "expert",
+      "cost": 1.0,
+      "events": "books_expert.jsonl.zst",
+      "weights": "lookUpTable_expert_0.csv"
+    },
+    {
+      "name": "easy_star",
+      "cost": 2.86,
+      "events": "books_easy_star.jsonl.zst",
+      "weights": "lookUpTable_easy_star_0.csv"
+    },
+    {
+      "name": "easy_shield",
+      "cost": 2.29,
+      "events": "books_easy_shield.jsonl.zst",
+      "weights": "lookUpTable_easy_shield_0.csv"
+    },
+    {
+      "name": "medium_star",
+      "cost": 3.23,
+      "events": "books_medium_star.jsonl.zst",
+      "weights": "lookUpTable_medium_star_0.csv"
+    },
+    {
+      "name": "medium_shield",
+      "cost": 4.01,
+      "events": "books_medium_shield.jsonl.zst",
+      "weights": "lookUpTable_medium_shield_0.csv"
+    },
+    {
+      "name": "hard_star",
+      "cost": 3.84,
+      "events": "books_hard_star.jsonl.zst",
+      "weights": "lookUpTable_hard_star_0.csv"
+    },
+    {
+      "name": "hard_shield",
+      "cost": 5.35,
+      "events": "books_hard_shield.jsonl.zst",
+      "weights": "lookUpTable_hard_shield_0.csv"
+    },
+    {
+      "name": "expert_star",
+      "cost": 3.86,
+      "events": "books_expert_star.jsonl.zst",
+      "weights": "lookUpTable_expert_star_0.csv"
+    },
+    {
+      "name": "expert_shield",
+      "cost": 6.15,
+      "events": "books_expert_shield.jsonl.zst",
+      "weights": "lookUpTable_expert_shield_0.csv"
+    }
+  ]
+}

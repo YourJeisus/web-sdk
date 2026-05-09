@@ -1,0 +1,1442 @@
+[
+  {
+    "t": 0,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 1000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 1250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 1500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 1750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 2000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 2250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 2500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 2750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 3000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 3250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 3500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 3750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 4000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 4250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 4500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 4750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 5000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 5250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 5500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 5750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 6000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 6250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 6500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 6750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 7000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 7250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 7500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 7750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 8000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 8250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 8500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 8750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 9000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 9250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 9500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 9750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 10000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 10250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 10500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 10750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 11000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 11250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 11500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 11750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 12000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 12250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 12500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 12750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 13000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 13250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 13500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 13750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 14000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 14250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 14500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 14750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 15000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 15250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 15500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 15750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 16000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 16250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 16500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 16750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 17000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 17250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 17500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 17750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 18000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 18250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 18500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 18750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 19000,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 19250,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 19500,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  },
+  {
+    "t": 19750,
+    "active": true,
+    "phase": "picking",
+    "playerPick": -1,
+    "continueRequested": false,
+    "ui": {
+      "visible": true,
+      "phase": "picking",
+      "playerPick": -1,
+      "revealReady": false,
+      "continueRequested": false
+    },
+    "resultVisible": false,
+    "roundActive": true,
+    "pipeIndex": 2,
+    "win": 0
+  }
+]

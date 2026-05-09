@@ -1,0 +1,2 @@
+087cdb308b8c24e2f6fde52608ecccc7e02a7f023e0c40609e08373e08ccf9dc  frontend-flappy-multiplier-2026-05-03.zip
+dc375b3508359fb3d44fe4979c0f55ebba223f4c3509e46d12d67638f8dc89c6  math-flappy-multiplier-2026-05-03.zip

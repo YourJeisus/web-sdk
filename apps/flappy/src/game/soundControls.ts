@@ -10,6 +10,15 @@ let rememberedAllValues = {
 	music: rememberedMusicValue,
 	effects: rememberedEffectsValue,
 };
+let audioGestureReceived = false;
+
+export function markAudioGestureReceived() {
+	audioGestureReceived = true;
+}
+
+export function canPlayAudio() {
+	return audioGestureReceived;
+}
 
 export function syncHiddenMasterVolume() {
 	if (stateSound.volumeValueMaster === 100) return;

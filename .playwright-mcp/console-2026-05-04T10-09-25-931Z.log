@@ -1,0 +1,83 @@
+[     186ms] [WARNING] Uncompiled message detected! Message:
+	
+	> BALANCE
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[     186ms] [WARNING] Uncompiled message detected! Message:
+	
+	> BALANCE
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[     211ms] [LOG] %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgpu) http://www.pixijs.com/
+	
+	 background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0; @ http://127.0.0.1:4174/demo:917
+[     270ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[     270ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[    7988ms] [WARNING] Uncompiled message detected! Message:
+	
+	> CONFIRM
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[    7988ms] [WARNING] Uncompiled message detected! Message:
+	
+	> CONFIRM
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[   26117ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://wallet/play:0
+[   26117ms] [ERROR] TypeError: Failed to fetch
+    at __sveltekit_s778n0.app.window.fetch (http://127.0.0.1:4174/demo:43:13173)
+    at HP (http://127.0.0.1:4174/demo:95:1364)
+    at Object.post (http://127.0.0.1:4174/demo:95:1506)
+    at VX (http://127.0.0.1:4174/demo:95:2060)
+    at Ise (http://127.0.0.1:4174/demo:1289:4364)
+    at http://127.0.0.1:4174/demo:1289:5902 @ http://127.0.0.1:4174/demo:1288
+[   26118ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86
+[   26118ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo:86

@@ -1,0 +1,149 @@
+[
+  {
+    "viewport": {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "tier": "sm-port",
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 62,
+        "bottom": 62,
+        "right": 320
+      },
+      "topRight": {
+        "x": 222,
+        "y": 10,
+        "width": 88,
+        "height": 42,
+        "bottom": 52,
+        "right": 310
+      },
+      "menu": {
+        "x": 268,
+        "y": 10,
+        "width": 42,
+        "height": 42,
+        "bottom": 52,
+        "right": 310
+      },
+      "balance": {
+        "x": 10,
+        "y": 10,
+        "width": 85.09375,
+        "height": 34,
+        "bottom": 44,
+        "right": 95.09375
+      },
+      "ui": {
+        "top": 10,
+        "bottom": 52,
+        "left": 10,
+        "right": 310
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-2026-05-03/mobile-s-320x568.png"
+  },
+  {
+    "viewport": {
+      "name": "mobile-m-375x667",
+      "width": 375,
+      "height": 667
+    },
+    "metrics": {
+      "tier": "sm-port",
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 50,
+        "bottom": 50,
+        "right": 375
+      },
+      "topRight": {
+        "x": 283,
+        "y": 4,
+        "width": 88,
+        "height": 42,
+        "bottom": 46,
+        "right": 371
+      },
+      "menu": {
+        "x": 329,
+        "y": 4,
+        "width": 42,
+        "height": 42,
+        "bottom": 46,
+        "right": 371
+      },
+      "balance": {
+        "x": 4,
+        "y": 4,
+        "width": 85.09375,
+        "height": 34,
+        "bottom": 38,
+        "right": 89.09375
+      },
+      "ui": {
+        "top": 4,
+        "bottom": 46,
+        "left": 10,
+        "right": 365
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-2026-05-03/mobile-m-375x667.png"
+  },
+  {
+    "viewport": {
+      "name": "mobile-l-425x812",
+      "width": 425,
+      "height": 812
+    },
+    "metrics": {
+      "tier": "sm-port",
+      "hud": {
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 46,
+        "bottom": 46,
+        "right": 425
+      },
+      "topRight": {
+        "x": 261.90625,
+        "y": 2,
+        "width": 161.09375,
+        "height": 42,
+        "bottom": 44,
+        "right": 423
+      },
+      "menu": {
+        "x": 381,
+        "y": 2,
+        "width": 42,
+        "height": 42,
+        "bottom": 44,
+        "right": 423
+      },
+      "balance": {
+        "x": 2,
+        "y": 2,
+        "width": 85.09375,
+        "height": 34,
+        "bottom": 36,
+        "right": 87.09375
+      },
+      "ui": {
+        "top": 2,
+        "bottom": 44,
+        "left": 10,
+        "right": 415
+      }
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-2026-05-03/mobile-l-425x812.png"
+  }
+]

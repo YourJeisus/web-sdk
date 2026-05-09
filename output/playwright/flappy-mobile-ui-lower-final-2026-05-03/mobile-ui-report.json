@@ -1,0 +1,222 @@
+[
+  {
+    "viewport": {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-ui-lower-final-2026-05-03/mobile-s-320x568.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 492,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 568,
+        "bottom": 568,
+        "right": 320
+      },
+      "difficulty": {
+        "x": 59.1640625,
+        "y": 486,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 516,
+        "right": 260.8359375
+      },
+      "bonus": {
+        "x": 10,
+        "y": 306,
+        "width": 60,
+        "height": 182,
+        "bottom": 488,
+        "right": 70
+      },
+      "action": {
+        "x": 18,
+        "y": 523,
+        "width": 284,
+        "height": 37,
+        "bottom": 560,
+        "right": 302
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "mobile-m-375x667",
+      "width": 375,
+      "height": 667
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-ui-lower-final-2026-05-03/mobile-m-375x667.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 591,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667,
+        "bottom": 667,
+        "right": 375
+      },
+      "difficulty": {
+        "x": 86.6640625,
+        "y": 585,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 615,
+        "right": 288.3359375
+      },
+      "bonus": {
+        "x": 10,
+        "y": 405,
+        "width": 60,
+        "height": 182,
+        "bottom": 587,
+        "right": 70
+      },
+      "action": {
+        "x": 24.5,
+        "y": 622,
+        "width": 326,
+        "height": 37,
+        "bottom": 659,
+        "right": 350.5
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "mobile-l-425x812",
+      "width": 425,
+      "height": 812
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-ui-lower-final-2026-05-03/mobile-l-425x812.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 736,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 812,
+        "bottom": 812,
+        "right": 425
+      },
+      "difficulty": {
+        "x": 111.6640625,
+        "y": 730,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 760,
+        "right": 313.3359375
+      },
+      "bonus": {
+        "x": 10,
+        "y": 550,
+        "width": 60,
+        "height": 182,
+        "bottom": 732,
+        "right": 70
+      },
+      "action": {
+        "x": 49.5,
+        "y": 767,
+        "width": 326,
+        "height": 37,
+        "bottom": 804,
+        "right": 375.5
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "landscape-s-400x225",
+      "width": 400,
+      "height": 225
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-ui-lower-final-2026-05-03/landscape-s-400x225.png",
+    "metrics": {
+      "tier": "xs",
+      "groundTop": 193,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 225,
+        "bottom": 225,
+        "right": 400
+      },
+      "difficulty": {
+        "x": 110.7890625,
+        "y": 159,
+        "width": 178.421875,
+        "height": 26,
+        "bottom": 185,
+        "right": 289.2109375
+      },
+      "bonus": {
+        "x": 8,
+        "y": 39,
+        "width": 48,
+        "height": 146,
+        "bottom": 185,
+        "right": 56
+      },
+      "action": {
+        "x": 31,
+        "y": 187,
+        "width": 338,
+        "height": 34,
+        "bottom": 221,
+        "right": 369
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "landscape-l-800x450",
+      "width": 800,
+      "height": 450
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-ui-lower-final-2026-05-03/landscape-l-800x450.png",
+    "metrics": {
+      "tier": "sm-land",
+      "groundTop": 398,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 800,
+        "height": 450,
+        "bottom": 450,
+        "right": 800
+      },
+      "difficulty": {
+        "x": 96,
+        "y": 366,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 396,
+        "right": 297.671875
+      },
+      "bonus": {
+        "x": 24,
+        "y": 159.38751220703125,
+        "width": 78,
+        "height": 236.5999755859375,
+        "bottom": 395.98748779296875,
+        "right": 102
+      },
+      "action": {
+        "x": 187,
+        "y": 405,
+        "width": 426,
+        "height": 37,
+        "bottom": 442,
+        "right": 613
+      }
+    }
+  }
+]

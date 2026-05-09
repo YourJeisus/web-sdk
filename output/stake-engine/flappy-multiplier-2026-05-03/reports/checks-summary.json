@@ -1,0 +1,27 @@
+{
+  "rgs": {
+    "generatedAt": "2026-05-03T16:42:38.332Z",
+    "baseUrl": "http://127.0.0.1:4174",
+    "authCallsClickFlap": 1,
+    "playCallsClickFlap": 1,
+    "spacebarPlayCalls": 1,
+    "buyPlayBeforeConfirm": 0,
+    "buyPlayAfterConfirm": 1,
+    "replayRoundEnded": true,
+    "replayCurrencyVisible": true,
+    "replayRealCostVisible": true,
+    "replayMultiplierVisible": true,
+    "replayAgainEnded": true,
+    "ok": true
+  },
+  "viewport": {
+    "generatedAt": "2026-05-03T16:44:01.912Z",
+    "url": "http://127.0.0.1:4174/demo",
+    "viewports": [
+      "desktop-1200x675",
+      "mobile-s-320x568"
+    ],
+    "screenshotCount": 14,
+    "ok": true
+  }
+}

@@ -1,0 +1,2 @@
+7501ee84bcf46772f2393173d7a049451bd4a5548dd7a0faaa3a2eb9ad33f9fa  frontend-flappy-multiplier-pipe-checkpoint-currency-result-2026-05-04.zip
+3a778a89d5b0ee56024fe0fdee699809bb3040a6700d458fef618a04c1ee9c05  math-flappy-multiplier-product-exact-2026-05-04.zip

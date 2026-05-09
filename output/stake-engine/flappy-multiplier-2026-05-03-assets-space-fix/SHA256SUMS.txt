@@ -1,0 +1,2 @@
+4172d7c69fb0fcaf40c79f438e940c1e194f35155357bc5b80c3352be110e906  output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/frontend-flappy-multiplier-2026-05-03-assets-space-fix.zip
+dc375b3508359fb3d44fe4979c0f55ebba223f4c3509e46d12d67638f8dc89c6  output/stake-engine/flappy-multiplier-2026-05-03-assets-space-fix/math-flappy-multiplier-2026-05-03.zip

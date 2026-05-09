@@ -1,0 +1,1461 @@
+{
+  "glowState": {
+    "t": 8667,
+    "active": true,
+    "crashed": false,
+    "pipe": 2,
+    "shield": {
+      "available": false,
+      "armored": true,
+      "recoveryActive": true,
+      "glowAlpha": 0.12800000015894814
+    },
+    "bird": {
+      "x": -120,
+      "y": 363
+    }
+  },
+  "recoveredState": {
+    "t": 10505,
+    "active": true,
+    "crashed": false,
+    "pipe": 3,
+    "shield": {
+      "available": false,
+      "armored": false,
+      "recoveryActive": false,
+      "glowAlpha": 0
+    },
+    "bird": {
+      "x": -120,
+      "y": -343.3550419328934
+    }
+  },
+  "errors": [],
+  "samples": [
+    {
+      "t": 5,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 511,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 616,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 723,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 828,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 931,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1034,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1160,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1286,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1411,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1536,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1638,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1766,
+      "active": true,
+      "crashed": false,
+      "pipe": -1,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1871,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 1974,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2077,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2203,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2330,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2456,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2559,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2685,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2812,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 2916,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3019,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3134,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3261,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3388,
+      "active": true,
+      "crashed": false,
+      "pipe": 0,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3495,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3598,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3702,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3806,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 3908,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4010,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4115,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4216,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4319,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4422,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4523,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4627,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4731,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4837,
+      "active": true,
+      "crashed": false,
+      "pipe": 1,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 4942,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5048,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5154,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5256,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5359,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5464,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5566,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5670,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5792,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 5919,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6045,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6146,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6274,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6378,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6505,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6608,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6712,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6815,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 6917,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7021,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7124,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7228,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7330,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7435,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7560,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7662,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7765,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": true,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 0
+      }
+    },
+    {
+      "t": 7896,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 53.54368447093134
+      }
+    },
+    {
+      "t": 8011,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 93.64634947093093
+      }
+    },
+    {
+      "t": 8128,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 172.69080947093101
+      }
+    },
+    {
+      "t": 8234,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 292.18726447093184
+      }
+    },
+    {
+      "t": 8358,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 346.9547884999998
+      }
+    },
+    {
+      "t": 8460,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 342.6297495000004
+      }
+    },
+    {
+      "t": 8562,
+      "active": true,
+      "crashed": true,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": 363
+      }
+    },
+    {
+      "t": 8667,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 0.12800000015894814
+      },
+      "bird": {
+        "x": -120,
+        "y": 363
+      }
+    },
+    {
+      "t": 9181,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 1
+      },
+      "bird": {
+        "x": -120,
+        "y": -488.308282258653
+      }
+    },
+    {
+      "t": 9305,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 1
+      },
+      "bird": {
+        "x": -120,
+        "y": -549.2389065795841
+      }
+    },
+    {
+      "t": 9432,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 1
+      },
+      "bird": {
+        "x": -120,
+        "y": -570.7356097051905
+      }
+    },
+    {
+      "t": 9535,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 1
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3478977637828
+      }
+    },
+    {
+      "t": 9637,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 0.7904444443914607
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 9739,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 0.5682222221692385
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 9861,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": true,
+        "recoveryActive": true,
+        "glowAlpha": 0.3091111110581307
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 9968,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": true,
+        "glowAlpha": 0.06822222216923879
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 10074,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": true,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 10186,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": -573.3528367954386
+      }
+    },
+    {
+      "t": 10291,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": -542.0933151647471
+      }
+    },
+    {
+      "t": 10399,
+      "active": true,
+      "crashed": false,
+      "pipe": 2,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": -473.8383210544286
+      }
+    },
+    {
+      "t": 10505,
+      "active": true,
+      "crashed": false,
+      "pipe": 3,
+      "shield": {
+        "available": false,
+        "armored": false,
+        "recoveryActive": false,
+        "glowAlpha": 0
+      },
+      "bird": {
+        "x": -120,
+        "y": -343.3550419328934
+      }
+    }
+  ]
+}

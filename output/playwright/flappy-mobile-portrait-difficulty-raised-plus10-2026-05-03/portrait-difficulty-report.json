@@ -1,0 +1,110 @@
+[
+  {
+    "viewport": {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-portrait-difficulty-raised-plus10-2026-05-03/mobile-s-320x568.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 492,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 568,
+        "bottom": 568,
+        "right": 320
+      },
+      "difficulty": {
+        "x": 59.1640625,
+        "y": 466,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 496,
+        "right": 260.8359375
+      },
+      "action": {
+        "x": 18,
+        "y": 523,
+        "width": 284,
+        "height": 37,
+        "bottom": 560,
+        "right": 302
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "mobile-m-375x667",
+      "width": 375,
+      "height": 667
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-portrait-difficulty-raised-plus10-2026-05-03/mobile-m-375x667.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 591,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 667,
+        "bottom": 667,
+        "right": 375
+      },
+      "difficulty": {
+        "x": 86.6640625,
+        "y": 565,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 595,
+        "right": 288.3359375
+      },
+      "action": {
+        "x": 24.5,
+        "y": 622,
+        "width": 326,
+        "height": 37,
+        "bottom": 659,
+        "right": 350.5
+      }
+    }
+  },
+  {
+    "viewport": {
+      "name": "mobile-l-425x812",
+      "width": 425,
+      "height": 812
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-portrait-difficulty-raised-plus10-2026-05-03/mobile-l-425x812.png",
+    "metrics": {
+      "tier": "sm-port",
+      "groundTop": 736,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 812,
+        "bottom": 812,
+        "right": 425
+      },
+      "difficulty": {
+        "x": 111.6640625,
+        "y": 710,
+        "width": 201.671875,
+        "height": 30,
+        "bottom": 740,
+        "right": 313.3359375
+      },
+      "action": {
+        "x": 49.5,
+        "y": 767,
+        "width": 326,
+        "height": 37,
+        "bottom": 804,
+        "right": 375.5
+      }
+    }
+  }
+]

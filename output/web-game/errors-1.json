@@ -1,0 +1,10 @@
+[
+  {
+    "type": "console.error",
+    "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  },
+  {
+    "type": "console.error",
+    "text": "TypeError: Failed to fetch\n    at window.fetch (http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/node_modules/.pnpm/@sveltejs+kit@2.17.3_@sveltejs+vite-plugin-svelte@5.1.0_svelte@5.20.5_vite@6.2.0_@types_0107f4689e3cc2773572852082e3674c/node_modules/@sveltejs/kit/src/runtime/client/fetcher.js?v=de5c9136:66:10)\n    at fetcher (http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/packages/utils-fetcher/src/fetcher.ts:3:34)\n    at Object.post (http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/packages/rgs-fetcher/src/rgsFetcher.ts:4:28)\n    at requestBet (http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/packages/rgs-requests/src/rgs-requests.ts:37:33)\n    at handleRequestBet (http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/packages/utils-xstate/src/createPrimaryMachines.ts:15:24)\n    at http://localhost:3003/@fs/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/packages/utils-xstate/src/createPrimaryMachines.ts:120:24"
+  }
+]

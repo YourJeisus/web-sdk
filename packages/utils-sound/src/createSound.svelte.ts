@@ -118,12 +118,21 @@ function createSound<TSoundName extends string>() {
 		}
 	};
 
+	const resumeAudioContext = async () => {
+		try {
+			if (Howler.ctx.state !== 'running') await Howler.ctx.resume();
+		} catch {
+			// Browsers only allow resume from a user gesture; the next gesture retries.
+		}
+		audioContextState = Howler.ctx.state;
+		syncOutputEnabled();
+	};
+
 	const enableEffect = () => {
 		$effect(() => {
 			syncOutputEnabled();
 		});
 	};
-
 
 	const volumeMusicEffect = () => {
 		if (players) {
@@ -166,6 +175,7 @@ function createSound<TSoundName extends string>() {
 		stop,
 		fade,
 		rate,
+		resumeAudioContext,
 		volumeEffect,
 		enableEffect,
 		get players() {

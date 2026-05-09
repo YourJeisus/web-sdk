@@ -1,0 +1,2 @@
+a70e341c8f246fa881bb64847f38d7924c107a5097a495a4b4182f1e2f435ad0  frontend-flappy-multiplier-product-exact-2026-05-04.zip
+3a778a89d5b0ee56024fe0fdee699809bb3040a6700d458fef618a04c1ee9c05  math-flappy-multiplier-product-exact-2026-05-04.zip

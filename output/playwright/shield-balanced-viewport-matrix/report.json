@@ -1,0 +1,7323 @@
+{
+  "url": "http://localhost:3004/demo",
+  "generatedAt": "2026-05-07T08:47:37.856Z",
+  "viewports": [
+    {
+      "name": "desktop-1200x675",
+      "width": 1200,
+      "height": 675
+    },
+    {
+      "name": "laptop-1024x576",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "name": "popout-l-800x450",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "name": "popout-s-400x225",
+      "width": 400,
+      "height": 225
+    },
+    {
+      "name": "mobile-l-425x812",
+      "width": 425,
+      "height": 812
+    },
+    {
+      "name": "mobile-m-375x667",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "mobile-s-320x568",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "report": [
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.706978013567248,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 501,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -141.53561907401922,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -211.9625000000001,
+          "count": 6,
+          "spacing": 1575,
+          "crash": {
+            "index": 1,
+            "x": 1363.0375,
+            "left": 1153.0375,
+            "right": 1573.0375,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 363,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 0.3893333332935981,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -6182.19105882353,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 4,
+            "x": 117.8089411764704,
+            "left": -92.1910588235296,
+            "right": 327.8089411764704,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -111.0358757623749,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -10374.428470588236,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 7,
+            "x": 650.5715294117635,
+            "left": 440.57152941176355,
+            "right": 860.5715294117635,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -198.3464889657982,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4739.011764705882,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": -14.011764705882342,
+            "left": -224.01176470588234,
+            "right": 195.98823529411766,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -199.27264147010504,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4784.601529411764,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": -59.601529411764204,
+            "left": -269.6015294117642,
+            "right": 150.3984705882358,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 565,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "desktop-1200x675",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/desktop-1200x675/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.31023733632322,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1188,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 501,
+            "bottom": 675,
+            "limit": 583,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.883619597848988,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 402,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -141.68297470516603,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -204.78749999999962,
+          "count": 6,
+          "spacing": 1575,
+          "crash": {
+            "index": 1,
+            "x": 1370.2125000000003,
+            "left": 1160.2125000000003,
+            "right": 1580.2125000000003,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 466,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 363,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 0.21000000011921047,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -6181.019999999998,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 4,
+            "x": 118.98000000000229,
+            "left": -91.01999999999771,
+            "right": 328.9800000000023,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 466,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -184.2402058657196,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -9951.142588235301,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 7,
+            "x": 1073.8574117646986,
+            "left": 863.8574117646986,
+            "right": 1283.8574117646986,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 466,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -197.0194084228901,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4670.823529411765,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 54.176470588235134,
+            "left": -155.82352941176487,
+            "right": 264.17647058823513,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 466,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -197.0818422513176,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4711.269529411766,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 13.730470588234311,
+            "left": -196.2695294117657,
+            "right": 223.7304705882343,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 466,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "laptop-1024x576",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/laptop-1024x576/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 764.6896551724137,
+          "height": 712.7999999999998,
+          "scale": 0.546206896551724,
+          "center": {
+            "x": 960,
+            "y": 585.6827586206898
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.60693046949355,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 12,
+            "right": 1012,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 402,
+            "bottom": 576,
+            "limit": 484,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.916332126073264,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -141.83054089519513,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -186.52800000000076,
+          "count": 6,
+          "spacing": 1575,
+          "crash": {
+            "index": 1,
+            "x": 1388.4719999999993,
+            "left": 1178.4719999999993,
+            "right": 1598.4719999999993,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -178.17425935078631,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -6172.442117647063,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 4,
+            "x": 127.55788235293676,
+            "left": -82.44211764706324,
+            "right": 337.55788235293676,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -91.74314540563495,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -10433.201294117662,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 7,
+            "x": 591.7987058823383,
+            "left": 381.79870588233825,
+            "right": 801.7987058823383,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -193.6838761733768,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4465.7622352941235,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 259.23776470587654,
+            "left": 49.23776470587654,
+            "right": 469.23776470587654,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -192.45881998716987,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4413.264705882363,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 311.73529411763684,
+            "left": 101.73529411763684,
+            "right": 521.7352941176368,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-l-800x450",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-l-800x450/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.341134101017037,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 42,
+            "left": 14,
+            "right": 786,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 368,
+            "bottom": 450,
+            "limit": 398,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.938733254089634,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -143.45361917712077,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -583.4052500000016,
+          "count": 6,
+          "spacing": 1575,
+          "crash": {
+            "index": 1,
+            "x": 991.5947499999984,
+            "left": 781.5947499999984,
+            "right": 1201.5947499999984,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -143.42946140603834,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -6183.7252941176675,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 4,
+            "x": 116.27470588233246,
+            "left": -93.72529411766754,
+            "right": 326.27470588233246,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -99.83775588496987,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -10399.403647058843,
+          "count": 10,
+          "spacing": 1575,
+          "crash": {
+            "index": 7,
+            "x": 625.5963529411565,
+            "left": 415.5963529411565,
+            "right": 835.5963529411565,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -195.93277278362015,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4688.626588235295,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 36.37341176470545,
+            "left": -173.62658823529455,
+            "right": 246.37341176470545,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -196.13283588464628,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4583.1547058823535,
+          "count": 15,
+          "spacing": 1575,
+          "crash": {
+            "index": 3,
+            "x": 141.84529411764652,
+            "left": -68.15470588235348,
+            "right": 351.8452941176465,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "popout-s-400x225",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/popout-s-400x225/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 637.2413793103449,
+          "height": 594,
+          "scale": 0.45517241379310347,
+          "center": {
+            "x": 800,
+            "y": 488.06896551724134
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.353927672255352,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 1455,
+          "count": 0,
+          "spacing": 1575,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 8,
+            "bottom": 30,
+            "left": 8,
+            "right": 392,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 181,
+            "bottom": 225,
+            "limit": 193,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.937721182108493,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -141.18522873137806,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -304.64350000000013,
+          "count": 6,
+          "spacing": 1050,
+          "crash": {
+            "index": 1,
+            "x": 745.3564999999999,
+            "left": 535.3564999999999,
+            "right": 955.3564999999999,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 68.4455699329149,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4069.3075294117625,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 4,
+            "x": 130.69247058823748,
+            "left": -79.30752941176252,
+            "right": 340.6924705882375,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -208.03392159929408,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -6597.947999999996,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 7,
+            "x": 752.0520000000042,
+            "left": 542.0520000000042,
+            "right": 962.0520000000042,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -195.59899495771595,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -3102.948470588236,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 47.05152941176402,
+            "left": -162.94847058823598,
+            "right": 257.051529411764,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -197.67528080734962,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -3126.3712941176454,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 23.628705882354552,
+            "left": -186.37129411764545,
+            "right": 233.62870588235455,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-l-425x812",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-l-425x812/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1077.9789915966385
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.91818123830651,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 407,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 720,
+            "bottom": 812,
+            "limit": 736,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.95849009030831,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 11.631378504513778,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -304.67150000000004,
+          "count": 6,
+          "spacing": 1050,
+          "crash": {
+            "index": 1,
+            "x": 745.3285,
+            "left": 535.3285,
+            "right": 955.3285,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -168.8220126318538,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4093.1388235294125,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 4,
+            "x": 106.86117647058745,
+            "left": -103.13882352941255,
+            "right": 316.86117647058745,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "ground",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 165.11047794002275,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -6575.156000000001,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 7,
+            "x": 774.8439999999991,
+            "left": 564.8439999999991,
+            "right": 984.8439999999991,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -190.72795283338075,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -2962.429647058823,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 187.57035294117713,
+            "left": -22.429647058822866,
+            "right": 397.57035294117713,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -192.69610014079774,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -3004.2072941176452,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 145.79270588235477,
+            "left": -64.20729411764523,
+            "right": 355.79270588235477,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-m-375x667",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-m-375x667/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.6142857142858
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.063402919068402,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 14,
+            "bottom": 56,
+            "left": 18,
+            "right": 357,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 575,
+            "bottom": 667,
+            "limit": 591,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "idle",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/idle.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -17.93147496161177,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "play",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/play.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 0,
+          "totalPipes": 6,
+          "multiplier": 1.05,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -140.87591374922866,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -284.48933333333326,
+          "count": 6,
+          "spacing": 1050,
+          "crash": {
+            "index": 1,
+            "x": 765.5106666666668,
+            "left": 555.5106666666668,
+            "right": 975.5106666666668,
+            "gapY": -294.9002586709412,
+            "gapTop": -484.9002586709412,
+            "gapBottom": -104.90025867094118,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "shield-glow",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/shield-glow.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 3,
+          "totalPipes": 10,
+          "multiplier": 1.92,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": 106.16806971738993,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": true,
+          "recoveryActive": true,
+          "glowAlpha": 1,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -4088.892705882355,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 4,
+            "x": 111.10729411764487,
+            "left": -98.89270588235513,
+            "right": 321.10729411764487,
+            "gapY": -332.7680548496028,
+            "gapTop": -522.7680548496028,
+            "gapBottom": -142.76805484960278,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "shield-recovery",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/shield-recovery.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "hard",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": "bottomEdge",
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": 7,
+          "terminalWorldPaused": false,
+          "pipeIndex": 6,
+          "totalPipes": 10,
+          "multiplier": 6.61,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -161.96706563231854,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": 4,
+          "usedPipeIndex": 4,
+          "prePipes": 4,
+          "postPipes": 3
+        },
+        "pipe": {
+          "activeX": -6806.828000000005,
+          "count": 10,
+          "spacing": 1050,
+          "crash": {
+            "index": 7,
+            "x": 543.171999999995,
+            "left": 333.171999999995,
+            "right": 753.171999999995,
+            "gapY": -462.53585805621697,
+            "gapTop": -652.535858056217,
+            "gapBottom": -272.53585805621697,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-pick",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/bonus-pick.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 24.89,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "picking",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -192.05029516088405,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -2978.9908235294147,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 171.00917647058532,
+            "left": -38.99082352941468,
+            "right": 381.0091764705853,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "picking",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "bonus-result",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/bonus-result.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "expert",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "fast",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": true,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": 2,
+          "totalPipes": 15,
+          "multiplier": 1244.5,
+          "fruit": {
+            "collected": 2,
+            "missed": 0
+          },
+          "bonus": {
+            "active": true,
+            "phase": "result",
+            "prizes": [
+              500,
+              1500,
+              5000
+            ],
+            "pickedIndex": 2,
+            "value": 5000,
+            "playerPick": 1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -192.7978043013449,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": -2991.2581176470603,
+          "count": 15,
+          "spacing": 1050,
+          "crash": {
+            "index": 3,
+            "x": 158.74188235293968,
+            "left": -51.25811764706032,
+            "right": 368.7418823529397,
+            "gapY": -255.75724222092504,
+            "gapTop": -445.75724222092504,
+            "gapBottom": -65.75724222092504,
+            "gap": 380
+          }
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": false
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": false
+          },
+          "result": {
+            "visible": false,
+            "amount": 0,
+            "winLevel": 0
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": true,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": true,
+            "phase": "result",
+            "playerPick": 1,
+            "revealReady": true,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    },
+    {
+      "viewport": "mobile-s-320x568",
+      "scenario": "win-panel",
+      "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/shield-balanced-viewport-matrix/mobile-s-320x568/win-panel.png",
+      "state": {
+        "coords": {
+          "origin": "center",
+          "x": "right",
+          "y": "down"
+        },
+        "board": {
+          "width": 900.0000000000001,
+          "height": 838.9285714285714,
+          "scale": 0.6428571428571429,
+          "center": {
+            "x": 450,
+            "y": 1018.2142857142857
+          }
+        },
+        "mode": "easy",
+        "activeBetModeKey": "EASY",
+        "locale": "en",
+        "social": false,
+        "speedProfile": "normal",
+        "turbo": false,
+        "spaceHoldTurbo": false,
+        "winAmount": 0,
+        "winMultiplier": 0,
+        "sound": {
+          "master": 75,
+          "music": 75,
+          "effects": 75,
+          "muted": false
+        },
+        "round": {
+          "isActive": false,
+          "crashed": false,
+          "crashPlan": null,
+          "crashContact": null,
+          "validContact": false,
+          "crashPipeIndex": -1,
+          "terminalWorldPaused": false,
+          "pipeIndex": -1,
+          "totalPipes": 0,
+          "multiplier": 1,
+          "fruit": {
+            "collected": 0,
+            "missed": 0
+          },
+          "bonus": {
+            "active": false,
+            "phase": "hidden",
+            "prizes": [],
+            "pickedIndex": -1,
+            "value": 0,
+            "playerPick": -1,
+            "continueRequested": false
+          }
+        },
+        "bird": {
+          "x": -120,
+          "y": -16.506200934089975,
+          "radius": 42
+        },
+        "shield": {
+          "available": false,
+          "armored": false,
+          "recoveryActive": false,
+          "glowAlpha": 0,
+          "usePipeIndex": null,
+          "usedPipeIndex": null,
+          "prePipes": 0,
+          "postPipes": 0
+        },
+        "pipe": {
+          "activeX": 637,
+          "count": 0,
+          "spacing": 1050,
+          "crash": null
+        },
+        "ground": {
+          "y": 363
+        },
+        "ui": {
+          "topHud": {
+            "top": 12,
+            "bottom": 54,
+            "left": 14,
+            "right": 306,
+            "standaloneWinVisible": true
+          },
+          "bottomHud": {
+            "top": 476,
+            "bottom": 568,
+            "limit": 492,
+            "horizontal": false,
+            "source": "prototype-dom"
+          },
+          "difficulty": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "shop": {
+            "selectedDifficulty": "easy",
+            "visible": true
+          },
+          "result": {
+            "visible": true,
+            "amount": 3.2,
+            "winLevel": 3
+          },
+          "autoSummary": {
+            "visible": false,
+            "title": "BREAK EVEN",
+            "netAmount": 0,
+            "roundsPlayed": 0,
+            "startBalance": 0,
+            "endBalance": 0
+          },
+          "autoplay": {
+            "visible": false,
+            "played": "0",
+            "remaining": "0",
+            "initial": "0"
+          },
+          "mainAction": {
+            "label": "FLAP",
+            "disabled": false,
+            "action": "flap"
+          },
+          "bonus": {
+            "visible": false,
+            "phase": "hidden",
+            "playerPick": -1,
+            "revealReady": false,
+            "continueRequested": false
+          }
+        },
+        "modal": null
+      }
+    }
+  ]
+}

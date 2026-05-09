@@ -1,0 +1,39 @@
+[     149ms] [WARNING] Uncompiled message detected! Message:
+	
+	> BALANCE
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo?star-test=1:86
+[     149ms] [WARNING] Uncompiled message detected! Message:
+	
+	> BALANCE
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo?star-test=1:86
+[     197ms] [LOG] %c  %c  %c  %c  %c PixiJS %c v8.8.1 (webgpu) http://www.pixijs.com/
+	
+	 background: #E72264; padding:5px 0; background: #6CA2EA; padding:5px 0; background: #B5D33D; padding:5px 0; background: #FED23F; padding:5px 0; color: #FFFFFF; background: #E72264; padding:5px 0; color: #E72264; background: #FFFFFF; padding:5px 0; @ http://127.0.0.1:4174/demo?star-test=1:917
+[     270ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo?star-test=1:86
+[     270ms] [WARNING] Uncompiled message detected! Message:
+	
+	> WIN
+	
+	That means you use raw catalog or your catalog doesn't have a translation for the message and fallback was used.
+	ICU features such as interpolation and plurals will not work properly for that message. 
+	
+	Please compile your catalog first. 
+	 @ http://127.0.0.1:4174/demo?star-test=1:86

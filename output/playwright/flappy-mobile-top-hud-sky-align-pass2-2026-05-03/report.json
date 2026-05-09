@@ -1,0 +1,86 @@
+[
+  {
+    "name": "mobile-s-320x568",
+    "menu": {
+      "x": 268,
+      "y": 10,
+      "width": 42,
+      "height": 42
+    },
+    "topRight": {
+      "x": 222,
+      "y": 10,
+      "width": 88,
+      "height": 42
+    },
+    "balance": {
+      "x": 10,
+      "y": 10,
+      "width": 85.09375,
+      "height": 34
+    },
+    "ui": {
+      "top": 10,
+      "bottom": 52,
+      "left": 10,
+      "right": 310
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-pass2-2026-05-03/mobile-s-320x568.png"
+  },
+  {
+    "name": "mobile-m-375x667",
+    "menu": {
+      "x": 333,
+      "y": 0,
+      "width": 42,
+      "height": 42
+    },
+    "topRight": {
+      "x": 287,
+      "y": 0,
+      "width": 88,
+      "height": 42
+    },
+    "balance": {
+      "x": 0,
+      "y": 0,
+      "width": 85.09375,
+      "height": 34
+    },
+    "ui": {
+      "top": 0,
+      "bottom": 42,
+      "left": 10,
+      "right": 365
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-pass2-2026-05-03/mobile-m-375x667.png"
+  },
+  {
+    "name": "mobile-l-425x812",
+    "menu": {
+      "x": 383,
+      "y": 0,
+      "width": 42,
+      "height": 42
+    },
+    "topRight": {
+      "x": 263.90625,
+      "y": 0,
+      "width": 161.09375,
+      "height": 42
+    },
+    "balance": {
+      "x": 0,
+      "y": 0,
+      "width": 85.09375,
+      "height": 34
+    },
+    "ui": {
+      "top": 0,
+      "bottom": 42,
+      "left": 10,
+      "right": 415
+    },
+    "screenshot": "/Users/aleksandrbaranov/Documents/Work/MY_CODE_PROJECTS/STAKE/FLAPPY/output/playwright/flappy-mobile-top-hud-sky-align-pass2-2026-05-03/mobile-l-425x812.png"
+  }
+]

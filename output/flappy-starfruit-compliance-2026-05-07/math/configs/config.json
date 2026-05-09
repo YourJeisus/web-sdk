@@ -1,0 +1,77 @@
+{
+  "gameId": "flappy_multiplier",
+  "betModes": [
+    {
+      "name": "easy",
+      "cost": 1.0,
+      "maxWin": 75,
+      "targetRtp": 0.97
+    },
+    {
+      "name": "medium",
+      "cost": 1.0,
+      "maxWin": 500,
+      "targetRtp": 0.97
+    },
+    {
+      "name": "hard",
+      "cost": 1.0,
+      "maxWin": 5000,
+      "targetRtp": 0.97
+    },
+    {
+      "name": "expert",
+      "cost": 1.0,
+      "maxWin": 50000,
+      "targetRtp": 0.97
+    },
+    {
+      "name": "easy_star",
+      "cost": 6.52,
+      "maxWin": 75,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "easy_shield",
+      "cost": 2.66,
+      "maxWin": 75,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "medium_star",
+      "cost": 19.27,
+      "maxWin": 500,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "medium_shield",
+      "cost": 2.23,
+      "maxWin": 500,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "hard_star",
+      "cost": 52.18,
+      "maxWin": 5000,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "hard_shield",
+      "cost": 3.25,
+      "maxWin": 5000,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "expert_star",
+      "cost": 117.25,
+      "maxWin": 50000,
+      "targetRtp": 0.965
+    },
+    {
+      "name": "expert_shield",
+      "cost": 6.0,
+      "maxWin": 50000,
+      "targetRtp": 0.965
+    }
+  ]
+}

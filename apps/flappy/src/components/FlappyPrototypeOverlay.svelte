@@ -16,7 +16,7 @@
 	} from 'utils-shared/amount';
 
 	import { getContext } from '../game/context';
-	import { assetUrl } from '../game/assetUrl';
+	import { assetUrl, staticUrl } from '../game/assetUrl';
 	import { BIRD_BASE_Y, GROUND_SURFACE_Y, WIN_LEVELS } from '../game/constants';
 	import { getRandomDemoBook } from '../game/mockData';
 	import { isAllSoundOff, toggleAllSound, toggleSoundChannel } from '../game/soundControls';
@@ -135,11 +135,7 @@
 	const showStandaloneWinChip = $derived(
 		isStandalone && isIdle && tier !== 'xs' && canvas.width >= 320,
 	);
-	const dijiLogoUrl = $derived(
-		typeof document === 'undefined'
-			? './ui/diji_logo.png'
-			: new URL('./ui/diji_logo.png', document.baseURI).href,
-	);
+	const dijiLogoUrl = $derived(staticUrl('ui/diji_logo.png'));
 
 	const smallestBet = $derived(stateConfig.betAmountOptions[0]);
 	const biggestBet = $derived(
