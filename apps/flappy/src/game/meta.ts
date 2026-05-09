@@ -31,7 +31,7 @@ const modeCopy = {
 		button: 'EXPERT',
 		tickerIdle: 'EXPERT MODE',
 		tickerSpin: 'FULL FOCUS',
-		maxWin: 50000,
+		maxWin: 25000,
 	},
 } as const;
 
@@ -50,7 +50,7 @@ const buyCosts = {
 	medium_shield: 2.23,
 	hard_star: 52.18,
 	hard_shield: 3.25,
-	expert_star: 117.25,
+	expert_star: 105.12,
 	expert_shield: 6.0,
 } as const;
 
@@ -136,7 +136,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'RTP',
-				text: 'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
+				text: 'The theoretical RTP target remains 97.00% for base modes and 96.50% for feature modes after the 25,000x Expert cap retune.',
 				image: '',
 				imagePosition: 'left',
 				row: 2,
@@ -175,7 +175,7 @@ const gameRules: GameRuleData[] = [
 			},
 			{
 				title: 'EXPERT',
-				text: 'Narrow pipes, rare huge bonuses. Max win 50000x.',
+				text: 'Narrow pipes, rare huge bonuses. Max win 25000x.',
 				image: '',
 				imagePosition: 'left',
 				row: 3,
@@ -240,7 +240,7 @@ const payTable: GameRuleData[] = [
 		containers: [
 			{
 				title: 'PIPE + FRUIT VALUES',
-				text: 'PIPES: Easy x1.05–x1.35, Medium x1.07–x1.78, Hard x1.10–x2.40, Expert x1.15–x3.00. FRUITS: Apple x1.04–x1.05, Banana x1.08–x1.10, Cherry x1.15–x1.25, Strawberry x1.30–x1.50, Blueberry x1.60–x2.20, Golden Fruit up to x50, Rotten x0.90–x0.80, Poison x0.60–x0.50. Shield is an extra life feature; Star is a card-reveal feature.',
+				text: 'PIPES: Easy x1.05–x1.35, Medium x1.07–x1.78, Hard x1.10–x2.40, Expert x1.15–x3.00. FRUITS: Apple x1.04–x1.05, Banana x1.08–x1.10, Cherry x1.15–x1.25, Strawberry x1.30–x1.50, Blueberry x1.60–x2.20, Golden Fruit up to x50, Rotten x0.90–x0.80, Poison x0.60–x0.50. Star costs: Easy x6.52, Medium x19.27, Hard x52.18, Expert x105.12. Shield costs: Easy x2.66, Medium x2.23, Hard x3.25, Expert x6.00. Pipe/fruit ranges, controls, and game flow are unchanged by the Expert cap retune.',
 				image: '',
 				imagePosition: 'top',
 				row: 0,

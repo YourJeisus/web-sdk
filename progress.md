@@ -123,6 +123,45 @@ Original prompt: Нужна отладка Flappy Multiplier в вебе: ста
 - Consider a later performance pass for the large client bundle warning (`_app/immutable/bundle.*.js` > 500 kB after minification).
 - Decide whether to relax or update the repo-wide Node engine floor (`>=22.16.0`) if 22.12.x should remain supported locally.
 
+## 2026-05-09 (KRW bet amount clipping)
+- Fixed currency formatting for zero-minor-unit currencies in shared amount helpers, so KRW/JPY/VND-style values no longer show unnecessary `.00` in Flappy bet/balance/result strings.
+- Hardened the prototype DOM bet stepper against longer currency strings: the control reserves extra width from the formatted value length and uses smaller text classes instead of `text-overflow: ellipsis`.
+- Added an explicit insufficient-balance error flow for idle play and result `PLAY AGAIN`/`RETRY`: the main action stays clickable when the balance is too low and opens the error modal with `Недостаточно баланса, пополните, пожалуйста, средства`.
+- Raised the shared error modal above Flappy result overlays so the insufficient-balance popup is visible over `PLAY AGAIN`/`RETRY` screens.
+- Refreshed the StakeEngine frontend folder and zip under `output/stake-engine/flappy-multiplier-2026-05-09-krw-bet-format` from the latest Flappy build.
+
+### Validation runs
+- `pnpm --filter flappy lint` - passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` - passes. Existing large Vite bundle warning remains.
+- `pnpm --filter components-ui-html lint` - still fails before linting because this package has no ESLint 9 flat config (pre-existing repo setup issue).
+- Direct Playwright KRW auth check against `http://localhost:4173`: `.bet-stepper .val` text is `₩100`, `scrollWidth == clientWidth`, `text-overflow: clip`, and no console/request errors.
+- Direct Playwright currency-width check at `400x225` passed for `USD/KRW/JPY/VND/KWD/BHD/ISK/HUF`; no `.bet-stepper .val` overflow.
+- Direct Playwright insufficient-balance checks at `400x225` passed for main action and result `PLAY AGAIN`; both show `Недостаточно баланса, пополните, пожалуйста, средства` with no console/request errors.
+- Screenshot reviewed: `output/playwright/flappy-krw-bet-format/krw-auth-400x225.png`.
+- Screenshots reviewed: `output/playwright/flappy-insufficient-balance-2026-05-09/main-action-insufficient.png`, `output/playwright/flappy-insufficient-balance-2026-05-09/play-again-insufficient-visible.png`.
+- Web-game Playwright client run against preview saved `output/web-game-krw-bet-format-preview/shot-0.png` and state JSON; screenshot reviewed.
+- Web-game Playwright client run against preview saved `output/web-game-insufficient-balance-smoke/shot-0.png` and state JSON; screenshot reviewed.
+- `pnpm --filter flappy smoke:demo` - passes.
+
+## 2026-05-09 (25,000x max win retune)
+- Checkpointed the pre-existing dirty work before this task in commit `6a71324`.
+- Started retuning Flappy math source so the global Expert cap is 25,000x instead of 50,000x.
+- Replaced the old Expert 50,000x payout-book row with a 25,000x row at double probability and reduced the zero bucket by the same probability delta, preserving the 97.00% base RTP target in the source payout distribution.
+- Began updating in-game rule/paytable descriptions from 50,000x to 25,000x.
+- Regenerated production math books and lookup tables; Expert, Expert Star, and Expert Shield generated max payouts are now all below the 25,000x configured cap.
+- Production optimization derived a new Expert Star cost of 105.12x, replacing the previous 117.25x in source config and UI copy.
+- Completed the Game Rules/Values and documentation audit: rules now state that RTP targets remain 97.00% / 96.50%, Expert is capped at 25,000x, Expert Star costs 105.12x, and only the Expert cap/lookup distribution plus Expert Star cost changed.
+- Updated `documentation/flappy-stake-engine-review-2026-05-07.md` with the current RTP/max-win table, feature costs, Expert-family generated maxima, and refreshed test event IDs from the current production books.
+
+### Validation runs
+- `python3.11 math-examples/flappy_multiplier/run.py --production` — passes; regenerated Expert, Expert Star, and Expert Shield books/lookup/publish files.
+- `python3.11 math-examples/flappy_multiplier/test_rtp.py 1000 <mode>` for all 12 modes — passes RTP tolerance; Expert-family max payouts are `16715.22x`, `24769.55x`, and `15944.06x`, all under the 25,000x cap.
+- Direct CSV/JSONL cap scan for `expert`, `expert_star`, and `expert_shield` — no payout exceeds 25,000x.
+- Stale-value scan for old caps/costs (`117.25`, `50000x`, `50 000`, old Star costs) — clean outside historical changelog notes describing the retune.
+- `pnpm --filter flappy lint` — passes. Existing Node engine warning remains (`>=22.16.0` wanted, local `v22.12.0`).
+- `pnpm --filter flappy build` — passes. Existing large Vite bundle warning remains.
+- `pnpm --filter flappy smoke:demo` — passes; screenshot reviewed.
+
 ## 2026-05-07 (approval guidelines, social mode, localization)
 - Reviewed `docs/approval-guidelines`: key frontend gaps were social wording (`social=true`), language resilience, and fuller rules/values communication.
 - Added a full Flappy i18n catalog for `ar/de/en/es/fi/fr/hi/id/ja/ko/pl/pt/ru/tr/zh/vi`, plus `po -> pl` and `br -> pt` URL aliases and unknown-language fallback to `en`.

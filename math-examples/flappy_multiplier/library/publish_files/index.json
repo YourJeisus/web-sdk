@@ -62,7 +62,7 @@
     },
     {
       "name": "expert_star",
-      "cost": 117.25,
+      "cost": 105.12,
       "events": "books_expert_star.jsonl.zst",
       "weights": "lookUpTable_expert_star_0.csv"
     },

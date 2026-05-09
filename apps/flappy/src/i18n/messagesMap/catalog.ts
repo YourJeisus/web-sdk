@@ -112,13 +112,13 @@ const en: Messages = {
 		'Good fruits increase the multiplier; rotten and poison fruits reduce it or can end the round.',
 	RULE_MODES_TITLE: 'MODES',
 	RULE_MODES_TEXT:
-		'Easy 1x, max win 75x. Medium 1x, max win 500x. Hard 1x, max win 5000x. Expert 1x, max win 50000x.',
+		'Easy 1x, max win 75x. Medium 1x, max win 500x. Hard 1x, max win 5000x. Expert 1x, max win 25000x.',
 	RULE_FEATURES_TITLE: 'FEATURES',
 	RULE_FEATURES_TEXT:
-		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature prices: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 117.25x. Shield feature prices: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
+		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature prices: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 105.12x. Shield feature prices: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
 	RULE_RTP_TITLE: 'RTP',
 	RULE_RTP_TEXT:
-		'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
+		'The theoretical RTP target remains 97.00% for base modes and 96.50% for feature modes after the 25,000x Expert cap retune.',
 	RULE_UI_TITLE: 'USER INTERFACE GUIDE',
 	RULE_UI_TEXT:
 		'Menu opens settings, rules, and values. Sound toggles audio. Auto opens autoplay settings. Turbo changes only animation speed. The bottom controls change the bet and start or stop the round. Spacebar activates the main button.',
@@ -155,7 +155,7 @@ const en: Messages = {
 	INFO_MODE_HARD_TEXT:
 		'Fast play with ten pipes, higher pipe growth, more negative fruit risk, and a 5,000x cap.',
 	INFO_MODE_EXPERT_TEXT:
-		'The rare high-ceiling route: fifteen fast pipes, strongest pipe growth, highest risk, and a 50,000x cap.',
+		'The rare high-ceiling route: fifteen fast pipes, strongest pipe growth, highest risk, and a 25,000x cap.',
 	INFO_VALUE_APPLE: 'Small positive fruit. Available in every base mode.',
 	INFO_VALUE_BANANA: 'Moderate positive fruit. Available in every base mode.',
 	INFO_VALUE_CHERRY: 'Positive fruit. Available in every base mode.',
@@ -174,15 +174,15 @@ const en: Messages = {
 	INFO_FEATURE_SHIELD_TEXT:
 		'Shield feature modes start with protection active. When the planned crash is reached, Shield absorbs it once and the flight resumes through the second phase.',
 	INFO_FEATURE_COST_NOTE:
-		'Feature multipliers are applied to the selected amount. Each difficulty has separate Star and Shield feature modes.',
+		'Feature multipliers are applied to the selected amount. Expert Star is 105.12x under the 25,000x cap; other feature behavior remains aligned with the published lookup tables.',
 	INFO_RTP_BASE_LABEL: 'Base RTP',
 	INFO_RTP_BASE_TEXT: 'Easy, Medium, Hard, and Expert base modes target 97.00% theoretical RTP.',
 	INFO_RTP_FEATURE_LABEL: 'Feature RTP',
 	INFO_RTP_FEATURE_TEXT: 'All Star and Shield feature modes target 96.50% theoretical RTP.',
 	INFO_RTP_MAX_WIN_LABEL: 'Top cap',
-	INFO_RTP_MAX_WIN_TEXT: 'The largest configured cap is Expert at 50,000x the selected amount.',
+	INFO_RTP_MAX_WIN_TEXT: 'The largest configured cap is Expert at 25,000x the selected amount.',
 	INFO_RTP_BOOK_NOTE:
-		'Visible pipes, fruits, Star, Shield, crash, and final win events are authored from the result book so the animation matches the settled multiplier.',
+		'Visible pipes, fruits, Star, Shield, crash, and final win events are authored from the result book. The 25,000x retune changed only the Expert cap/lookup distribution and Expert Star cost; pipe/fruit ranges, controls, and game flow are unchanged.',
 	INFO_FLOW_PLAY_TITLE: 'Choose a route',
 	INFO_FLOW_PLAY_TEXT: 'Select Easy, Medium, Hard, or Expert, then choose the amount or a Star/Shield feature mode.',
 	INFO_FLOW_PIPE_TITLE: 'Pass pipes',
@@ -225,6 +225,7 @@ const en: Messages = {
 	INSUFFICIENT_FUNDS_TITLE: 'Insufficient funds',
 	INSUFFICIENT_FUNDS_WITH_AMOUNTS: 'You do not have enough balance for this action.',
 	INSUFFICIENT_FUNDS_GENERIC: 'You do not have enough balance for this bet.',
+	INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: 'Insufficient balance. Please add funds.',
 	REQUIRED: 'Required',
 	LOWER_BET_OR_ADD_FUNDS: 'Lower your bet or add funds.',
 	INVALID_BET_AMOUNT_TITLE: 'Invalid bet amount',
@@ -268,14 +269,15 @@ const socialEn: Messages = {
 	BET_LOST: 'PLAY ENDED',
 	TOTAL_LOSS: 'TOTAL RESULT',
 	RULE_FEATURES_TEXT:
-		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature can be played for: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 117.25x. Shield feature can be played for: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
+		'Star opens the card bonus. Shield absorbs one pipe crash. Star feature can be played for: Easy 6.52x, Medium 19.27x, Hard 52.18x, Expert 105.12x. Shield feature can be played for: Easy 2.66x, Medium 2.23x, Hard 3.25x, Expert 6.00x.',
 	RULE_RTP_TEXT:
-		'The theoretical RTP target is 97.00% for base modes and 96.50% for feature modes.',
+		'The theoretical RTP target remains 97.00% for base modes and 96.50% for feature modes after the 25,000x Expert cap retune.',
 	RULE_UI_TEXT:
 		'Menu opens settings, rules, and values. Sound toggles audio. Auto opens autoplay settings. Turbo changes only animation speed. The bottom controls change the play amount and start or stop the round. Spacebar activates the main button.',
 	INSUFFICIENT_FUNDS_TITLE: 'Insufficient coins',
 	INSUFFICIENT_FUNDS_WITH_AMOUNTS: 'You do not have enough coins for this action.',
 	INSUFFICIENT_FUNDS_GENERIC: 'You do not have enough coins for this play.',
+	INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE: 'Insufficient coins. Please get more coins.',
 	LOWER_BET_OR_ADD_FUNDS: 'Lower your play amount or get coins.',
 	INVALID_BET_AMOUNT_TITLE: 'Invalid play amount',
 	INVALID_BET_AMOUNT_MESSAGE:
@@ -293,6 +295,7 @@ const socialFallbackKeys = [
 	'INSUFFICIENT_FUNDS_TITLE',
 	'INSUFFICIENT_FUNDS_WITH_AMOUNTS',
 	'INSUFFICIENT_FUNDS_GENERIC',
+	'INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE',
 	'LOWER_BET_OR_ADD_FUNDS',
 	'INVALID_BET_AMOUNT_TITLE',
 	'INVALID_BET_AMOUNT_MESSAGE',
@@ -792,7 +795,7 @@ export const baseMessages = {
 		INFO_MODE_HARD_TEXT:
 			'Быстрая игра с десятью трубами, более сильным ростом множителя, большим риском негативных фруктов и лимитом 5 000x.',
 		INFO_MODE_EXPERT_TEXT:
-			'Редкий маршрут с высоким потолком: пятнадцать быстрых труб, максимальный рост, высокий риск и лимит 50 000x.',
+			'Редкий маршрут с высоким потолком: пятнадцать быстрых труб, максимальный рост, высокий риск и лимит 25 000x.',
 		INFO_VALUE_APPLE: 'Небольшой положительный фрукт. Доступен во всех базовых режимах.',
 		INFO_VALUE_BANANA: 'Средний положительный фрукт. Доступен во всех базовых режимах.',
 		INFO_VALUE_CHERRY: 'Положительный фрукт. Доступен во всех базовых режимах.',
@@ -812,15 +815,15 @@ export const baseMessages = {
 		INFO_FEATURE_SHIELD_TEXT:
 			'Режимы Shield начинают раунд с активной защитой. На запланированном столкновении щит срабатывает один раз, и полет продолжается во второй фазе.',
 		INFO_FEATURE_COST_NOTE:
-			'Множители функций применяются к выбранной сумме. Для каждой сложности есть отдельные режимы Star и Shield.',
+			'Множители функций применяются к выбранной сумме. Для Expert Star после лимита 25 000x используется стоимость 105.12x; поведение функций остается согласованным с опубликованными lookup-таблицами.',
 		INFO_RTP_BASE_LABEL: 'RTP базы',
 		INFO_RTP_BASE_TEXT: 'Базовые Easy, Medium, Hard и Expert рассчитаны на теоретический RTP 97.00%.',
 		INFO_RTP_FEATURE_LABEL: 'RTP функций',
 		INFO_RTP_FEATURE_TEXT: 'Все режимы Star и Shield рассчитаны на теоретический RTP 96.50%.',
 		INFO_RTP_MAX_WIN_LABEL: 'Верхний лимит',
-		INFO_RTP_MAX_WIN_TEXT: 'Самый высокий лимит у Expert: 50 000x от выбранной суммы.',
+		INFO_RTP_MAX_WIN_TEXT: 'Самый высокий лимит у Expert: 25 000x от выбранной суммы.',
 		INFO_RTP_BOOK_NOTE:
-			'Трубы, фрукты, Star, Shield, столкновение и финальный выигрыш строятся из книги результата, чтобы анимация совпадала с итоговым множителем.',
+			'Трубы, фрукты, Star, Shield, столкновение и финальный выигрыш строятся из книги результата. Перенастройка на 25 000x изменила только лимит/распределение Expert и стоимость Expert Star; диапазоны труб/фруктов, управление и ход игры не изменились.',
 		INFO_FLOW_PLAY_TITLE: 'Выберите маршрут',
 		INFO_FLOW_PLAY_TEXT: 'Выберите Easy, Medium, Hard или Expert, затем сумму или режим Star/Shield.',
 		INFO_FLOW_PIPE_TITLE: 'Пролетайте трубы',
@@ -843,6 +846,9 @@ export const baseMessages = {
 		INFO_CONTROL_SPACE_TEXT: 'Активирует основное действие. Удержание пробела временно ускоряет анимацию, если это разрешено.',
 		INFO_DISCLAIMER:
 			'Все значения являются теоретическими настройками конфигурации. Фактические исходы раундов определяются серверной книгой результата.',
+		INSUFFICIENT_FUNDS_TITLE: 'Недостаточно средств',
+		INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE:
+			'Недостаточно баланса, пополните, пожалуйста, средства',
 	}),
 	tr: define({
 		FLAP: 'ÇIRP',

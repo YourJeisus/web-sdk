@@ -29,14 +29,27 @@ export const bookEventAmountToNormalisedAmount = (bookEventAmount: number) => {
 
 export const numberToFloat = (value: number) => Number.parseFloat(`${value}`);
 
+const currencyFractionDigits = () => {
+	try {
+		return new Intl.NumberFormat(stateI18n.i18n.locale || 'en', {
+			style: 'currency',
+			currency: stateBet.currency,
+		}).resolvedOptions().maximumFractionDigits;
+	} catch {
+		return 2;
+	}
+};
+
 export const numberToCurrencyString = (value: number) => {
 	if (stateBet.currency in NO_LOCALISATION_CURRENCY_MAP) {
 		return `${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]} ${numberToFloat(value).toFixed(2)}`;
 	}
 
+	const fractionDigits = currencyFractionDigits();
+
 	return stateI18n.i18n.number(value, {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2,
+		minimumFractionDigits: fractionDigits,
+		maximumFractionDigits: fractionDigits,
 		style: 'currency',
 		currency: stateBet.currency,
 		// numberingSystem: 'latn',
@@ -45,9 +58,10 @@ export const numberToCurrencyString = (value: number) => {
 
 const trimCompactZeros = (value: string) => value.replace(/\.0+$|(\.\d*[1-9])0+$/, '$1');
 
-export const numberToCompactString = (value: number) => {
+export const numberToCompactString = (value: number, fractionDigits = 2) => {
 	const sign = value < 0 ? '-' : '';
 	const abs = Math.abs(value);
+	const safeFractionDigits = Math.max(0, Math.min(6, Math.trunc(fractionDigits)));
 
 	const formatScaled = (scaled: number) => {
 		if (scaled >= 100) return Math.round(scaled).toString();
@@ -57,11 +71,11 @@ export const numberToCompactString = (value: number) => {
 
 	if (abs >= 1_000_000) return `${sign}${formatScaled(abs / 1_000_000)}M`;
 	if (abs >= 1_000) return `${sign}${formatScaled(abs / 1_000)}K`;
-	return numberToFloat(value).toFixed(2);
+	return numberToFloat(value).toFixed(safeFractionDigits);
 };
 
 export const numberToCompactCurrencyString = (value: number) => {
-	const compactValue = numberToCompactString(value);
+	const compactValue = numberToCompactString(value, currencyFractionDigits());
 
 	if (stateBet.currency in NO_LOCALISATION_CURRENCY_MAP) {
 		return `${NO_LOCALISATION_CURRENCY_MAP[stateBet.currency]} ${compactValue}`;

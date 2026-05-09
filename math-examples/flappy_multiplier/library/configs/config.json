@@ -22,7 +22,7 @@
     {
       "name": "expert",
       "cost": 1.0,
-      "maxWin": 50000,
+      "maxWin": 25000,
       "targetRtp": 0.97
     },
     {
@@ -63,14 +63,14 @@
     },
     {
       "name": "expert_star",
-      "cost": 117.25,
-      "maxWin": 50000,
+      "cost": 105.12,
+      "maxWin": 25000,
       "targetRtp": 0.965
     },
     {
       "name": "expert_shield",
       "cost": 6.0,
-      "maxWin": 50000,
+      "maxWin": 25000,
       "targetRtp": 0.965
     }
   ]

@@ -29,7 +29,7 @@
     },
     {
       "name": "expert",
-      "maxWin": 50000,
+      "maxWin": 25000,
       "pipeRange": [
         15,
         15
@@ -83,15 +83,15 @@
       "name": "expert_star",
       "baseMode": "expert",
       "feature": "star",
-      "cost": 117.25,
-      "maxWin": 50000
+      "cost": 105.12,
+      "maxWin": 25000
     },
     {
       "name": "expert_shield",
       "baseMode": "expert",
       "feature": "shield",
       "cost": 6.0,
-      "maxWin": 50000
+      "maxWin": 25000
     }
   ]
 }

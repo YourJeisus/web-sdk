@@ -127,7 +127,7 @@
 </script>
 
 {#if stateModal.modal?.name === 'error'}
-	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
+	<Popup zIndex={zIndex.modal + 20} onclose={() => (stateModal.modal = null)}>
 		<BaseContent maxWidth="100%">
 			{@const error = stateModal.modal?.error}
 			{@const normalized = normalizeError(error)}

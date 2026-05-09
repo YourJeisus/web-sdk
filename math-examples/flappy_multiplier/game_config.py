@@ -81,7 +81,7 @@ class GameConfig(Config):
             "easy": 75,
             "medium": 500,
             "hard": 5000,
-            "expert": 50000,
+            "expert": 25000,
         }
 
         self.win_level_thresholds = {
@@ -315,7 +315,7 @@ class GameConfig(Config):
                 (5000.00, 0.0027),
             ]),
             "expert": self._make_payout_book([
-                (0, 81.847762),
+                (0, 81.847524),
                 (0.02, 5.0000),
                 (0.10, 5.0000),
                 (0.30, 4.0000),
@@ -328,7 +328,7 @@ class GameConfig(Config):
                 (500.00, 0.0400),
                 (2500.00, 0.0100),
                 (10000.00, 0.0020),
-                (50000.00, 0.000238),
+                (25000.00, 0.000476),
             ]),
         }
 
@@ -349,7 +349,7 @@ class GameConfig(Config):
             "medium_shield": 2.23,
             "hard_star": 52.18,
             "hard_shield": 3.25,
-            "expert_star": 117.25,
+            "expert_star": 105.12,
             "expert_shield": 6.00,
         }
 

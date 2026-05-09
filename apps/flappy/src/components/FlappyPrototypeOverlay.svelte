@@ -110,6 +110,12 @@
 	});
 	const betStr = $derived(numberToCurrencyString(stateBet.betAmount));
 	const betCompactStr = $derived(numberToCompactCurrencyString(stateBet.betAmount));
+	const betAmountFitClass = $derived.by(() => {
+		const visibleLength = betCompactStr.replace(/\s+/g, '').length;
+		if (visibleLength >= 12) return 'xxs';
+		if (visibleLength >= 9) return 'tight';
+		return '';
+	});
 	const balanceStr = $derived(numberToCurrencyString(stateBet.balanceAmount));
 	const winStr = $derived(bookEventAmountToCurrencyString(stateBet.winBookEventAmount));
 	const multiplierText = $derived(`x${(stateGame.currentMultiplier / 100).toFixed(2)}`);
@@ -289,13 +295,14 @@
 					: 154,
 	);
 	const betStepperWidth = $derived(
-		tier === 'xs'
+		(tier === 'xs'
 			? mainActionWidth + 14
 			: tier === 'sm-port'
 				? mainActionWidth + 20
 				: tier === 'sm-land'
 					? mainActionWidth + 26
-					: mainActionWidth + 42,
+					: mainActionWidth + 42) +
+			Math.max(0, betCompactStr.replace(/\s+/g, '').length - 8) * (isCompact ? 6 : 9),
 	);
 	const sideActionWidth = $derived(
 		tier === 'xs'
@@ -567,6 +574,10 @@
 		}
 		if (isIdle) {
 			context.eventEmitter.broadcast({ type: 'soundPressBet' });
+			if (!stateBetDerived.isBetCostAvailable()) {
+				showInsufficientBalanceError();
+				return;
+			}
 			bet();
 			return;
 		}
@@ -577,9 +588,22 @@
 
 	const betDisabled = $derived.by(() => {
 		if (mainActionIsStop) return false;
-		if (isIdle) return !stateBetDerived.isBetCostAvailable();
+		if (isIdle) return false;
 		return !canFlapBird();
 	});
+
+	function showInsufficientBalanceError() {
+		stateModal.modal = {
+			name: 'error',
+			error: {
+				code: 'INSUFFICIENT_FUNDS',
+				title: i18nDerived.t('INSUFFICIENT_FUNDS_TITLE'),
+				userMessage: i18nDerived.t('INSUFFICIENT_BALANCE_DEPOSIT_MESSAGE'),
+				requiredAmount: stateBetDerived.betCost(),
+				balanceAmount: stateBet.balanceAmount,
+			},
+		};
+	}
 
 	function decreaseBet() {
 		if (decDisabled) return;
@@ -774,7 +798,11 @@
 			handleReplayAgain();
 			return;
 		}
-		if (!stateBetDerived.isBetCostAvailable()) return;
+		if (!stateBetDerived.isBetCostAvailable()) {
+			context.eventEmitter.broadcast({ type: 'soundPressBet' });
+			showInsufficientBalanceError();
+			return;
+		}
 
 		context.eventEmitter.broadcast({ type: 'soundPressBet' });
 		context.eventEmitter.broadcast({ type: 'resultPanelHide' });
@@ -971,7 +999,7 @@
 			pipes: '15',
 			pipeMult: 'x1.15-x3.00',
 			fruits: '1-3',
-			maxWin: '50,000x',
+			maxWin: '25,000x',
 			speed: 'INFO_SPEED_FAST',
 			volatility: 'INFO_VOL_EXTREME',
 			text: 'INFO_MODE_EXPERT_TEXT',
@@ -997,13 +1025,13 @@
 		{ mode: 'easy' as Difficulty, star: 'x6.52', shield: 'x2.66' },
 		{ mode: 'medium' as Difficulty, star: 'x19.27', shield: 'x2.23' },
 		{ mode: 'hard' as Difficulty, star: 'x52.18', shield: 'x3.25' },
-		{ mode: 'expert' as Difficulty, star: 'x117.25', shield: 'x6.00' },
+		{ mode: 'expert' as Difficulty, star: 'x105.12', shield: 'x6.00' },
 	];
 
 	const rtpRows = [
 		{ label: 'INFO_RTP_BASE_LABEL', value: '97.00%', text: 'INFO_RTP_BASE_TEXT' },
 		{ label: 'INFO_RTP_FEATURE_LABEL', value: '96.50%', text: 'INFO_RTP_FEATURE_TEXT' },
-		{ label: 'INFO_RTP_MAX_WIN_LABEL', value: '50,000x', text: 'INFO_RTP_MAX_WIN_TEXT' },
+		{ label: 'INFO_RTP_MAX_WIN_LABEL', value: '25,000x', text: 'INFO_RTP_MAX_WIN_TEXT' },
 	];
 
 	const flowRows = [
@@ -1478,7 +1506,7 @@
 							</button>
 							<button class="bet-amount" type="button" disabled={!isIdle} onclick={openBetMenu}>
 								<span class="lbl">{i18nDerived.betLabel()}</span>
-								<span class="val">{betCompactStr}</span>
+								<span class={`val ${betAmountFitClass}`}>{betCompactStr}</span>
 							</button>
 							<button class="step" type="button" disabled={incDisabled} onclick={increaseBet}>
 								+
@@ -1792,7 +1820,7 @@
 							</div>
 							<div class="info-stat">
 								<span>{i18nDerived.t('INFO_RTP_MAX_WIN_LABEL')}</span>
-								<strong>50,000x</strong>
+								<strong>25,000x</strong>
 							</div>
 							<div class="info-stat">
 								<span>{i18nDerived.t('INFO_MODE_COUNT_LABEL')}</span>

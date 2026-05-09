@@ -1,0 +1,11 @@
+{
+	"src": [
+		"./assets/audio/bg_music_loop.mp3"
+	],
+	"sprite": {
+		"bg_music_loop": [0, 167237, true]
+	},
+	"config": {
+		"bg_music_loop": { "volume": 0.55 }
+	}
+}
